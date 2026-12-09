@@ -1,0 +1,9 @@
+{"rule_id": "tyramine_maoi_context", "citation_title": "Monoamine oxidase inhibitors, tyramine, and cheese.", "doi_or_url": "DOI 10.1001/jama.1964.03060390010002", "pmid": "14163106", "pmcid": "", "retrieved": "2026-12-08", "method": "pubmed efetch abstract", "chars": 251}
+1. JAMA. 1964 Jun 29;188:1108-10. doi: 10.1001/jama.1964.03060390010002.
+
+MONOAMINE OXIDASE INHIBITORS, TYRAMINE, AND CHESSE.
+
+HORWITZ D, LOVENBERG W, ENGELMAN K, SJOERDSMA A.
+
+DOI: 10.1001/jama.1964.03060390010002
+PMID: 14163106 [Indexed for MEDLINE]

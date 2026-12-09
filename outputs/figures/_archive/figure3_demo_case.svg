@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="654.23622pt" height="325.417323pt" viewBox="0 0 654.23622 325.417323" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-10-22T13:25:00.589780</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 325.417323 
+L 654.23622 325.417323 
+L 654.23622 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 163.84252 124.515541 
+Q 174.047244 124.515541 183.469345 124.515541 
+" clip-path="url(#pdac74889f9)" style="fill: none; stroke: #767676; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 181.069345 123.315541 
+L 183.469345 124.515541 
+L 181.069345 125.715541 
+z
+" clip-path="url(#pdac74889f9)" style="fill: #767676; stroke: #767676; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 276.094488 124.515541 
+Q 286.299213 124.515541 295.721313 124.515541 
+" clip-path="url(#pdac74889f9)" style="fill: none; stroke: #767676; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 293.321313 123.315541 
+L 295.721313 124.515541 
+L 293.321313 125.715541 
+z
+" clip-path="url(#pdac74889f9)" style="fill: #767676; stroke: #767676; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 388.346457 124.515541 
+Q 398.551181 124.515541 407.973282 124.515541 
+" clip-path="url(#pdac74889f9)" style="fill: none; stroke: #767676; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 405.573282 123.315541 
+L 407.973282 124.515541 
+L 405.573282 125.715541 
+z
+" clip-path="url(#pdac74889f9)" style="fill: #767676; stroke: #767676; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 490.393701 124.515541 
+Q 500.598425 124.515541 510.020526 124.515541 
+" clip-path="url(#pdac74889f9)" style="fill: none; stroke: #767676; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 507.620526 123.315541 
+L 510.020526 124.515541 
+L 507.620526 125.715541 
+z
+" clip-path="url(#pdac74889f9)" style="fill: #767676; stroke: #767676; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 80.418898 159.128056 
+L 160.525984 159.128056 
+Q 165.11811 159.128056 165.11811 154.83133 
+L 165.11811 94.199751 
+Q 165.11811 89.903025 160.525984 89.903025 
+L 80.418898 89.903025 
+Q 75.826772 89.903025 75.826772 94.199751 
+L 75.826772 154.83133 
+Q 75.826772 159.128056 80.418898 159.128056 
+z
+" clip-path="url(#pdac74889f9)" style="fill: #f2f3f4; stroke: #4d4d4d; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 187.568504 159.128056 
+L 272.777953 159.128056 
+Q 277.370079 159.128056 277.370079 154.83133 
+L 277.370079 94.199751 
+Q 277.370079 89.903025 272.777953 89.903025 
+L 187.568504 89.903025 
+Q 182.976378 89.903025 182.976378 94.199751 
+L 182.976378 154.83133 
+Q 182.976378 159.128056 187.568504 159.128056 
+z
+" clip-path="url(#pdac74889f9)" style="fill: #e9f0f7; stroke: #4d4d4d; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 299.820472 159.128056 
+L 385.029921 159.128056 
+Q 389.622047 159.128056 389.622047 154.83133 
+L 389.622047 94.199751 
+Q 389.622047 89.903025 385.029921 89.903025 
+L 299.820472 89.903025 
+Q 295.228346 89.903025 295.228346 94.199751 
+L 295.228346 154.83133 
+Q 295.228346 159.128056 299.820472 159.128056 
+z
+" clip-path="url(#pdac74889f9)" style="fill: #e8f2ec; stroke: #4d4d4d; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 412.072441 159.128056 
+L 487.077165 159.128056 
+Q 491.669291 159.128056 491.669291 154.83133 
+L 491.669291 94.199751 
+Q 491.669291 89.903025 487.077165 89.903025 
+L 412.072441 89.903025 
+Q 407.480315 89.903025 407.480315 94.199751 
+L 407.480315 154.83133 
+Q 407.480315 159.128056 412.072441 159.128056 
+z
+" clip-path="url(#pdac74889f9)" style="fill: #fbf0e3; stroke: #4d4d4d; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 514.119685 159.128056 
+L 573.817323 159.128056 
+Q 578.409449 159.128056 578.409449 154.83133 
+L 578.409449 94.199751 
+Q 578.409449 89.903025 573.817323 89.903025 
+L 514.119685 89.903025 
+Q 509.527559 89.903025 509.527559 94.199751 
+L 509.527559 154.83133 
+Q 509.527559 159.128056 514.119685 159.128056 
+z
+" clip-path="url(#pdac74889f9)" style="fill: #fdf3f3; stroke: #4d4d4d; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 6.2px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4d4d4d" x="120.472441" y="105.560098" transform="rotate(-0 120.472441 105.560098)">Input</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #4d4d4d" transform="translate(102.132597 120.51676)">licorice (gancao)</text>
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #4d4d4d" transform="translate(102.198222 126.400628)">+ acetazolamide</text>
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #4d4d4d" transform="translate(100.317363 132.24594)">patient: age &gt;= 65</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 6.2px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4d4d4d" x="230.173228" y="105.635661" transform="rotate(-0 230.173228 105.635661)">Step 1 - rule engine</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #4d4d4d" transform="translate(212.251744 120.51676)">flag: glycyrrhizin</text>
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #4d4d4d" transform="translate(192.102916 126.400628)">rule: glycyrrhizin_hypokalemia_cai</text>
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #4d4d4d" transform="translate(205.026744 132.36676)">level HIGH (escalated)</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 6.2px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4d4d4d" x="342.425197" y="105.635661" transform="rotate(-0 342.425197 105.635661)">Step 2 - retrieval</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #4d4d4d" transform="translate(313.382619 120.455823)">5 chunks: A x1, B x2, C x2</text>
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #4d4d4d" transform="translate(316.372462 126.281096)">CNKI cases + label text</text>
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #4d4d4d" transform="translate(331.033791 132.10637)">levels C-B</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 6.2px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4d4d4d" x="449.574803" y="105.635661" transform="rotate(-0 449.574803 105.635661)">Step 3 - arbiter</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #4d4d4d" transform="translate(431.099413 120.51676)">pre-arbiter HIGH</text>
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #4d4d4d" transform="translate(435.267381 126.342034)">verdict HIGH</text>
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #4d4d4d" transform="translate(431.506444 132.167307)">floor not needed</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 6.2px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4d4d4d" x="543.968504" y="105.560098" transform="rotate(-0 543.968504 105.560098)">Report</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #4d4d4d" transform="translate(525.074363 120.51676)">HIGH (conf 0.80)</text>
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #4d4d4d" transform="translate(528.474754 126.400628)">K+ monitoring</text>
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #4d4d4d" transform="translate(528.544676 132.36676)">fully traceable</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 5.2px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #4d4d4d" transform="translate(197.679141 192.751869)">Worked example of the audit chain: the deterministic rule engine sets the grade, retrieval only supplies evidence,</text>
+    <text style="font-size: 5.2px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #4d4d4d" transform="translate(199.826579 199.524463)">and the arbiter stays inside the ±1 corridor. Every element above is recoverable from the report object, which is</text>
+    <text style="font-size: 5.2px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #4d4d4d" transform="translate(235.638735 206.201994)">why the same case can be re-audited years later without rerunning the pipeline.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pdac74889f9">
+   <rect x="72" y="72" width="510.23622" height="181.417323"/>
+  </clipPath>
+ </defs>
+</svg>

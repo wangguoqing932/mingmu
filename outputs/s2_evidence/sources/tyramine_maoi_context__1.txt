@@ -1,0 +1,24 @@
+{"rule_id": "tyramine_maoi_context", "citation_title": "The monoamine oxidase inhibitor-tyramine interaction.", "doi_or_url": "DOI 10.1002/j.1552-4604.1989.tb03376.x", "pmid": "2666453", "pmcid": "", "retrieved": "2026-12-08", "method": "pubmed efetch abstract", "chars": 1071}
+1. J Clin Pharmacol. 1989 Jun;29(6):529-32. doi: 
+10.1002/j.1552-4604.1989.tb03376.x.
+
+The monoamine oxidase inhibitor-tyramine interaction.
+
+Brown C(1), Taniguchi G, Yip K.
+
+Author information:
+(1)University of Tennessee, Memphis.
+
+Reports of hypertensive reactions from monoamine oxidase inhibitors (MAOI) began 
+to proliferate in the early 1960s. Asatoor did extensive research and found that 
+the combination of an MAOI and a food containing tyramine resulted in the 
+hypertensive interaction ("the cheese reaction"). Because of the risk of 
+intracerebral hemorrhage and death, clinicians were hesitant to use the MAOIs. 
+Although progress on the metabolic effects of MAOIs has been slow, use of 
+clinical information in addition to analysis of bioactive amine content of foods 
+has allowed the formulation of dietary recommendations, which are thought to be 
+useful clinically in the administration of MAOIs. This has resulted in the 
+gradual return to use of these psychotropic compounds.
+
+DOI: 10.1002/j.1552-4604.1989.tb03376.x
+PMID: 2666453 [Indexed for MEDLINE]

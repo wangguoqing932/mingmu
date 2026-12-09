@@ -1,0 +1,212 @@
+{
+ "outputs/paper/sections/introduction.md": [
+  [
+   "ophthalmology-specialised",
+   "R3-M18 narrowed novelty claim"
+  ],
+  [
+   "Europe PMC",
+   "R3-M18 multi-database search"
+  ],
+  [
+   "Crossref",
+   "R3-M18 multi-database search"
+  ]
+ ],
+ "outputs/paper/sections/methods.md": [
+  [
+   "bibliographic",
+   "R1-4 Chinese corpus is metadata-level"
+  ],
+  [
+   "wilson",
+   "R2-3 small-sample intervals"
+  ],
+  [
+   "provisional",
+   "reference standard is provisional"
+  ],
+  [
+   "food-disease",
+   "R3-M6 IOP-physiology rules distinguished from FDI"
+  ],
+  [
+   "2.5.1",
+   "R1-2 reference-standard construction in Methods"
+  ],
+  [
+   "decide-ai",
+   "R1-2 DECIDE-AI alignment"
+  ],
+  [
+   "revision authority",
+   "R2-5 / R3-M10 arbiter description"
+  ],
+  [
+   "473",
+   "R1-10 / R2-4 coverage"
+  ],
+  [
+   "8,246",
+   "R1-10 / R2-4 coverage"
+  ],
+  [
+   "35 of 133",
+   "R2-4 flag coverage"
+  ],
+  [
+   "grade d",
+   "R2-1 green-tea evidence downgrade"
+  ],
+  [
+   "murine",
+   "R2-1 green-tea murine study"
+  ],
+  [
+   "cell-culture",
+   "R2-1 green-tea cell study"
+  ],
+  [
+   "route",
+   "R3-M5 administration route"
+  ],
+  [
+   "oral",
+   "R3-M5 oral vs topical"
+  ],
+  [
+   "evidence strength",
+   "R3-M7 severity != evidence strength"
+  ],
+  [
+   "no seniority",
+   "R3-M12 panel qualification gap"
+  ],
+  [
+   "author referral",
+   "R3-M12 recruitment process"
+  ]
+ ],
+ "outputs/paper/sections/results.md": [
+  [
+   "three under-warnings",
+   "R2-8 corrected under-warning count"
+  ],
+  [
+   "0.806",
+   "R2-8 corrected per-run floor"
+  ],
+  [
+   "0.458",
+   "R1-7 ECE decomposition"
+  ],
+  [
+   "catalogue-derived reference",
+   "R1-3 reference provenance"
+  ],
+  [
+   "not externally verified",
+   "R1-3 reference provenance"
+  ],
+  [
+   "by construction",
+   "R2-6 component-test framing"
+  ],
+  [
+   "asymmetric",
+   "R1-5 fairness caveat"
+  ],
+  [
+   "not deployed",
+   "R1-6/R1-8 calibration not deployed"
+  ],
+  [
+   "remediation",
+   "R2-3/R3-M3 turmeric is a development case"
+  ],
+  [
+   "unevaluated",
+   "R2-4 unflagged pairs are unevaluated"
+  ],
+  [
+   "155/155",
+   "R1-9 decoupling proof"
+  ],
+  [
+   "every one of the 15",
+   "R2-5 arbiter harm on catalogue pairs"
+  ],
+  [
+   "1 of the 7",
+   "R2-2/R3-M13 clinician sensitivity analysis"
+  ],
+  [
+   "wilson",
+   "R2-3 small-sample interval"
+  ],
+  [
+   "absence of",
+   "R3-M8 label absence != absence of interaction"
+  ],
+  [
+   "limitation",
+   "R1-12 limitation cross-reference"
+  ]
+ ],
+ "outputs/paper/sections/discussion.md": [
+  [
+   "lexicomp",
+   "R3-M17 commercial databases named"
+  ],
+  [
+   "adjudicat",
+   "R2-2/R3-M2 no adjudicated standard"
+  ],
+  [
+   "independent external",
+   "R3-M1 no independent cohort"
+  ],
+  [
+   "deployable default",
+   "R3-M10 rule-only as default"
+  ],
+  [
+   "5.7%",
+   "R3-M11 coverage implication"
+  ],
+  [
+   "bibliographic",
+   "R1-4 corpus cap"
+  ],
+  [
+   "not deployed",
+   "R1-8 calibration not deployed"
+  ],
+  [
+   "0.458",
+   "R1-7 ECE decomposition"
+  ],
+  [
+   "asymmetric",
+   "R1-5 fairness caveat"
+  ]
+ ],
+ "outputs/paper/figure_legends.md": [
+  [
+   "figure1_",
+   "R2-8 file mapping"
+  ],
+  [
+   "figure5_",
+   "R2-8 file mapping"
+  ],
+  [
+   "0.806",
+   "R2-8 corrected per-run floor"
+  ],
+  [
+   "catalogue-derived",
+   "R1-3 provenance in legends"
+  ]
+ ]
+}

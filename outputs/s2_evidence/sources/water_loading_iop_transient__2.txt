@@ -1,0 +1,1 @@
+{"rule_id": "water_loading_iop_transient", "citation_title": "AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma 2026 <section: p.7; block-match ...", "doi_or_url": "https://www.aao.org/preferred-practice-pattern/primary-open-angle-glaucoma-ppp", "pmid": "", "pmcid": "", "retrieved": "2026-12-08", "method": "none", "chars": 0}

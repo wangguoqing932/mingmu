@@ -1,0 +1,711 @@
+{"rule_id": "ginkgo_anticoag_bleeding", "citation_title": "Impact of Ginkgo biloba drug interactions on bleeding risk and coagulation profiles.", "doi_or_url": "DOI 10.1371/journal.pone.0321804", "pmid": "40198642", "pmcid": "PMC11991284", "retrieved": "2026-12-08", "method": "pmc efetch fulltext", "chars": 74202}
+Impact of Ginkgo biloba drug interactions on bleeding risk and coagulation profiles: A comprehensive analysis
+1
+2
+3
+Competing Interests: The authors have declared that no competing interests exist.
+Impact of Ginkgo biloba drug interactions on bleeding risk and coagulation profiles: A comprehensive analysis.
+Impact of Ginkgo biloba drug interactions on bleeding risk and coagulation profiles: A comprehensive analysis.
+This retrospective observational study was conducted to investigate the prevalence and clinical implications of drug interactions involving Ginkgo biloba extract on bleeding risk and coagulation profiles. Our analysis utilized data from patients admitted to Hai Phong International Hospital between January 2022 and December 2023. Inclusion criteria consisted of patients aged 18 years and above, those prescribed Ginkgo biloba extract alone or in combination with other medications, and the availability of complete medical records, including medication history, laboratory tests, and clinical outcomes. Out of 2,647 prescriptions meeting the inclusion criteria, 342 exhibited drug interactions with a prevalence rate of 12.94%. Notably, Ginkgo biloba extract frequent interacts with antiplatelets, anticoagulants, and nonsteroidal anti-inflammatory drugs, with Clopidogrel and Aspirin exhibiting the highest prevalence rates of 2.61% each. However, interactions with anticoagulants including direct oral anticoagulants and acenocoumarol, were not statistically significant in our analysis. Omeprazole was a frequently interacting drug (2.34%) of mild severity. Among the 747 patients analyzed for bleeding disorders, 31 (4.15%) exhibited bleeding symptoms. Correlation analysis indicated a strong association between clinical bleeding and abnormal coagulation results (OR, 1.75; p < 0.001). Moreover, significant correlations were found between Ginkgo biloba extract drug interactions and the bleeding risk (OR: 1.08, p < 0.001) and abnormal coagulation (OR: 1.49, p < 0.001). The severity of Ginkgo biloba extract drug interactions did not correlate with bleeding risk (OR: 1.01, p = 0.767) but influenced abnormal coagulation test results (OR: 0.813, p = 0.019). Specific medications, including clopidogrel, aspirin, celecoxib, loxoprofen, nifedipine, and omeprazole, were significantly associated with the risk of bleeding and abnormal coagulation (p < 0.05). Interactions with ticagrelor, etoricoxib, insulin, omeprazole, and domperidone were associated with abnormal coagulation tests without affecting the reported bleeding. These findings underscore the critical need of evaluating potential interactions involving Ginkgo biloba extract drug interactions in clinical pratice, particularly when assessing bleeding risk and managing coagulation.
+Data Availability
+All relevant data are within the manuscript and its Supporting Information files.
+Introduction
+Ginkgo biloba extract, a supplement from Ginkgo biloba (G. biloba) leaves, has gained popularity worldwide owing to its perceived health benefits, including cognitive enhancement and peripheral circulation improvement. G. biloba leaves contain two primary active ingredients: terpene lactones (including ginkgolides and diterpenes) and Ginkgo flavone glycosides (containing ginkgetin, bilobetin, and sciadopitysin), which are present in varying concentrations [1]. G. biloba leaf extract (EGb) is widely recognized as one of the most popular health supplements globally due to its benefits for mental focus. EGb 761, the standardized EGb, is commonly used in studies investigating its effects. Research has indicated that EGb influences several neurotransmitter pathways and brain structures, particularly those observed in animal studies [2,3]. EGb 761 reduces stress-induced corticosterone hypersecretion in rats by decreasing the number of peripheral adrenal benzodiazepine receptors [4]. However, the efficacy of EGb 761 in treating dementia has been a topic of debate, with conflicting findings from various studies. A 52-week randomized, double-blind, placebo-controlled trial involving 309 patients suggested that EGb 761 was safe and, albeit modestly, appeared to stabilize and improve cognitive performance and social functioning in patients with dementia for 6 months to 1 year [5]. Systematic reviews conducted in 2009 and 2018, comprising 36 and 38 trials, respectively, highlighted the safety of EGb but did not find sufficient evidence to support its clinical benefit in patients with cognitive impairment and dementia [6]. Conversely, a 2015 systematic review of nine trials suggested that EGb 761 at a dose of 240 mg/day could slow the decline in cognition, function, behavior, and overall global change at 22–26 weeks, particularly in patients with neuropsychiatric symptoms [7]. Overall, EGb is regarded as safe and generally well-tolerated, with a maximum recommended dose of 240 mg/day [8]. Mild side effects may include headache, heart palpitations, gastrointestinal issues, constipation, and allergic skin reactions [1]. Although a systematic review and meta-analysis found no significant effect of EGb on prothrombin time, activated partial thromboplastin time, or platelet aggregation, several case reports have noted a temporal link between EGb use and bleeding events, including severe intracranial bleeding [9,10].
+Although is commonly used, it carries certain risks, particularly regarding its potential interactions with prescription medications. Such interactions may result in complications like bleeding disorders and abnormal coagulation profiles [11]. Therefore, it is important to exercise caution when administering EGb to patients with bleeding disorders or those using NSAIDs, antiplatelet drugs, or anticoagulants [12,13].
+Recently, several case reports have indicated a possible association between hemorrhagic complications and the use of EGb preparations. In light of these concerns, a trial was conducted to assess the effects of the G. biloba special extract, EGb 761, on hemostatic parameters. The results revealed that none of the 29 coagulation and bleeding parameters evaluated showed any evidence of EGb 761 inhibiting blood coagulation or platelet aggregation. Furthermore, the study did not reveal any evidence to substantiate the causal relationship between EGb administration of EGb 761 and hemorrhagic complications [14]. However, the concomitant use of EGb with prescription drugs has raised concerns among healthcare professionals owing to the potential for pharmacokinetic and pharmacodynamic interactions. These interactions can alter the efficacy and safety profiles of EGb and co-administered medications, posing significant challenges in clinical management. Concerning perioperative use, there is insufficient evidence regarding the risks associated with EGb use. However, the study suggested that physicians should consider discontinuing EGb for at least 36 h before a planned surgical procedure [11]. However, the concomitant use of EGb with prescription drugs has raised concerns among healthcare professionals owing to the potential for pharmacokinetic and pharmacodynamic interactions. These interactions can alter the efficacy and safety profiles of EGb and co-administered medications, posing significant challenges in clinical management.
+Through a retrospective observational study design, we aimed to elucidate the frequency and severity of EGb drug interactions, with a particular focus on their association with bleeding risk and abnormalities in coagulation profiles in a real-world clinical setting. Ultimately, the findings of this study have the potential to guide clinical decision-making, optimize patient care, and enhance medication safety in individuals receiving EGb therapy concurrently with prescription medications.
+Materials and methods
+Study design
+This retrospective observational study analyzed data collected from the medical records of patients admitted to Hai Phong International Hospital (Hai Phong, Vietnam) between January 2022 and December 2023. Data was accessed for study purposes on February 15, 2024.
+Inclusion criteria.
+Patients aged 18 years and above.
+Patients prescribed EGb alone or in combination with other prescription drugs.
+Availability of complete medical records, including medication history, laboratory tests, and clinical outcomes. This criterion was only applied to investigate the effect of EGb interactions on the occurrence of bleeding or abnormal coagulation tests.
+Exclusion criteria.
+Patients with incomplete medical records.
+Patients with a history of bleeding disorders unrelated to medication use.
+Patients prescribed herbal supplements other than EGb.
+Patients with missing demographic or clinical data.
+Data extraction.
+A structured data extraction form was utilized to collect the following information:
+Patient demographics (age, gender, weight, body mass index [BMI])
+Medication history, including EGb and other prescription drugs.
+Laboratory tests, including activated partial thromboplastin time (APTT), prothrombin time (PT), and fibrinogen levels
+Clinical outcomes such as bleeding events and diagnosis of bleeding disorders
+Severity classification of drug interactions based on established criteria.
+Identification of drug interactions.
+Drug interactions involving EGb were identified using databases such as UpToDate, Micromedex, and Drugs.com. Interactions were classified based on severity (mild, moderate, or severe) and documented adverse effects, particularly bleeding disorders, and abnormal coagulation profiles.
+Statistical analysis
+Descriptive statistics were used to summarize the patient demographics, medication profiles, and clinical outcomes. The prevalence of drug interactions with EGb was calculated as the proportion of patients with documented interactions. Chi-square tests or Fisher’s exact tests were used to assess associations between categorical variables, whereas t-tests or Mann–Whitney U tests were used for continuous variables. Logistic regression analysis was performed to identify the factors associated with bleeding events and abnormal coagulation test results. Statistical significance was set at p < 0.05. The logistic regression model was built using the R statistical software, version 3.2.4 (A Language and Environment for Statistical Computing, Vienna, Austria) [15].
+Ethical considerations
+This study adhered to the ethical principles outlined in the Declaration of Helsinki. Patient confidentiality and privacy were maintained throughout the data collection and analysis. Institutional Review Board (IRB.23.128) approval was obtained before the commencement of data collection and analysis. All patients provided verbal consent for the use of their data in research at the time of their initial treatment. This consent included an explanation of the potential use of their anonymized data in future research studies.
+Results
+To calculate the frequency and rate of drug interactions between EGb and other prescription drugs, we selected 2,647 prescriptions that met the inclusion and exclusion criteria. Among these, 342 prescriptions exhibited drug interactions, resulting in a prevalence of 12.94%. The study diagram is presented in Fig 1.
+Fig 1
+Study diagram.
+The interaction between EGb and conventional drugs are presented in Table 1. EGb interacted predominantly with antiplatelet drugs, anticoagulants, and NSAIDs. Interactions with antiplatelet drugs manifested the highest prevalence rate, coupled with an average severity level. Specifically, interactions with clopidogrel and aspirin were documented in 69 prescriptions, representing a rate of 2.61%.
+Table 1
+Interaction between EGb and conventional drugs (n = 2,647).
+Drug class
+Prescribed drug
+Number of DDIs
+Frequency (%)
+Severity
+Mechanism
+Consequence
+Reference
+Agents with antiplatelet properties
+Clopidogrel
+69
+2.61
+Moderate
+Many herbal products have been shown to inhibit platelet function, prolong bleeding time, or contribute to bleeding events in people.Concomitant use of these herbal products with drugs that have a similar pharmacologic potential may increase the risk of bleeding.
+Enhance the adverse/toxic effects of agents with antiplatelet properties. Bleeding may occur
+UpToDate
+Aspirin
+69
+2.61
+Moderate
+Ticagrelor
+2
+0.08
+Moderate
+Anticoagulants
+DOAC (enoxaban/rivaroxaban)
+18
+0.68
+Moderate
+Many herbal products possess the ability to cause or potentiate bleeding (inhibit clotting/coagulation or primary hemostasis) by one of several mechanisms. They may inhibit platelet aggregation, inhibit cyclooxygenase activity, interfere with one or more components of the coagulation cascade, or increase bleeding risk by another mechanism. The concomitant use of such herbs with other herbs or drugs possessing a similar pharmacologic potential may increase the risk of bleeding.
+Enhance the adverse/toxic effects of anticoagulants. Bleeding may occur.
+UpToDate
+Acenocoumarol
+13
+0.49
+Moderate
+Nonsteroidal anti-inflammatory drugs (NSAIDs)
+Etoricoxib
+20
+0.76
+Moderate
+Many herbal products have been shown to inhibit platelet function, prolong bleeding time, or contribute to bleeding events in people. Concomitant use of these herbal products with drugs that have a similar pharmacologic potential (such as NSAIDs) may increase the risk of bleeding.
+Enhance the adverse/toxic effects of NSAIDs. Bleeding may occur
+UpToDate
+Celecoxib
+14
+0.53
+Moderate
+Meloxicam
+10
+0.38
+Moderate
+Loxoprofen
+2
+0.08
+Moderate
+Other
+Nifedipine
+24
+0.91
+Moderate
+Inhibition of cytochrome P450 3A4 by G. biloba
+Concurrent use of G. biloba and nifedipine may result in an increased risk of nifedipine side effects.
+UpToDate
+Insulin
+22
+0.83
+Moderate
+G. biloba may increase pancreatic beta-cell function
+Concurrent use of G. biloba and insulin may result in altered insulin effectiveness.
+Micromedex
+Omeprazole
+62
+2.34
+Minor
+The mechanism of this potential interaction is unknown. While G. biloba-mediated induction of CYP2C19 has been proposed as a potential mechanism, the large effect seen in CYP2C19 poor metabolizers combined with a lack of effects seen with voriconazole and diazepam (substrates of CYP2C19) in other studies [3,4] makes the role of CYP2C19 induction in this interaction questionable. Additionally, because natural products have variable constituents, it is unknown if a particular formulation or dose is more susceptible to this interaction.
+Decrease the serum concentration of omeprazole
+Micromedex
+Domperidone
+17
+0.64
+Minor
+Inhibition of CYP3A4-mediated domperidone metabolism
+Concurrent use of domperidone and G. biloba may result in increased domperidone exposure and an increased risk of QT prolongation.
+Micromedex
+Total
+342
+12.94
+DDIs: Drug-drug interactions; DOAC: Direct oral anticoagulant; NSAIDs: Nonsteroidal anti-inflammatory drugs.
+Anticoagulants also demonstrated notable interaction prevalence, particularly with direct oral anticoagulants (DOACs), documented in 20 prescriptions (18%), and with acenocoumarol, noted in 13 prescriptions (0.49%). According to UpToDate and Micromedex, interactions between EGb and agents with antiplatelet properties or anticoagulants may enhance the risk of adverse or toxic effects, such as bleeding.
+Within the spectrum of interactions between EGb and other drugs, omeprazole was identified with notable frequency, appearing in 62 prescriptions (2.34%), though its severity was classified as mild.
+Of the 2,647 patients prescribed EGb preparations, 747 met the criteria for participation in Part 2 of the study aimed at exploring the relationship between drug interactions involving EGb and bleeding disorders. Of these patients, 489 individuals without drug interactions were assigned to the control group, while the group with drug interactions comprised 258 patients. Table 2 presents the characteristics of these patients, including weight, age, and sex, categorized into two groups: those with drug interactions involving EGb and other drugs and those without such interactions. Of these, 31 (4.15%) were diagnosed with bleeding disorders or related symptoms. For this subset of patients, the following mean (±SD) coagulation test values were observed: APTT: 57.25 ± 9.34 seconds, PT (%): 110.71 ± 26.18, and fibrinogen level: 3.56 ± 1.25 g/L.
+Table 2
+Clinical characteristics and drug interactions of the patient group to evaluate the relationship between DDI of EGb - bleeding/coagulopathy (n = 747).
+No DDI (n = 489)
+DDI (n = 258)
+Total (n = 747)
+Weight (kg, mean±SD)
+57.14 ± 9.44
+57.46 ± 9.15
+57.25 ± 9.34
+Age (years, mean±SD)
+54.26 ± 15.79
+63.08 ± 13.93
+57.31 ± 15.74
+Sex (Ref: female) (n,%)
+331 (67.69%)
+172 (66.67%)
+503 (67.34%)
+BMI (mean±SD)
+22.62 ± 2.81
+23.09 ± 2.78
+22.78 ± 2.81
+Symptom of bleeding (Ref: yes) (n, %)
+8(1.64%)
+23(8.91%)
+31(4.15%)
+APTT (s) (mean±SD)
+33.3 ± 4.56
+34.11 ± 5.45
+33.78 ± 5.12
+PT (%, mean±SD)
+102.2 ± 17.31
+126.83 ± 31.92
+110.71 ± 26.18
+Fibrinogen (g/l, mean±SD)
+3.19 ± 0.7
+5.24 ± 1.78
+3.55 ± 1.25
+Abnormal coagulant test (n, %)
+127 (25.97%)
+169 (65.5%)
+296 (39.63%)
+Number of DDIs (n, %)
+One interaction pair
+185 (71.71%)
+185 (24.77%)
+Two interaction pairs
+64 (24.81%)
+64 (8.57%)
+Three interaction pairs
+7 (2.71%)
+7 (0.94%)
+Four interaction pairs
+2 (0.78%)
+2 (0.27%)
+Severity of DDI (n = 258)
+Moderate
+32 (12.4%)
+32 (4.28%)
+Minor
+226 (87.6%)
+715 (95.72%)
+DDIs: Drug-Drug interactions; SD: Standard deviation; BMI: Body mass index; APTT: Activated partial thromboplastin time; PT: Prothrombin time.
+To further clarify the relationship between drug interactions involving EGb and bleeding disorders, a control group of 484 patients without drug interactions was selected. In comparison, 258 patients exhibited drug interactions between EGb and other drugs. The distribution of interaction pairs was as follows: 185 patients (61.24%) had one interaction pair, 64 patients (24.81%) had two interaction pairs, 7 patients (2.71%) had three interaction pairs, and 2 patients (0.77%) had four interaction pairs. Of the 258 patients experiencing drug-drug interactions involving EGb, 226 (87.6%) individuals were identified with moderate severity interactions, while only 32 patients (12.4%) exhibited mild severity interactions (Table 2).
+We conducted a correlation analysis to examine the relationship between clinical variables and drug interaction characteristics and the occurrence of clinically documented bleeding and abnormalities in coagulation test results among 747 patients. The findings, summarized in Table 3, indicate that weight and BMI did not significantly influence the occurrence of clinically recorded bleeding or abnormalities in coagulation tests (p > 0.05). Although sex did not demonstrate a substantial association with the occurrence of bleeding, it exhibited a slight correlation with abnormalities in coagulation test results, with an odds ratio (OR) of 1.07 (95% CI: 0.99; 1.15) (p = 0.071).
+Table 3
+Association of EGb drug interactions with bleeding and abnormal coagulation tests (n = 747).
+The occurrence of bleeding
+Abnormal coagulant test
+Variables
+OR (CI 5; 95%)
+P-value
+OR (CI 5; 95%)
+P-value
+Weight
+1 (0.99; 1)
+0.607
+1 (0.99; 1)
+0.12
+Sex (Ref: Male)
+1 (0.97; 1.03)
+0.733
+1.07 (0.99; 1.15)
+0.071
+Age (years)
+1 (0.99; 1)
+0.325
+10024 (1; 1004)
+0.029
+BMI (mean±SD)
+1 (0.99; 1)
+0.285
+1 (0.99; 1.02)
+0.198
+Occurrence of bleeding (Ref: yes)
+1.75 (1.48; 2.08)
+<0.001
+APTT (s)
+1 (0.99; 1)
+0.084
+1.03 (1.03; 1.04)
+<0.001
+PT (%)
+1.0009 (1.0004; 1.001)
+0.0005
+1005 (1004; 1007)
+<0.001
+Fibrinogen (g/l)
+1.04 (1.02; 1.05)
+<0.001
+1.22 (1190; 1.25)
+<0.001
+Abnormal coagulant test (Ref: yes)
+1.09 (1.06; 1.12)
+<0.001
+DDI (Ref: Yes)
+1.08 (1.04; 1.11)
+<0.001
+1.49 (1.38; 1.58)
+<0.001
+Number of DDIs
+1.06 (1.04; 1.09)
+<0.001
+1.36 (1.3; 1.42)
+<0.001
+Severity of DDIs (Ref: Moderate)
+1.01 (0.94; 1.08)
+0.767
+0.813 (0.68; 0.96)
+0.019
+Clopidogrel
+1.1 (1.05; 1.15)
+<0.001
+1.58 (1.4; 1.77)
+<0.001
+Aspirin
+1.12 (1.07; 1.18)
+<0.001
+1.48 (132; 1.66)
+<0.001
+Ticagrelor
+0.96 (0.73; 1.27)
+0.769
+1.83 (0.92; 3.61)
+0.081
+DOAC (enoxaban/rivaroxaban)
+1.01 (0.92; 1.11)
+0.763
+1.11 (0.88; 1.39)
+0.363
+Acenocoumarol
+0.96 (0.86; 1.07)
+0.45
+1.07 (0.81; 1.39)
+0.628
+Etoricoxib
+1 (0.92; 1.1)
+0.847
+1.37 (1.1; 1.69)
+0.0048
+Celecoxib
+1.11 (0.99; 1.23)
+0.055
+0.48 (1.15; 0.92)
+0.0026
+Meloxicam
+1.06 (0.94; 1.2)
+0.351
+1.23 (0.91; 1.67)
+0.185
+Loxoprofen
+1.58 (1.2; 2.08)
+0.00111
+1.83 (0.93; 3.61)
+0.0807
+Nifedipine
+1.09 (1; 1.18)
+0.0371
+1.16 (0.95; 1.42)
+0.139
+Insulin
+1 (0.92; 1.09)
+0.925
+1.34 (1.09; 1.65)
+0.0054
+Omeprazole
+1.10 (1.04; 1.15)
+0.0003
+1.7 (1.51; 1.92)
+<0.001
+Domperidone
+1.01 (0.92; 1.12)
+0.717
+1.29 (1.02; 1.63)
+0.0325
+OR: Odds Ratio; CI: Confidence interval; BMI: Body mass index; SD: Standard deviation; APTT: Activated partial thromboplastin time; PT: Prothrombin time; DDIs: Drug-Drug interactions.
+A significant association was observed between cases of clinical bleeding and abnormal coagulation results, with an OR of 1.75 (95% CI: 1.48; 2.08), indicating a strong correlation (p < 0.001). Each coagulation test, including APTT, PT, and fibrinogen level, demonstrated a close relationship with the manifestation of clinical bleeding.
+Furthermore, a significant link between drug interactions involving EGb and prescription medications and the occurrence of bleeding and abnormal coagulation test results. The odds ratios for these associations were found to be 1.08 (95% CI: 1.04; 1.11) and 1.49 (95% CI: 1.38; 1.58), respectively, implying a significant correlation (p < 0.001). These findings underscore the clinical relevance of drug interactions, particularly those involving EGb, in the context of bleeding risk and abnormal coagulation profiles.
+In our study, we observed no correlation between the severity of drug interactions involving EGb and prescription drugs and the occurrence of bleeding, with an OR of 1.01 (95% CI: 0.94; 1.08), indicating no significant association (p = 0.767). However, this variable demonstrated a statistically significant effect on abnormalities in coagulation test results, with an OR of 0.813 (95% CI: 0.68; 0.96) and a p-value of 0.019. This suggests that although the severity of drug interactions may not influence the risk of bleeding, it does have a notable impact on the abnormalities observed in the coagulation test results.
+When examining the relationship between drug interactions involving EGb and specific medications and the occurrence of bleeding, our analysis revealed that several drugs exhibited statistical significance with a p-value of less than 0.05. These drugs include clopidogrel, aspirin, celecoxib, loxoprofen, nifedipine, and omeprazole. Significant drug interactions involving EGb were observed with clopidogrel (OR: 1.10, p < 0.001), aspirin (OR: 1.12, p < 0.001), and omeprazole (OR: 1.10, p = 0.0003). Additionally, interactions of EGb with ticagrelor, etoricoxib, insulin, omeprazole, and domperidone were observed to be associated with abnormalities in coagulation tests without affecting physician-reported bleeding.
+Discussion
+Our findings provide valuable insights into the prevalence, severity, and clinical implications of drug interactions involving EGb and prescription medications. We observed that 12.94% of the prescriptions exhibiting interactions with EGb, highlighting the need for increased awareness among clinicians. A retrospective analysis utilizing data from the Taiwan National Health Insurance Research Database spanning from 2000 to 2008 identified a gradual increase in the concurrent use of EGb with antiplatelet or anticoagulant agents [16]. These trends reflect the growing popularity of EGb and underscore the necessity of monitoring potential herb-drug interactions in clinical practice.
+Among the 195 consecutive patients surveyed in this study, EGb was identified as the most frequently used herbal medicine. Of the identified herb-drug interactions, eight cases involved interactions between EGb and aspirin (acetylsalicylic acid), while one case was linked to trazodone [17]. In line with our findings, these interactions were mainly observed with antiplatelet drugs, anticoagulants, and NSAIDs. Such findings reinforce the need for clinicians to recognize and mitigate potential EGb-drug interactions in practice.
+The majority of EGb-related drug interactions in this study were classified as moderate (87.6%), with 12.4% categorized as mild, such as interactions with omeprazole. Moderate interactions, particularly those involving anticoagulants, pose significant risks, as they can increase bleeding potential even without immediate clinical symptoms [18,19]. Mild interactions, like those with omeprazole, while less severe, may affect drug efficacy through pharmacokinetic mechanisms such as CYP2C19 modulation. These findings highlight the importance of vigilance in monitoring both moderate and mild interactions, as even seemingly minor effects can compromise patient safety.
+Interactions with antiplatelet drugs, such as clopidogrel and aspirin, were particularly notable in our study, accounting for 69 prescriptions (2.61%) and association with adverse outcomes, including bleeding events and coagulation abnormalities. These interactions were the most frequent due to the widespread use of clopidogrel and aspirin in managing cardiovascular diseases, particularly in patients requiring dual antiplatelet therapy [20]. Additionally, aspirin’s well-documented role in increasing bleeding risks may be exacerbated when combined with EGb, given its known anticoagulant and antiplatelet properties [21]. Our findings are consistent with prior reports documenting severe bleeding events, including intracranial hemorrhages, associated with EGb use [22,23]. However, controlled trials investigating the anticoagulant effects of Ginkgo have produced inconsistent findings. For instance, Stanger et al. (2012) reported no significant enhancement of antiplatelet activity when G.biloba was combined with clopidogrel or cilostazol, though it did potentiate cilostazol’s effect on prolonging bleeding time [24,25].
+In our study, no correlation was observed between age and bleeding risk, which contrasts with previous findings from Chan et al., where patients aged ≥ 65 and male patients using G.biloba exhibited higher odds of hemorrhage (adjusted OR: 3.8 and 1.4, respectively). This discrepancy may stem from the younger average age of 60 years in our cohort, which could have minimized age-related differences [16]. Such homogeneity may have minimized age-related variations in bleeding risk typically observed in older populations.
+The frequent co-administration of EGb and aspirin, both commonly used by older adults for cognitive enhancement and cardiovascular disease prevention, raises critical safety concerns. Given the increased bleeding risks associated with their combined use, as documented in both case reports [22] and observational studies [26], clinicians should carefully evaluate this combination, particularly in populations with higher baseline bleeding risks. Further underscoring the risks, a cross-sectional survey demonstrated that 21% of patients co-ingested herbs such as EGb with antiplatelet or anticoagulant therapies, with nearly half at risk of significant drug-herb interactions [27].
+Our findings also indicate that EGb interactions with anticoagulants, such as DOACs, are noteworthy, though no significant correlation was observed with acenocoumarol. This finding aligns with previous in vivo studies, which have not consistently demonstrated significant interactions between G. biloba and CYP2C9 substrates, including warfarin [28]. However, case reports and observational studies have suggested a potential increased bleeding risk with concurrent use of EGb and warfarin [29,30]. While Stoddard et al. reported a significant increase in bleeding events (hazard ratio = 1.38, 95% CI: 1.20 to 1.58, p < 0.001) with this combination, the absolute increase in bleeding events was relatively small [13]. These mixed results emphasize the need for further studies.
+Notably, while the interaction between EGb omeprazole was, its severity were classified as mild. Previous studies have suggested that EGb induces omeprazole hydroxylation through CYP2C19 modulation, potentially reducing the efficacy of omeprazole or other CYP2C19 substrates [31]. Although not immediately clinically significant, this interaction warrants further investigation, particularly in patients with genetic polymorphisms affecting CYP2C19 activity.
+Our analysis revealed that the severity of drug interactions did not correlate with bleeding risk but significantly impacted coagulation test abnormalities. While some studies suggest that G. biloba may decrease markers of intravascular coagulation [32] and enhance antiplatelet effects when combined with other agents [33], others report no significant impact on coagulation parameters or bleeding risk, such as in a randomized controlled trial involving Alzheimer’s patients [34]. Despite these findings, 15 case reports have described a temporal correlation between G. biloba administration and bleeding events including eight cases of intracranial hemorrhage [10]. Nevertheless, other risk factors for bleeding were identified among the 13 case reports. Six reports documented the cessation of G. biloba intake, which resulted in the absence of recurrent bleeding episodes. Additionally, three reports indicated elevated bleeding times in patients with G. biloba intake [10]. This finding underscores the importance of monitoring coagulation parameters in patients with EGb-related drug interactions, even when no clinical bleeding is evident.
+Our findings emphasize the need for clinicians to assess potential EGb interactions carefully, particularly when prescribing to patients on antiplatelet or anticoagulant therapies. Regular monitoring of coagulation parameters, such as APTT, PT, and fibrinogen levels, is essential for high-risk patients to detect and manage coagulation abnormalities early. Additionally, clinicians should educate patients about the risks of self-medicating with EGb and emphasize the importance of disclosing all herbal supplement use. A cautious approach to prescribing EGb in populations with elevated bleeding risks is imperative, and its use should be avoided unless clinically justified and closely supervised. These proactive measures are vital for minimizing adverse outcomes and ensuring patient safety.
+The study has notable strengths, including its large sample size of 2,647 prescriptions, which provides a solid foundation for robust statistical analyses. By focusing on real-world clinical data, the study offers insights that are directly applicable to everyday medical practice. The detailed evaluation of both the frequency and severity of drug interactions allows for a deeper understanding of EGb’s clinical impact. Moreover, the inclusion of interactions beyond bleeding risks broadens the scope of the findings, highlighting the complexity of EGb-related interactions. Despite its strengths, the study has several limitations. First, the study sample was derived from patients who were prescribed EGb; this may have introduced selection bias. Patients who choose to use or are prescribed EGb may possess different characteristics compared to those who do not use the supplement, potentially impacting the generalizability of our findings. Second, incomplete laboratory data, particularly for APTT, PT, and fibrinogen levels, could affect the accuracy of our results. Additionally, uncontrolled confounding variables such as comorbidities, concurrent medications, lifestyle habits, and dietary patterns, which may have influenced the associations observed in our study, were not thoroughly assessed.
+Future studies should focus on confirming EGb effects on coagulation and bleeding risks through large-scale randomized trials. Research should explore its mechanisms, particularly its impact on platelet function and CYP450 enzyme modulation, and the role of genetic polymorphisms in interaction susceptibility. Developing evidence-based guidelines for safe EGb use, especially in high-risk populations such as older adults or those on anticoagulants, is critical to improving clinical outcomes.
+Conclusion
+In conclusion, this retrospective observational study provides valuable insights into the prevalence and implications of drug interactions involving EGb on bleeding risk and coagulation profiles. We found a notable prevalence of drug interactions, primarily involving antiplatelets, anticoagulants, and NSAIDs. Interestingly, interactions with anticoagulants, such as DOACs and acenocoumarol, were not significant in our analysis. Among these interactions, antiplatelet drugs such as clopidogrel and aspirin exhibited the highest prevalence. Omeprazole also emerged as a frequently interacting drug, albeit with mild severity. Our analysis revealed a strong association between clinical bleeding and abnormal coagulation results, as well as significant correlations between EGb drug interactions, bleeding risk, and abnormal coagulation. Notably, the severity of EGb drug interactions did not correlate with bleeding risk but did influence abnormal coagulation test results. Specific medications, including clopidogrel, aspirin, celecoxib, loxoprofen, nifedipine, and omeprazole, were significantly correlated with bleeding risk and abnormal coagulation. Overall, our findings underscore the importance of considering EGb drug interactions in bleeding risk assessments and coagulation management, highlighting the need for further research in this area to optimize patient safety and outcomes.
+Supporting information
+S1 Data
+Data_ddi.(XLSX)
+We would like to express our gratitude to all the physicians and nurses in the Outpatient Clinic and Laboratory Department of Hai Phong International Hospital for their assistance in patient recruitment and clinical laboratory testing for our study. Furthermore, we greatly appreciate the invaluable support provided by Hai Phong University of Medicine and Pharmacy for our Biomedical - Pharmaceutical Sciences Research Group in this endeavor.
+References
+1
+Ginkgo. Drugs and Lactation Database (LactMed(R)). 2006.
+2
+TchantchouF, XuY, WuY, ChristenY, LuoY. EGb 761 enhances adult hippocampal neurogenesis and phosphorylation of CREB in transgenic mouse model of Alzheimer’s disease. FASEB J. 2007;21(10):2400–8. doi: 10.1096/fj.06-7649com 17356006
+3
+YoshitakeT, YoshitakeS, KehrJ. The Ginkgo biloba extract EGb 761(R) and its main constituent flavonoids and ginkgolides increase extracellular dopamine levels in the rat prefrontal cortex. Br J Pharmacol. 2010;159(3):659–68. doi: 10.1111/j.1476-5381.2009.00580.x 20105177 PMC2828029
+4
+MarcilhacA, DakineN, BourhimN, GuillaumeV, GrinoM, DrieuK, et al. Effect of chronic administration of Ginkgo biloba extract or Ginkgolide on the hypothalamic-pituitary-adrenal axis in the rat. Life Sci. 1998;62(25):2329–40. doi: 10.1016/s0024-3205(98)00214-8 9651122
+5
+Le BarsPL, KatzMM, BermanN, ItilTM, FreedmanAM, SchatzbergAF. A placebo-controlled, double-blind, randomized trial of an extract of Ginkgo biloba for dementia. North American EGb Study Group. JAMA. 1997;278(16):1327–32. doi: 10.1001/jama.278.16.1327 9343463
+6
+BirksJ, Grimley EvansJ. Ginkgo biloba for cognitive impairment and dementia. Cochrane Database Syst Rev. 2009;2009(1):CD003120.19160216 10.1002/14651858.CD003120.pub3PMC13076002
+7
+TanMS, YuJ-T, TanC-C, WangH-F, MengX-F, WangC, et al. Efficacy and adverse effects of ginkgo biloba for cognitive impairment and dementia: a systematic review and meta-analysis. J Alzheimers Dis. 2015;43(2):589–603. doi: 10.3233/JAD-140837 25114079
+8
+UngerM. Pharmacokinetic drug interactions involving Ginkgo biloba. Drug Metab Rev. 2013;45(3):353–85. doi: 10.3109/03602532.2013.815200 23865865
+9
+KellermannAJ, KloftC. Is there a risk of bleeding associated with standardized Ginkgo biloba extract therapy? A systematic review and meta-analysis. Pharmacotherapy. 2011;31(5):490–502. doi: 10.1592/phco.31.5.490 21923430
+10
+BentS, GoldbergH, PadulaA, AvinsAL. Spontaneous bleeding associated with ginkgo biloba: A case report and systematic review of the literature. J Gen Intern Med. 2005;20(7):657–61. doi: 10.1111/j.1525-1497.2005.0121.x 16050865 PMC1490168
+11
+Ang-LeeMK, MossJ, YuanCS. Herbal medicines and perioperative care. JAMA. 2001;286(2):208–16. doi: 10.1001/jama.286.2.208 11448284
+12
+RosenblattM, MindelJ. Spontaneous hyphema associated with ingestion of Ginkgo biloba extract. N Engl J Med. 1997;336(15):1108.10.1056/NEJM1997041033615189091822
+13
+StoddardGJ, ArcherM, Shane-McWhorterL, BrayBE, ReddDF, ProulxJ, et al. Ginkgo and warfarin interaction in a large veterans administration population. AMIA Annu Symp Proc. 2015;2015:1174–83. 26958257 PMC4765589
+14
+KöhlerS, FunkP, KieserM. Influence of a 7-day treatment with Ginkgo biloba special extract EGb 761 on bleeding time and coagulation: A randomized, placebo-controlled, double-blind study in healthy volunteers. Blood Coagul Fibrinolysis. 2004;15(4):303–9. doi: 10.1097/00001721-200406000-00003 15166915
+15
+R:, T.R. A language and environment for statistical computing. R Foundation for Statistical Computing; 2005.
+16
+ChanAL, LeungHWC, WuJ-W, ChienT-W. Risk of hemorrhage associated with co-prescriptions for Ginkgo biloba and antiplatelet or anticoagulant drugs. J Altern Complement Med. 2011;17(6):513–7. doi: 10.1089/acm.2010.0295 21649517
+17
+DergalJM, GoldJL, LaxerDA, LeeMSW, BinnsMA, LanctôtKL, et al. Potential interactions between herbal medicines and conventional drug therapies used by older adults attending a memory clinic. Drugs Aging. 2002;19(11):879–86. doi: 10.2165/00002512-200219110-00005 12428996
+18
+TsaiH, LinH-W, LuY-H, ChenY-L, MahadyGB. A review of potential harmful interactions between anticoagulant/antiplatelet agents and Chinese herbal medicines. PLoS One. 2013;8(5):e64255. doi: 10.1371/journal.pone.0064255 23671711 PMC3650066
+19
+HannahEC, et al. Impact of drug interactions on major bleed rates in patients taking di rect oral anticoagulants. J pharm pract. 2022.10.1177/0897190021105941135130781
+20
+KhaledA, et al. Detection and analysis of potential drug-drug interactions among patients admitted to the cardiac care unit in a tertiary care hospital. Eur Rev Med Pharmacol Sci. 2023;27(2):737–43.36734729 10.26355/eurrev_202301_31076
+21
+PellicciaF, RolliniF, MarazziG, GrecoC, GaudioC, AngiolilloDJ. Drug-drug interactions between clopidogrel and novel cardiovascular drugs. Eur J Pharmacol. 2015;765:332–6. doi: 10.1016/j.ejphar.2015.08.059 26341013
+22
+BentS, GoldbergH, PadulaA, AvinsAL. Spontaneous bleeding associated with ginkgo biloba: A case report and systematic review of the literature: A case report and systematic review of the literature. J Gen Intern Med. 2005;20(7):657–61. doi: 10.1111/j.1525-1497.2005.0121.x 16050865 PMC1490168
+23
+BoiardiA, et al. Radiotherapy at tumor recurrence in primary CNS lymphoma. Neurology, 1998.10.1212/wnl.50.6.1934-b9633783
+24
+StangerMJ, ThompsonLA, YoungAJ, LiebermanHR. Anticoagulant activity of select dietary supplements. Nutr Rev. 2012;70(2):107–17. doi: 10.1111/j.1753-4887.2011.00444.x 22300597
+25
+ArunaD, NaiduMUR. Pharmacodynamic interaction studies of Ginkgo biloba with cilostazol and clopidogrel in healthy human subjects. Br J Clin Pharmacol. 2007.10.1111/j.1365-2125.2006.02759.xPMC200072217010102
+26
+LeonPJV, ChykaP. Interactions of warfarin with garlic, ginger, ginkgo, or ginseng: natu re of the evidence. Ann Pharmacother. 2000.10.1345/aph.1003111144706
+27
+HarmsSL, GarrardJ, SchwinghammerP, EberlyLE, ChangY, LeppikIE. Ginkgo biloba use in nursing home elderly with epilepsy or seizure disorder. Epilepsia. 2006;47(2):323–9. doi: 10.1111/j.1528-1167.2006.00424.x 16499756
+28
+MohutskyMA, AndersonGD, MillerJW, ElmerGW. Ginkgo biloba: Evaluation of CYP2C9 drug interactions in vitro and in vivo. Am J Ther. 2006;13(1):24–31. doi: 10.1097/01.mjt.0000143695.68285.31 16428919
+29
+A.I, E.E. Interactions between herbal medicines and prescribed drugs: A systematic review. Drugs. 2001.10.2165/00003495-200161150-0000211772128
+30
+EvansV. Herbs and the brain: friend or foe? The effects of ginkgo and garlic on warfarin use. J Neurosci Nurs. 2000;32(4):229–32. doi: 10.1097/01376517-200008000-00007 10994537
+31
+YinOQ, TomlinsonB, WayeMMY, ChowAHL, ChowMSS. Pharmacogenetics and herb-drug interactions: Experience with Ginkgo biloba and omeprazole. Pharmacogenetics. 2004;14(12):841–50. doi: 10.1097/00008571-200412000-00007 15608563
+32
+KimSH, LeeEK, ChangJW, MinWK, ChiHS, KimSB. Effects of Ginkgo biloba on haemostatic factors and inflammation in chronic peritoneal dialysis patients. Phytother Res. 2005;19(6):546–8. doi: 10.1002/ptr.1633 16114087
+33
+RyuKH, HanHY, LeeSY, JeonSD, ImG-J, LeeBY, et al. Ginkgo biloba extract enhances antiplatelet and antithrombotic effects of cilostazol without prolongation of bleeding time. Thromb Res. 2009;124(3):328–34. doi: 10.1016/j.thromres.2009.02.010 19349067
+34
+KloftC, HoerrR, EGb 761® Does not affect blood coagulation and bleeding time in patien ts with probable alzheimer’s dementia—Secondary analysis of a randomiz ed, double-blind placebo-controlled trial. Healthcare, 2021;9(12):1678.10.3390/healthcare9121678PMC870182334946404
+Author response to Decision Letter 0
+22 Aug 2024
+Decision Letter 0
+12 Nov 2024
+PONE-D-24-33374Impact of Ginkgo biloba drug interactions on bleeding risk and coagulation profiles: A comprehensive analysisPLOS ONE
+Dear Dr. Thi Thu,
+Thank you for submitting your manuscript to PLOS ONE. After careful consideration, we feel that it has merit but does not fully meet PLOS ONE’s publication criteria as it currently stands. Therefore, we invite you to submit a revised version of the manuscript that addresses the points raised during the review process.
+The authors did well in the conceptualization of the study. However, the manuscript was not properly written. The result and discussion sessions need a major revision. There was no Figure 1 in the result session. I have highlighted areas where revision should be made.
+Please submit your revised manuscript by Dec 27 2024 11:59PM. If you will need more time than this to complete your revisions, please reply to this message or contact the journal office at plosone@plos.org . When you're ready to submit your revision, log on to https://www.editorialmanager.com/pone/ and select the 'Submissions Needing Revision' folder to locate your manuscript file.
+Please include the following items when submitting your revised manuscript:
+A rebuttal letter that responds to each point raised by the academic editor and reviewer(s). You should upload this letter as a separate file labeled 'Response to Reviewers'.A marked-up copy of your manuscript that highlights changes made to the original version. You should upload this as a separate file labeled 'Revised Manuscript with Track Changes'.An unmarked version of your revised paper without tracked changes. You should upload this as a separate file labeled 'Manuscript'.
+If you would like to make changes to your financial disclosure, please include your updated statement in your cover letter. Guidelines for resubmitting your figure files are available below the reviewer comments at the end of this letter.
+If applicable, we recommend that you deposit your laboratory protocols in protocols.io to enhance the reproducibility of your results. Protocols.io assigns your protocol its own identifier (DOI) so that it can be cited independently in the future. For instructions see: https://journals.plos.org/plosone/s/submission-guidelines#loc-laboratory-protocols . Additionally, PLOS ONE offers an option for publishing peer-reviewed Lab Protocol articles, which describe protocols hosted on protocols.io. Read more information on sharing protocols at https://plos.org/protocols?utm_medium=editorial-email&utm_source=authorletters&utm_campaign=protocols .
+We look forward to receiving your revised manuscript.
+Kind regards,
+Akingbolabo Daniel Ogunlakin, Phd
+Academic Editor
+PLOS ONE
+Journal Requirements:
+1. When submitting your revision, we need you to address these additional requirements.
+Please ensure that your manuscript meets PLOS ONE's style requirements, including those for file naming. The PLOS ONE style templates can be found at
+https://journals.plos.org/plosone/s/file?id=wjVg/PLOSOne_formatting_sample_main_body.pdf and
+https://journals.plos.org/plosone/s/file?id=ba62/PLOSOne_formatting_sample_title_authors_affiliations.pdf
+2. When completing the data availability statement of the submission form, you indicated that you will make your data available on acceptance. We strongly recommend all authors decide on a data sharing plan before acceptance, as the process can be lengthy and hold up publication timelines. Please note that, though access restrictions are acceptable now, your entire data will need to be made freely accessible if your manuscript is accepted for publication. This policy applies to all data except where public deposition would breach compliance with the protocol approved by your research ethics board. If you are unable to adhere to our open data policy, please kindly revise your statement to explain your reasoning and we will seek the editor's input on an exemption. Please be assured that, once you have provided your new statement, the assessment of your exemption will not hold up the peer review process.
+3. Please include captions for your Supporting Information files at the end of your manuscript, and update any in-text citations to match accordingly. Please see our Supporting Information guidelines for more information: http://journals.plos.org/plosone/s/supporting-information.
+[Note: HTML markup is below. Please do not edit.]
+Reviewers' comments:
+Reviewer's Responses to Questions
+Comments to the Author
+1. Is the manuscript technically sound, and do the data support the conclusions?
+The manuscript must describe a technically sound piece of scientific research with data that supports the conclusions. Experiments must have been conducted rigorously, with appropriate controls, replication, and sample sizes. The conclusions must be drawn appropriately based on the data presented.
+Reviewer #1: Yes
+Reviewer #2: Yes
+**********
+2. Has the statistical analysis been performed appropriately and rigorously?
+Reviewer #1: Yes
+Reviewer #2: Yes
+**********
+3. Have the authors made all data underlying the findings in their manuscript fully available?
+The PLOS Data policy requires authors to make all data underlying the findings described in their manuscript fully available without restriction, with rare exception (please refer to the Data Availability Statement in the manuscript PDF file). The data should be provided as part of the manuscript or its supporting information, or deposited to a public repository. For example, in addition to summary statistics, the data points behind means, medians and variance measures should be available. If there are restrictions on publicly sharing data—e.g. participant privacy or use of data from a third party—those must be specified.
+Reviewer #1: Yes
+Reviewer #2: Yes
+**********
+4. Is the manuscript presented in an intelligible fashion and written in standard English?
+PLOS ONE does not copyedit accepted manuscripts, so the language in submitted articles must be clear, correct, and unambiguous. Any typographical or grammatical errors should be corrected at revision, so please note any specific errors here.
+Reviewer #1: Yes
+Reviewer #2: No
+**********
+5. Review Comments to the Author
+Please use the space provided to explain your answers to the questions above. You may also include additional comments for the author, including concerns about dual publication, research ethics, or publication ethics. (Please upload your review as an attachment if it exceeds 20,000 characters)
+Reviewer #1: This article is very well written and I recommend that this article is accepted for publication. the only typographical error i saw in this write-up in on line 78 where we have the sentence 'elderly patient who was concurrently using aspirin and Egb' the Egb in this sentence should be changed to EGb
+Reviewer #2: The authors did well in the conceptualization of the study. However, the manuscript was not properly written.
+The result and discussion sessions need a major revision. There was no figure 1 in the result session.
+I have highlighted areas where revision should be made.
+**********
+6. PLOS authors have the option to publish the peer review history of their article (what does this mean? ). If published, this will include your full peer review and any attached files.
+If you choose “no”, your identity will remain anonymous but your review may still be made public.
+Do you want your identity to be public for this peer review? For information about this choice, including consent withdrawal, please see our Privacy Policy .
+Reviewer #1: No
+Reviewer #2: No
+**********
+[NOTE: If reviewer comments were submitted as an attachment file, they will be attached to this email and accessible via the submission site. Please log into your account, locate the manuscript record, and check for the action link "View Attachments". If this link does not appear, there are no attachment files.]
+While revising your submission, please upload your figure files to the Preflight Analysis and Conversion Engine (PACE) digital diagnostic tool, https://pacev2.apexcovantage.com/ . PACE helps ensure that figures meet PLOS requirements. To use PACE, you must first register as a user. Registration is free. Then, login and navigate to the UPLOAD tab, where you will find detailed instructions on how to use the tool. If you encounter any issues or have any questions when using PACE, please email PLOS at figures@plos.org . Please note that Supporting Information files do not need this step.
+Attachment
+Submitted filename: PONE-D-24-33374 ginko new.pdf
+Author response to Decision Letter 1
+17 Nov 2024
+Response to reviewers:
+The authors did well in the conceptualization of the study. However, the manuscript was not properly written. The result and discussion sessions need a major revision. There was no Figure 1 in the result session. I have highlighted areas where revision should be made.
+Thank you for your feedback regarding our manuscript. We appreciate your recognition of the conceptualization of the study.
+We acknowledge your comments about the need for major revisions in the results and discussion sections; we have taken the necessary steps to enhance clarity and coherence throughout these areas.
+Regarding Figure 1, we understand that it was submitted separately in accordance with the guidelines of PLOS ONE. However, we will resubmit Figure 1 along with the revised manuscript to ensure it is readily available for review and aligns with the manuscript content.
+We believe that the revisions made have significantly improved the manuscript, and we appreciate your valuable guidance in this process. Thank you for your consideration.
+Line 23-40:
+1. start the abstract with a little introduction on Gingo biloba
+2. there is no methodology in this abstract. What was the selection criteria?
+kindly include statistical analysis that was used.
+Thank you for your insightful feedback regarding our abstract. We have made the recommended changes to enhance its clarity and comprehensiveness.
+1. We have added an introductory statement about Ginkgo biloba at the beginning of the abstract to provide context for the study. This introduction helps establish the significance of Ginkgo biloba in relation to the research conducted.
+2. We acknowledge the lack of methodological details in the original abstract. In response to your comments, we have included the selection criteria used for participant inclusion in the study. Additionally, we have specified the statistical analysis methods employed to assess the data.
+The following paragraph has been added to our abstract to address these points:
+“Our analysis utilized data from patients admitted to Hai Phong International Hospital between January 2022 and December 2023. Inclusion criteria consisted of patients aged 18 years and above, those prescribed Ginkgo biloba extract alone or in combination with other medications, and the availability of complete medical records, including medication history, laboratory tests, and clinical outcomes”
+3. Add keywords
+The following keywaords has been added to our manuscript:
+Ginkgo biloba; drug interactions; bleeding risk; anticoagulants; coagulation profiles
+Line 47 -48: reference???
+In response to your inquiry about the reference for lines 47-48, we have added the appropriate citation to support the statements made in that section.
+Line 51: repetition: G. biloba leaf extract (EGb) is widely recognized as one of the most popular health supplements globally due to its benefits for mental focus. EGb 761, the standardized EGb, is commonly used in studies investigating its effects. Research has indicated that EGb influences several neurotransmitter pathways and brain structures, particularly those observed in animal studies
+In response to your feedback, we have revised this section to eliminate redundant phrases.
+Line 73: Even though EGb is commonly used, it has risks, especially in terms of its potential interactions with prescription medications. These interactions can lead to issues like bleeding disorders and abnormal coagulation profiles. Consequently, caution is advised when administering EGb to patients with bleeding disorders or those who are taking NSAIDs, antiplatelet drugs, or anticoagulants.
+In response to your feedback, we have revised this section based on your suggestions
+Line 81: Recently, several case reports have suggested a possible connection between hemorrhagic complications and the use of EGb preparations. In response, a trial was carried out to evaluate the effects of the Ginkgo biloba special extract, EGb 761, on hemostatic parameters. The study found that, out of the 29 coagulation and bleeding parameters examined, EGb 761 did not show any evidence of inhibiting blood coagulation or platelet aggregation.
+In response to your feedback, we have revised this section based on your suggestions
+Line 114: Study design
+In response to your feedback, we have revised this section based on your suggestions as following:
+� Patients aged 18 years and older
+� Patients prescribed EGb either alone or alongside other prescription medications
+� Availability of complete medical records, including medication history, laboratory tests, and clinical outcomes.
+This criterion was specifically applied to examine the impact of EGb interactions on bleeding occurrences or abnormal coagulation tests.
+Line 176-194: kindly summarize. some of the information should be moved to the discussion session
+Discussion was poorly written.
+Kindly rewrite this section.
+1. the result was not properly discussed. kindly discuss the result . move some of the information in the results section to this section
+2. authors should check for grammar. use the right tenses.
+Thank you for your constructive feedback regarding the discussion section of our manuscript. We appreciate your attention to detail and the suggestions for improvement.
+In response to your comments, we have rewritten the discussion to provide a more thorough analysis of the results. We have moved relevant information from the results section to ensure that findings are properly contextualized and discussed in detail.
+Additionally, we have carefully reviewed the discussion for grammatical accuracy and proper use of tenses, making necessary adjustments to enhance clarity and readability.
+We believe that the revisions have significantly strengthened the discussion section, and we appreciate your guidance in helping us improve the overall quality of the manuscript. Thank you for your valuable input.
+Attachment
+Submitted filename: Response to reviewers.docx
+Decision Letter 1
+15 Jan 2025
+PONE-D-24-33374R1Impact of Ginkgo biloba drug interactions on bleeding risk and coagulation profiles: A comprehensive analysisPLOS ONE
+Dear Dr. Thi Thu,
+Thank you for submitting your manuscript to PLOS ONE. After careful consideration, we feel that it has merit but does not fully meet PLOS ONE’s publication criteria as it currently stands. Therefore, we invite you to submit a revised version of the manuscript that addresses the points raised during the review process.
+==============================
+The authors have not addressed the comments raised in the previous review. I'll advise them to go through the previous reviewed document and address the comments especially the results and discussion section. I have also highlighted some areas that needs to be revised.
+==============================
+Please submit your revised manuscript by Mar 01 2025 11:59PM. If you will need more time than this to complete your revisions, please reply to this message or contact the journal office at plosone@plos.org . When you're ready to submit your revision, log on to https://www.editorialmanager.com/pone/ and select the 'Submissions Needing Revision' folder to locate your manuscript file.
+Please include the following items when submitting your revised manuscript:
+A rebuttal letter that responds to each point raised by the academic editor and reviewer(s). You should upload this letter as a separate file labeled 'Response to Reviewers'.A marked-up copy of your manuscript that highlights changes made to the original version. You should upload this as a separate file labeled 'Revised Manuscript with Track Changes'.An unmarked version of your revised paper without tracked changes. You should upload this as a separate file labeled 'Manuscript'.
+If you would like to make changes to your financial disclosure, please include your updated statement in your cover letter. Guidelines for resubmitting your figure files are available below the reviewer comments at the end of this letter.
+If applicable, we recommend that you deposit your laboratory protocols in protocols.io to enhance the reproducibility of your results. Protocols.io assigns your protocol its own identifier (DOI) so that it can be cited independently in the future. For instructions see: https://journals.plos.org/plosone/s/submission-guidelines#loc-laboratory-protocols . Additionally, PLOS ONE offers an option for publishing peer-reviewed Lab Protocol articles, which describe protocols hosted on protocols.io. Read more information on sharing protocols at https://plos.org/protocols?utm_medium=editorial-email&utm_source=authorletters&utm_campaign=protocols .
+We look forward to receiving your revised manuscript.
+Kind regards,
+Akingbolabo Daniel Ogunlakin, Phd
+Academic Editor
+PLOS ONE
+Additional Editor Comments :
+The authors have not addressed the comments raised in the previous review. I'll advise them to go through the previous reviewed document and address the comments especially the results and discussion section. I have also highlighted some areas that needs to be revised
+[Note: HTML markup is below. Please do not edit.]
+Reviewers' comments:
+Reviewer's Responses to Questions
+Comments to the Author
+1. If the authors have adequately addressed your comments raised in a previous round of review and you feel that this manuscript is now acceptable for publication, you may indicate that here to bypass the “Comments to the Author” section, enter your conflict of interest statement in the “Confidential to Editor” section, and submit your "Accept" recommendation.
+Reviewer #2: (No Response)
+Reviewer #3: (No Response)
+**********
+2. Is the manuscript technically sound, and do the data support the conclusions?
+The manuscript must describe a technically sound piece of scientific research with data that supports the conclusions. Experiments must have been conducted rigorously, with appropriate controls, replication, and sample sizes. The conclusions must be drawn appropriately based on the data presented.
+Reviewer #2: Yes
+Reviewer #3: Yes
+**********
+3. Has the statistical analysis been performed appropriately and rigorously?
+Reviewer #2: Yes
+Reviewer #3: N/A
+**********
+4. Have the authors made all data underlying the findings in their manuscript fully available?
+The PLOS Data policy requires authors to make all data underlying the findings described in their manuscript fully available without restriction, with rare exception (please refer to the Data Availability Statement in the manuscript PDF file). The data should be provided as part of the manuscript or its supporting information, or deposited to a public repository. For example, in addition to summary statistics, the data points behind means, medians and variance measures should be available. If there are restrictions on publicly sharing data—e.g. participant privacy or use of data from a third party—those must be specified.
+Reviewer #2: Yes
+Reviewer #3: Yes
+**********
+5. Is the manuscript presented in an intelligible fashion and written in standard English?
+PLOS ONE does not copyedit accepted manuscripts, so the language in submitted articles must be clear, correct, and unambiguous. Any typographical or grammatical errors should be corrected at revision, so please note any specific errors here.
+Reviewer #2: No
+Reviewer #3: Yes
+**********
+6. Review Comments to the Author
+Please use the space provided to explain your answers to the questions above. You may also include additional comments for the author, including concerns about dual publication, research ethics, or publication ethics. (Please upload your review as an attachment if it exceeds 20,000 characters)
+Reviewer #2: The authors have not addressed the comments raised in the previous review. I'll advise them to go through the previous reviewed document and address the comments especially the results and discussion section. I have also highlighted some areas that needs to be revised.
+Reviewer #3: The authors responded to most of the comments.
+authors did NOT respond satisfactory to the following main points:
+“Discussion was poorly written. Kindly rewrite this section. 1. the result was not properly discussed. kindly discuss the result . move some of the information in the results section to this section 2. authors should check for grammar. use the right tenses.”
+Results were not adequately discussed.
+**********
+7. PLOS authors have the option to publish the peer review history of their article (what does this mean? ). If published, this will include your full peer review and any attached files.
+If you choose “no”, your identity will remain anonymous but your review may still be made public.
+Do you want your identity to be public for this peer review? For information about this choice, including consent withdrawal, please see our Privacy Policy .
+Reviewer #2: No
+Reviewer #3: Yes: Amel Elbasyouni
+**********
+[NOTE: If reviewer comments were submitted as an attachment file, they will be attached to this email and accessible via the submission site. Please log into your account, locate the manuscript record, and check for the action link "View Attachments". If this link does not appear, there are no attachment files.]
+While revising your submission, please upload your figure files to the Preflight Analysis and Conversion Engine (PACE) digital diagnostic tool, https://pacev2.apexcovantage.com/ . PACE helps ensure that figures meet PLOS requirements. To use PACE, you must first register as a user. Registration is free. Then, login and navigate to the UPLOAD tab, where you will find detailed instructions on how to use the tool. If you encounter any issues or have any questions when using PACE, please email PLOS at figures@plos.org . Please note that Supporting Information files do not need this step.
+Attachment
+Submitted filename: PONE-D-24-33374_R1_reviewer.docx
+Attachment
+Submitted filename: PONE-D-24-33374_Reviewed.pdf
+Author response to Decision Letter 2
+24 Jan 2025
+Response to Reviewers
+Manuscript ID: PONE-D-24-33374R1
+Title: Impact of Ginkgo biloba drug interactions on bleeding risk and coagulation profiles: A comprehensive analysis
+Dear Dr. Ogunlakin and Reviewers,
+We would like to thank you for the opportunity to revise our manuscript and for the constructive feedback provided by the reviewers. We have carefully considered all the comments and have revised the manuscript accordingly. Below, we provide a detailed response to each comment, including how we have addressed them in the revised manuscript.
+Response to Reviewer #2
+Comment 1: The authors have not addressed the comments raised in the previous review. I'll advise them to go through the previous reviewed document and address the comments, especially the results and discussion section. I have also highlighted some areas that need to be revised.
+Response:
+We regret that the previous revision did not fully address the concerns raised. In this revision, we have comprehensively reviewed the previous feedback and revised the manuscript accordingly, with a particular focus on the Results and Discussion sections. The following improvements have been made:
+• Results Section:
+• Key findings have been clarified and presented in a more structured format to enhance readability and alignment with the Discussion section.
+• Statistical findings and their clinical relevance have been highlighted to provide a clear understanding of their implications.
+• Discussion Section:
+• The section has been rewritten to provide a detailed interpretation of the results in the context of existing literature.
+• Relevant information from the Results section has been relocated to the Discussion where appropriate to ensure logical flow and avoid redundancy.
+• Grammar and Clarity:
+• The manuscript has been thoroughly revised for grammatical accuracy, proper tense usage, and improved readability.
+Response to Reviewer #3
+Comment 1: Discussion was poorly written. Kindly rewrite this section. The result was not properly discussed. Kindly discuss the result. Move some of the information in the Results section to this section.
+Response:
+We have completely rewritten the Discussion section to address this concern. Specific revisions include:
+• A detailed analysis of key findings, including the prevalence and severity of drug interactions, correlations with clinical bleeding and coagulation test abnormalities, and implications for clinical practice.
+• Integration of relevant literature to contextualize the findings and highlight their significance.
+• Relocation of interpretative insights from the Results section to the Discussion to enhance logical flow and depth of analysis.
+Comment 2: Authors should check for grammar. Use the right tenses.
+Response: The manuscript has been thoroughly reviewed and revised for grammar, tense consistency, and overall readability.
+General revisions across the manuscript
+1. Statistical Analysis: We have double-checked the statistical methodologies and included clarifications where needed to ensure rigor.
+2. Figures and Tables: All figures and tables have been reviewed for clarity and alignment with the text. We used the PACE digital diagnostic tool to confirm compliance with PLOS requirements.
+3. Data Availability: We have reconfirmed the data availability statement and ensured that all data are accessible as described.
+We believe these revisions address the reviewers’ and editor’s concerns and significantly enhance the quality of our manuscript. The revised manuscript with tracked changes and the clean version have been uploaded as separate files.
+We appreciate your consideration and look forward to your feedback.
+Sincerely,
+Attachment
+Submitted filename: Response_to_Reviewers_auresp_2.docx
+Decision Letter 2
+12 Mar 2025
+Impact of Ginkgo biloba drug interactions on bleeding risk and coagulation profiles: A comprehensive analysis
+PONE-D-24-33374R2
+Dear Dr. Phuong Nguyen Thi Thu,
+We’re pleased to inform you that your manuscript has been judged scientifically suitable for publication and will be formally accepted for publication once it meets all outstanding technical requirements.
+Within one week, you’ll receive an e-mail detailing the required amendments. When these have been addressed, you’ll receive a formal acceptance letter and your manuscript will be scheduled for publication.
+An invoice will be generated when your article is formally accepted. Please note, if your institution has a publishing partnership with PLOS and your article meets the relevant criteria, all or part of your publication costs will be covered. Please make sure your user information is up-to-date by logging into Editorial Manager at Editorial Manager® and clicking the ‘Update My Information' link at the top of the page. If you have any questions relating to publication charges, please contact our Author Billing department directly at authorbilling@plos.org.
+If your institution or institutions have a press office, please notify them about your upcoming paper to help maximize its impact. If they’ll be preparing press materials, please inform our press team as soon as possible -- no later than 48 hours after receiving the formal acceptance. Your manuscript will remain under strict press embargo until 2 pm Eastern Time on the date of publication. For more information, please contact onepress@plos.org.
+Kind regards,
+Akingbolabo Daniel Ogunlakin, Phd
+Academic Editor
+PLOS ONE
+Additional Editor Comments (optional):
+Reviewers' comments:
+Reviewer's Responses to Questions
+Comments to the Author
+1. If the authors have adequately addressed your comments raised in a previous round of review and you feel that this manuscript is now acceptable for publication, you may indicate that here to bypass the “Comments to the Author” section, enter your conflict of interest statement in the “Confidential to Editor” section, and submit your "Accept" recommendation.
+Reviewer #1: All comments have been addressed
+Reviewer #4: (No Response)
+**********
+2. Is the manuscript technically sound, and do the data support the conclusions?
+The manuscript must describe a technically sound piece of scientific research with data that supports the conclusions. Experiments must have been conducted rigorously, with appropriate controls, replication, and sample sizes. The conclusions must be drawn appropriately based on the data presented.
+Reviewer #1: Yes
+Reviewer #4: Yes
+**********
+3. Has the statistical analysis been performed appropriately and rigorously?
+Reviewer #1: Yes
+Reviewer #4: Yes
+**********
+4. Have the authors made all data underlying the findings in their manuscript fully available?
+The PLOS Data policy requires authors to make all data underlying the findings described in their manuscript fully available without restriction, with rare exception (please refer to the Data Availability Statement in the manuscript PDF file). The data should be provided as part of the manuscript or its supporting information, or deposited to a public repository. For example, in addition to summary statistics, the data points behind means, medians and variance measures should be available. If there are restrictions on publicly sharing data—e.g. participant privacy or use of data from a third party—those must be specified.
+Reviewer #1: (No Response)
+Reviewer #4: Yes
+**********
+5. Is the manuscript presented in an intelligible fashion and written in standard English?
+PLOS ONE does not copyedit accepted manuscripts, so the language in submitted articles must be clear, correct, and unambiguous. Any typographical or grammatical errors should be corrected at revision, so please note any specific errors here.
+Reviewer #1: Yes
+Reviewer #4: Yes
+**********
+6. Review Comments to the Author
+Please use the space provided to explain your answers to the questions above. You may also include additional comments for the author, including concerns about dual publication, research ethics, or publication ethics. (Please upload your review as an attachment if it exceeds 20,000 characters)
+Reviewer #1: The authors have addressed all the reviewers comments, the topic is better phrased and the manuscript is better written.
+Reviewer #4: (No Response)
+**********
+7. PLOS authors have the option to publish the peer review history of their article (what does this mean? ). If published, this will include your full peer review and any attached files.
+If you choose “no”, your identity will remain anonymous but your review may still be made public.
+Do you want your identity to be public for this peer review? For information about this choice, including consent withdrawal, please see our Privacy Policy .
+Reviewer #1: No
+Reviewer #4: No
+**********
+Acceptance letter
+PONE-D-24-33374R2
+PLOS ONE
+Dear Dr. Thu Phuong,
+I'm pleased to inform you that your manuscript has been deemed suitable for publication in PLOS ONE. Congratulations! Your manuscript is now being handed over to our production team.
+At this stage, our production department will prepare your paper for publication. This includes ensuring the following:
+* All references, tables, and figures are properly cited
+* All relevant supporting information is included in the manuscript submission,
+* There are no issues that prevent the paper from being properly typeset
+If revisions are needed, the production department will contact you directly to resolve them. If no revisions are needed, you will receive an email when the publication date has been set. At this time, we do not offer pre-publication proofs to authors during production of the accepted work. Please keep in mind that we are working through a large volume of accepted articles, so please give us a few weeks to review your paper and let you know the next and final steps.
+Lastly, if your institution or institutions have a press office, please let them know about your upcoming paper now to help maximize its impact. If they'll be preparing press materials, please inform our press team within the next 48 hours. Your manuscript will remain under strict press embargo until 2 pm Eastern Time on the date of publication. For more information, please contact onepress@plos.org.
+If we can help with anything else, please email us at customercare@plos.org.
+Thank you for submitting your work to PLOS ONE and supporting open access.
+Kind regards,
+PLOS ONE Editorial Office Staff
+on behalf of
+Dr. Akingbolabo Daniel Ogunlakin
+Academic Editor
+PLOS ONE

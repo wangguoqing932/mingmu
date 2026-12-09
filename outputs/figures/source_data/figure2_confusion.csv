@@ -1,0 +1,5 @@
+gold_level,predicted_level,proportion,count
+high,high,0.4387,68
+high,medium,0.0452,7
+medium,medium,0.4452,69
+medium,low,0.0710,11

@@ -1,0 +1,4 @@
+metric,intval,inscope,generalization_gap
+Sens (HIGH),0.8113,1.0,0.1887
+Acc (exact),0.8755,0.9677,0.0922
+Under-warn,0.0644,0.0323,-0.0321

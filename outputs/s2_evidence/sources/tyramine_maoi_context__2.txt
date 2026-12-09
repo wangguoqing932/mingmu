@@ -1,0 +1,19 @@
+{"rule_id": "tyramine_maoi_context", "citation_title": "Much ado about nothing: monoamine oxidase inhibitors, drug interactions, and dietary tyramine.", "doi_or_url": "DOI 10.1017/S1092852916000651", "pmid": "28148312", "pmcid": "", "retrieved": "2026-12-08", "method": "pubmed efetch abstract", "chars": 565}
+1. CNS Spectr. 2017 Oct;22(5):385-387. doi: 10.1017/S1092852916000651. Epub 2017 
+Feb 2.
+
+"Much ado about nothing": monoamine oxidase inhibitors, drug interactions, and 
+dietary tyramine.
+
+Gillman K(1).
+
+Author information:
+(1)PsychoTropical Research,Bucasia,Queensland,Australia.
+
+Comment in
+    CNS Spectr. 2017 Oct;22(5):389. doi: 10.1017/S1092852917000323.
+    CNS Spectr. 2017 Oct;22(5):390. doi: 10.1017/S1092852917000372.
+    CNS Spectr. 2017 Oct;22(5):388. doi: 10.1017/S1092852917000414.
+
+DOI: 10.1017/S1092852916000651
+PMID: 28148312 [Indexed for MEDLINE]

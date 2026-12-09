@@ -1,0 +1,63 @@
+entity_b_id,generic_name,aliases,drug_class,flags,metabolic_pathways,transporter_substrates,narrow_therapeutic_index,label_source
+latanoprost,拉坦前列素,Xalatan; 适利达,前列腺素类似物(局部),prostaglandin_analog;any_iop_lowering,,,0,DailyMed
+travoprost,曲伏前列素,Travatan; 苏为坦,前列腺素类似物(局部),prostaglandin_analog;any_iop_lowering,,,0,DailyMed
+bimatoprost,贝美前列素,Lumigan; 卢美根; Latisse,前列腺素类似物(局部),prostaglandin_analog;any_iop_lowering,,,0,DailyMed
+tafluprost,他氟前列素,Taflotan; Saflutan,前列腺素类似物(局部),prostaglandin_analog;any_iop_lowering,,,0,DailyMed
+latanoprostene-bunod,拉坦前列素布诺德,Vyzulta; Vesneo,前列腺素类似物/NO供体(局部),prostaglandin_analog;nitric_oxide_donor;any_iop_lowering,,,0,DailyMed
+unoprostone,乌诺前列酮异丙酯,Rescula,前列腺素类似物(局部),prostaglandin_analog;any_iop_lowering,,,0,DailyMed(日本)
+omidenepag,奥米帕格异丙基,Eybelis; Omlonti,EP2受体激动剂(局部),prostaglandin_related_ep2;any_iop_lowering,,,0,DailyMed
+timolol,噻吗洛尔,Timoptic; 马来酸噻吗洛尔滴眼液,"β受体阻滞剂(局部,全身吸收)",beta_blocker_topical_systemic_absorption;systemic_hypotensive_relevance;any_iop_lowering,CYP2D6,,0,DailyMed
+betaxolol,倍他洛尔,Betoptic; 贝特舒,"β受体阻滞剂(局部,β1选择性)",beta_blocker_topical_systemic_absorption;systemic_hypotensive_relevance;any_iop_lowering,CYP2D6,,0,DailyMed
+levobunolol,左布诺洛尔,Betagan,β受体阻滞剂(局部),beta_blocker_topical_systemic_absorption;systemic_hypotensive_relevance;any_iop_lowering,,,0,DailyMed
+carteolol,卡替洛尔,Mikelan; 美开朗,"β受体阻滞剂(局部,ISA)",beta_blocker_topical_systemic_absorption;systemic_hypotensive_relevance;any_iop_lowering,,,0,DailyMed
+metipranolol,美替洛尔,OptiPranolol,β受体阻滞剂(局部),beta_blocker_topical_systemic_absorption;systemic_hypotensive_relevance;any_iop_lowering,,,0,DailyMed
+brimonidine,溴莫尼定,Alphagan; 阿法根,α2受体激动剂(局部),alpha2_agonist;systemic_hypotensive_relevance;any_iop_lowering,,,0,DailyMed
+apraclonidine,阿可乐定,Iopidine,α2受体激动剂(局部),alpha2_agonist;any_iop_lowering,,,0,DailyMed
+clonidine-eye,可乐定(眼部),可乐定滴眼液; clonidine drops,"α2受体激动剂(局部,legacy)",alpha2_agonist;systemic_hypotensive_relevance;any_iop_lowering,,,0,权威书籍(legacy)
+dorzolamide,多佐胺,Trusopt; 添素得,碳酸酐酶抑制剂(局部),carbonic_anhydrase_inhibitor;any_iop_lowering,,,0,DailyMed
+brinzolamide,布林佐胺,Azopt; 派立明,碳酸酐酶抑制剂(局部),carbonic_anhydrase_inhibitor;any_iop_lowering,,,0,DailyMed
+acetazolamide,乙酰唑胺,Diamox; 丹木斯,碳酸酐酶抑制剂(口服/IV),carbonic_anhydrase_inhibitor;hypokalemia_relevance;oral_absorption_sensitive;systemic_hypotensive_relevance;any_iop_lowering,renal excretion,,0,DailyMed
+methazolamide,醋甲唑胺,Neptazane,碳酸酐酶抑制剂(口服),carbonic_anhydrase_inhibitor;hypokalemia_relevance;oral_absorption_sensitive;any_iop_lowering,hepatic metabolism,,0,DailyMed
+dichlorphenamide,双氯非那胺,Daranide; Keveyis,碳酸酐酶抑制剂(口服),carbonic_anhydrase_inhibitor;hypokalemia_relevance;any_iop_lowering,,,0,DailyMed
+pilocarpine,毛果芸香碱,Isopto Carpine; 真瑞,缩瞳剂/拟胆碱药(局部),cholinergic_agonist;any_iop_lowering,,,0,DailyMed
+carbachol,卡巴胆碱,Isopto Carbachol; Miostat,缩瞳剂/拟胆碱药(局部/眼内),cholinergic_agonist;any_iop_lowering,,,0,DailyMed
+echothiophate,碘依可酯,Phospholine Iodide,胆碱酯酶抑制剂(局部),cholinergic_agonist;any_iop_lowering,,,0,DailyMed(legacy)
+physostigmine,毒扁豆碱,Eserine; 依色林,胆碱酯酶抑制剂(局部),cholinergic_agonist;any_iop_lowering,,,0,权威书籍
+acetylcholine-intraop,乙酰胆碱(术中),Miochol-E,"缩瞳剂(眼内注射,术中)",cholinergic_agonist;any_iop_lowering,,,0,DailyMed
+netarsudil,奈他舒地尔,Rhopressa,Rho激酶抑制剂(局部),rho_kinase_inhibitor;any_iop_lowering,,,0,DailyMed
+latanoprost-timolol,拉坦前列素/噻吗洛尔,Xalacom; 适利加,固定复方(PG+β阻滞剂)(局部),prostaglandin_analog;beta_blocker_topical_systemic_absorption;systemic_hypotensive_relevance;any_iop_lowering,CYP2D6(组分),,0,DailyMed
+travoprost-timolol,曲伏前列素/噻吗洛尔,Duotrav,固定复方(PG+β阻滞剂)(局部),prostaglandin_analog;beta_blocker_topical_systemic_absorption;systemic_hypotensive_relevance;any_iop_lowering,CYP2D6(组分),,0,DailyMed
+bimatoprost-timolol,贝美前列素/噻吗洛尔,Ganfort,固定复方(PG+β阻滞剂)(局部),prostaglandin_analog;beta_blocker_topical_systemic_absorption;systemic_hypotensive_relevance;any_iop_lowering,CYP2D6(组分),,0,DailyMed
+tafluprost-timolol,他氟前列素/噻吗洛尔,Tafcom,固定复方(PG+β阻滞剂)(局部),prostaglandin_analog;beta_blocker_topical_systemic_absorption;any_iop_lowering,CYP2D6(组分),,0,DailyMed
+dorzolamide-timolol,多佐胺/噻吗洛尔,Cosopt,固定复方(CAI+β阻滞剂)(局部),carbonic_anhydrase_inhibitor;beta_blocker_topical_systemic_absorption;systemic_hypotensive_relevance;any_iop_lowering,CYP2D6(组分),,0,DailyMed
+brinzolamide-timolol,布林佐胺/噻吗洛尔,Azarga; 派立噻,固定复方(CAI+β阻滞剂)(局部),carbonic_anhydrase_inhibitor;beta_blocker_topical_systemic_absorption;systemic_hypotensive_relevance;any_iop_lowering,CYP2D6(组分),,0,DailyMed
+brimonidine-timolol,溴莫尼定/噻吗洛尔,Combigan,固定复方(α2+β阻滞剂)(局部),alpha2_agonist;beta_blocker_topical_systemic_absorption;systemic_hypotensive_relevance;any_iop_lowering,CYP2D6(组分),,0,DailyMed
+brinzolamide-brimonidine,布林佐胺/溴莫尼定,Simbrinza,固定复方(CAI+α2)(局部),carbonic_anhydrase_inhibitor;alpha2_agonist;any_iop_lowering,,,0,DailyMed
+netarsudil-latanoprost,奈他舒地尔/拉坦前列素,Rocklatan,固定复方(ROCK+PG)(局部),rho_kinase_inhibitor;prostaglandin_analog;any_iop_lowering,,,0,DailyMed
+mannitol,甘露醇,甘露醇注射液; Osmitrol,高渗剂(IV),osmotic_agent;systemic_hypotensive_relevance;any_iop_lowering,,,0,DailyMed
+glycerin,甘油,Osmoglyn,高渗剂(口服),osmotic_agent;hyperglycemia_relevance;any_iop_lowering,,,0,DailyMed
+isosorbide,异山梨醇,异山梨醇口服液,高渗剂(口服),osmotic_agent;any_iop_lowering,,,0,权威书籍
+urea,尿素,Ureaphil,高渗剂(IV),osmotic_agent;any_iop_lowering,,,0,权威书籍
+epinephrine-topical,肾上腺素(局部),Epifrin,"肾上腺素能类(局部,legacy)",adrenergic_legacy;any_iop_lowering,,,0,DailyMed(legacy)
+dipivefrin,地匹福林,Propine; 普罗品,"肾上腺素能前体药(局部,legacy)",adrenergic_legacy;any_iop_lowering,,,0,DailyMed(legacy)
+dexamethasone-eye,地塞米松(眼部),Maxidex; 地塞米松滴眼液,糖皮质激素(局部),topical_corticosteroid;steroid_iop_response,CYP3A4(全身剂型),,0,DailyMed
+prednisolone-eye,醋酸泼尼松龙(眼部),Pred Forte; 百力特,糖皮质激素(局部),topical_corticosteroid;steroid_iop_response,,,0,DailyMed
+loteprednol,氯替泼诺,Lotemax; 露达舒,软激素(局部),topical_corticosteroid;steroid_iop_response,,,0,DailyMed
+fluorometholone,氟米龙,FML; 艾氟龙,糖皮质激素(局部),topical_corticosteroid;steroid_iop_response,,,0,DailyMed
+atropine-eye,阿托品(眼部),硫酸阿托品滴眼液,睫状肌麻痹剂(局部),mydriatic_agent;angle_closure_risk,CYP2D6,,0,DailyMed
+tropicamide,托吡卡胺,Mydriacyl; 托品酰胺,散瞳剂(局部),mydriatic_agent;angle_closure_risk,,,0,DailyMed
+cyclopentolate,环喷托酯,Cyclogyl,睫状肌麻痹剂(局部),mydriatic_agent;angle_closure_risk,,,0,DailyMed
+phenylephrine-eye,去氧肾上腺素(眼部),Neo-Synephrine; 新福林,散瞳剂(局部),mydriatic_agent;angle_closure_risk,,,0,DailyMed
+homatropine,后马托品,氢溴酸后马托品滴眼液,睫状肌麻痹剂(局部),mydriatic_agent;angle_closure_risk,,,0,权威书籍
+ranibizumab,雷珠单抗,Lucentis; 诺适得,抗VEGF(玻璃体腔注射),anti_vegf_agent;iop_transient_rise,,,0,DailyMed
+aflibercept,阿柏西普,Eylea; 艾力雅,抗VEGF(玻璃体腔注射),anti_vegf_agent;iop_transient_rise,,,0,DailyMed
+bevacizumab,贝伐珠单抗,Avastin; 安维汀,抗VEGF(超说明书眼内),anti_vegf_agent;iop_transient_rise,,,0,DailyMed
+brolucizumab,布洛赛珠单抗,Beovu,抗VEGF(玻璃体腔注射),anti_vegf_agent;iop_transient_rise,,,0,DailyMed
+faricimab,法瑞西单抗,Vabysmo,抗VEGF/Ang-2双抗(玻璃体腔注射),anti_vegf_agent;iop_transient_rise,,,0,DailyMed
+warfarin,华法林,Coumadin; 可密定,"维生素K拮抗剂(口服,共病抗栓)",vitamin_k_sensitive_anticoagulant;anticoagulant_context,CYP2C9; CYP3A4; CYP1A2,P-gp(minor),1,DailyMed
+aspirin,阿司匹林,拜阿司匹灵; 乙酰水杨酸,"抗血小板(口服,共病抗栓)",antiplatelet_anticoagulant,CYP2C19(次要),,0,DailyMed
+clopidogrel,氯吡格雷,Plavix; 波立维; 泰嘉,"抗血小板(口服,共病抗栓)",antiplatelet_anticoagulant,CYP2C19,P-gp,0,DailyMed
+rivaroxaban,利伐沙班,Xarelto; 拜瑞妥,"Xa因子抑制剂(口服,共病抗栓)",anticoagulant_context,CYP3A4; CYP2J2,P-gp,0,DailyMed
+dabigatran,达比加群,Pradaxa; 泰毕全,"凝血酶抑制剂(口服,共病抗栓)",anticoagulant_context,esterase,P-gp,0,DailyMed
+cyclosporine,环孢素,Neoral; 山地明,"钙调磷酸酶抑制剂(口服,共病免疫抑制)",immunosuppressant_context,CYP3A4,P-gp,1,DailyMed
+tacrolimus,他克莫司,Prograf; 普乐可复,"钙调磷酸酶抑制剂(口服,共病免疫抑制)",immunosuppressant_context,CYP3A4,P-gp,1,DailyMed

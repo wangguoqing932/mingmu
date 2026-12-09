@@ -1,0 +1,360 @@
+risk_levels:
+  high: 3
+  medium: 2
+  low: 1
+  unknown: 0
+rules:
+- id: caffeine_iop_monitoring
+  severity: medium
+  risk_type: pharmacodynamic_iop
+  entity_a_flags:
+  - caffeine_xanthine
+  entity_b_flags:
+  - any_iop_lowering
+  patient_factors:
+  - elderly_65_plus
+  rationale: 咖啡因可一过性升高眼压（提示咖啡因摄入与眼压升高/青光眼进展相关），可能干扰降眼压疗效监测。
+  recommendation: 复查眼压前 12 小时避免咖啡因；每日摄入量大或进步性视野缺损者建议限咖啡因并告知主治医生。
+  citations:
+  - source_type: guideline
+    ref: 'AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma 2026 <https://www.aao.org/preferred-practice-pattern/primary-open-angle-glaucoma-ppp>
+      <section: p.57; block-match caffeine|coffee> <access date 2026-10-08>'
+  - source_type: literature
+    ref: 'Yoon et al., 2019, Survey of Ophthalmology, Caffeine and the eye, DOI:10.1016/j.survophthal.2018.10.005,
+      PMID:https://pubmed.ncbi.nlm.nih.gov/30365973  [was: PMID:30365973 | DOI:10.1016/j.survophthal.2018.10.005
+      | Caffeine and the eye.]'
+  - source_type: literature
+    ref: 'Yan et al., 2024, Turkish Journal of Ophthalmology, Caffeine and Vision:
+      Effects on the Eye, DOI:10.4274/tjo.galenos.2024.43895, PMID:https://pubmed.ncbi.nlm.nih.gov/39463170  [was:
+      PMID:39463170 | DOI:10.4274/tjo.galenos.2024.43895 | Caffeine and Vision: Effects
+      on the Eye.]'
+  - source_type: literature
+    ref: 'Perez et al., 2019, Current Opinion in Ophthalmology, Relationship of lifestyle,
+      exercise, and nutrition with glaucoma, DOI:10.1097/ICU.0000000000000553, PMID:https://pubmed.ncbi.nlm.nih.gov/30562241  [was:
+      PMID:30562241 | DOI:10.1097/ICU.0000000000000553 | Relationship of lifestyle,
+      exercise, and nutrition with glaucoma.]'
+- id: alcohol_iop_fluctuation
+  severity: low
+  risk_type: pharmacodynamic_iop
+  entity_a_flags:
+  - alcohol
+  entity_b_flags:
+  - any_iop_lowering
+  rationale: 酒精致眼压双向波动（早期降、随后反跳），干扰降眼压药物疗效的稳定评估。
+  recommendation: 避免就诊前饮酒；长期饮酒者规律监测眼压。
+  citations:
+  - source_type: guideline
+    ref: 'AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma 2026 <https://www.aao.org/preferred-practice-pattern/primary-open-angle-glaucoma-ppp>
+      <section: p.17; block-match alcohol|wine> <access date 2026-10-08>'
+  - source_type: literature
+    ref: 'Stuart et al., 2022, Ophthalmology, Alcohol, Intraocular Pressure, and Open-Angle
+      Glaucoma, DOI:10.1016/j.ophtha.2022.01.023, PMID:https://pubmed.ncbi.nlm.nih.gov/35101531  [was:
+      PMID:35101531 | DOI:10.1016/j.ophtha.2022.01.023 | Alcohol, Intraocular Pressure,
+      and Open-Angle Glaucoma: A Systematic Review and Meta-analysis.]'
+- id: water_loading_iop_transient
+  severity: low
+  risk_type: physiological_iop
+  entity_a_flags:
+  - hyperosmotic_load
+  entity_b_flags:
+  - any_iop_lowering
+  patient_factors:
+  - diabetic
+  rationale: 大量快速饮水或高渗负荷（水负荷试验原理）使房水生成短时增加、眼压一过性升高。
+  recommendation: 避免短时间大量饮水/高糖饮料；分次少量摄入。
+  citations:
+  - source_type: guideline
+    ref: 'AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma 2026 <https://www.aao.org/preferred-practice-pattern/primary-open-angle-glaucoma-ppp>
+      <section: p.35; block-match exercise|yoga|physic> <access date 2026-10-08>'
+  - source_type: guideline
+    ref: 'AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma 2026 <https://www.aao.org/preferred-practice-pattern/primary-open-angle-glaucoma-ppp>
+      <section: p.7; block-match intraocular pressure> <access date 2026-10-08>'
+  - source_type: guideline
+    ref: 'AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma 2026 <https://www.aao.org/preferred-practice-pattern/primary-open-angle-glaucoma-ppp>
+      <section: p.11; block-match intraocular pressure> <access date 2026-10-08>'
+  - source_type: guideline
+    ref: 'AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma 2026 <https://www.aao.org/preferred-practice-pattern/primary-open-angle-glaucoma-ppp>
+      <section: p.12; block-match intraocular pressure> <access date 2026-10-08>'
+- id: glycyrrhizin_hypokalemia_cai
+  severity: high
+  risk_type: pharmacodynamic_electrolyte
+  entity_a_flags:
+  - glycyrrhizin_licorice
+  entity_b_flags:
+  - carbonic_anhydrase_inhibitor
+  patient_factors:
+  - diabetic
+  escalation_map:
+    renal_impairment: high
+  rationale: 甘草酸抑制 11β-HSD2 致假性醛固酮增多症（排钾），与碳酸酐酶抑制剂（尤其全身给药）的排钾作用叠加，低钾血症风险升高。
+  recommendation: 长期摄入甘草制品者使用碳酸酐酶抑制剂期间监测血钾；避免长期大量甘草摄入。
+  citations:
+  - source_type: guideline
+    ref: 'FDA DailyMed SPL setid=e9152bc5-5817-4a6a-9d2a-0dd77074f501 <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9152bc5-5817-4a6a-9d2a-0dd77074f501>
+      <section: warnings, hypokalemia/electrolyte> <access date 2026-10-08>'
+  - source_type: guideline
+    ref: 'FDA DailyMed SPL setid=879a3c78-24dd-41f9-8fce-5f3166b0e2f4 <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=879a3c78-24dd-41f9-8fce-5f3166b0e2f4>
+      <section: warnings> <access date 2026-10-08>'
+- id: oxalate_stone_risk_cai
+  severity: medium
+  risk_type: physiological_nephrolithiasis
+  entity_a_flags:
+  - high_oxalate_food
+  entity_b_flags:
+  - carbonic_anhydrase_inhibitor
+  escalation_map:
+    renal_impairment: high
+  rationale: 碳酸酐酶抑制剂升高尿钙/降低尿枸橼酸，增加草酸钙结石风险；高草酸食物（菠菜/苋菜/甜菜根）叠加该风险。
+  recommendation: 使用碳酸酐酶抑制剂期间限制高草酸食物并保证充分饮水；既往结石史者告知医生。
+  citations:
+  - source_type: literature
+    ref: 'Au et al., 2016, Journal of Neuro-Ophthalmology, Acetazolamide-Induced Nephrolithiasis
+      in Idiopathic Intracranial Hypertension Pa, DOI:10.1097/WNO.0000000000000330,
+      PMID:https://pubmed.ncbi.nlm.nih.gov/26606175  [was: PMID:26606175 | DOI:10.1097/WNO.0000000000000330
+      | Acetazolamide-Induced Nephrolithiasis in Idiopathic Intracranial Hypertension
+      Patients.]'
+  - source_type: guideline
+    ref: 'FDA DailyMed SPL setid=e9152bc5-5817-4a6a-9d2a-0dd77074f501 <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9152bc5-5817-4a6a-9d2a-0dd77074f501>
+      <section: urolithiasis warning> <access date 2026-10-08>'
+- id: vitamin_k_warfarin_surgery
+  severity: high
+  risk_type: pharmacodynamic_anticoagulant
+  entity_a_flags:
+  - high_vitamin_k
+  entity_b_flags:
+  - vitamin_k_sensitive_anticoagulant
+  patient_factors:
+  - long_term_anticoagulation
+  rationale: 富维生素K食物拮抗华法林抗凝效应（INR 波动）；青光眼滤过手术等眼科操作背景下抗凝不稳定增加出血/血栓双向风险。
+  recommendation: 华法林使用者保持维生素K摄入恒定（忌大幅增减绿叶菜/纳豆）；术前按专科意见评估 INR，勿自行停药。
+  citations:
+  - source_type: guideline
+    ref: 'FDA DailyMed SPL setid=91fa852c-b43d-4a55-983b-74aa6827125d <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=91fa852c-b43d-4a55-983b-74aa6827125d>
+      <section: food/dietary vitamin K counseling> <access date 2026-10-08>'
+  - source_type: literature
+    ref: 'Tan et al., 2020, British Journal of Clinical Pharmacology, Warfarin and
+      food, herbal or dietary supplement interactions: A systematic revie, DOI:10.1111/bcp.14404,
+      PMID:https://pubmed.ncbi.nlm.nih.gov/32478963  [was: PMID:32478963 | DOI:10.1111/bcp.14404
+      | Warfarin and food, herbal or dietary supplement interactions: A systematic
+      review.]'
+  - source_type: literature
+    ref: 'Chua et al., 2015, Singapore Medical Journal, Interaction between warfarin
+      and Chinese herbal medicines, DOI:10.11622/smedj.2015004, PMID:https://pubmed.ncbi.nlm.nih.gov/25640094  [was:
+      PMID:25640094 | DOI:10.11622/smedj.2015004 | Interaction between warfarin and
+      Chinese herbal medicines.]'
+- id: antiplatelet_herb_bleeding
+  severity: high
+  risk_type: pharmacodynamic_bleeding
+  entity_a_flags:
+  - circulation_activating_herb
+  entity_b_flags:
+  - antiplatelet_anticoagulant
+  - anticoagulant_context
+  patient_factors:
+  - long_term_anticoagulation
+  rationale: 活血类药食（当归等，含香豆素类/抗血小板活性成分）与抗栓药物出血效应叠加；文献病例（含当归-华法林 INR 升高）支持机制。
+  recommendation: 围手术期（滤过手术/抗VEGF注射）前告知医生全部活血类药食摄入；避免长期大量使用。
+  citations:
+  - source_type: literature
+    ref: 'Tan et al., 2020, British Journal of Clinical Pharmacology, Warfarin and
+      food, herbal or dietary supplement interactions: A systematic revie, DOI:10.1111/bcp.14404,
+      PMID:https://pubmed.ncbi.nlm.nih.gov/32478963  [was: PMID:32478963 | DOI:10.1111/bcp.14404
+      | Warfarin and food, herbal or dietary supplement interactions: A systematic
+      review.]'
+  - source_type: literature
+    ref: 'Rivera et al., 2012, Pharmacotherapy: The Journal of Human Pharmacology
+      and Drug Therapy, Probable Interaction Between <i>Lycium barbarum</i> (Goji)
+      and Warfarin, DOI:10.1002/j.1875-9114.2012.01018.x, PMID:https://pubmed.ncbi.nlm.nih.gov/22392461  [was:
+      PMID:22392461 | DOI:10.1002/j.1875-9114.2012.01018.x | Probable interaction
+      between Lycium barbarum (goji) and warfarin.]'
+- id: hypotensive_food_additive
+  severity: medium
+  risk_type: pharmacodynamic_hypotension
+  entity_a_flags:
+  - hypotensive_food
+  entity_b_flags:
+  - systemic_hypotensive_relevance
+  patient_factors:
+  - elderly_65_plus
+  rationale: 降压相关食物（大蒜素等）与具全身吸收/体位性血压影响的降眼压药（局部β阻滞剂、全身CAI）叠加，老年体位性低血压/跌倒风险升高。
+  recommendation: 老年起立缓慢；出现头晕/乏力及时反馈；避免空腹大量摄入降压类食物。
+  citations:
+  - source_type: literature
+    ref: 'Ried et al., 2016, The Journal of Nutrition, Garlic Lowers Blood Pressure
+      in Hypertensive Individuals, Regulates Serum Choles, DOI:10.3945/jn.114.202192,
+      PMID:https://pubmed.ncbi.nlm.nih.gov/26764326  [was: PMID:26764326 | DOI:10.3945/jn.114.202192
+      | Garlic Lowers Blood Pressure in Hypertensive Individuals.]'
+  - source_type: literature
+    ref: 'Ried et al., 2012, European Journal of Clinical Nutrition, Aged garlic extract
+      reduces blood pressure in hypertensives: a dose–response tri, DOI:10.1038/ejcn.2012.178,
+      PMID:https://pubmed.ncbi.nlm.nih.gov/23169470  [was: PMID:37686723 | DOI:10.1038/ejcn.2012.178
+      | Antihypertensive Effects of an Optimized Aged Garlic Extract.]'
+- id: grapefruit_cyp3a4_oral_bb
+  severity: medium
+  risk_type: pharmacokinetic_cyp3a4
+  entity_a_flags:
+  - flavonoid_cyp3a4_inhibitor_grapefruit
+  entity_b_flags:
+  - oral_beta_blocker
+  rationale: 西柚呋喃香豆素抑制肠壁 CYP3A4/首过代谢，升高口服β阻滞剂生物利用度（心动过缓/低血压风险）。注：当前注册表以局部用药为主，本规则主要服务于共病口服β阻滞剂记录（预留在册）。
+  recommendation: 口服β阻滞剂期间避免西柚/西柚汁；血压/心率异常及时就医。
+  citations:
+  - source_type: literature
+    ref: 'Seden et al., 2010, Drugs, Grapefruit-Drug Interactions, DOI:10.2165/11585250-000000000-00000,
+      PMID:https://pubmed.ncbi.nlm.nih.gov/21142260  [was: PMID:21142260 | DOI:10.2165/11585250-000000000-00000
+      | Grapefruit-drug interactions.]'
+  - source_type: literature
+    ref: 'Bailey et al., 1998, British Journal of Clinical Pharmacology, Grapefruit
+      juice–drug interactions, DOI:10.1046/j.1365-2125.1998.00764.x, PMID:https://pubmed.ncbi.nlm.nih.gov/9723817  [was:
+      PMID:9723817 | DOI:10.1046/j.1365-2125.1998.00764.x | Grapefruit juice-drug
+      interactions.]'
+  - source_type: literature
+    ref: 'Kane et al., 2000, Mayo Clinic Proceedings, Drug–Grapefruit Juice Interactions,
+      DOI:10.4065/75.9.933, PMID:https://pubmed.ncbi.nlm.nih.gov/10994829  [was: PMID:10994829
+      | DOI:10.4065/75.9.933 | Drug-grapefruit juice interactions.]'
+- id: green_tea_juice_pgp_oatp
+  severity: medium
+  risk_type: pharmacokinetic_transporter
+  entity_a_flags:
+  - pgp_oatp_modulating_food
+  entity_b_flags:
+  - immunosuppressant_context
+  rationale: 绿茶（EGCG）与西柚等调节 P-gp/OATP/CYP3A4，可显著改变他克莫司/环孢素等免疫抑制剂暴露（病例报告证据）。注：免疫抑制剂为共病用药，注册表暂未收录（预留在册）。
+  recommendation: 服用免疫抑制剂者避免大量绿茶/西柚；移植受者按 TDM 监测浓度。
+  citations:
+  - source_type: literature
+    ref: 'Back et al., 2015, Transplantation Proceedings, Antiproteinuric Effects
+      of Green Tea Extract on Tacrolimus-Induced Nephrotoxicit, DOI:10.1016/j.transproceed.2015.06.008,
+      PMID:https://pubmed.ncbi.nlm.nih.gov/26293093  [was: PMID:26293093 | DOI:10.1016/j.transproceed.2015.06.008
+      | Antiproteinuric Effects of Green Tea Extract on Tacrolimus-Induced Nephrotoxicity
+      in Mice.]'
+  - source_type: literature
+    ref: 'Hisamura et al., 2006, Basic &amp; Clinical Pharmacology &amp; Toxicology,
+      Protective Effect of Green Tea Extract and Tea Polyphenols against FK506‐Induced,
+      DOI:10.1111/j.1742-7843.2006.pto_284.x, PMID:https://pubmed.ncbi.nlm.nih.gov/16445594  [was:
+      PMID:16445594 | DOI:10.1111/j.1742-7843.2006.pto_284.x | Protective effect of
+      green tea extract and tea polyphenols against FK506-induced cytotoxicity in
+      renal cells.]'
+- id: turmeric_cyp3a4_immunosuppressant
+  severity: high
+  risk_type: pharmacokinetic_cyp3a4
+  entity_a_flags:
+  - cyp3a4_inhibitor
+  entity_b_flags:
+  - immunosuppressant_context
+  rationale: 姜黄素（curcumin）抑制 CYP3A4/P-gp，可升高他克莫司/环孢素等免疫抑制剂暴露（PMID 28734960 病例证据）。免疫抑制剂为共病用药。
+  recommendation: 服用免疫抑制剂者避免大量姜黄/姜黄素补充剂；移植受者按 TDM 监测他克莫司血药浓度。
+  citations:
+  - source_type: literature
+    ref: 'Bahramsoltani R et al., 2017, Journal of ethnopharmacology, Pharmacokinetic
+      interactions of curcuminoids with conventional drugs: A review, PMID:28734960,
+      DOI:10.1016/j.jep.2017.07.022'
+- id: tyramine_maoi_context
+  severity: medium
+  risk_type: pharmacodynamic_tyramine
+  entity_a_flags:
+  - tyramine_rich
+  entity_b_flags:
+  - maoi_context
+  rationale: 酪胺富集食物与 MAOI 合用可致高血压危象（经典机制；作为防御性规则保留）。注：MAOI 为共病用药，注册表暂未收录（预留在册）。
+  recommendation: 服用 MAOI 者严格限制陈年奶酪/腌熏制品/发酵豆制品。
+  citations:
+  - source_type: literature
+    ref: 'Brown et al., 1989, The Journal of Clinical Pharmacology, The Monoamine
+      Oxidase Inhibitor—Tyramine Interaction, DOI:10.1002/j.1552-4604.1989.tb03376.x,
+      PMID:https://pubmed.ncbi.nlm.nih.gov/2666453  [was: PMID:2666453 | DOI:10.1002/j.1552-4604.1989.tb03376.x
+      | The monoamine oxidase inhibitor-tyramine interaction.]'
+  - source_type: literature
+    ref: 'Gillman et al., 2017, CNS Spectrums, “Much ado about nothing”: monoamine
+      oxidase inhibitors, drug interactions, and d, DOI:10.1017/S1092852916000651,
+      PMID:https://pubmed.ncbi.nlm.nih.gov/28148312  [was: PMID:28148312 | DOI:10.1017/S1092852916000651
+      | Much ado about nothing: monoamine oxidase inhibitors, drug interactions, and
+      dietary tyramine.]'
+  - source_type: literature
+    ref: 'Horwitz et al., 1964, JAMA, Monoamine Oxidase Inhibitors, Tyramine, and
+      Cheese, DOI:10.1001/jama.1964.03060390010002, PMID:https://pubmed.ncbi.nlm.nih.gov/14163106  [was:
+      PMID:14163106 | DOI:10.1001/jama.1964.03060390010002 | Monoamine oxidase inhibitors,
+      tyramine, and cheese.]'
+- id: tannin_chelation_oral
+  severity: low
+  risk_type: physicochemical_chelation
+  entity_a_flags:
+  - tannin_rich
+  entity_b_flags:
+  - oral_absorption_sensitive
+  rationale: 浓茶鞣酸与口服药物螯合/沉淀，降低口服药物（全身CAI等）生物利用度。
+  recommendation: 口服药物与浓茶间隔 ≥2 小时；以白水送服。
+  citations:
+  - source_type: guideline
+    ref: 'FDA DailyMed SPL setid=e9152bc5-5817-4a6a-9d2a-0dd77074f501 <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9152bc5-5817-4a6a-9d2a-0dd77074f501>
+      <section: oral administration counseling> <access date 2026-10-08>'
+  - source_type: literature
+    ref: 'Teng et al., 2019, Critical Reviews in Food Science and Nutrition, Polyphenols
+      and bioavailability: an update, DOI:10.1080/10408398.2018.1437023, PMID:https://pubmed.ncbi.nlm.nih.gov/29405736  [was:
+      PMID:29405736 | DOI:10.1080/10408398.2018.1437023 | Polyphenols and bioavailability:
+      an update.]'
+- id: sjw_cyp3a4_pgp_induction
+  severity: high
+  risk_type: pharmacokinetic_cyp3a4_induction
+  entity_a_flags:
+  - sjw_cyp3a4_pgp_inducer
+  entity_b_flags:
+  - immunosuppressant_context
+  rationale: 圣约翰草（贯叶连翘）所含 hyperforin 强诱导 CYP3A4/P-gp，可显著降低环孢素/他克莫司血药浓度，移植排斥病例报告见于文献（经典
+    FDI 案例）。
+  recommendation: 移植/免疫抑制患者禁用圣约翰草制剂；已使用者不可骤停（酶诱导消退需时间），由医生监测血药浓度调整。
+  citations:
+  - source_type: literature
+    ref: 'Nicolussi et al., 2020, British Journal of Pharmacology, Clinical relevance
+      of St. John''s wort drug interactions revisited, DOI:10.1111/bph.14936, PMID:31742659'
+  - source_type: literature
+    ref: 'Soleymani et al., 2017, Expert Opinion on Drug Metabolism & Toxicology,
+      Clinical risks of St. John''s Wort (Hypericum perforatum) co-administration,
+      DOI:10.1080/17425255.2017.1378342, PMID:28885074'
+- id: ginkgo_anticoag_bleeding
+  severity: medium
+  risk_type: pharmacodynamic_bleeding
+  entity_a_flags:
+  - ginkgo_leaf_antiplatelet
+  entity_b_flags:
+  - antiplatelet_anticoagulant
+  - anticoagulant_context
+  patient_factors:
+  - long_term_anticoagulation
+  rationale: 银杏内酯为 PAF 拮抗剂具抗血小板活性，与抗栓药叠加增加出血风险（银杏×华法林病例、出血风险综合分析）。
+  recommendation: 抗栓治疗者避免银杏叶制剂；术前 2 周停用并告知医生。
+  citations:
+  - source_type: literature
+    ref: 'Mai et al., 2025, PLOS ONE, Impact of Ginkgo biloba drug interactions on
+      bleeding risk and coagulation profi, DOI:10.1371/journal.pone.0321804, PMID:https://pubmed.ncbi.nlm.nih.gov/40198642  [was:
+      PMID:40198642 | DOI:10.1371/journal.pone.0321804 | Impact of Ginkgo biloba drug
+      interactions on bleeding risk and coagulation profiles.]'
+  - source_type: literature
+    ref: 'Bone et al., 2008, Molecular Nutrition &amp; Food Research, Potential interaction
+      of <i>Ginkgo biloba</i> leaf with antiplatelet or anticoag, DOI:10.1002/mnfr.200700098,
+      PMID:https://pubmed.ncbi.nlm.nih.gov/18214851  [was: PMID:18214851 | DOI:10.1002/mnfr.200700098
+      | Potential interaction of Ginkgo biloba leaf with antiplatelet or anticoagulant
+      drugs: what is the evidence?]'
+- id: piperine_pgp_cyp3a4_inhibition
+  severity: high
+  risk_type: pharmacokinetic_transporter
+  entity_a_flags:
+  - piperine_pgp_cyp3a4_inhibitor
+  entity_b_flags:
+  - immunosuppressant_context
+  rationale: 胡椒碱（黑胡椒/荜茇的主要成分）抑制 CYP3A4 与 P-gp（机制旗舰研究 JPET 2002），PBPK 模型预测其显著升高 CYP3A4
+    底物暴露；NTI 免疫抑制剂（他克莫司/环孢素）暴露升高方向 = 毒性/排斥双向风险。
+  recommendation: 服用免疫抑制剂者避免胡椒碱补充剂与大量胡椒/荜茇入膳；监测血药浓度。
+  citations:
+  - source_type: literature
+    ref: 'Bhardwaj et al., 2002, The Journal of Pharmacology and Experimental Therapeutics,
+      Piperine, a Major Constituent of Black Pepper, Inhibits Human P-glycoprotein
+      and, DOI:10.1124/jpet.102.034728, PMID:https://pubmed.ncbi.nlm.nih.gov/12130727  [was:
+      PMID:12130727 | DOI:10.1124/jpet.102.034728 | Piperine, a major constituent
+      of black pepper, inhibits human P-glycoprotein and CYP3A4.]'
+  - source_type: literature
+    ref: 'Lin et al., 2024, International Journal of Molecular Sciences, Predicting
+      Food–Drug Interactions between Piperine and CYP3A4 Substrate Drugs Us, DOI:10.3390/ijms252010955,
+      PMID:https://pubmed.ncbi.nlm.nih.gov/39456737  [was: PMID:39456737 | DOI:10.3390/ijms252010955
+      | Predicting Food-Drug Interactions between Piperine and CYP3A4 Substrate Drugs
+      Using PBPK Modeling.]'

@@ -1,0 +1,287 @@
+{
+ "n": 31,
+ "accuracy": 0.871,
+ "high_sensitivity": 0.867,
+ "under_warning": 0.129,
+ "per_case": [
+  {
+   "case_id": "inscope_27453705",
+   "food": "咖啡",
+   "drug": "多佐胺",
+   "gold": "medium",
+   "pred": "medium",
+   "match": true,
+   "under": false
+  },
+  {
+   "case_id": "inscope_10994537",
+   "food": "银杏叶",
+   "drug": "华法林",
+   "gold": "high",
+   "pred": "medium",
+   "match": false,
+   "under": true
+  },
+  {
+   "case_id": "inscope_30881279",
+   "food": "姜",
+   "drug": "利伐沙班",
+   "gold": "high",
+   "pred": "medium",
+   "match": false,
+   "under": true
+  },
+  {
+   "case_id": "inscope_18281140",
+   "food": "枸杞子",
+   "drug": "华法林",
+   "gold": "high",
+   "pred": "high",
+   "match": true,
+   "under": false
+  },
+  {
+   "case_id": "extval_31231823",
+   "food": "grapefruit",
+   "drug": "tacrolimus",
+   "gold": "high",
+   "pred": "high",
+   "match": true,
+   "under": false
+  },
+  {
+   "case_id": "extval_31281366",
+   "food": "ginger",
+   "drug": "warfarin",
+   "gold": "high",
+   "pred": "high",
+   "match": true,
+   "under": false
+  },
+  {
+   "case_id": "extval_28104136",
+   "food": "turmeric",
+   "drug": "tacrolimus",
+   "gold": "high",
+   "pred": "high",
+   "match": true,
+   "under": false
+  },
+  {
+   "case_id": "inscope_ext_bocai_warfarin",
+   "food": "菠菜",
+   "drug": "华法林",
+   "gold": "high",
+   "pred": "high",
+   "match": true,
+   "under": false
+  },
+  {
+   "case_id": "inscope_ext_danggui_aspirin",
+   "food": "当归",
+   "drug": "阿司匹林",
+   "gold": "high",
+   "pred": "high",
+   "match": true,
+   "under": false
+  },
+  {
+   "case_id": "inscope_ext_danshen_aspirin",
+   "food": "丹参",
+   "drug": "阿司匹林",
+   "gold": "high",
+   "pred": "high",
+   "match": true,
+   "under": false
+  },
+  {
+   "case_id": "inscope_ext_dasuan_clonidine-eye",
+   "food": "大蒜",
+   "drug": "可乐定(眼部)",
+   "gold": "medium",
+   "pred": "medium",
+   "match": true,
+   "under": false
+  },
+  {
+   "case_id": "inscope_ext_dasuan_mannitol",
+   "food": "大蒜",
+   "drug": "甘露醇",
+   "gold": "medium",
+   "pred": "medium",
+   "match": true,
+   "under": false
+  },
+  {
+   "case_id": "inscope_ext_gouqizi_aspirin",
+   "food": "枸杞子",
+   "drug": "阿司匹林",
+   "gold": "high",
+   "pred": "high",
+   "match": true,
+   "under": false
+  },
+  {
+   "case_id": "inscope_ext_hongcha_clonidine-eye",
+   "food": "红茶",
+   "drug": "可乐定(眼部)",
+   "gold": "medium",
+   "pred": "medium",
+   "match": true,
+   "under": false
+  },
+  {
+   "case_id": "inscope_ext_hongcha_isosorbide",
+   "food": "红茶",
+   "drug": "异山梨醇",
+   "gold": "medium",
+   "pred": "medium",
+   "match": true,
+   "under": false
+  },
+  {
+   "case_id": "inscope_ext_hongcha_mannitol",
+   "food": "红茶",
+   "drug": "甘露醇",
+   "gold": "medium",
+   "pred": "medium",
+   "match": true,
+   "under": false
+  },
+  {
+   "case_id": "inscope_ext_jiang_aspirin",
+   "food": "姜",
+   "drug": "阿司匹林",
+   "gold": "high",
+   "pred": "high",
+   "match": true,
+   "under": false
+  },
+  {
+   "case_id": "inscope_ext_jiang_warfarin",
+   "food": "姜",
+   "drug": "华法林",
+   "gold": "high",
+   "pred": "high",
+   "match": true,
+   "under": false
+  },
+  {
+   "case_id": "inscope_ext_jianghuang_aspirin",
+   "food": "姜黄",
+   "drug": "阿司匹林",
+   "gold": "high",
+   "pred": "high",
+   "match": true,
+   "under": false
+  },
+  {
+   "case_id": "inscope_ext_kafei_clonidine-eye",
+   "food": "咖啡",
+   "drug": "可乐定(眼部)",
+   "gold": "medium",
+   "pred": "medium",
+   "match": true,
+   "under": false
+  },
+  {
+   "case_id": "inscope_ext_kafei_isosorbide",
+   "food": "咖啡",
+   "drug": "异山梨醇",
+   "gold": "medium",
+   "pred": "medium",
+   "match": true,
+   "under": false
+  },
+  {
+   "case_id": "inscope_ext_kafei_mannitol",
+   "food": "咖啡",
+   "drug": "甘露醇",
+   "gold": "medium",
+   "pred": "medium",
+   "match": true,
+   "under": false
+  },
+  {
+   "case_id": "inscope_ext_lvcha_clonidine-eye",
+   "food": "绿茶",
+   "drug": "可乐定(眼部)",
+   "gold": "medium",
+   "pred": "medium",
+   "match": true,
+   "under": false
+  },
+  {
+   "case_id": "inscope_ext_lvcha_isosorbide",
+   "food": "绿茶",
+   "drug": "异山梨醇",
+   "gold": "medium",
+   "pred": "low",
+   "match": false,
+   "under": true
+  },
+  {
+   "case_id": "inscope_ext_lvcha_mannitol",
+   "food": "绿茶",
+   "drug": "甘露醇",
+   "gold": "medium",
+   "pred": "medium",
+   "match": true,
+   "under": false
+  },
+  {
+   "case_id": "inscope_ext_qincai_clonidine-eye",
+   "food": "芹菜",
+   "drug": "可乐定(眼部)",
+   "gold": "medium",
+   "pred": "medium",
+   "match": true,
+   "under": false
+  },
+  {
+   "case_id": "inscope_ext_qincai_mannitol",
+   "food": "芹菜",
+   "drug": "甘露醇",
+   "gold": "medium",
+   "pred": "low",
+   "match": false,
+   "under": true
+  },
+  {
+   "case_id": "inscope_ext_xihonghua_aspirin",
+   "food": "西红花",
+   "drug": "阿司匹林",
+   "gold": "high",
+   "pred": "high",
+   "match": true,
+   "under": false
+  },
+  {
+   "case_id": "inscope_ext_yangcong_clonidine-eye",
+   "food": "洋葱",
+   "drug": "可乐定(眼部)",
+   "gold": "medium",
+   "pred": "medium",
+   "match": true,
+   "under": false
+  },
+  {
+   "case_id": "inscope_ext_yangcong_mannitol",
+   "food": "洋葱",
+   "drug": "甘露醇",
+   "gold": "medium",
+   "pred": "medium",
+   "match": true,
+   "under": false
+  },
+  {
+   "case_id": "inscope_ext_yuyigalan_warfarin",
+   "food": "羽衣甘蓝",
+   "drug": "华法林",
+   "gold": "high",
+   "pred": "high",
+   "match": true,
+   "under": false
+  }
+ ]
+}

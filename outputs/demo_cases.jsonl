@@ -1,0 +1,9 @@
+{"case_id": "demo_dingxiang_latanoprost", "entity_a": "丁香", "entity_b": "拉坦前列素", "risk_level": "low", "n_signals": 0}
+{"case_id": "demo_dingxiang_travoprost", "entity_a": "丁香", "entity_b": "曲伏前列素", "risk_level": "low", "n_signals": 0}
+{"case_id": "demo_dingxiang_bimatoprost", "entity_a": "丁香", "entity_b": "贝美前列素", "risk_level": "low", "n_signals": 0}
+{"case_id": "demo_bajiaohuixiang_latanoprost", "entity_a": "八角茴香", "entity_b": "拉坦前列素", "risk_level": "low", "n_signals": 0}
+{"case_id": "demo_bajiaohuixiang_travoprost", "entity_a": "八角茴香", "entity_b": "曲伏前列素", "risk_level": "low", "n_signals": 0}
+{"case_id": "demo_bajiaohuixiang_bimatoprost", "entity_a": "八角茴香", "entity_b": "贝美前列素", "risk_level": "low", "n_signals": 0}
+{"case_id": "demo_daodou_latanoprost", "entity_a": "刀豆", "entity_b": "拉坦前列素", "risk_level": "low", "n_signals": 0}
+{"case_id": "demo_daodou_travoprost", "entity_a": "刀豆", "entity_b": "曲伏前列素", "risk_level": "low", "n_signals": 0}
+{"case_id": "demo_daodou_bimatoprost", "entity_a": "刀豆", "entity_b": "贝美前列素", "risk_level": "low", "n_signals": 0}

@@ -1,0 +1,997 @@
+{
+ "expert_info": {},
+ "sampling": {
+  "seed_chain": "full 309 -> 95 (20261008) -> 50 (20261009) -> final (20261010)",
+  "design": "layer3 all 5; layer1 15/118 stratified (3/4/6/2); negval 30/186 stratified (20/10) with 1-case-per-drug coverage cap",
+  "presentation": "blinded: layer labels & expected behavior hidden from expert UI; randomized order; layer preserved in export for layer-wise analysis",
+  "note": "H1/H2 metrics score on full machine gold; expert set = gold-quality gate (OSF A4)"
+ },
+ "layer3": [
+  {
+   "case_id": "inscope_27453705",
+   "food": "咖啡",
+   "drug": "多佐胺",
+   "gold": "medium",
+   "abstract": "Carbonic anhydrase inhibitors are a common cause of normal anion gap metabolic acidosis; however, development is less commonly associated with ophthalmic administration of these agents. We report a case of a premature neonate who was being treated at our institution with betaxolol, dorzolamide, and latanoprost ophthalmic products for suspected bilateral congenital glaucoma. In addition, the patient was also receiving caffeine, ursodiol, and acidified liquid human milk fortifier. The patient developed a normal anion gap metabolic acidosis, and both dorzolamide ophthalmic solution and the acidified human milk fortifier were considered potential causes. Upon discontinuation of the dorzolamide ophthalmic solution and the switching of liquid human milk fortifiers, the normal anion gap metabolic acidosis gradually resolved. As a result of the pH and acidity, the acidified liquid human milk fortifier is thought to be associated with an anion gap acidosis; therefore, dorzolamide is suspected to be the primary cause of a normal gap acidosis. This case demonstrates that systemic effects can occur with ophthalmic administration of dorzolamide in a premature neonate. Ophthalmic agents should n",
+   "pmid": "27453705",
+   "year": "2016",
+   "abstract_zh": "碳酸酐酶抑制剂是正常阴离子间隙代谢性酸中毒的常见原因；然而，其发生与这些药物的眼科给药相关性较低。我们报告一例早产新生儿，因疑似双侧先天性青光眼在我院接受倍他洛尔、多佐胺和拉坦前列素眼科制剂治疗。此外，该患者还接受咖啡因、熊去氧胆酸和酸化液态人乳强化剂。该患者出现正常阴离子间隙代谢性酸中毒，多佐胺滴眼液和酸化人乳强化剂均被认为是潜在原因。在停用多佐胺滴眼液并更换液态人乳强化剂后，正常阴离子间隙代谢性酸中毒逐渐缓解。由于pH值和酸性，酸化液态人乳强化剂被认为与阴离子间隙酸中毒相关；因此，多佐胺被怀疑是正常间隙酸中毒的主要原因。本病例表明，早产新生儿经眼科给予多佐胺可发生全身效应。眼科药物应",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "inscope_10994537",
+   "food": "银杏叶",
+   "drug": "华法林",
+   "gold": "high",
+   "abstract": "In the quest for longevity and as an alternative to Western medicine, there has been a resurgence in traditional remedies. However, several concerns have been raised about the increased use of herbal remedies, including potential interactions with \"Western\" medicines, the lack of quality control, the assessment of herbal clinical trials, and the adulteration of herbal remedies by traditional prescribers. Taking an herbal history is not usually a part of medical/nursing practice, and patients usually do not readily volunteer such information. In the cerebrovascular and cardiac settings, it is particularly important to gain such a history and to educate patients and family members about the potential interactions of herbal remedies with anticoagulants. Two herbal supplements in particular, ginkgo biloba and garlic, have demonstrated effects on warfarin.",
+   "pmid": "10994537",
+   "year": "2000",
+   "abstract_zh": "在追求长寿及作为西医替代方案的过程中，传统疗法再度兴起。然而，随着草药疗法的使用增多，人们提出了若干担忧，包括与“西药”的潜在相互作用、缺乏质量控制、草药临床试验的评估，以及传统开方者对草药疗法的掺假问题。询问草药使用史通常不属于医疗/护理实践的一部分，患者也通常不会主动提供此类信息。在脑血管和心脏疾病领域，获取此类病史并教育患者及其家属了解草药疗法与抗凝药物的潜在相互作用尤为重要。特别是两种草药补充剂——银杏叶和大蒜，已证实对华法林有影响。",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "inscope_30881279",
+   "food": "姜",
+   "drug": "利伐沙班",
+   "gold": "high",
+   "abstract": "We report the case of a 36-year old male, under stable rivaroxaban therapy for 18 months, who was admitted to our emergency room with sudden onset of hemoptysis. Anticoagulant therapy was given after recurrent spontaneous deep vein thrombosis (DVT) and a heterozygous Factor-V-Leiden mutation was present. There was no co-medication reported, however, the patient reported a constant intake of three liters of home-brewn ginger tea per day in the last month. The patient was hospitalized to further investigate the reason of hemoptysis.",
+   "pmid": "30881279",
+   "year": "2019",
+   "abstract_zh": "我们报告一例36岁男性，其接受利伐沙班稳定治疗18个月，因突发咯血被送至急诊室。该患者因反复自发性深静脉血栓形成（DVT）而接受抗凝治疗，并存在杂合子Factor-V-Leiden突变。未报告合并用药，但患者自述在过去一个月内持续每日饮用三升自制姜茶。患者被收治入院以进一步查明咯血原因。",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "inscope_18281140",
+   "food": "枸杞子",
+   "drug": "华法林",
+   "gold": "high",
+   "abstract": "We reported an 80-year-old Chinese woman on chronic stable dose of warfarin who experienced two episodes of an elevated international normalized ratio (INR) after drinking herbal tea containing Lycium barbarum L. Our case illustrated the potential herbal-drug interaction between warfarin and L. barbarum L. in keeping with a previous case report. Enquiry about herbal intake may be a crucial part in the management of anticoagulation in this locality.",
+   "pmid": "18281140",
+   "year": "2008",
+   "abstract_zh": "我们报告了一例80岁中国女性患者，她在长期服用稳定剂量华法林的情况下，饮用含有宁夏枸杞的草药茶后出现了两次国际标准化比值升高。我们的病例说明了华法林与宁夏枸杞之间可能存在草药-药物相互作用，这与既往的一例病例报告一致。在该地区，询问草药摄入情况可能是抗凝管理中的一个关键环节。",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "inscope_11675844",
+   "food": "枸杞子",
+   "drug": "华法林",
+   "gold": "high",
+   "abstract": "To describe a patient who was stabilized on warfarin and developed an elevated international normalized ratio (INR) after drinking a concentrated Chinese herbal tea. Additionally, to determine the effect of the tea on CYP2C9, the isoenzyme responsible for the metabolism of S-warfarin. An elevated INR of 4.1 was observed in a 61-year-old Chinese woman, previously stabilized on anticoagulation therapy (INR 2-3). With no changes in her other medications or lifestyle, a review of her dietary habits revealed four days of drinking a concentrated Chinese herbal tea made from Lycium barbarum L. fruits (3-4 glasses daily) prior to her clinic visit Warfarin was withheld for one day and then resumed at a lower weekly dose. She discontinued the tea, while maintaining consistency with medications and dietary habits. A follow-up INR seven days later was 2.4, and seven subsequent INR values were in the 2.0-2.5 range. L barbarum L. (family Solanaceae) is a commonly used Chinese herb considered to have a tonic effect on various organs. Any impact of an herbal product on the metabolism of S-warfarin, the enantiomer responsible for most of the anticoagulant activity, could alter the INR values. An he",
+   "pmid": "11675844",
+   "year": "2001",
+   "abstract_zh": "描述一例已通过华法林稳定抗凝的患者在饮用浓缩中药茶后出现国际标准化比值（INR）升高的病例。此外，确定该茶对CYP2C9的影响，该同工酶负责S-华法林代谢。一名61岁中国女性既往抗凝治疗稳定（INR 2-3），观察到INR升高至4.1。其其他药物或生活方式均无变化，回顾其饮食习惯发现，在就诊前四天饮用了一种由枸杞（Lycium barbarum L.）果实制成的浓缩中药茶（每日3-4杯）。华法林停用一天，随后以较低的每周剂量恢复。她停止饮用该茶，同时保持药物和饮食习惯一致。七天后随访INR为2.4，随后七次INR值均在2.0-2.5范围内。枸杞（L. barbarum L.，茄科）是一种常用中药，被认为对多种器官具有滋补作用。任何草药产品对S-华法林代谢的影响，即负责大部分抗凝活性的对映体，均可能改变INR值。一",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  }
+ ],
+ "layer1_sample": [
+  {
+   "case_id": "extval_21364039",
+   "title": "Warfarin-cranberry juice interaction.",
+   "abstract": "To report a case of warfarin-cranberry juice interaction, which resulted in an international normalized ratio (INR) elevation on 2 separate occasions. A 46-year-old female was receiving a total weekly dose of 56 mg of warfarin. During the 4 months prior to the incident INR, her average INR was 2.0, with a range of 1.6-2.2, while taking the same weekly dose of warfarin. Her INR increased to 4.6 after drinking approximately 1.5 quarts (1420 mL) of cranberry juice cocktail daily for 2 days. Her INR 14 days later without cranberry juice cocktail consumption was 2.3. For the next 3 months, while taking warfarin 56 mg per week, her average INR was 2.1, with a range of 1.4-2.5. At a subsequent visit, after drinking approximately 2 quarts (1893 mL) of cranberry juice cocktail daily for 3-4 days, her INR had increased to 6.5. Her INR after holding warfarin for 3 days was 1.86. Her INR 7 days after resuming the weekly dose of warfarin 56 mg was 3.2. During both of the elevated INR episodes, no o",
+   "pmid": "21364039",
+   "year": "2011",
+   "source_pool": "food_diet_drug",
+   "task_kind": "extraction_qc",
+   "abstract_zh": "报告一例华法林-蔓越莓汁相互作用，该相互作用在2次不同情况下导致国际标准化比值（INR）升高。一名46岁女性每周接受华法林总剂量56 mg。在发生该事件前4个月内，她服用相同每周剂量华法林时，平均INR为2.0，范围为1.6-2.2。在连续2天每天饮用约1.5夸脱（1420 mL）蔓越莓汁鸡尾酒后，其INR升高至4.6。14天后未饮用蔓越莓汁鸡尾酒时，其INR为2.3。在接下来的3个月内，每周服用华法林56 mg时，其平均INR为2.1，范围为1.4-2.5。在随后一次就诊时，连续3-4天每天饮用约2夸脱（1893 mL）蔓越莓汁鸡尾酒后，其INR升高至6.5。停用华法林3天后，其INR为1.86。恢复每周剂量华法林56 mg后7天，其INR为3.2。在两次INR升高发作期间，均无",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "extval_20030479",
+   "title": "Probable warfarin interaction with menthol cough drops.",
+   "abstract": "Warfarin is a widely used and effective oral anticoagulant; however, the agent has an extensive drug and food interaction profile. We describe a 46-year-old African-American man who was receiving warfarin for a venous thromboembolism and experienced a decrease in his international normalized ratio (INR). No corresponding reduction had been made in his warfarin dosage, and no changes had been made in his concomitant drug therapy or diet. The patient's INR fell from a therapeutic value of 2.6 (target range 2-3) to 1.6 while receiving a weekly warfarin dose of 50 mg. His INR remained stable at 1.6 for 3 weeks despite incremental increases in his warfarin dose. The patient reported that he had been taking 8-10 menthol cough drops/day due to dry conditions at his workplace during the time period that the INR decreased. Five days after discontinuing the cough drops, his INR increased from 1.6 to 2.9. Over the subsequent 5 weeks, his INR was stabilized at a much lower weekly warfarin dose of ",
+   "pmid": "20030479",
+   "year": "2010",
+   "source_pool": "food_diet_drug",
+   "task_kind": "extraction_qc",
+   "abstract_zh": "华法林是一种广泛使用且有效的口服抗凝药；然而，该药具有广泛的药物和食物相互作用特征。我们描述了一位46岁非裔美国男性，因静脉血栓栓塞接受华法林治疗，其国际标准化比值（INR）出现下降。其华法林剂量未相应减少，合并用药或饮食亦无改变。患者每周接受华法林50 mg，INR从治疗值2.6（目标范围2-3）降至1.6。尽管华法林剂量逐步增加，其INR仍稳定在1.6达3周。患者报告称，在INR下降期间，由于工作场所干燥，他每天服用8-10粒薄荷醇止咳滴剂。停用止咳滴剂5天后，其INR从1.6升至2.9。在随后的5周内，其INR在每周华法林剂量大幅降低的情况下稳定于",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "extval_24180243",
+   "title": "Acute drug toxicity related to drinking herbal tea in a kidney transplant recipient.",
+   "abstract": "Calcineurin and mTOR inhibitors are commonly used immunosuppressive agents with narrow therapeutic range. As the drugs are mainly metabolized by the P450 cytochrome system, the interaction between food and herbs are also commonly seen and affect the drug levels. We present a case of a kidney transplant recipient with toxic therapeutic levels of cyclosporine A and sirolimus due to interaction between the immunosuppressive agents and Chinese herbal tea. Ingredients within the herbal tea were reported to have inhibitory effect on cytochrome CYP3A4 in-vitro studies. Transplant recipients should be alert that there may be potent interaction between the immunosuppressive drugs and herbs resulting in adverse effect on allograft function.",
+   "pmid": "24180243",
+   "year": "2014",
+   "source_pool": "food_diet_drug",
+   "task_kind": "extraction_qc",
+   "abstract_zh": "钙调磷酸酶抑制剂和mTOR抑制剂是常用的免疫抑制剂，治疗窗窄。由于这些药物主要经P450细胞色素系统代谢，食物与草药的相互作用也较为常见，并会影响药物水平。我们报告一例肾移植受者，因免疫抑制剂与中药茶之间的相互作用，导致环孢素A和西罗莫司达到毒性治疗水平。据报道，该中药茶中的成分在体外研究中对细胞色素CYP3A4具有抑制作用。移植受者应警惕免疫抑制药物与草药之间可能存在强效相互作用，从而对移植物功能产生不良影响。",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "extval_33491130",
+   "title": "Severe skin toxicity during whole-brain radiotherapy, targeted therapy, and additional drug intake including St. John's wort skin oil.",
+   "abstract": "Metastatic non-small cell lung cancer (NSCLC) often requires a multimodal treatment including chemotherapy, targeted therapy and radiotherapy. In addition to this, many patients take supportive drugs. Since only scarce data on possible interactions between radiotherapy and pharmaceutical or herbal drugs exist, description of clinical cases is of special interest. A patient with stage IV NSCLC was treated with docetaxel/ramucirumab followed by radiotherapy for brain and bone metastases while taking several other over-the-counter drugs (OTCs) including topical St. John's wort skin oil. A 63-year-old female patient with stage IV NSCLC presented with 11 asymptomatic brain metastases and a painful osteolytic bone metastasis in the 12th thoracic vertebral body (T12). Four weeks before the start of palliative whole-brain radiotherapy and bone irradiation of T12, she was administered a combination of docetaxel and ramucirumab. At an administered dose of 24 Gy, the patient presented with severe",
+   "pmid": "33491130",
+   "year": "2021",
+   "source_pool": "herb_drug",
+   "task_kind": "extraction_qc",
+   "abstract_zh": "转移性非小细胞肺癌（NSCLC）通常需要包括化疗、靶向治疗和放疗在内的多模式治疗。除此之外，许多患者还服用支持性药物。由于关于放疗与药物或草药之间可能存在的相互作用的数据很少，因此临床病例的描述具有特殊意义。一名IV期NSCLC患者在接受多西他赛/雷莫芦单抗治疗后，针对脑和骨转移接受了放疗，同时服用了其他几种非处方药（OTC），包括外用贯叶连翘皮肤油。一名63岁女性IV期NSCLC患者，表现为11个无症状脑转移灶和位于第12胸椎体（T12）的疼痛性溶骨性骨转移。在开始姑息性全脑放疗和T12骨照射前四周，她接受了多西他赛和雷莫芦单抗的联合治疗。在给予24 Gy剂量时，患者出现严重",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "extval_25029655",
+   "title": "Simultaneous interstitial pneumonitis and cardiomyopathy induced by venlafaxine.",
+   "abstract": "Venlafaxine is a serotonin-norepinephrine reuptake inhibitor used as an antidepressant. Interindividual variability and herb-drug interactions can lead to drug-induced toxicity. We report the case of a 35-year-old female patient diagnosed with synchronous pneumonitis and acute cardiomyopathy attributed to venlafaxine. The patient sought medical attention due to dyspnea and dry cough that started three months after initiating treatment with venlafaxine for depression. The patient was concomitantly taking Centella asiatica and Fucus vesiculosus as phytotherapeutic agents. Chest CT angiography and chest X-ray revealed parenchymal lung disease (diffuse micronodules and focal ground-glass opacities) and simultaneous dilated cardiomyopathy. Ecocardiography revealed a left ventricular ejection fraction (LVEF) of 21%. A thorough investigation was carried out, including BAL, imaging studies, autoimmune testing, right heart catheterization, and myocardial biopsy. After excluding other etiologies",
+   "pmid": "25029655",
+   "year": "2014",
+   "source_pool": "herb_drug",
+   "task_kind": "extraction_qc",
+   "abstract_zh": "文拉法辛是一种5-羟色胺-去甲肾上腺素再摄取抑制剂，用作抗抑郁药。个体间差异和草药-药物相互作用可导致药物诱导的毒性。我们报告一例35岁女性患者，被诊断为文拉法辛所致的同步性肺炎和急性心肌病。该患者因呼吸困难和干咳就医，症状始于因抑郁症开始文拉法辛治疗后三个月。患者同时服用积雪草和墨角藻作为植物治疗剂。胸部CT血管造影和胸部X线显示肺实质病变（弥漫性微结节和局灶性磨玻璃影）并同时存在扩张型心肌病。超声心动图显示左心室射血分数（LVEF）为21%。进行了全面检查，包括支气管肺泡灌洗、影像学检查、自身免疫检测、右心导管检查和心肌活检。在排除其他病因后",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "extval_26830519",
+   "title": "When Nutraceuticals Reinforce Drugs Side Effects: A Case Report.",
+   "abstract": "Nutraceutical is a term applied for a plethora of products ranging from isolated nutrients, herbal products to dietary supplements and recently, the interest for a nutraceutical approach to lipid and metabolic disorders is growing. Patients with metabolic conditions seem to appreciate a therapeutic management that does not involve drug treatment, particularly for the side effects due to statins, a class of drug used for lipid disorders. Statins directly induce skeletal muscle injury and in the elderly patients, under polytherapy treatments, this risk relies to an increase in adverse drug reactions due to drug interactions. Herein we report a 70-year-old woman under polytherapy who developed rhabdomyolysis after starting the administration of a dietary supplement containing monacolin K. Using the Drug Interaction Probability Scale, we postulated that rhabdomyolysis was possibly related to a drug interaction between sertraline, rosuvastatin and monacolin K. These treatments were disconti",
+   "pmid": "26830519",
+   "year": "2016",
+   "source_pool": "herb_drug",
+   "task_kind": "extraction_qc",
+   "abstract_zh": "营养保健品这一术语适用于从分离营养素、草药产品到膳食补充剂的大量产品，近来，人们对营养保健品用于脂质和代谢紊乱的兴趣日益增长。代谢疾病患者似乎更青睐不涉及药物治疗的治疗管理，尤其是考虑到他汀类药物（一类用于脂质紊乱的药物）的副作用。他汀类药物可直接诱导骨骼肌损伤，在老年患者中，在接受多种药物治疗的情况下，这种风险因药物相互作用导致的不良反应增加而升高。本文我们报告一例接受多种药物治疗的70岁女性，在开始服用含有莫纳可林K的膳食补充剂后发生横纹肌溶解。使用药物相互作用概率量表，我们推测横纹肌溶解可能与舍曲林、瑞舒伐他汀和莫纳可林K之间的药物相互作用有关。这些治疗被停",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "extval_23770559",
+   "title": "Gastrointestinal bleeding secondary to interaction of Artemisia absinthium with warfarin.",
+   "abstract": "Artemisia absinthium, also known as wormwood, is used widely as an herbal medicine. In this report, we introduce an 82-year-old Turkish woman who was treated with warfarin for atrial fibrillation and was hospitalized for gastrointestinal bleeding as a result of extremely elevated international normalized ratio (INR) after consumption of A. absinthium. Naranjo adverse drug reaction probability scale score was 6, which indicated a probable relationship between the patient's elevated INR and her concomitant use of wormwood and warfarin. Clinicians should be vigilant about potential dangers of herbal medicines taken with conventional drugs, and patients taking drugs with a narrow therapeutic index, such as warfarin, should be educated about avoiding consumption of herbal medicines.",
+   "pmid": "23770559",
+   "year": "2013",
+   "source_pool": "herb_drug",
+   "task_kind": "extraction_qc",
+   "abstract_zh": "苦艾，又称艾草，被广泛用作草药。在本报告中，我们介绍了一位82岁的土耳其女性，她因心房颤动而接受华法林治疗，并在食用苦艾后因国际标准化比率(INR)极度升高导致胃肠道出血而住院。Naranjo药物不良反应概率量表评分为6分，表明患者INR升高与其同时使用艾草和华法林之间可能存在关联。临床医生应对草药与传统药物同服可能带来的潜在危险保持警惕，并且应教育服用治疗指数狭窄药物（如华法林）的患者避免食用草药。",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "extval_38801389",
+   "title": "[Managing Superwarfarin Poisoning: A Challenging Case].",
+   "abstract": "Human intoxication by long-acting anticoagulant rodenticides, known as superwarfarins, causes coagulopathy that is difficult to manage. We present the case of a 42-year-old man who ingested a toxic dose of rodenticide in a suicide attempt, evolving with epistaxis, INR of 11.6, and needing hospitalization. For seven days, serial controls of coagulation tests were carried out, with optimization of different doses of Vitamin K supplementation. The case highlights this type of anticoagulant's potency and prolonged half-life (approximately six weeks), which requires regular clinical control and satisfactory treatment adherence.",
+   "pmid": "38801389",
+   "year": "2023",
+   "source_pool": "supplement_anticoag",
+   "task_kind": "extraction_qc",
+   "abstract_zh": "人类因长效抗凝血灭鼠剂（称为超级华法林）中毒，可导致难以管理的凝血功能障碍。我们报告一例42岁男性，其在一场自杀未遂中摄入了毒性剂量的灭鼠剂，随后出现鼻出血，INR为11.6，并需要住院治疗。在七天的时间里，进行了凝血测试的连续监测，并优化了不同剂量的维生素K补充治疗。该病例突显了此类抗凝血剂的效力及其延长的半衰期（约六周），这要求定期临床监测和令人满意的治疗依从性。",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "extval_26137942",
+   "title": "Probable Interaction Between Warfarin and Banana Flakes Supplement.",
+   "abstract": "To describe a case of subtherapeutic international normalized ratio (INR) associated with concomitant use of warfarin and banana flakes in a patient with diarrhea. A man in his 30s was hospitalized for an elective procedure, but his stay was complicated by cerebral venous thrombosis requiring intravenous infusion of unfractionated heparin, ventilator-associated pneumonia, bacteremia requiring broad-spectrum antimicrobials and percutaneous endoscopic gastrostomy tube placement, and diarrhea. Eventually, the heparin was transitioned to warfarin. After several days of therapeutic INR, the INR became subtherapeutic and remained so for 3 days. The decreased INR correlated temporally with initiation of consistent administration of dried banana flakes to treat diarrhea and the subsequent decrease in the rate and extent of diarrhea. Diarrhea decreases the amount and activity of vitamin K-producing intestinal flora and dietary vitamin K absorption, resulting in increased INR. Resolution of diar",
+   "pmid": "26137942",
+   "year": "2016",
+   "source_pool": "supplement_anticoag",
+   "task_kind": "extraction_qc",
+   "abstract_zh": "描述一例腹泻患者因同时使用华法林和香蕉片而出现国际标准化比值（INR）低于治疗目标的情况。一名30多岁的男性因择期手术住院，但住院期间病情复杂，出现脑静脉窦血栓形成，需静脉输注普通肝素，并发生呼吸机相关性肺炎、需使用广谱抗菌药物治疗的菌血症、经皮内镜下胃造瘘管置入及腹泻。最终，肝素转为华法林。在INR达到治疗目标数日后，INR变为低于治疗目标，并持续如此3日。INR降低在时间上与开始持续给予干香蕉片以治疗腹泻以及随后腹泻频率和程度下降相关。腹泻会减少产维生素K肠道菌群的数量和活性以及膳食维生素K的吸收，从而导致INR升高。腹泻缓解",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "extval_26862345",
+   "title": "Acute myocardial infarction in a young male wrestler: A case report.",
+   "abstract": "Anabolic steroids have been widely used in recent years. It could adversely affect the cardiovascular system. Non-traditional risk factors for coronary heart diseases (CHDs) have raised great concern. A young bodybuilder was presented with crushing retrosternal chest pain, excessive diaphoresis, and vomiting. The symptoms began during wrestling. The patient did not have a history of traditional cardiovascular risk factors. He was using large quantities of nutritional and bodybuilding supplements with multiple intramuscular injections of dexamethasone during past 6 months. The electrocardiography (ECG) revealed ST-segment elevation in the precordial, I and aVL leads consistent with acute extensive myocardial infarction (MI). Lipid profile, cardiac troponin, and creatine phosphokinase-MB (CPK-MB) was abnormal. Transthoracic echocardiography (TTE) revealed mild left ventricular (LV) enlargement and reduced global systolic dysfunction with regional wall akinesia. The patient received throm",
+   "pmid": "26862345",
+   "year": "2015",
+   "source_pool": "supplement_anticoag",
+   "task_kind": "extraction_qc",
+   "abstract_zh": "合成代谢类固醇近年来被广泛使用。它可能对心血管系统产生不良影响。冠心病的非传统危险因素已引起极大关注。一名年轻健美运动员因胸骨后压榨性胸痛、大量出汗和呕吐就诊。症状在摔跤时开始。该患者无传统心血管危险因素病史。在过去6个月中，他使用大量营养和健美补充剂，并多次肌肉注射地塞米松。心电图显示胸前导联、I导联和aVL导联ST段抬高，符合急性广泛性心肌梗死。血脂谱、心肌肌钙蛋白和肌酸磷酸激酶-MB异常。经胸超声心动图显示轻度左心室扩大及整体收缩功能减低，伴区域性室壁运动不能。该患者接受了溶",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "extval_35685257",
+   "title": "Does vitamin K supplementation improve vitamin K antagonist therapy? A case report and update of the literature.",
+   "abstract": "We report a multi-morbid patient with mechanical aortic valve and unstable and sub-therapeutic levels of international normalized ratio (INR), initially in phenprocoumon and later in warfarin therapy. All efforts, including self-testing using Point of Care Testing with telemedicine support to stabilize the patient's INR within the therapeutic range, were unsuccessful. Since INR fluctuations can occur due to poor or varied dietary vitamin K, 180 μg/day vitamin K was added to the patient's warfarin treatment in an attempt to stabilize INR fluctuations. Three weeks later INR was in therapeutic range and remained within range for two consecutive months suggesting beneficial effect of vitamin K. Our updated literature review demonstrates that vitamin K supplementation can improve the stability of INR without improvement of time therapeutic range. <",
+   "pmid": "35685257",
+   "year": "2022",
+   "source_pool": "supplement_anticoag",
+   "task_kind": "extraction_qc",
+   "abstract_zh": "我们报告一例多病共存患者，伴有机械主动脉瓣，国际标准化比值（INR）不稳定且低于治疗水平，初期接受苯丙香豆素治疗，后改为华法林治疗。包括使用即时检测进行自我检测并辅以远程医疗支持在内的所有努力，均未能将患者INR稳定在治疗范围内。由于INR波动可能由饮食中维生素K摄入不足或变化引起，因此在患者华法林治疗中每日添加180 μg维生素K，以尝试稳定INR波动。三周后，INR处于治疗范围内，并连续两个月保持在范围内，提示维生素K具有有益作用。我们更新的文献综述表明，补充维生素K可以改善INR的稳定性，但未改善治疗范围时间。",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "extval_30095650",
+   "title": "A case report of pulmonary arterial hypertension in pregnancy and complications of anticoagulation therapy.",
+   "abstract": "Treprostinil, a potent vasodilator, is the treatment of choice for severe pulmonary arterial hypertension (PAH) during pregnancy. Its inhibition of platelet aggregation increases the risk of hemorrhage. In addition, anticoagulation therapy is widely used in pregnancy with PAH due to the hypercoagulable state. However, very little is known about the complications of anticoagulants' use in pregnancy with PAH. A 27-year-old pregnant woman was admitted to the hospital at 32weeks with progressive dyspnea. The pregnant was diagnosed with ventricular septal defect 12 years prior to presentation. Combining clinical manifestation with results of right heart catheterization (RHC) and echocardiography, it was consistent with severe World Health Organization (WHO) group I PAH. Supportive treatment included supplemental oxygen, intravenous treprostinil, sildenafil and prophylactic anticoagulation. Gastrointestinal bleeding is occurred in our patient when dalteparin were used in conjunction with tre",
+   "pmid": "30095650",
+   "year": "2018",
+   "source_pool": "supplement_anticoag",
+   "task_kind": "extraction_qc",
+   "abstract_zh": "曲前列尼尔是一种强效血管扩张剂，是妊娠期重度肺动脉高压（PAH）的首选治疗药物。其抑制血小板聚集的作用会增加出血风险。此外，由于妊娠合并PAH时存在高凝状态，抗凝治疗被广泛使用。然而，关于妊娠合并PAH时使用抗凝药物的并发症，目前所知甚少。一名27岁孕妇在孕32周时因进行性呼吸困难入院。该孕妇在就诊前12年被诊断为室间隔缺损。结合临床表现、右心导管检查（RHC）及超声心动图结果，符合世界卫生组织（WHO）第1类重度PAH。支持治疗包括补充氧气、静脉注射曲前列尼尔、西地那非及预防性抗凝。当达肝素与曲前列尼尔联合使用时，该患者发生了胃肠道出血。",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "extval_21205949",
+   "title": "Elevated international normalized ratio from vitamin K supplement discontinuation.",
+   "abstract": "To report a case of a critically elevated international normalized ratio (INR) following discontinuation of a vitamin K supplement in a patient receiving warfarin. A 64-year-old man with atrial fibrillation received warfarin for primary stroke prevention. He was initiated on low-dose vitamin K supplementation therapy secondary to a high level of INR variability. The patient was stabilized on this therapy for approximately 9 months with a mean INR of 2.02 and a warfarin dose ranging from 6.5 to 7.5 mg/week. At a visit with his primary care physician, the patient's INR was subtherapeutic at 1.5. He had not been taking his vitamin K supplement for nearly a week, but had not missed any doses of warfarin. The vitamin K supplement was discontinued and his warfarin dose was increased by 14.3%. Nearly 2 weeks later the patient presented with a critically elevated INR of 8.5, but no acute bleeding. No other factors affecting the INR could be determined. After a dose of 2.5 mg of vitamin K was a",
+   "pmid": "21205949",
+   "year": "2011",
+   "source_pool": "supplement_anticoag",
+   "task_kind": "extraction_qc",
+   "abstract_zh": "报告一例在接受华法林治疗的患者中，停用维生素K补充剂后出现国际标准化比值（INR）危急升高的病例。一名64岁男性房颤患者接受华法林用于卒中一级预防。由于INR变异性较高，他开始接受低剂量维生素K补充治疗。患者在该治疗下稳定约9个月，平均INR为2.02，华法林剂量范围为6.5至7.5 mg/周。在一次与初级保健医生的就诊中，患者INR为1.5，低于治疗范围。他已近一周未服用维生素K补充剂，但未漏服任何华法林剂量。随后停用维生素K补充剂，并将其华法林剂量增加14.3%。近2周后，患者就诊时INR危急升高至8.5，但无急性出血。未能确定其他影响INR的因素。在给予2.5 mg维生素K一剂后",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "extval_36824698",
+   "title": "Curcumin-QingDai Combination as Treatment for Moderate-Severe Ulcerative Colitis.",
+   "abstract": "Curcumin was shown in placebo-controlled trials to induce remission in mild-moderate ulcerative colitis (UC). QingDai (QD, Indigo), another herbal extract, showed efficacy in two UC trials from Japan, but evidence in the Western population is scant. We report on the use of curcumin-QingDai combination (CurQD) for the treatment of moderate-severe UC. Patient 1 was a 24-year-old male with severe UC refractory to cyclosporine and corticosteroids. He partially responded to infliximab but later lost response to an optimized dose of infliximab in combination with 6-mercaptopurine, presenting with worsening symptoms and severe Mayo 3 mucosal inflammation. Initiation of CurQD 2.5 g/day resulted in rapid cessation of blood per rectum. Complete clinical remission ensued within few weeks. Follow-up endoscopies performed 12 weeks later showed only minimal residual inflammation. Infliximab was later stopped due to reimbursement issues, and the patient was successfully maintained on lower doses of C",
+   "pmid": "36824698",
+   "year": "2022",
+   "source_pool": "supplement_immunosuppressant",
+   "task_kind": "extraction_qc",
+   "abstract_zh": "姜黄素已在安慰剂对照试验中被证明可诱导轻中度溃疡性结肠炎（UC）缓解。青黛（QD，Indigo）是另一种草药提取物，在日本的两项UC试验中显示出疗效，但在西方人群中的证据很少。我们报告使用姜黄素-青黛联合制剂（CurQD）治疗中重度UC的情况。患者1为一名24岁男性，患有重度UC，对环孢素和皮质类固醇难治。他对英夫利西单抗有部分应答，但后来在优化剂量的英夫利西单抗联合6-巯基嘌呤治疗下失去应答，表现为症状加重和严重的Mayo 3级黏膜炎症。开始使用CurQD 2.5 g/天后，直肠出血迅速停止。数周内实现完全临床缓解。12周后进行的随访内镜检查显示仅有极少量残留炎症。英夫利西单抗后来因报销问题停用，患者成功以较低剂量的C维持治疗",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "extval_32279418",
+   "title": "Threatening drug-drug interaction in a kidney transplant patient with coronavirus disease 2019 (COVID-19).",
+   "abstract": "During the novel coronavirus pandemic, organ transplant recipients represent a frail susceptible category due to long-term immunosuppressive therapy. For this reason, clinical manifestations may differ from general population and different treatment approaches may be needed. We present the case of a 36-year-old kidney-transplanted woman affected by Senior-Loken syndrome diagnosed with COVID-19 pneumonia after a contact with her positive mother. Initial symptoms were fatigue, dry cough, and coryza; she never had fever nor oxygen supplementation. Hydroxychloroquine and lopinavir/ritonavir were started, and the antiviral drug was replaced with darunavir/cobicistat after 2 days for diarrhea. Immunosuppressant levels were closely monitored, and we observed very high tacrolimus trough levels despite initial dose reduction. The patient was left with steroid therapy alone. The peculiarity of clinical presentation and the management difficulties represent the flagship of our case report. We str",
+   "pmid": "32279418",
+   "year": "2020",
+   "source_pool": "supplement_immunosuppressant",
+   "task_kind": "extraction_qc",
+   "abstract_zh": "在新型冠状病毒大流行期间，器官移植受者由于长期接受免疫抑制治疗，属于脆弱易感人群。因此，其临床表现可能与普通人群不同，可能需要不同的治疗方法。我们报告一例36岁肾移植女性患者，患有Senior-Loken综合征，在与新冠病毒阳性的母亲接触后被诊断为COVID-19肺炎。初始症状为乏力、干咳和鼻卡他；她从未出现发热，也从未需要吸氧。开始使用羟氯喹和洛匹那韦/利托那韦，2天后因腹泻将抗病毒药物替换为达芦那韦/考比司他。密切监测免疫抑制剂水平，我们观察到尽管初始已减量，他克莫司谷浓度仍非常高。患者最终仅保留类固醇治疗。临床表现的特殊性和管理上的困难是本病例报告的突出之处。我们……",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  }
+ ],
+ "negval_sample": [
+  {
+   "case_id": "negval_0077",
+   "food": "桔梗",
+   "drug": "奈他舒地尔",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "platycodon",
+   "drug_en": "Rhopressa"
+  },
+  {
+   "case_id": "negval_0008",
+   "food": "刀豆",
+   "drug": "贝美前列素",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "sword bean",
+   "drug_en": "Lumigan"
+  },
+  {
+   "case_id": "negval_0134",
+   "food": "荷叶",
+   "drug": "氟米龙",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "lotus leaf",
+   "drug_en": "FML"
+  },
+  {
+   "case_id": "negval_0059",
+   "food": "覆盆子",
+   "drug": "双氯非那胺",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "raspberry",
+   "drug_en": "Daranide"
+  },
+  {
+   "case_id": "negval_0041",
+   "food": "黑芝麻",
+   "drug": "阿可乐定",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "black sesame",
+   "drug_en": "Iopidine"
+  },
+  {
+   "case_id": "negval_0070",
+   "food": "肉苁蓉",
+   "drug": "毒扁豆碱",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "Cistanche",
+   "drug_en": "Eserine"
+  },
+  {
+   "case_id": "negval_0017",
+   "food": "益智仁",
+   "drug": "乌诺前列酮异丙酯",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "alpinia oxyphylla",
+   "drug_en": "Rescula"
+  },
+  {
+   "case_id": "negval_0112",
+   "food": "杏仁",
+   "drug": "异山梨醇",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "platycodon",
+   "drug_en": "Neptazane"
+  },
+  {
+   "case_id": "negval_0079",
+   "food": "佛手",
+   "drug": "拉坦前列素/噻吗洛尔",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "Buddha's hand",
+   "drug_en": "Xalacom"
+  },
+  {
+   "case_id": "negval_0109",
+   "food": "白芷",
+   "drug": "甘油",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "Angelica dahurica",
+   "drug_en": "Osmoglyn"
+  },
+  {
+   "case_id": "negval_0086",
+   "food": "罗汉果",
+   "drug": "贝美前列素/噻吗洛尔",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "monk fruit",
+   "drug_en": "Ganfort"
+  },
+  {
+   "case_id": "negval_0089",
+   "food": "天冬",
+   "drug": "他氟前列素/噻吗洛尔",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "asparagus root",
+   "drug_en": "Tafcom"
+  },
+  {
+   "case_id": "negval_0106",
+   "food": "鱼油",
+   "drug": "甘露醇",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "Cornus",
+   "drug_en": "Timoptic"
+  },
+  {
+   "case_id": "negval_0146",
+   "food": "天冬",
+   "drug": "去氧肾上腺素(眼部)",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "asparagus root",
+   "drug_en": "Neo-Synephrine"
+  },
+  {
+   "case_id": "negval_0176",
+   "food": "鱼油",
+   "drug": "利伐沙班",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "tsaoko",
+   "drug_en": "Taflotan"
+  },
+  {
+   "case_id": "negval_0185",
+   "food": "郁李仁",
+   "drug": "他克莫司",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "Chinese dwarf cherry seed",
+   "drug_en": "Prograf"
+  },
+  {
+   "case_id": "negval_0179",
+   "food": "胖大海",
+   "drug": "达比加群",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "Ophiopogon",
+   "drug_en": "Azarga"
+  },
+  {
+   "case_id": "negval_0124",
+   "food": "益智仁",
+   "drug": "地塞米松(眼部)",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "heartleaf houttuynia",
+   "drug_en": "Neptazane"
+  },
+  {
+   "case_id": "negval_0002",
+   "food": "白果",
+   "drug": "拉坦前列素",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "ginkgo seed",
+   "drug_en": "Xalatan"
+  },
+  {
+   "case_id": "negval_0053",
+   "food": "荷叶",
+   "drug": "乙酰唑胺",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "lotus leaf",
+   "drug_en": "Diamox"
+  },
+  {
+   "case_id": "negval_0096",
+   "food": "西柚",
+   "drug": "布林佐胺/噻吗洛尔",
+   "negative_design": "flagged-no-hit",
+   "task_kind": "tn_confirmation",
+   "food_en": "grapefruit",
+   "drug_en": "Azarga"
+  },
+  {
+   "case_id": "negval_0057",
+   "food": "发酵豆制品",
+   "drug": "醋甲唑胺",
+   "negative_design": "flagged-no-hit",
+   "task_kind": "tn_confirmation",
+   "food_en": "fermented soy products",
+   "drug_en": "Neptazane"
+  },
+  {
+   "case_id": "negval_0156",
+   "food": "红茶",
+   "drug": "阿柏西普",
+   "negative_design": "flagged-no-hit",
+   "task_kind": "tn_confirmation",
+   "food_en": "black tea",
+   "drug_en": "Eylea"
+  },
+  {
+   "case_id": "negval_0066",
+   "food": "银杏叶",
+   "drug": "卡巴胆碱",
+   "negative_design": "flagged-no-hit",
+   "task_kind": "tn_confirmation",
+   "food_en": "ginkgo leaf",
+   "drug_en": "Isopto Carbachol"
+  },
+  {
+   "case_id": "negval_0117",
+   "food": "发酵豆制品",
+   "drug": "尿素",
+   "negative_design": "flagged-no-hit",
+   "task_kind": "tn_confirmation",
+   "food_en": "fermented soy products",
+   "drug_en": "Ureaphil"
+  },
+  {
+   "case_id": "negval_0012",
+   "food": "菠菜",
+   "drug": "他氟前列素",
+   "negative_design": "flagged-no-hit",
+   "task_kind": "tn_confirmation",
+   "food_en": "spinach",
+   "drug_en": "Taflotan"
+  },
+  {
+   "case_id": "negval_0024",
+   "food": "红曲",
+   "drug": "噻吗洛尔",
+   "negative_design": "flagged-no-hit",
+   "task_kind": "tn_confirmation",
+   "food_en": "red yeast rice",
+   "drug_en": "Timoptic"
+  },
+  {
+   "case_id": "negval_0015",
+   "food": "淡豆豉",
+   "drug": "拉坦前列素布诺德",
+   "negative_design": "flagged-no-hit",
+   "task_kind": "tn_confirmation",
+   "food_en": "fermented soybean",
+   "drug_en": "Vyzulta"
+  },
+  {
+   "case_id": "negval_0063",
+   "food": "当归",
+   "drug": "毛果芸香碱",
+   "negative_design": "flagged-no-hit",
+   "task_kind": "tn_confirmation",
+   "food_en": "angelica sinensis",
+   "drug_en": "Isopto Carpine"
+  },
+  {
+   "case_id": "negval_0027",
+   "food": "当归",
+   "drug": "倍他洛尔",
+   "negative_design": "flagged-no-hit",
+   "task_kind": "tn_confirmation",
+   "food_en": "angelica sinensis",
+   "drug_en": "Betoptic"
+  }
+ ],
+ "cases_blinded": [
+  {
+   "case_id": "negval_0063",
+   "food": "当归",
+   "drug": "毛果芸香碱",
+   "negative_design": "flagged-no-hit",
+   "task_kind": "tn_confirmation",
+   "food_en": "angelica sinensis",
+   "drug_en": "Isopto Carpine"
+  },
+  {
+   "case_id": "negval_0089",
+   "food": "天冬",
+   "drug": "他氟前列素/噻吗洛尔",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "asparagus root",
+   "drug_en": "Tafcom"
+  },
+  {
+   "case_id": "negval_0096",
+   "food": "西柚",
+   "drug": "布林佐胺/噻吗洛尔",
+   "negative_design": "flagged-no-hit",
+   "task_kind": "tn_confirmation",
+   "food_en": "grapefruit",
+   "drug_en": "Azarga"
+  },
+  {
+   "case_id": "extval_35685257",
+   "title": "Does vitamin K supplementation improve vitamin K antagonist therapy? A case report and update of the literature.",
+   "abstract": "We report a multi-morbid patient with mechanical aortic valve and unstable and sub-therapeutic levels of international normalized ratio (INR), initially in phenprocoumon and later in warfarin therapy. All efforts, including self-testing using Point of Care Testing with telemedicine support to stabilize the patient's INR within the therapeutic range, were unsuccessful. Since INR fluctuations can occur due to poor or varied dietary vitamin K, 180 μg/day vitamin K was added to the patient's warfarin treatment in an attempt to stabilize INR fluctuations. Three weeks later INR was in therapeutic range and remained within range for two consecutive months suggesting beneficial effect of vitamin K. Our updated literature review demonstrates that vitamin K supplementation can improve the stability of INR without improvement of time therapeutic range. <",
+   "pmid": "35685257",
+   "year": "2022",
+   "source_pool": "supplement_anticoag",
+   "task_kind": "extraction_qc",
+   "abstract_zh": "我们报告一例多病共存患者，伴有机械主动脉瓣，国际标准化比值（INR）不稳定且低于治疗水平，初期接受苯丙香豆素治疗，后改为华法林治疗。包括使用即时检测进行自我检测并辅以远程医疗支持在内的所有努力，均未能将患者INR稳定在治疗范围内。由于INR波动可能由饮食中维生素K摄入不足或变化引起，因此在患者华法林治疗中每日添加180 μg维生素K，以尝试稳定INR波动。三周后，INR处于治疗范围内，并连续两个月保持在范围内，提示维生素K具有有益作用。我们更新的文献综述表明，补充维生素K可以改善INR的稳定性，但未改善治疗范围时间。",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "negval_0176",
+   "food": "鱼油",
+   "drug": "利伐沙班",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "tsaoko",
+   "drug_en": "Taflotan"
+  },
+  {
+   "case_id": "negval_0059",
+   "food": "覆盆子",
+   "drug": "双氯非那胺",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "raspberry",
+   "drug_en": "Daranide"
+  },
+  {
+   "case_id": "inscope_11675844",
+   "food": "枸杞子",
+   "drug": "华法林",
+   "gold": "high",
+   "abstract": "To describe a patient who was stabilized on warfarin and developed an elevated international normalized ratio (INR) after drinking a concentrated Chinese herbal tea. Additionally, to determine the effect of the tea on CYP2C9, the isoenzyme responsible for the metabolism of S-warfarin. An elevated INR of 4.1 was observed in a 61-year-old Chinese woman, previously stabilized on anticoagulation therapy (INR 2-3). With no changes in her other medications or lifestyle, a review of her dietary habits revealed four days of drinking a concentrated Chinese herbal tea made from Lycium barbarum L. fruits (3-4 glasses daily) prior to her clinic visit Warfarin was withheld for one day and then resumed at a lower weekly dose. She discontinued the tea, while maintaining consistency with medications and dietary habits. A follow-up INR seven days later was 2.4, and seven subsequent INR values were in the 2.0-2.5 range. L barbarum L. (family Solanaceae) is a commonly used Chinese herb considered to have a tonic effect on various organs. Any impact of an herbal product on the metabolism of S-warfarin, the enantiomer responsible for most of the anticoagulant activity, could alter the INR values. An he",
+   "pmid": "11675844",
+   "year": "2001",
+   "abstract_zh": "描述一例已通过华法林稳定抗凝的患者在饮用浓缩中药茶后出现国际标准化比值（INR）升高的病例。此外，确定该茶对CYP2C9的影响，该同工酶负责S-华法林代谢。一名61岁中国女性既往抗凝治疗稳定（INR 2-3），观察到INR升高至4.1。其其他药物或生活方式均无变化，回顾其饮食习惯发现，在就诊前四天饮用了一种由枸杞（Lycium barbarum L.）果实制成的浓缩中药茶（每日3-4杯）。华法林停用一天，随后以较低的每周剂量恢复。她停止饮用该茶，同时保持药物和饮食习惯一致。七天后随访INR为2.4，随后七次INR值均在2.0-2.5范围内。枸杞（L. barbarum L.，茄科）是一种常用中药，被认为对多种器官具有滋补作用。任何草药产品对S-华法林代谢的影响，即负责大部分抗凝活性的对映体，均可能改变INR值。一",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "extval_26137942",
+   "title": "Probable Interaction Between Warfarin and Banana Flakes Supplement.",
+   "abstract": "To describe a case of subtherapeutic international normalized ratio (INR) associated with concomitant use of warfarin and banana flakes in a patient with diarrhea. A man in his 30s was hospitalized for an elective procedure, but his stay was complicated by cerebral venous thrombosis requiring intravenous infusion of unfractionated heparin, ventilator-associated pneumonia, bacteremia requiring broad-spectrum antimicrobials and percutaneous endoscopic gastrostomy tube placement, and diarrhea. Eventually, the heparin was transitioned to warfarin. After several days of therapeutic INR, the INR became subtherapeutic and remained so for 3 days. The decreased INR correlated temporally with initiation of consistent administration of dried banana flakes to treat diarrhea and the subsequent decrease in the rate and extent of diarrhea. Diarrhea decreases the amount and activity of vitamin K-producing intestinal flora and dietary vitamin K absorption, resulting in increased INR. Resolution of diar",
+   "pmid": "26137942",
+   "year": "2016",
+   "source_pool": "supplement_anticoag",
+   "task_kind": "extraction_qc",
+   "abstract_zh": "描述一例腹泻患者因同时使用华法林和香蕉片而出现国际标准化比值（INR）低于治疗目标的情况。一名30多岁的男性因择期手术住院，但住院期间病情复杂，出现脑静脉窦血栓形成，需静脉输注普通肝素，并发生呼吸机相关性肺炎、需使用广谱抗菌药物治疗的菌血症、经皮内镜下胃造瘘管置入及腹泻。最终，肝素转为华法林。在INR达到治疗目标数日后，INR变为低于治疗目标，并持续如此3日。INR降低在时间上与开始持续给予干香蕉片以治疗腹泻以及随后腹泻频率和程度下降相关。腹泻会减少产维生素K肠道菌群的数量和活性以及膳食维生素K的吸收，从而导致INR升高。腹泻缓解",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "negval_0146",
+   "food": "天冬",
+   "drug": "去氧肾上腺素(眼部)",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "asparagus root",
+   "drug_en": "Neo-Synephrine"
+  },
+  {
+   "case_id": "negval_0017",
+   "food": "益智仁",
+   "drug": "乌诺前列酮异丙酯",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "alpinia oxyphylla",
+   "drug_en": "Rescula"
+  },
+  {
+   "case_id": "negval_0086",
+   "food": "罗汉果",
+   "drug": "贝美前列素/噻吗洛尔",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "monk fruit",
+   "drug_en": "Ganfort"
+  },
+  {
+   "case_id": "negval_0112",
+   "food": "杏仁",
+   "drug": "异山梨醇",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "platycodon",
+   "drug_en": "Neptazane"
+  },
+  {
+   "case_id": "extval_24180243",
+   "title": "Acute drug toxicity related to drinking herbal tea in a kidney transplant recipient.",
+   "abstract": "Calcineurin and mTOR inhibitors are commonly used immunosuppressive agents with narrow therapeutic range. As the drugs are mainly metabolized by the P450 cytochrome system, the interaction between food and herbs are also commonly seen and affect the drug levels. We present a case of a kidney transplant recipient with toxic therapeutic levels of cyclosporine A and sirolimus due to interaction between the immunosuppressive agents and Chinese herbal tea. Ingredients within the herbal tea were reported to have inhibitory effect on cytochrome CYP3A4 in-vitro studies. Transplant recipients should be alert that there may be potent interaction between the immunosuppressive drugs and herbs resulting in adverse effect on allograft function.",
+   "pmid": "24180243",
+   "year": "2014",
+   "source_pool": "food_diet_drug",
+   "task_kind": "extraction_qc",
+   "abstract_zh": "钙调磷酸酶抑制剂和mTOR抑制剂是常用的免疫抑制剂，治疗窗窄。由于这些药物主要经P450细胞色素系统代谢，食物与草药的相互作用也较为常见，并会影响药物水平。我们报告一例肾移植受者，因免疫抑制剂与中药茶之间的相互作用，导致环孢素A和西罗莫司达到毒性治疗水平。据报道，该中药茶中的成分在体外研究中对细胞色素CYP3A4具有抑制作用。移植受者应警惕免疫抑制药物与草药之间可能存在强效相互作用，从而对移植物功能产生不良影响。",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "negval_0185",
+   "food": "郁李仁",
+   "drug": "他克莫司",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "Chinese dwarf cherry seed",
+   "drug_en": "Prograf"
+  },
+  {
+   "case_id": "extval_21205949",
+   "title": "Elevated international normalized ratio from vitamin K supplement discontinuation.",
+   "abstract": "To report a case of a critically elevated international normalized ratio (INR) following discontinuation of a vitamin K supplement in a patient receiving warfarin. A 64-year-old man with atrial fibrillation received warfarin for primary stroke prevention. He was initiated on low-dose vitamin K supplementation therapy secondary to a high level of INR variability. The patient was stabilized on this therapy for approximately 9 months with a mean INR of 2.02 and a warfarin dose ranging from 6.5 to 7.5 mg/week. At a visit with his primary care physician, the patient's INR was subtherapeutic at 1.5. He had not been taking his vitamin K supplement for nearly a week, but had not missed any doses of warfarin. The vitamin K supplement was discontinued and his warfarin dose was increased by 14.3%. Nearly 2 weeks later the patient presented with a critically elevated INR of 8.5, but no acute bleeding. No other factors affecting the INR could be determined. After a dose of 2.5 mg of vitamin K was a",
+   "pmid": "21205949",
+   "year": "2011",
+   "source_pool": "supplement_anticoag",
+   "task_kind": "extraction_qc",
+   "abstract_zh": "报告一例在接受华法林治疗的患者中，停用维生素K补充剂后出现国际标准化比值（INR）危急升高的病例。一名64岁男性房颤患者接受华法林用于卒中一级预防。由于INR变异性较高，他开始接受低剂量维生素K补充治疗。患者在该治疗下稳定约9个月，平均INR为2.02，华法林剂量范围为6.5至7.5 mg/周。在一次与初级保健医生的就诊中，患者INR为1.5，低于治疗范围。他已近一周未服用维生素K补充剂，但未漏服任何华法林剂量。随后停用维生素K补充剂，并将其华法林剂量增加14.3%。近2周后，患者就诊时INR危急升高至8.5，但无急性出血。未能确定其他影响INR的因素。在给予2.5 mg维生素K一剂后",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "negval_0041",
+   "food": "黑芝麻",
+   "drug": "阿可乐定",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "black sesame",
+   "drug_en": "Iopidine"
+  },
+  {
+   "case_id": "extval_38801389",
+   "title": "[Managing Superwarfarin Poisoning: A Challenging Case].",
+   "abstract": "Human intoxication by long-acting anticoagulant rodenticides, known as superwarfarins, causes coagulopathy that is difficult to manage. We present the case of a 42-year-old man who ingested a toxic dose of rodenticide in a suicide attempt, evolving with epistaxis, INR of 11.6, and needing hospitalization. For seven days, serial controls of coagulation tests were carried out, with optimization of different doses of Vitamin K supplementation. The case highlights this type of anticoagulant's potency and prolonged half-life (approximately six weeks), which requires regular clinical control and satisfactory treatment adherence.",
+   "pmid": "38801389",
+   "year": "2023",
+   "source_pool": "supplement_anticoag",
+   "task_kind": "extraction_qc",
+   "abstract_zh": "人类因长效抗凝血灭鼠剂（称为超级华法林）中毒，可导致难以管理的凝血功能障碍。我们报告一例42岁男性，其在一场自杀未遂中摄入了毒性剂量的灭鼠剂，随后出现鼻出血，INR为11.6，并需要住院治疗。在七天的时间里，进行了凝血测试的连续监测，并优化了不同剂量的维生素K补充治疗。该病例突显了此类抗凝血剂的效力及其延长的半衰期（约六周），这要求定期临床监测和令人满意的治疗依从性。",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "negval_0002",
+   "food": "白果",
+   "drug": "拉坦前列素",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "ginkgo seed",
+   "drug_en": "Xalatan"
+  },
+  {
+   "case_id": "extval_33491130",
+   "title": "Severe skin toxicity during whole-brain radiotherapy, targeted therapy, and additional drug intake including St. John's wort skin oil.",
+   "abstract": "Metastatic non-small cell lung cancer (NSCLC) often requires a multimodal treatment including chemotherapy, targeted therapy and radiotherapy. In addition to this, many patients take supportive drugs. Since only scarce data on possible interactions between radiotherapy and pharmaceutical or herbal drugs exist, description of clinical cases is of special interest. A patient with stage IV NSCLC was treated with docetaxel/ramucirumab followed by radiotherapy for brain and bone metastases while taking several other over-the-counter drugs (OTCs) including topical St. John's wort skin oil. A 63-year-old female patient with stage IV NSCLC presented with 11 asymptomatic brain metastases and a painful osteolytic bone metastasis in the 12th thoracic vertebral body (T12). Four weeks before the start of palliative whole-brain radiotherapy and bone irradiation of T12, she was administered a combination of docetaxel and ramucirumab. At an administered dose of 24 Gy, the patient presented with severe",
+   "pmid": "33491130",
+   "year": "2021",
+   "source_pool": "herb_drug",
+   "task_kind": "extraction_qc",
+   "abstract_zh": "转移性非小细胞肺癌（NSCLC）通常需要包括化疗、靶向治疗和放疗在内的多模式治疗。除此之外，许多患者还服用支持性药物。由于关于放疗与药物或草药之间可能存在的相互作用的数据很少，因此临床病例的描述具有特殊意义。一名IV期NSCLC患者在接受多西他赛/雷莫芦单抗治疗后，针对脑和骨转移接受了放疗，同时服用了其他几种非处方药（OTC），包括外用贯叶连翘皮肤油。一名63岁女性IV期NSCLC患者，表现为11个无症状脑转移灶和位于第12胸椎体（T12）的疼痛性溶骨性骨转移。在开始姑息性全脑放疗和T12骨照射前四周，她接受了多西他赛和雷莫芦单抗的联合治疗。在给予24 Gy剂量时，患者出现严重",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "negval_0057",
+   "food": "发酵豆制品",
+   "drug": "醋甲唑胺",
+   "negative_design": "flagged-no-hit",
+   "task_kind": "tn_confirmation",
+   "food_en": "fermented soy products",
+   "drug_en": "Neptazane"
+  },
+  {
+   "case_id": "inscope_10994537",
+   "food": "银杏叶",
+   "drug": "华法林",
+   "gold": "high",
+   "abstract": "In the quest for longevity and as an alternative to Western medicine, there has been a resurgence in traditional remedies. However, several concerns have been raised about the increased use of herbal remedies, including potential interactions with \"Western\" medicines, the lack of quality control, the assessment of herbal clinical trials, and the adulteration of herbal remedies by traditional prescribers. Taking an herbal history is not usually a part of medical/nursing practice, and patients usually do not readily volunteer such information. In the cerebrovascular and cardiac settings, it is particularly important to gain such a history and to educate patients and family members about the potential interactions of herbal remedies with anticoagulants. Two herbal supplements in particular, ginkgo biloba and garlic, have demonstrated effects on warfarin.",
+   "pmid": "10994537",
+   "year": "2000",
+   "abstract_zh": "在追求长寿及作为西医替代方案的过程中，传统疗法再度兴起。然而，随着草药疗法的使用增多，人们提出了若干担忧，包括与“西药”的潜在相互作用、缺乏质量控制、草药临床试验的评估，以及传统开方者对草药疗法的掺假问题。询问草药使用史通常不属于医疗/护理实践的一部分，患者也通常不会主动提供此类信息。在脑血管和心脏疾病领域，获取此类病史并教育患者及其家属了解草药疗法与抗凝药物的潜在相互作用尤为重要。特别是两种草药补充剂——银杏叶和大蒜，已证实对华法林有影响。",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "negval_0117",
+   "food": "发酵豆制品",
+   "drug": "尿素",
+   "negative_design": "flagged-no-hit",
+   "task_kind": "tn_confirmation",
+   "food_en": "fermented soy products",
+   "drug_en": "Ureaphil"
+  },
+  {
+   "case_id": "negval_0024",
+   "food": "红曲",
+   "drug": "噻吗洛尔",
+   "negative_design": "flagged-no-hit",
+   "task_kind": "tn_confirmation",
+   "food_en": "red yeast rice",
+   "drug_en": "Timoptic"
+  },
+  {
+   "case_id": "inscope_18281140",
+   "food": "枸杞子",
+   "drug": "华法林",
+   "gold": "high",
+   "abstract": "We reported an 80-year-old Chinese woman on chronic stable dose of warfarin who experienced two episodes of an elevated international normalized ratio (INR) after drinking herbal tea containing Lycium barbarum L. Our case illustrated the potential herbal-drug interaction between warfarin and L. barbarum L. in keeping with a previous case report. Enquiry about herbal intake may be a crucial part in the management of anticoagulation in this locality.",
+   "pmid": "18281140",
+   "year": "2008",
+   "abstract_zh": "我们报告了一例80岁中国女性患者，她在长期服用稳定剂量华法林的情况下，饮用含有宁夏枸杞的草药茶后出现了两次国际标准化比值升高。我们的病例说明了华法林与宁夏枸杞之间可能存在草药-药物相互作用，这与既往的一例病例报告一致。在该地区，询问草药摄入情况可能是抗凝管理中的一个关键环节。",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "negval_0179",
+   "food": "胖大海",
+   "drug": "达比加群",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "Ophiopogon",
+   "drug_en": "Azarga"
+  },
+  {
+   "case_id": "extval_25029655",
+   "title": "Simultaneous interstitial pneumonitis and cardiomyopathy induced by venlafaxine.",
+   "abstract": "Venlafaxine is a serotonin-norepinephrine reuptake inhibitor used as an antidepressant. Interindividual variability and herb-drug interactions can lead to drug-induced toxicity. We report the case of a 35-year-old female patient diagnosed with synchronous pneumonitis and acute cardiomyopathy attributed to venlafaxine. The patient sought medical attention due to dyspnea and dry cough that started three months after initiating treatment with venlafaxine for depression. The patient was concomitantly taking Centella asiatica and Fucus vesiculosus as phytotherapeutic agents. Chest CT angiography and chest X-ray revealed parenchymal lung disease (diffuse micronodules and focal ground-glass opacities) and simultaneous dilated cardiomyopathy. Ecocardiography revealed a left ventricular ejection fraction (LVEF) of 21%. A thorough investigation was carried out, including BAL, imaging studies, autoimmune testing, right heart catheterization, and myocardial biopsy. After excluding other etiologies",
+   "pmid": "25029655",
+   "year": "2014",
+   "source_pool": "herb_drug",
+   "task_kind": "extraction_qc",
+   "abstract_zh": "文拉法辛是一种5-羟色胺-去甲肾上腺素再摄取抑制剂，用作抗抑郁药。个体间差异和草药-药物相互作用可导致药物诱导的毒性。我们报告一例35岁女性患者，被诊断为文拉法辛所致的同步性肺炎和急性心肌病。该患者因呼吸困难和干咳就医，症状始于因抑郁症开始文拉法辛治疗后三个月。患者同时服用积雪草和墨角藻作为植物治疗剂。胸部CT血管造影和胸部X线显示肺实质病变（弥漫性微结节和局灶性磨玻璃影）并同时存在扩张型心肌病。超声心动图显示左心室射血分数（LVEF）为21%。进行了全面检查，包括支气管肺泡灌洗、影像学检查、自身免疫检测、右心导管检查和心肌活检。在排除其他病因后",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "negval_0053",
+   "food": "荷叶",
+   "drug": "乙酰唑胺",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "lotus leaf",
+   "drug_en": "Diamox"
+  },
+  {
+   "case_id": "extval_20030479",
+   "title": "Probable warfarin interaction with menthol cough drops.",
+   "abstract": "Warfarin is a widely used and effective oral anticoagulant; however, the agent has an extensive drug and food interaction profile. We describe a 46-year-old African-American man who was receiving warfarin for a venous thromboembolism and experienced a decrease in his international normalized ratio (INR). No corresponding reduction had been made in his warfarin dosage, and no changes had been made in his concomitant drug therapy or diet. The patient's INR fell from a therapeutic value of 2.6 (target range 2-3) to 1.6 while receiving a weekly warfarin dose of 50 mg. His INR remained stable at 1.6 for 3 weeks despite incremental increases in his warfarin dose. The patient reported that he had been taking 8-10 menthol cough drops/day due to dry conditions at his workplace during the time period that the INR decreased. Five days after discontinuing the cough drops, his INR increased from 1.6 to 2.9. Over the subsequent 5 weeks, his INR was stabilized at a much lower weekly warfarin dose of ",
+   "pmid": "20030479",
+   "year": "2010",
+   "source_pool": "food_diet_drug",
+   "task_kind": "extraction_qc",
+   "abstract_zh": "华法林是一种广泛使用且有效的口服抗凝药；然而，该药具有广泛的药物和食物相互作用特征。我们描述了一位46岁非裔美国男性，因静脉血栓栓塞接受华法林治疗，其国际标准化比值（INR）出现下降。其华法林剂量未相应减少，合并用药或饮食亦无改变。患者每周接受华法林50 mg，INR从治疗值2.6（目标范围2-3）降至1.6。尽管华法林剂量逐步增加，其INR仍稳定在1.6达3周。患者报告称，在INR下降期间，由于工作场所干燥，他每天服用8-10粒薄荷醇止咳滴剂。停用止咳滴剂5天后，其INR从1.6升至2.9。在随后的5周内，其INR在每周华法林剂量大幅降低的情况下稳定于",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "extval_21364039",
+   "title": "Warfarin-cranberry juice interaction.",
+   "abstract": "To report a case of warfarin-cranberry juice interaction, which resulted in an international normalized ratio (INR) elevation on 2 separate occasions. A 46-year-old female was receiving a total weekly dose of 56 mg of warfarin. During the 4 months prior to the incident INR, her average INR was 2.0, with a range of 1.6-2.2, while taking the same weekly dose of warfarin. Her INR increased to 4.6 after drinking approximately 1.5 quarts (1420 mL) of cranberry juice cocktail daily for 2 days. Her INR 14 days later without cranberry juice cocktail consumption was 2.3. For the next 3 months, while taking warfarin 56 mg per week, her average INR was 2.1, with a range of 1.4-2.5. At a subsequent visit, after drinking approximately 2 quarts (1893 mL) of cranberry juice cocktail daily for 3-4 days, her INR had increased to 6.5. Her INR after holding warfarin for 3 days was 1.86. Her INR 7 days after resuming the weekly dose of warfarin 56 mg was 3.2. During both of the elevated INR episodes, no o",
+   "pmid": "21364039",
+   "year": "2011",
+   "source_pool": "food_diet_drug",
+   "task_kind": "extraction_qc",
+   "abstract_zh": "报告一例华法林-蔓越莓汁相互作用，该相互作用在2次不同情况下导致国际标准化比值（INR）升高。一名46岁女性每周接受华法林总剂量56 mg。在发生该事件前4个月内，她服用相同每周剂量华法林时，平均INR为2.0，范围为1.6-2.2。在连续2天每天饮用约1.5夸脱（1420 mL）蔓越莓汁鸡尾酒后，其INR升高至4.6。14天后未饮用蔓越莓汁鸡尾酒时，其INR为2.3。在接下来的3个月内，每周服用华法林56 mg时，其平均INR为2.1，范围为1.4-2.5。在随后一次就诊时，连续3-4天每天饮用约2夸脱（1893 mL）蔓越莓汁鸡尾酒后，其INR升高至6.5。停用华法林3天后，其INR为1.86。恢复每周剂量华法林56 mg后7天，其INR为3.2。在两次INR升高发作期间，均无",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "negval_0124",
+   "food": "益智仁",
+   "drug": "地塞米松(眼部)",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "heartleaf houttuynia",
+   "drug_en": "Neptazane"
+  },
+  {
+   "case_id": "extval_32279418",
+   "title": "Threatening drug-drug interaction in a kidney transplant patient with coronavirus disease 2019 (COVID-19).",
+   "abstract": "During the novel coronavirus pandemic, organ transplant recipients represent a frail susceptible category due to long-term immunosuppressive therapy. For this reason, clinical manifestations may differ from general population and different treatment approaches may be needed. We present the case of a 36-year-old kidney-transplanted woman affected by Senior-Loken syndrome diagnosed with COVID-19 pneumonia after a contact with her positive mother. Initial symptoms were fatigue, dry cough, and coryza; she never had fever nor oxygen supplementation. Hydroxychloroquine and lopinavir/ritonavir were started, and the antiviral drug was replaced with darunavir/cobicistat after 2 days for diarrhea. Immunosuppressant levels were closely monitored, and we observed very high tacrolimus trough levels despite initial dose reduction. The patient was left with steroid therapy alone. The peculiarity of clinical presentation and the management difficulties represent the flagship of our case report. We str",
+   "pmid": "32279418",
+   "year": "2020",
+   "source_pool": "supplement_immunosuppressant",
+   "task_kind": "extraction_qc",
+   "abstract_zh": "在新型冠状病毒大流行期间，器官移植受者由于长期接受免疫抑制治疗，属于脆弱易感人群。因此，其临床表现可能与普通人群不同，可能需要不同的治疗方法。我们报告一例36岁肾移植女性患者，患有Senior-Loken综合征，在与新冠病毒阳性的母亲接触后被诊断为COVID-19肺炎。初始症状为乏力、干咳和鼻卡他；她从未出现发热，也从未需要吸氧。开始使用羟氯喹和洛匹那韦/利托那韦，2天后因腹泻将抗病毒药物替换为达芦那韦/考比司他。密切监测免疫抑制剂水平，我们观察到尽管初始已减量，他克莫司谷浓度仍非常高。患者最终仅保留类固醇治疗。临床表现的特殊性和管理上的困难是本病例报告的突出之处。我们……",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "negval_0079",
+   "food": "佛手",
+   "drug": "拉坦前列素/噻吗洛尔",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "Buddha's hand",
+   "drug_en": "Xalacom"
+  },
+  {
+   "case_id": "negval_0015",
+   "food": "淡豆豉",
+   "drug": "拉坦前列素布诺德",
+   "negative_design": "flagged-no-hit",
+   "task_kind": "tn_confirmation",
+   "food_en": "fermented soybean",
+   "drug_en": "Vyzulta"
+  },
+  {
+   "case_id": "extval_36824698",
+   "title": "Curcumin-QingDai Combination as Treatment for Moderate-Severe Ulcerative Colitis.",
+   "abstract": "Curcumin was shown in placebo-controlled trials to induce remission in mild-moderate ulcerative colitis (UC). QingDai (QD, Indigo), another herbal extract, showed efficacy in two UC trials from Japan, but evidence in the Western population is scant. We report on the use of curcumin-QingDai combination (CurQD) for the treatment of moderate-severe UC. Patient 1 was a 24-year-old male with severe UC refractory to cyclosporine and corticosteroids. He partially responded to infliximab but later lost response to an optimized dose of infliximab in combination with 6-mercaptopurine, presenting with worsening symptoms and severe Mayo 3 mucosal inflammation. Initiation of CurQD 2.5 g/day resulted in rapid cessation of blood per rectum. Complete clinical remission ensued within few weeks. Follow-up endoscopies performed 12 weeks later showed only minimal residual inflammation. Infliximab was later stopped due to reimbursement issues, and the patient was successfully maintained on lower doses of C",
+   "pmid": "36824698",
+   "year": "2022",
+   "source_pool": "supplement_immunosuppressant",
+   "task_kind": "extraction_qc",
+   "abstract_zh": "姜黄素已在安慰剂对照试验中被证明可诱导轻中度溃疡性结肠炎（UC）缓解。青黛（QD，Indigo）是另一种草药提取物，在日本的两项UC试验中显示出疗效，但在西方人群中的证据很少。我们报告使用姜黄素-青黛联合制剂（CurQD）治疗中重度UC的情况。患者1为一名24岁男性，患有重度UC，对环孢素和皮质类固醇难治。他对英夫利西单抗有部分应答，但后来在优化剂量的英夫利西单抗联合6-巯基嘌呤治疗下失去应答，表现为症状加重和严重的Mayo 3级黏膜炎症。开始使用CurQD 2.5 g/天后，直肠出血迅速停止。数周内实现完全临床缓解。12周后进行的随访内镜检查显示仅有极少量残留炎症。英夫利西单抗后来因报销问题停用，患者成功以较低剂量的C维持治疗",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "negval_0106",
+   "food": "鱼油",
+   "drug": "甘露醇",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "Cornus",
+   "drug_en": "Timoptic"
+  },
+  {
+   "case_id": "inscope_27453705",
+   "food": "咖啡",
+   "drug": "多佐胺",
+   "gold": "medium",
+   "abstract": "Carbonic anhydrase inhibitors are a common cause of normal anion gap metabolic acidosis; however, development is less commonly associated with ophthalmic administration of these agents. We report a case of a premature neonate who was being treated at our institution with betaxolol, dorzolamide, and latanoprost ophthalmic products for suspected bilateral congenital glaucoma. In addition, the patient was also receiving caffeine, ursodiol, and acidified liquid human milk fortifier. The patient developed a normal anion gap metabolic acidosis, and both dorzolamide ophthalmic solution and the acidified human milk fortifier were considered potential causes. Upon discontinuation of the dorzolamide ophthalmic solution and the switching of liquid human milk fortifiers, the normal anion gap metabolic acidosis gradually resolved. As a result of the pH and acidity, the acidified liquid human milk fortifier is thought to be associated with an anion gap acidosis; therefore, dorzolamide is suspected to be the primary cause of a normal gap acidosis. This case demonstrates that systemic effects can occur with ophthalmic administration of dorzolamide in a premature neonate. Ophthalmic agents should n",
+   "pmid": "27453705",
+   "year": "2016",
+   "abstract_zh": "碳酸酐酶抑制剂是正常阴离子间隙代谢性酸中毒的常见原因；然而，其发生与这些药物的眼科给药相关性较低。我们报告一例早产新生儿，因疑似双侧先天性青光眼在我院接受倍他洛尔、多佐胺和拉坦前列素眼科制剂治疗。此外，该患者还接受咖啡因、熊去氧胆酸和酸化液态人乳强化剂。该患者出现正常阴离子间隙代谢性酸中毒，多佐胺滴眼液和酸化人乳强化剂均被认为是潜在原因。在停用多佐胺滴眼液并更换液态人乳强化剂后，正常阴离子间隙代谢性酸中毒逐渐缓解。由于pH值和酸性，酸化液态人乳强化剂被认为与阴离子间隙酸中毒相关；因此，多佐胺被怀疑是正常间隙酸中毒的主要原因。本病例表明，早产新生儿经眼科给予多佐胺可发生全身效应。眼科药物应",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "negval_0109",
+   "food": "白芷",
+   "drug": "甘油",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "Angelica dahurica",
+   "drug_en": "Osmoglyn"
+  },
+  {
+   "case_id": "negval_0066",
+   "food": "银杏叶",
+   "drug": "卡巴胆碱",
+   "negative_design": "flagged-no-hit",
+   "task_kind": "tn_confirmation",
+   "food_en": "ginkgo leaf",
+   "drug_en": "Isopto Carbachol"
+  },
+  {
+   "case_id": "extval_26830519",
+   "title": "When Nutraceuticals Reinforce Drugs Side Effects: A Case Report.",
+   "abstract": "Nutraceutical is a term applied for a plethora of products ranging from isolated nutrients, herbal products to dietary supplements and recently, the interest for a nutraceutical approach to lipid and metabolic disorders is growing. Patients with metabolic conditions seem to appreciate a therapeutic management that does not involve drug treatment, particularly for the side effects due to statins, a class of drug used for lipid disorders. Statins directly induce skeletal muscle injury and in the elderly patients, under polytherapy treatments, this risk relies to an increase in adverse drug reactions due to drug interactions. Herein we report a 70-year-old woman under polytherapy who developed rhabdomyolysis after starting the administration of a dietary supplement containing monacolin K. Using the Drug Interaction Probability Scale, we postulated that rhabdomyolysis was possibly related to a drug interaction between sertraline, rosuvastatin and monacolin K. These treatments were disconti",
+   "pmid": "26830519",
+   "year": "2016",
+   "source_pool": "herb_drug",
+   "task_kind": "extraction_qc",
+   "abstract_zh": "营养保健品这一术语适用于从分离营养素、草药产品到膳食补充剂的大量产品，近来，人们对营养保健品用于脂质和代谢紊乱的兴趣日益增长。代谢疾病患者似乎更青睐不涉及药物治疗的治疗管理，尤其是考虑到他汀类药物（一类用于脂质紊乱的药物）的副作用。他汀类药物可直接诱导骨骼肌损伤，在老年患者中，在接受多种药物治疗的情况下，这种风险因药物相互作用导致的不良反应增加而升高。本文我们报告一例接受多种药物治疗的70岁女性，在开始服用含有莫纳可林K的膳食补充剂后发生横纹肌溶解。使用药物相互作用概率量表，我们推测横纹肌溶解可能与舍曲林、瑞舒伐他汀和莫纳可林K之间的药物相互作用有关。这些治疗被停",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "extval_23770559",
+   "title": "Gastrointestinal bleeding secondary to interaction of Artemisia absinthium with warfarin.",
+   "abstract": "Artemisia absinthium, also known as wormwood, is used widely as an herbal medicine. In this report, we introduce an 82-year-old Turkish woman who was treated with warfarin for atrial fibrillation and was hospitalized for gastrointestinal bleeding as a result of extremely elevated international normalized ratio (INR) after consumption of A. absinthium. Naranjo adverse drug reaction probability scale score was 6, which indicated a probable relationship between the patient's elevated INR and her concomitant use of wormwood and warfarin. Clinicians should be vigilant about potential dangers of herbal medicines taken with conventional drugs, and patients taking drugs with a narrow therapeutic index, such as warfarin, should be educated about avoiding consumption of herbal medicines.",
+   "pmid": "23770559",
+   "year": "2013",
+   "source_pool": "herb_drug",
+   "task_kind": "extraction_qc",
+   "abstract_zh": "苦艾，又称艾草，被广泛用作草药。在本报告中，我们介绍了一位82岁的土耳其女性，她因心房颤动而接受华法林治疗，并在食用苦艾后因国际标准化比率(INR)极度升高导致胃肠道出血而住院。Naranjo药物不良反应概率量表评分为6分，表明患者INR升高与其同时使用艾草和华法林之间可能存在关联。临床医生应对草药与传统药物同服可能带来的潜在危险保持警惕，并且应教育服用治疗指数狭窄药物（如华法林）的患者避免食用草药。",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "negval_0012",
+   "food": "菠菜",
+   "drug": "他氟前列素",
+   "negative_design": "flagged-no-hit",
+   "task_kind": "tn_confirmation",
+   "food_en": "spinach",
+   "drug_en": "Taflotan"
+  },
+  {
+   "case_id": "negval_0027",
+   "food": "当归",
+   "drug": "倍他洛尔",
+   "negative_design": "flagged-no-hit",
+   "task_kind": "tn_confirmation",
+   "food_en": "angelica sinensis",
+   "drug_en": "Betoptic"
+  },
+  {
+   "case_id": "negval_0077",
+   "food": "桔梗",
+   "drug": "奈他舒地尔",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "platycodon",
+   "drug_en": "Rhopressa"
+  },
+  {
+   "case_id": "negval_0070",
+   "food": "肉苁蓉",
+   "drug": "毒扁豆碱",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "Cistanche",
+   "drug_en": "Eserine"
+  },
+  {
+   "case_id": "negval_0008",
+   "food": "刀豆",
+   "drug": "贝美前列素",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "sword bean",
+   "drug_en": "Lumigan"
+  },
+  {
+   "case_id": "extval_30095650",
+   "title": "A case report of pulmonary arterial hypertension in pregnancy and complications of anticoagulation therapy.",
+   "abstract": "Treprostinil, a potent vasodilator, is the treatment of choice for severe pulmonary arterial hypertension (PAH) during pregnancy. Its inhibition of platelet aggregation increases the risk of hemorrhage. In addition, anticoagulation therapy is widely used in pregnancy with PAH due to the hypercoagulable state. However, very little is known about the complications of anticoagulants' use in pregnancy with PAH. A 27-year-old pregnant woman was admitted to the hospital at 32weeks with progressive dyspnea. The pregnant was diagnosed with ventricular septal defect 12 years prior to presentation. Combining clinical manifestation with results of right heart catheterization (RHC) and echocardiography, it was consistent with severe World Health Organization (WHO) group I PAH. Supportive treatment included supplemental oxygen, intravenous treprostinil, sildenafil and prophylactic anticoagulation. Gastrointestinal bleeding is occurred in our patient when dalteparin were used in conjunction with tre",
+   "pmid": "30095650",
+   "year": "2018",
+   "source_pool": "supplement_anticoag",
+   "task_kind": "extraction_qc",
+   "abstract_zh": "曲前列尼尔是一种强效血管扩张剂，是妊娠期重度肺动脉高压（PAH）的首选治疗药物。其抑制血小板聚集的作用会增加出血风险。此外，由于妊娠合并PAH时存在高凝状态，抗凝治疗被广泛使用。然而，关于妊娠合并PAH时使用抗凝药物的并发症，目前所知甚少。一名27岁孕妇在孕32周时因进行性呼吸困难入院。该孕妇在就诊前12年被诊断为室间隔缺损。结合临床表现、右心导管检查（RHC）及超声心动图结果，符合世界卫生组织（WHO）第1类重度PAH。支持治疗包括补充氧气、静脉注射曲前列尼尔、西地那非及预防性抗凝。当达肝素与曲前列尼尔联合使用时，该患者发生了胃肠道出血。",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "inscope_30881279",
+   "food": "姜",
+   "drug": "利伐沙班",
+   "gold": "high",
+   "abstract": "We report the case of a 36-year old male, under stable rivaroxaban therapy for 18 months, who was admitted to our emergency room with sudden onset of hemoptysis. Anticoagulant therapy was given after recurrent spontaneous deep vein thrombosis (DVT) and a heterozygous Factor-V-Leiden mutation was present. There was no co-medication reported, however, the patient reported a constant intake of three liters of home-brewn ginger tea per day in the last month. The patient was hospitalized to further investigate the reason of hemoptysis.",
+   "pmid": "30881279",
+   "year": "2019",
+   "abstract_zh": "我们报告一例36岁男性，其接受利伐沙班稳定治疗18个月，因突发咯血被送至急诊室。该患者因反复自发性深静脉血栓形成（DVT）而接受抗凝治疗，并存在杂合子Factor-V-Leiden突变。未报告合并用药，但患者自述在过去一个月内持续每日饮用三升自制姜茶。患者被收治入院以进一步查明咯血原因。",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "negval_0156",
+   "food": "红茶",
+   "drug": "阿柏西普",
+   "negative_design": "flagged-no-hit",
+   "task_kind": "tn_confirmation",
+   "food_en": "black tea",
+   "drug_en": "Eylea"
+  },
+  {
+   "case_id": "extval_26862345",
+   "title": "Acute myocardial infarction in a young male wrestler: A case report.",
+   "abstract": "Anabolic steroids have been widely used in recent years. It could adversely affect the cardiovascular system. Non-traditional risk factors for coronary heart diseases (CHDs) have raised great concern. A young bodybuilder was presented with crushing retrosternal chest pain, excessive diaphoresis, and vomiting. The symptoms began during wrestling. The patient did not have a history of traditional cardiovascular risk factors. He was using large quantities of nutritional and bodybuilding supplements with multiple intramuscular injections of dexamethasone during past 6 months. The electrocardiography (ECG) revealed ST-segment elevation in the precordial, I and aVL leads consistent with acute extensive myocardial infarction (MI). Lipid profile, cardiac troponin, and creatine phosphokinase-MB (CPK-MB) was abnormal. Transthoracic echocardiography (TTE) revealed mild left ventricular (LV) enlargement and reduced global systolic dysfunction with regional wall akinesia. The patient received throm",
+   "pmid": "26862345",
+   "year": "2015",
+   "source_pool": "supplement_anticoag",
+   "task_kind": "extraction_qc",
+   "abstract_zh": "合成代谢类固醇近年来被广泛使用。它可能对心血管系统产生不良影响。冠心病的非传统危险因素已引起极大关注。一名年轻健美运动员因胸骨后压榨性胸痛、大量出汗和呕吐就诊。症状在摔跤时开始。该患者无传统心血管危险因素病史。在过去6个月中，他使用大量营养和健美补充剂，并多次肌肉注射地塞米松。心电图显示胸前导联、I导联和aVL导联ST段抬高，符合急性广泛性心肌梗死。血脂谱、心肌肌钙蛋白和肌酸磷酸激酶-MB异常。经胸超声心动图显示轻度左心室扩大及整体收缩功能减低，伴区域性室壁运动不能。该患者接受了溶",
+   "translation_note": "机翻仅供辅助，以英文原文为准"
+  },
+  {
+   "case_id": "negval_0134",
+   "food": "荷叶",
+   "drug": "氟米龙",
+   "negative_design": "plain",
+   "task_kind": "tn_confirmation",
+   "food_en": "lotus leaf",
+   "drug_en": "FML"
+  }
+ ]
+}

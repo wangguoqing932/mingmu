@@ -1,0 +1,405 @@
+[
+ {
+  "food_id": "bocai",
+  "food": "菠菜",
+  "drug_id": "warfarin",
+  "drug": "华法林",
+  "rules": [
+   "vitamin_k_warfarin_surgery"
+  ],
+  "severity": "high",
+  "pubmed_hits": 2,
+  "pmids_sample": [
+   "32478963",
+   "25029715"
+  ],
+  "query": "(\"spinach\"[tiab] AND \"Coumadin\"[tiab]) AND (interaction[tiab] OR \"drug interactions\"[MeSH])"
+ },
+ {
+  "food_id": "danggui",
+  "food": "当归",
+  "drug_id": "aspirin",
+  "drug": "阿司匹林",
+  "rules": [
+   "antiplatelet_herb_bleeding"
+  ],
+  "severity": "high",
+  "pubmed_hits": 78,
+  "pmids_sample": [
+   "42874435",
+   "42693866",
+   "42488189"
+  ],
+  "query": "(\"angelica sinensis\"[tiab] AND \"拜阿司匹灵\"[tiab]) AND (interaction[tiab] OR \"drug interactions\"[MeSH])"
+ },
+ {
+  "food_id": "danshen",
+  "food": "丹参",
+  "drug_id": "aspirin",
+  "drug": "阿司匹林",
+  "rules": [
+   "antiplatelet_herb_bleeding"
+  ],
+  "severity": "high",
+  "pubmed_hits": 216,
+  "pmids_sample": [
+   "42805149",
+   "42712219",
+   "42542063"
+  ],
+  "query": "(\"danshen\"[tiab] AND \"拜阿司匹灵\"[tiab]) AND (interaction[tiab] OR \"drug interactions\"[MeSH])"
+ },
+ {
+  "food_id": "dasuan",
+  "food": "大蒜",
+  "drug_id": "clonidine-eye",
+  "drug": "可乐定(眼部)",
+  "rules": [
+   "hypotensive_food_additive"
+  ],
+  "severity": "medium",
+  "pubmed_hits": 539,
+  "pmids_sample": [
+   "42874393",
+   "42861727",
+   "42796978"
+  ],
+  "query": "(\"garlic\"[tiab] AND \"可乐定滴眼液\"[tiab]) AND (interaction[tiab] OR \"drug interactions\"[MeSH])"
+ },
+ {
+  "food_id": "dasuan",
+  "food": "大蒜",
+  "drug_id": "mannitol",
+  "drug": "甘露醇",
+  "rules": [
+   "hypotensive_food_additive"
+  ],
+  "severity": "medium",
+  "pubmed_hits": 539,
+  "pmids_sample": [
+   "42874393",
+   "42861727",
+   "42796978"
+  ],
+  "query": "(\"garlic\"[tiab] AND \"甘露醇注射液\"[tiab]) AND (interaction[tiab] OR \"drug interactions\"[MeSH])"
+ },
+ {
+  "food_id": "gouqizi",
+  "food": "枸杞子",
+  "drug_id": "aspirin",
+  "drug": "阿司匹林",
+  "rules": [
+   "antiplatelet_herb_bleeding"
+  ],
+  "severity": "high",
+  "pubmed_hits": 36,
+  "pmids_sample": [
+   "42785012",
+   "42683811",
+   "42617263"
+  ],
+  "query": "(\"goji\"[tiab] AND \"拜阿司匹灵\"[tiab]) AND (interaction[tiab] OR \"drug interactions\"[MeSH])"
+ },
+ {
+  "food_id": "hongcha",
+  "food": "红茶",
+  "drug_id": "clonidine-eye",
+  "drug": "可乐定(眼部)",
+  "rules": [
+   "caffeine_iop_monitoring"
+  ],
+  "severity": "medium",
+  "pubmed_hits": 180,
+  "pmids_sample": [
+   "42877319",
+   "42761899",
+   "42603409"
+  ],
+  "query": "(\"black tea\"[tiab] AND \"可乐定滴眼液\"[tiab]) AND (interaction[tiab] OR \"drug interactions\"[MeSH])"
+ },
+ {
+  "food_id": "hongcha",
+  "food": "红茶",
+  "drug_id": "isosorbide",
+  "drug": "异山梨醇",
+  "rules": [
+   "caffeine_iop_monitoring"
+  ],
+  "severity": "medium",
+  "pubmed_hits": 180,
+  "pmids_sample": [
+   "42877319",
+   "42761899",
+   "42603409"
+  ],
+  "query": "(\"black tea\"[tiab] AND \"异山梨醇口服液\"[tiab]) AND (interaction[tiab] OR \"drug interactions\"[MeSH])"
+ },
+ {
+  "food_id": "hongcha",
+  "food": "红茶",
+  "drug_id": "mannitol",
+  "drug": "甘露醇",
+  "rules": [
+   "caffeine_iop_monitoring"
+  ],
+  "severity": "medium",
+  "pubmed_hits": 180,
+  "pmids_sample": [
+   "42877319",
+   "42761899",
+   "42603409"
+  ],
+  "query": "(\"black tea\"[tiab] AND \"甘露醇注射液\"[tiab]) AND (interaction[tiab] OR \"drug interactions\"[MeSH])"
+ },
+ {
+  "food_id": "jiang",
+  "food": "姜",
+  "drug_id": "aspirin",
+  "drug": "阿司匹林",
+  "rules": [
+   "antiplatelet_herb_bleeding"
+  ],
+  "severity": "high",
+  "pubmed_hits": 340,
+  "pmids_sample": [
+   "42870167",
+   "42846708",
+   "42827197"
+  ],
+  "query": "(\"ginger\"[tiab] AND \"拜阿司匹灵\"[tiab]) AND (interaction[tiab] OR \"drug interactions\"[MeSH])"
+ },
+ {
+  "food_id": "jiang",
+  "food": "姜",
+  "drug_id": "warfarin",
+  "drug": "华法林",
+  "rules": [
+   "antiplatelet_herb_bleeding"
+  ],
+  "severity": "high",
+  "pubmed_hits": 1,
+  "pmids_sample": [
+   "32478963"
+  ],
+  "query": "(\"ginger\"[tiab] AND \"Coumadin\"[tiab]) AND (interaction[tiab] OR \"drug interactions\"[MeSH])"
+ },
+ {
+  "food_id": "jianghuang",
+  "food": "姜黄",
+  "drug_id": "aspirin",
+  "drug": "阿司匹林",
+  "rules": [
+   "antiplatelet_herb_bleeding"
+  ],
+  "severity": "high",
+  "pubmed_hits": 411,
+  "pmids_sample": [
+   "42796978",
+   "42677485",
+   "42676600"
+  ],
+  "query": "(\"turmeric\"[tiab] AND \"拜阿司匹灵\"[tiab]) AND (interaction[tiab] OR \"drug interactions\"[MeSH])"
+ },
+ {
+  "food_id": "kafei",
+  "food": "咖啡",
+  "drug_id": "clonidine-eye",
+  "drug": "可乐定(眼部)",
+  "rules": [
+   "caffeine_iop_monitoring"
+  ],
+  "severity": "medium",
+  "pubmed_hits": 1143,
+  "pmids_sample": [
+   "42888868",
+   "42887370",
+   "42883159"
+  ],
+  "query": "(\"coffee\"[tiab] AND \"可乐定滴眼液\"[tiab]) AND (interaction[tiab] OR \"drug interactions\"[MeSH])"
+ },
+ {
+  "food_id": "kafei",
+  "food": "咖啡",
+  "drug_id": "isosorbide",
+  "drug": "异山梨醇",
+  "rules": [
+   "caffeine_iop_monitoring"
+  ],
+  "severity": "medium",
+  "pubmed_hits": 1143,
+  "pmids_sample": [
+   "42888868",
+   "42887370",
+   "42883159"
+  ],
+  "query": "(\"coffee\"[tiab] AND \"异山梨醇口服液\"[tiab]) AND (interaction[tiab] OR \"drug interactions\"[MeSH])"
+ },
+ {
+  "food_id": "kafei",
+  "food": "咖啡",
+  "drug_id": "mannitol",
+  "drug": "甘露醇",
+  "rules": [
+   "caffeine_iop_monitoring"
+  ],
+  "severity": "medium",
+  "pubmed_hits": 1143,
+  "pmids_sample": [
+   "42888868",
+   "42887370",
+   "42883159"
+  ],
+  "query": "(\"coffee\"[tiab] AND \"甘露醇注射液\"[tiab]) AND (interaction[tiab] OR \"drug interactions\"[MeSH])"
+ },
+ {
+  "food_id": "lvcha",
+  "food": "绿茶",
+  "drug_id": "clonidine-eye",
+  "drug": "可乐定(眼部)",
+  "rules": [
+   "caffeine_iop_monitoring"
+  ],
+  "severity": "medium",
+  "pubmed_hits": 940,
+  "pmids_sample": [
+   "42877319",
+   "42804894",
+   "42799570"
+  ],
+  "query": "(\"green tea\"[tiab] AND \"可乐定滴眼液\"[tiab]) AND (interaction[tiab] OR \"drug interactions\"[MeSH])"
+ },
+ {
+  "food_id": "lvcha",
+  "food": "绿茶",
+  "drug_id": "isosorbide",
+  "drug": "异山梨醇",
+  "rules": [
+   "caffeine_iop_monitoring"
+  ],
+  "severity": "medium",
+  "pubmed_hits": 940,
+  "pmids_sample": [
+   "42877319",
+   "42804894",
+   "42799570"
+  ],
+  "query": "(\"green tea\"[tiab] AND \"异山梨醇口服液\"[tiab]) AND (interaction[tiab] OR \"drug interactions\"[MeSH])"
+ },
+ {
+  "food_id": "lvcha",
+  "food": "绿茶",
+  "drug_id": "mannitol",
+  "drug": "甘露醇",
+  "rules": [
+   "caffeine_iop_monitoring"
+  ],
+  "severity": "medium",
+  "pubmed_hits": 940,
+  "pmids_sample": [
+   "42877319",
+   "42804894",
+   "42799570"
+  ],
+  "query": "(\"green tea\"[tiab] AND \"甘露醇注射液\"[tiab]) AND (interaction[tiab] OR \"drug interactions\"[MeSH])"
+ },
+ {
+  "food_id": "qincai",
+  "food": "芹菜",
+  "drug_id": "clonidine-eye",
+  "drug": "可乐定(眼部)",
+  "rules": [
+   "hypotensive_food_additive"
+  ],
+  "severity": "medium",
+  "pubmed_hits": 54,
+  "pmids_sample": [
+   "41270644",
+   "41225941",
+   "40365306"
+  ],
+  "query": "(\"celery\"[tiab] AND \"可乐定滴眼液\"[tiab]) AND (interaction[tiab] OR \"drug interactions\"[MeSH])"
+ },
+ {
+  "food_id": "qincai",
+  "food": "芹菜",
+  "drug_id": "mannitol",
+  "drug": "甘露醇",
+  "rules": [
+   "hypotensive_food_additive"
+  ],
+  "severity": "medium",
+  "pubmed_hits": 54,
+  "pmids_sample": [
+   "41270644",
+   "41225941",
+   "40365306"
+  ],
+  "query": "(\"celery\"[tiab] AND \"甘露醇注射液\"[tiab]) AND (interaction[tiab] OR \"drug interactions\"[MeSH])"
+ },
+ {
+  "food_id": "xihonghua",
+  "food": "西红花",
+  "drug_id": "aspirin",
+  "drug": "阿司匹林",
+  "rules": [
+   "antiplatelet_herb_bleeding"
+  ],
+  "severity": "high",
+  "pubmed_hits": 122,
+  "pmids_sample": [
+   "42653115",
+   "42601961",
+   "42216577"
+  ],
+  "query": "(\"saffron\"[tiab] AND \"拜阿司匹灵\"[tiab]) AND (interaction[tiab] OR \"drug interactions\"[MeSH])"
+ },
+ {
+  "food_id": "yangcong",
+  "food": "洋葱",
+  "drug_id": "clonidine-eye",
+  "drug": "可乐定(眼部)",
+  "rules": [
+   "hypotensive_food_additive"
+  ],
+  "severity": "medium",
+  "pubmed_hits": 305,
+  "pmids_sample": [
+   "42821362",
+   "42765808",
+   "42683480"
+  ],
+  "query": "(\"onion\"[tiab] AND \"可乐定滴眼液\"[tiab]) AND (interaction[tiab] OR \"drug interactions\"[MeSH])"
+ },
+ {
+  "food_id": "yangcong",
+  "food": "洋葱",
+  "drug_id": "mannitol",
+  "drug": "甘露醇",
+  "rules": [
+   "hypotensive_food_additive"
+  ],
+  "severity": "medium",
+  "pubmed_hits": 305,
+  "pmids_sample": [
+   "42821362",
+   "42765808",
+   "42683480"
+  ],
+  "query": "(\"onion\"[tiab] AND \"甘露醇注射液\"[tiab]) AND (interaction[tiab] OR \"drug interactions\"[MeSH])"
+ },
+ {
+  "food_id": "yuyigalan",
+  "food": "羽衣甘蓝",
+  "drug_id": "warfarin",
+  "drug": "华法林",
+  "rules": [
+   "vitamin_k_warfarin_surgery"
+  ],
+  "severity": "high",
+  "pubmed_hits": 1,
+  "pmids_sample": [
+   "25029715"
+  ],
+  "query": "(\"kale\"[tiab] AND \"Coumadin\"[tiab]) AND (interaction[tiab] OR \"drug interactions\"[MeSH])"
+ }
+]

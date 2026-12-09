@@ -1,0 +1,20 @@
+{
+  "design": "isotonic fit on dev (guideline gold, most rule-independent set) → applied to intval confidences",
+  "dev_n_conf": 321,
+  "dev_ece_raw": 0.576,
+  "dev_ece_calibrated": 0.044,
+  "calibration_method": "isotonic",
+  "intval_ece_raw": 0.521,
+  "intval_ece_calibrated": 0.027,
+  "target": "<= 0.15",
+  "pass": true,
+  "note": "post-hoc calibration disclosed per D4; calibrated confidences for reporting, ranking unchanged",
+  "acceptance_retracted": true,
+  "retraction": {
+    "date": "2026-10-09",
+    "decision": "审计三轮撤回：isotonic 在 4 级离散置信度上退化为两个近 1 常数（constant predictor artifact），intval ECE 0.027 无信息量且摧毁排序能力，不作为校准达标证据",
+    "disclosure_ref": "outputs/methods_disclosure_notes.md#D4",
+    "superseded_by": "cross-validated 6-feature logistic calibration (commit 1cff8eb), intval ECE 0.521→0.036",
+    "raw_ece_is_honest_number": true
+  }
+}

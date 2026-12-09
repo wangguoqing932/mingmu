@@ -1,0 +1,7 @@
+dataset,n_predictions,n_cases,semantics,generalization_gap,accuracy,high_sensitivity,under_warning_rate,unknown_rate,false_low,false_specific,specificity,false_positive_rate,error_rate
+intval,1165,233,graded,0.000 (reference),0.8618,0.8113,0.0712,,,,,,0.0
+negval,930,186,negative_control,,,,,,,,1.0,0.0,0.0
+layer1,575,115,rejection,,,,,1.0,0,0,,,0.0
+layer1_entity_queryable,310,62,rejection,,,,,1.0,0,0,,,0.0
+layer1_pair_unavailable,265,53,rejection,,,,,1.0,0,0,,,0.0
+inscope,155,31,graded,"accuracy: +0.092; high_sensitivity: +0.189; under_warning_rate: -0.032 (case-majority vs case-majority, matches §3.5/Fig2c)",0.8839,0.9067,0.1161,,,,,,0.0

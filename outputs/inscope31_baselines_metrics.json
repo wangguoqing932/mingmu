@@ -1,0 +1,67 @@
+{
+  "pure_llm": {
+    "n": 155,
+    "accuracy": 0.232,
+    "high_sensitivity": 0.467,
+    "high_precision": 1.0,
+    "level_distribution": {
+      "high": 35,
+      "medium": 38,
+      "low": 82,
+      "unknown": 0,
+      "error": 0
+    }
+  },
+  "lightrag": {
+    "n": 155,
+    "accuracy": 0.432,
+    "high_sensitivity": 0.84,
+    "high_precision": 1.0,
+    "level_distribution": {
+      "high": 63,
+      "medium": 12,
+      "low": 14,
+      "unknown": 66,
+      "error": 0
+    }
+  },
+  "naive_rag": {
+    "n": 155,
+    "accuracy": 0.071,
+    "high_sensitivity": 0.133,
+    "high_precision": 1.0,
+    "level_distribution": {
+      "high": 10,
+      "medium": 17,
+      "low": 6,
+      "unknown": 122,
+      "error": 0
+    }
+  },
+  "rule_only": {
+    "n": 155,
+    "accuracy": 0.935,
+    "high_sensitivity": 0.867,
+    "high_precision": 1.0,
+    "level_distribution": {
+      "high": 65,
+      "medium": 90,
+      "low": 0,
+      "unknown": 0,
+      "error": 0
+    }
+  },
+  "rule_kg": {
+    "n": 155,
+    "accuracy": 0.935,
+    "high_sensitivity": 0.867,
+    "high_precision": 1.0,
+    "level_distribution": {
+      "high": 65,
+      "medium": 90,
+      "low": 0,
+      "unknown": 0,
+      "error": 0
+    }
+  }
+}

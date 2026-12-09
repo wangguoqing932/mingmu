@@ -1,0 +1,9 @@
+method,subset,accuracy
+full_system,literature,0.9143
+full_system,registry_scope,0.875
+lightrag,literature,0.8
+lightrag,registry_scope,0.325
+pure_llm,literature,0.5143
+pure_llm,registry_scope,0.15
+naive_rag,literature,0.0286
+naive_rag,registry_scope,0.0833

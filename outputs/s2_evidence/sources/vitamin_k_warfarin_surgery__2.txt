@@ -1,0 +1,44 @@
+{"rule_id": "vitamin_k_warfarin_surgery", "citation_title": "Warfarin and food, herbal or dietary supplement interactions: A systematic review.", "doi_or_url": "DOI 10.1111/bcp.14404", "pmid": "32478963", "pmcid": "", "retrieved": "2026-12-08", "method": "pubmed efetch abstract", "chars": 2236}
+1. Br J Clin Pharmacol. 2021 Feb;87(2):352-374. doi: 10.1111/bcp.14404. Epub 2020
+ Jul 1.
+
+Warfarin and food, herbal or dietary supplement interactions: A systematic 
+review.
+
+Tan CSS(1), Lee SWH(2)(3)(4).
+
+Author information:
+(1)HELP Academy, Jalan Dungun, Damansara Heights, Kuala Lumpur, Malaysia.
+(2)School of Pharmacy, Monash University Malaysia, Jalan Lagoon Selatan, Bandar 
+Sunway, Selangor, Malaysia.
+(3)Asian Centre for Evidence Synthesis in Population, Implementation and 
+Clinical Outcomes (PICO), Health and Well-being Cluster, Global Asia in the 21st 
+Century (GA21) Platform, Monash University Malaysia, Selangor, Malaysia.
+(4)School of Pharmacy, Monash University, Jalan Lagoon Selatan, Bandar Sunway, 
+Selangor, Malaysia.
+
+AIMS: To present an updated overview on the safety of concurrent use of food, 
+herbal or dietary supplement and warfarin.
+METHODS: A systematic literature review was performed on 5 databases from 
+inception up to 31 December 2019. These interactions were classified depending 
+on the likelihood of interaction and supporting evidences.
+RESULTS: A total of 149 articles describing 78 herbs, food or dietary 
+supplements were reported to interact with warfarin. These reports described 
+potentiation with 45 (57.7%) herbs, food or dietary supplements while 23 (29.5%) 
+reported inhibition and 10 (12.8%) reported limited impact on warfarin 
+pharmacokinetics and pharmacodynamics. Twenty unique herb and dietary 
+supplements also reported to result in minor bleeding events, such as purpura 
+and gum bleeding as well as major events such as intracranial bleeding that led 
+to death.
+CONCLUSION: While most food, herbs and supplements can be safely taken in 
+moderation, healthcare professionals should be aware of the increased risk of 
+bleeding when taking several food and herbs. These include Chinese wolfberry, 
+chamomile tea, cannabis, cranberry, chitosan, green tea, Ginkgo biloba, ginger, 
+spinach, St. John's Wort, sushi and smoking tobacco. Patients should be 
+counselled to continue to seek advice from their healthcare professionals when 
+starting any new herbs, food or supplement.
+
+© 2020 The British Pharmacological Society.
+
+DOI: 10.1111/bcp.14404
+PMID: 32478963 [Indexed for MEDLINE]

@@ -1,0 +1,6 @@
+{
+ "intval_raw_ece": 0.521,
+ "intval_lr_calibrated_ece": 0.036,
+ "method": "logistic regression trained on dev 321, applied to intval 233",
+ "pass": true
+}

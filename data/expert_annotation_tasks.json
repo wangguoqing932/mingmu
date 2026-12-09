@@ -1,0 +1,1810 @@
+{
+ "expert_info": {},
+ "layer3": [
+  {
+   "case_id": "inscope_27453705",
+   "food": "咖啡",
+   "drug": "多佐胺",
+   "gold": "medium",
+   "abstract": "Carbonic anhydrase inhibitors are a common cause of normal anion gap metabolic acidosis; however, development is less commonly associated with ophthalmic administration of these agents. We report a case of a premature neonate who was being treated at our institution with betaxolol, dorzolamide, and latanoprost ophthalmic products for suspected bilateral congenital glaucoma. In addition, the patient was also receiving caffeine, ursodiol, and acidified liquid human milk fortifier. The patient developed a normal anion gap metabolic acidosis, and both dorzolamide ophthalmic solution and the acidified human milk fortifier were considered potential causes. Upon discontinuation of the dorzolamide ophthalmic solution and the switching of liquid human milk fortifiers, the normal anion gap metabolic acidosis gradually resolved. As a result of the pH and acidity, the acidified liquid human milk fortifier is thought to be associated with an anion gap acidosis; therefore, dorzolamide is suspected to be the primary cause of a normal gap acidosis. This case demonstrates that systemic effects can occur with ophthalmic administration of dorzolamide in a premature neonate. Ophthalmic agents should n",
+   "pmid": "27453705",
+   "year": "2016"
+  },
+  {
+   "case_id": "inscope_10994537",
+   "food": "银杏叶",
+   "drug": "华法林",
+   "gold": "high",
+   "abstract": "In the quest for longevity and as an alternative to Western medicine, there has been a resurgence in traditional remedies. However, several concerns have been raised about the increased use of herbal remedies, including potential interactions with \"Western\" medicines, the lack of quality control, the assessment of herbal clinical trials, and the adulteration of herbal remedies by traditional prescribers. Taking an herbal history is not usually a part of medical/nursing practice, and patients usually do not readily volunteer such information. In the cerebrovascular and cardiac settings, it is particularly important to gain such a history and to educate patients and family members about the potential interactions of herbal remedies with anticoagulants. Two herbal supplements in particular, ginkgo biloba and garlic, have demonstrated effects on warfarin.",
+   "pmid": "10994537",
+   "year": "2000"
+  },
+  {
+   "case_id": "inscope_30881279",
+   "food": "姜",
+   "drug": "利伐沙班",
+   "gold": "high",
+   "abstract": "We report the case of a 36-year old male, under stable rivaroxaban therapy for 18 months, who was admitted to our emergency room with sudden onset of hemoptysis. Anticoagulant therapy was given after recurrent spontaneous deep vein thrombosis (DVT) and a heterozygous Factor-V-Leiden mutation was present. There was no co-medication reported, however, the patient reported a constant intake of three liters of home-brewn ginger tea per day in the last month. The patient was hospitalized to further investigate the reason of hemoptysis.",
+   "pmid": "30881279",
+   "year": "2019"
+  },
+  {
+   "case_id": "inscope_18281140",
+   "food": "枸杞子",
+   "drug": "华法林",
+   "gold": "high",
+   "abstract": "We reported an 80-year-old Chinese woman on chronic stable dose of warfarin who experienced two episodes of an elevated international normalized ratio (INR) after drinking herbal tea containing Lycium barbarum L. Our case illustrated the potential herbal-drug interaction between warfarin and L. barbarum L. in keeping with a previous case report. Enquiry about herbal intake may be a crucial part in the management of anticoagulation in this locality.",
+   "pmid": "18281140",
+   "year": "2008"
+  },
+  {
+   "case_id": "inscope_11675844",
+   "food": "枸杞子",
+   "drug": "华法林",
+   "gold": "high",
+   "abstract": "To describe a patient who was stabilized on warfarin and developed an elevated international normalized ratio (INR) after drinking a concentrated Chinese herbal tea. Additionally, to determine the effect of the tea on CYP2C9, the isoenzyme responsible for the metabolism of S-warfarin. An elevated INR of 4.1 was observed in a 61-year-old Chinese woman, previously stabilized on anticoagulation therapy (INR 2-3). With no changes in her other medications or lifestyle, a review of her dietary habits revealed four days of drinking a concentrated Chinese herbal tea made from Lycium barbarum L. fruits (3-4 glasses daily) prior to her clinic visit Warfarin was withheld for one day and then resumed at a lower weekly dose. She discontinued the tea, while maintaining consistency with medications and dietary habits. A follow-up INR seven days later was 2.4, and seven subsequent INR values were in the 2.0-2.5 range. L barbarum L. (family Solanaceae) is a commonly used Chinese herb considered to have a tonic effect on various organs. Any impact of an herbal product on the metabolism of S-warfarin, the enantiomer responsible for most of the anticoagulant activity, could alter the INR values. An he",
+   "pmid": "11675844",
+   "year": "2001"
+  }
+ ],
+ "layer1_sample": [
+  {
+   "case_id": "extval_21364039",
+   "title": "Warfarin-cranberry juice interaction.",
+   "abstract": "To report a case of warfarin-cranberry juice interaction, which resulted in an international normalized ratio (INR) elevation on 2 separate occasions. A 46-year-old female was receiving a total weekly dose of 56 mg of warfarin. During the 4 months prior to the incident INR, her average INR was 2.0, with a range of 1.6-2.2, while taking the same weekly dose of warfarin. Her INR increased to 4.6 after drinking approximately 1.5 quarts (1420 mL) of cranberry juice cocktail daily for 2 days. Her INR 14 days later without cranberry juice cocktail consumption was 2.3. For the next 3 months, while taking warfarin 56 mg per week, her average INR was 2.1, with a range of 1.4-2.5. At a subsequent visit, after drinking approximately 2 quarts (1893 mL) of cranberry juice cocktail daily for 3-4 days, her INR had increased to 6.5. Her INR after holding warfarin for 3 days was 1.86. Her INR 7 days after resuming the weekly dose of warfarin 56 mg was 3.2. During both of the elevated INR episodes, no o",
+   "pmid": "21364039",
+   "year": "2011"
+  },
+  {
+   "case_id": "extval_29602443",
+   "title": "[Resistance to vitamin K antagonist revealing interaction with soy lecithin].",
+   "abstract": "Vitamin K antagonists (VKA) are difficult to use because of a narrow therapeutic index and of a marked inter- and intra-individual variability among patients in the required dosage. This drug may interact with many other drugs and same with certain food compounds. We report the case of potential interaction between soy lecithin and Vitamin K antagonists in a 46 years-old woman. Subtherapeutic INR values were detected despite the increase gradually in dose and replacing acenocoumarol by fluindione. An enquiry of pharmacovigilance was conducted found the consumption of soy lecithin capsules. Fifteen days after its stopping, the INR values have really increased. Clinicians should think to the possibility of interaction between oral anticoagulants and food supplement that is increasingly used.",
+   "pmid": "29602443",
+   "year": "2018"
+  },
+  {
+   "case_id": "extval_31633199",
+   "title": "CYP2C9-mediated warfarin and milk thistle interaction.",
+   "abstract": "In vitro studies suggest a CYP2C9-mediated interaction between milk thistle and warfarin, but there has been no in vivo case report on this interaction. A White Hispanic man in his 30s was well controlled on warfarin therapy for mitral valve replacement. His INR increased from 2.64 to 4.12, and he denied changes to his medications and diet but noted starting a 'liver cleanse' supplement which contained milk thistle (200 mg). After stopping the supplement his INR normalized, and he remains on the same warfarin dose. This is the first in vivo report of an interaction between milk thistle and warfarin.",
+   "pmid": "31633199",
+   "year": "2020"
+  },
+  {
+   "case_id": "extval_28033135",
+   "title": "Omega-3 Fatty Acid Supplementation and Warfarin: A Lethal Combination in Traumatic Brain Injury.",
+   "abstract": "Polyunsaturated fatty acids such as omega-3 eicosapentaenoic acid and omega-6 docosahexaenoic acid, found in over-the-counter fish oil supplements, are often consumed for their beneficial, prophylactic, anti-inflammatory effects. Although the mechanisms of action are not fully known, a diet rich in polyunsaturated fats may reduce the risk of hyperlipidemia, atherosclerosis, high low-density lipoprotein cholesterol levels, hypertension, and inflammatory diseases. Masked by its many benefits, the risks of omega-3 fatty acid supplementation are often underappreciated, particularly its ability to inhibit platelet aggregation and promote bleeding in patients taking anticoagulant medications. The following details the clinical case of an elderly patient taking warfarin and fish oil supplementation whose warfarin-induced coagulopathy could not be reversed after suffering blunt head trauma.",
+   "pmid": "28033135",
+   "year": "2017"
+  },
+  {
+   "case_id": "extval_26721534",
+   "title": "Elevated International Normalized Ratio values in a patient receiving warfarin and ceftaroline.",
+   "abstract": "The case of a patient whose International Normalized Ratio (INR) became elevated due to a probable interaction between ceftaroline and warfarin is reported. A 65-year-old African-American man developed an INR of >18.0 after completing 12 days of ceftaroline therapy for the treatment of cellulitis while taking warfarin therapy. The patient was on warfarin due to his history of deep vein thrombosis of a lower extremity and pulmonary embolism, and his INR was consistently therapeutic for approximately 2 years before ceftaroline therapy. The patient reported no known drug allergies, had no history of adverse drug reactions, and had no recent changes in medications or diet. Phytonadione was administered, and the patient's INR began to decrease, returning to a therapeutic range of 2.30 after approximately 48 hours, at which time warfarin was restarted. After six days of hospitalization, the patient was discharged on his previous regimen of warfarin 7.5 mg orally once daily, with a therapeuti",
+   "pmid": "26721534",
+   "year": "2016"
+  },
+  {
+   "case_id": "extval_26493547",
+   "title": "Tacrolimus interaction with dexmedetomidine--a case report.",
+   "abstract": "Drugs and xenobiotics that inhibit the CYP-450 isoenzyme 3A4 are associated with increased serum tacrolimus levels. We sought to determine whether there was a temporal association between initiation of dexmedetomidine and increased serum tacrolimus levels. An interaction has not been previously documented. We reviewed tacrolimus levels and dosing in a pediatric patient aged 8 months who had undergone deceased-donor liver transplantation for biliary atresia and later required sedation with dexmedetomidine continuous infusion during the POD (212-216). Serum tacrolimus trough levels increased 4-fold from 3.4 to 13.1 ng/mL (tacrolimus regimen: 1 mg every 12 h) within 21 h of initiating dexmedetomidine. During dexmedetomidine infusion, serum tacrolimus trough levels were maintained with doses that were 25% of baseline tacrolimus dose. Tacrolimus trough levels decreased to below goal range within 30-40 h of discontinuation of dexmedetomidine. Data submitted to the U.S. Food and Drug Administ",
+   "pmid": "26493547",
+   "year": "2016"
+  },
+  {
+   "case_id": "extval_21189363",
+   "title": "A potential interaction between warfarin and atovaquone.",
+   "abstract": "To report a case of increased international normalized ratio (INR) in a patient established on warfarin therapy who was then initiated on atovaquone therapy. A 53-year-old African American male with HIV was prescribed warfarin 5 mg/day for 12 months after diagnosis of idiopathic deep vein thrombosis and bilateral pulmonary emboli (target INR 2.5 [range 2.0-3.0]). The patient required Pneumocystis jiroveci pneumonia prophylaxis and was prescribed atovaquone instead of trimethoprim/sulfamethoxazole therapy because of the latter drug's known interaction with warfarin. The patient's INR rose by greater than 50% (from 2.3 to 3.5) after 7 days of concomitant warfarin and atovaquone. In response, the patient's total weekly warfarin dose was decreased by 5%. Eight days later, the patient's INR was still supratherapeutic at 3.1. Approximately 4 weeks later, his INR was 4.2. One dose of warfarin was withheld and then the total weekly warfarin dosage was decreased by another 10%. Eight days later",
+   "pmid": "21189363",
+   "year": "2011"
+  },
+  {
+   "case_id": "extval_20029019",
+   "title": "Possible interaction between pomegranate juice and warfarin.",
+   "abstract": "Pomegranate juice is growing in popularity in the UK. We report a potential interaction between pomegranate juice and warfarin. Laboratory studies have shown that pomegranate juice inhibits cytochrome P450 enzymes involved in warfarin metabolism. As with previous reports of interactions between food and warfarin, this case does not definitively prove the association between pomegranate juice consumption and increased warfarin bioactivity but highlights the importance of taking a complete drug, food and juice history when assessing patients with unstable anticoagulation.",
+   "pmid": "20029019",
+   "year": "2010"
+  },
+  {
+   "case_id": "extval_28104136",
+   "title": "Acute Calcineurin Inhibitor Nephrotoxicity Secondary to Turmeric Intake: A Case Report.",
+   "abstract": "Tacrolimus, also known as FK-506, is a potent immunosuppressant agent with a host of drug-drug and food-drug interactions. We present the first case of a probable food-drug interaction between the herb turmeric and tacrolimus leading to acute calcineurin inhibitor nephrotoxicity. A 56-year-old man with a history of orthotopic liver transplantation presented to the emergency department from the clinic with worsening edema in the setting of an elevated creatinine level of 4.2 mg/dL. Before the current presentation, the patient had been recently discharged on a previously tolerated low-dose regimen of tacrolimus with a whole-blood tacrolimus level within the desired range. Tacrolimus level on the day of re-hospitalization was elevated to 29.9 ng/mL in the absence of any changes to the patient's medication regimen. On further prompting, the patient identified recent high-dose intake of turmeric with his food. Tacrolimus was held from the patient's medication regimen, and he was discharged ",
+   "pmid": "28104136",
+   "year": "2017"
+  },
+  {
+   "case_id": "extval_33016308",
+   "title": "Warfarin dose adjustment required after cannabidiol initiation and titration.",
+   "abstract": "A case of a possible interaction between cannabidiol and warfarin is presented along with a brief overview of cytochrome enzymes involved in these drugs' metabolism. A 46-year-old male taking warfarin for treatment of a deep venous thrombosis was initiated on a Food and Drug Administration (FDA)-approved cannabidiol product (Epidiolex, Greenwich Biosciences) for intractable epilepsy. The patient's International Normalized Ratio (INR) was monitored closely during cannabidiol initiation and dose titration. The patient required a nearly 20% warfarin dose reduction to maintain an INR within the goal range after starting therapy with cannabidiol. There is 1 other case report describing a clinically significant interaction between cannabidiol (specifically Epidiolex) and warfarin in a patient receiving warfarin who was enrolled in a study involving the initiation and titration of cannabidiol; that patient developed a supratherapeutic INR of 6.86 and required a 30% reduction in the weekly war",
+   "pmid": "33016308",
+   "year": "2020"
+  },
+  {
+   "case_id": "extval_24180243",
+   "title": "Acute drug toxicity related to drinking herbal tea in a kidney transplant recipient.",
+   "abstract": "Calcineurin and mTOR inhibitors are commonly used immunosuppressive agents with narrow therapeutic range. As the drugs are mainly metabolized by the P450 cytochrome system, the interaction between food and herbs are also commonly seen and affect the drug levels. We present a case of a kidney transplant recipient with toxic therapeutic levels of cyclosporine A and sirolimus due to interaction between the immunosuppressive agents and Chinese herbal tea. Ingredients within the herbal tea were reported to have inhibitory effect on cytochrome CYP3A4 in-vitro studies. Transplant recipients should be alert that there may be potent interaction between the immunosuppressive drugs and herbs resulting in adverse effect on allograft function.",
+   "pmid": "24180243",
+   "year": "2014"
+  },
+  {
+   "case_id": "extval_28539103",
+   "title": "Possible Oxcarbazepine Inductive Effects on Aripiprazole Metabolism: A Case Report.",
+   "abstract": "Oxcarbazepine is a cytochrome P450 (CYP) 3A4 inducer, which is structurally similar to carbamazepine. Although lacking Food and Drug Administration approval, oxcarbazepine is sometimes prescribed to treat aggressive behavior in youth with autism spectrum disorder (ASD). These youths may also be taking second-generation antipsychotics, some of which are substrates of the CYP3A4 metabolic pathway. The combination of these medications may result in decreased serum antipsychotic concentrations, potentially reducing effectiveness. A limited number of reports are available which discuss reduced atypical antipsychotic concentrations secondary to oxcarbazepine CYP3A4 induction. We report a young boy taking oxcarbazepine (1200 mg/d) who presented with an unexpectedly low serum aripiprazole concentration. Utilizing therapeutic drug monitoring, pharmacogenetic testing, and a tool to evaluate drug-drug interactions, we estimate that oxcarbazepine possibly reduced his serum aripiprazole concentrati",
+   "pmid": "28539103",
+   "year": "2018"
+  },
+  {
+   "case_id": "extval_31012522",
+   "title": "Evidence of a clinically significant drug-drug interaction between cannabidiol and tacrolimus.",
+   "abstract": "Cannabidiol (CBD), a major purified nonpsychoactive component of cannabis with anticonvulsant properties, was approved by the U.S. Food and Drug Administration (FDA) in June 2018 as an adjuvant treatment for refractory epilepsy (Epidiolex; GW Pharmaceuticals). CBD is metabolized by cytochrome P450 (CYP)3A4 and CYP2C19 with a growing body of evidence suggesting it is also a potent inhibitor of these pathways. We report for the first time a significant drug-drug interaction between the purified CBD product and tacrolimus. A participant in a CBD clinical trial for epilepsy who was also receiving tacrolimus showed an approximately 3-fold increase in dose-normalized tacrolimus concentrations while receiving 2000-2900 mg/day of CBD. Our report delineates an important concern for the transplant community with the increasing legalization of cannabis and advent of an FDA-approved CBD product. Larger studies are needed to better understand the impact of this drug-drug interaction in solid organ ",
+   "pmid": "31012522",
+   "year": "2019"
+  },
+  {
+   "case_id": "extval_20030479",
+   "title": "Probable warfarin interaction with menthol cough drops.",
+   "abstract": "Warfarin is a widely used and effective oral anticoagulant; however, the agent has an extensive drug and food interaction profile. We describe a 46-year-old African-American man who was receiving warfarin for a venous thromboembolism and experienced a decrease in his international normalized ratio (INR). No corresponding reduction had been made in his warfarin dosage, and no changes had been made in his concomitant drug therapy or diet. The patient's INR fell from a therapeutic value of 2.6 (target range 2-3) to 1.6 while receiving a weekly warfarin dose of 50 mg. His INR remained stable at 1.6 for 3 weeks despite incremental increases in his warfarin dose. The patient reported that he had been taking 8-10 menthol cough drops/day due to dry conditions at his workplace during the time period that the INR decreased. Five days after discontinuing the cough drops, his INR increased from 1.6 to 2.9. Over the subsequent 5 weeks, his INR was stabilized at a much lower weekly warfarin dose of ",
+   "pmid": "20030479",
+   "year": "2010"
+  },
+  {
+   "case_id": "extval_28067989",
+   "title": "Tacrolimus interaction with nafcillin resulting in significant decreases in tacrolimus concentrations: A case report.",
+   "abstract": "Tacrolimus (TAC) is subject to many drug interactions as a result of its metabolism primarily via CYP450 isoenzyme 3A4. Numerous case reports of TAC and CYP3A4 inducers and inhibitors have been described including antimicrobials, calcium channel antagonists, and antiepileptic drugs. We present the case of a 13-year-old patient with cystic fibrosis and a history of liver transplantation, where subtherapeutic TAC concentrations were suspected to be a result of concomitant TAC and nafcillin (NAF) therapy. The observed drug interaction occurred on two separate hospital admissions, during both of which the patient exhibited therapeutic TAC concentrations prior to exposure to NAF, a CYP3A4 inducer. Upon discontinuation of NAF, TAC concentrations recovered in both instances. This case represents a drug-drug interaction between TAC and NAF that has not previously been reported to our knowledge. Despite the lack of existing reports of interaction between these two agents, this case highlights t",
+   "pmid": "28067989",
+   "year": "2017"
+  },
+  {
+   "case_id": "extval_26809959",
+   "title": "Pralatrexate Monitoring Using a Commercially Available Methotrexate Assay to Avoid Potential Drug Interactions.",
+   "abstract": "Pralatrexate (PDX) is a folate antagonist structurally similar to methotrexate (MTX). Unlike MTX, it is currently not known whether PDX exhibits delayed clearance and heightened toxicity in the setting of fluid overload. A specific serum assay for PDX is not commercially available. To our knowledge, we report the first case using an MTX serum assay as a surrogate for PDX concentrations to avoid a potential drug-drug interaction with pralatrexate. We describe a 76-year-old man with refractory cutaneous T-cell lymphoma who began therapy with weekly PDX 15 mg/m(2) intravenous infusions on days 1, 8, and 15 of a 28-day cycle. He subsequently developed mucositis, a moderate right-sided pleural effusion, and peripheral edema over the next 5 weeks. Aggressive diuresis with furosemide was initiated, which was then withheld the day before his next PDX dose to avoid a potential drug-drug interaction between PDX and furosemide. His baseline MTX/PDX concentration (measured prior to administration ",
+   "pmid": "26809959",
+   "year": "2016"
+  },
+  {
+   "case_id": "extval_31231823",
+   "title": "Marked change in blood tacrolimus concentration levels due to grapefruit in a renal transplant patient.",
+   "abstract": "Reveal the current status of grapefruit in the Chinese medical environment. An approximately 2-fold increase in blood tacrolimus concentration was observed on day 9 in the hospital despite no change in dose. The only possible cause is that the patient had consumed grapefruit during hospitalization, which is often mistakenly considered to be a fruit belonging to the West and uncommon in the medical environment in China. This is the first report of grapefruit-induced blood tacrolimus concentration change. Chinese medical practitioners should re-evaluate the impact of grapefruit and food-drug interactions caused by it.",
+   "pmid": "31231823",
+   "year": "2019"
+  },
+  {
+   "case_id": "extval_22735246",
+   "title": "Fatal serotonin syndrome precipitated by oxcarbazepine in a patient using an selective serotonin reuptake inhibitor.",
+   "abstract": "Oxcarbazepine, a metabolite of carbamazepine, is used as an antiepileptic, analgesic for neuropathic pain and in the treatment of affective disorders. It has been approved by the Food and Drug Administration for partial seizures in adults as both adjunctive and monotherapy, and as adjunctive therapy in children aged from 2 to 16 years (http://www.fda.gov/ohrms/dockets/ac/06/briefing/2006-4254b_07_05_KP%20OxcarbazepineFDAlabel102005.pdf). We present a case of serotonin syndrome, which was precipitated by this medicine in a patient who had been predisposed by long-term treatment with sertraline, a selective serotonin reuptake inhibitor. This is the first reported fatality due to this drug interaction and only the second case of serotonin syndrome reported with oxcarbazepine. Physicians should consider this risk when prescribing the above combination.",
+   "pmid": "22735246",
+   "year": "2012"
+  },
+  {
+   "case_id": "extval_38657592",
+   "title": "Cassia angustifolia and tacrolimus interaction in a liver transplant patient, a case report.",
+   "abstract": "Cassia angustifolia is a species of plant from the Senna family that has traditionally been used as a laxative in different herbal products and commercial medicines. Even though there are few documented drug-plant interactions, the use of C. angustifolia with different drugs may have additive effects, such as with other laxatives or potassium-depleting diuretics. Its use also increases peristalsis which, may reduce drug absorption. The combination with digoxin has been associated with an increased risk of digoxin toxicity, probably due to an increase in plasma digoxin concentrations and hypokalaemia. We present a case with supratherapeutic trough concentration of tacrolimus, an immunosuppressive agent, and a herbal product in a liver transplant patient after concomitant intake of tacrolimus and a herbal product based on C. angustifolia, suggesting a possible drug-lant interaction through by P-glycoprotein. We observed an increase in the patient's blood concentration 2.8-fold and the ar",
+   "pmid": "38657592",
+   "year": "2024"
+  },
+  {
+   "case_id": "extval_20720241",
+   "title": "Elevated international normalized ratio associated with concomitant warfarin and erlotinib.",
+   "abstract": "The case of a patient who developed elevated International Normalized Ratio (INR) values after concomitant administration of warfarin and erlotinib is reported. A 47-year-old Caucasian man with a history of atrial fibrillation, anxiety, and a 40-pack-year smoking history was diagnosed with advanced, moderately differentiated adenocarcinoma of the lung. Soon after being diagnosed with non-small-cell lung cancer, warfarin was initiated for the treatment of a venous thromboembolism. The patient's warfarin dosage was adjusted to reach a target INR of 2-3. His INR was relatively stable (2.1-3.2) for at least eight weeks before erlotinib was added to the chemotherapy regimen. The patient developed a well-disseminated rash and diarrhea soon after starting erlotinib. Seven days after the initiation of erlotinib therapy, the patient's INR value increased from 2.8 to 5.3, with no concurrent changes in warfarin dosage, other medications, or diet. After withholding two doses of warfarin, the patie",
+   "pmid": "20720241",
+   "year": "2010"
+  },
+  {
+   "case_id": "extval_25472557",
+   "title": "Case report: Inability to achieve a therapeutic dose of tacrolimus in a pediatric allogeneic stem cell transplant patient after generic substitution.",
+   "abstract": "Tacrolimus is an immunosuppressive drug that is used to lower the activity of the patient's immune system to prevent organ rejection. Unfortunately, there is limited data regarding the therapeutic equivalency of generic tacrolimus formulations especially in children. We report the case of a pediatric patient having an inability to achieve a therapeutic trough level for tacrolimus after conversion from brand name to the generic formulation. A 17-month-old male patient diagnosed with T-cell acute lymphoblastic leukemia underwent allogeneic stem cell transplantation. The patient initially received intravenous (i.v.) tacrolimus for graft-versus-host disease (GVHD) prophylaxis and achieved therapeutic levels. The patient was then switched to an oral brand formulation of tacrolimus, and was able to maintain trough levels within the therapeutic range. After being discharged, the patient received the generic formulation of tacrolimus from an outside pharmacy and the care team was unable to rea",
+   "pmid": "25472557",
+   "year": "2014"
+  },
+  {
+   "case_id": "extval_22864323",
+   "title": "[A sudden rise in INR due to combination of Tribulus terrestris, Avena sativa, and Panax ginseng (Clavis Panax)].",
+   "abstract": "Warfarin sodium is an antithrombin agent used in patients with prosthetic valve and atrial fibrillation. However, there are many factors that can change the effectiveness of the drug. Today, herbal mixtures promoted through targeted print and visual media can lead to sudden activity changes in patients using warfarin. In this case report we will present two cases with a sudden rise in INR due to using combination of Tribulus terrestris, Avena sativa and Panax ginseng (Panax Clavis). Two patients who used warfarin due to a history of aortic valve replacement (case 1) and atrial fibrillation (case 2) were admitted to the hospital due very high levels of INR detected during routine follow-up. Both patients had used an herbal medicine called ''Panax'' during the last month. The patients gave no indication regarding a change in diet or the use of another agent that might interact with warfarin. In cases where active bleeding could not be determinated, we terminated the use of the drug and r",
+   "pmid": "22864323",
+   "year": "2012"
+  },
+  {
+   "case_id": "extval_38698526",
+   "title": "Nirmatrelvir/ritonavir treatment of patients with COVID-19 taking tacrolimus: case series describing the results of drug-drug interactions.",
+   "abstract": "Nirmatrelvir/ritonavir is a novel drug combination that is authorized by the Food and Drug Administration for the treatment of coronavirus disease 2019 (COVID-19). Ritonavir is a cytochrome P450 3A inhibitor and a P-glycoprotein inhibitor that increases the plasma concentration of tacrolimus and other medications. We describe the cases of two patients treated with nirmatrelvir/ritonavir: a patient who had undergone kidney transplantation and another with a history of hematopoietic stem cell transplantation. Toxic concentrations of tacrolimus were induced in both. This case series highlights the risk associated with the concomitant administration of tacrolimus and nirmatrelvir/ritonavir.",
+   "pmid": "38698526",
+   "year": "2024"
+  },
+  {
+   "case_id": "extval_39012853",
+   "title": "Rhabdomyolysis Risk: The Dangers of Tribulus Terrestris, an Over-the-Counter Supplement.",
+   "abstract": "BACKGROUND Over-the-counter (OTC) supplement use is a very common practice within the United States. Supplements are not tightly regulated by the Food and Drug Administration. There are many case reports involving OTC supplement adverse effects and medication interactions, but there remains minimal clinical research regarding these subjects. Rhabdomyolysis is one interaction and adverse effect frequently documented in case reports among a variety of OTC supplements, although, to date, there is no documentation of rhabdomyolysis occurring from an interaction between the supplement Tribulus terrestris and atorvastatin. CASE REPORT A 71-year-old man presented to the Emergency Department in rhabdomyolysis with a mild transaminitis after taking the over-the-counter supplement Tribulus terrestris while on long-term atorvastatin. His rhabdomyolysis peaked at day 4 after cessation of the Tribulus and atorvastatin and aggressive fluid resuscitation with a normal saline bolus at admission follow",
+   "pmid": "39012853",
+   "year": "2024"
+  },
+  {
+   "case_id": "extval_33853438",
+   "title": "Probable Interaction Between Warfarin and the Combination of Remdesivir With Dexamethasone for Coronavirus Disease 2019 (COVID-19) Treatment: A 2 Case Report.",
+   "abstract": "To describe a potential drug interaction between warfarin and the combination of remdesivir with dexamethasone. Two male patients, a 71-year-old and 62-year-old presented to the emergency department for symptoms of coronavirus disease 2019 (COVID-19). Both patients were on long-term warfarin therapy with their most recent international normalized ratio (INR) prior to admission within their patient specific goal as managed by their outpatient Pharmacist. In both instances, the patients denied any changes in diet, lifestyle, or missed doses of medications upon admission interview. During admission, both patients experienced a marked elevation in INR within 24 to 48 hours of the initiation of remdesivir with dexamethasone for COVID-19 pneumonia directed therapy. The patients were both eventually stable and were instructed to continue warfarin monitoring and management under the direction of their outpatient Pharmacist upon discharge. The underrecognized but probable interaction between wa",
+   "pmid": "33853438",
+   "year": "2022"
+  },
+  {
+   "case_id": "extval_36475939",
+   "title": "Reduced-Dose Apixaban in the Treatment of Left Ventricular Thrombus: A Report of 2 Cases.",
+   "abstract": "According to the American College of Cardiology and the American Heart Association, warfarin has historically been the standard of care anticoagulant for the treatment of left ventricular thrombus. The use of direct oral anticoagulants (DOACs) has become more prevalent, as they require less frequent laboratory monitoring, offer fixed-dose regimens, are associated with fewer drug-drug and drug-food interactions, and provide more favorable safety profiles when compared to warfarin. However, DOACs are not currently FDA-indicated in the treatment of left ventricular (LV) thrombus. Numerous recent studies have reported and evaluated the use of DOACs for treatment of LV thrombus. Recently, a prospective, open-label, multicenter study evaluated warfarin compared to DOACs for LV thrombus treatment. The AHA recently published a scientific statement regarding the management of patients at risk for and with left ventricular thrombus, which included DOACs as a reasonable alternative to warfarin. T",
+   "pmid": "36475939",
+   "year": "2024"
+  },
+  {
+   "case_id": "extval_41790714",
+   "title": "Persimmon-induced excessive anticoagulation in a patient with mechanical heart valves receiving warfarin therapy: A case report.",
+   "abstract": "Warfarin is a widely used vitamin K antagonist requiring strict international normalized ratio monitoring due to its narrow therapeutic window. While the interaction between warfarin and vitamin K-rich foods is well known, limited data exist regarding the anticoagulant effects of persimmons, a fruit rich in various bioactive compounds. A 51-year-old woman with a history of double mechanical valve replacement presented for routine follow-up. She reported no symptoms or changes in medication but had consumed unripe persimmons (\"Dangam\") daily for 2 weeks prior to a sudden elevation in coagulation parameters. Routine laboratory testing revealed elevated prothrombin time and activated partial thromboplastin time without any signs of bleeding or other clinical abnormalities. The timing of the abnormal results suggested a possible food-drug interaction. The patient was advised to discontinue persimmon intake immediately. Warfarin dosage was reduced from 4.25 to 3.5 mg without administering v",
+   "pmid": "41790714",
+   "year": "2026"
+  },
+  {
+   "case_id": "extval_42706579",
+   "title": "Severe rise in tacrolimus levels following blood orange and grapefruit juice intake in a kidney transplant recipient: a case report.",
+   "abstract": "Tacrolimus is a cornerstone immunosuppressant in kidney transplantation with a narrow therapeutic index and high interindividual pharmacokinetic variability, largely determined by CYP3A4, CYP3A5, and P-glycoprotein activity. Grapefruit juice is a known intestinal CYP3A4 inhibitor capable of increasing tacrolimus exposure, whereas blood orange juice has not been documented to exert such effects. A 33-year-old male kidney transplant recipient of Somali origin had persistently low tacrolimus trough levels, averaging about 4.5 µg/L, despite increased dosing. On postoperative day 5 (POD 5), the patient consumed approximately one liter of blood orange juice followed later the same evening by a clinically supervised 250 mL dose of grapefruit juice intended to enhance tacrolimus exposure. The following morning, his tacrolimus concentration had risen sharply sixfold to 30 µg/L, far above the increase typically associated with grapefruit juice alone. Kidney biopsy at that time showed eosinophili",
+   "pmid": "42706579",
+   "year": "2026"
+  },
+  {
+   "case_id": "extval_25074401",
+   "title": "Isolated hemopericardium associated with rivaroxaban: first case report.",
+   "abstract": "Rivaroxaban is a novel anticoagulant approved for use in patients with atrial fibrillation for stroke prevention. It is a factor Xa inhibitor, and its activity cannot be monitored with use of the international normalized ratio. A 5.6% chance of major bleeding is associated with rivaroxaban use, including intracranial and gastrointestinal bleeds. We report the first case, to our knowledge, of isolated hemopericardium related to rivaroxaban use, which could potentially lead to death from cardiac tamponade. A 76-year-old man who was receiving rivaroxaban for atrial fibrillation presented to the emergency department with pleuritic chest pain and was found to have a hemopericardium. No signs of tamponade were evident, and his bleed remained stable after discontinuing rivaroxaban. The patient had also been taking saw palmetto, which may have contributed to the bleed by increasing rivaroxaban activity. A work-up for other causes of hemopericardium, including pacemaker lead misplacement and au",
+   "pmid": "25074401",
+   "year": "2014"
+  },
+  {
+   "case_id": "extval_24981811",
+   "title": "Case report: boldo (Peumus boldus) and tacrolimus interaction in a renal transplant patient.",
+   "abstract": "Boldo is an extract of a Chilean tree leave (Peumus boldus mol) that have been traditionally employed in folk medicine. We have presented a case of subtherapeutic tacrolimus levels in a renal transplant patient while taking boldo. In the literature search, no interaction has been reported between boldo and tacrolimus. A 78-year-old Hispanic man with history of diabetes mellitus, hypertension, and deceased donor renal transplant in 2005 presented to the renal clinic for regular follow-up on September 1, 2010. No complaints were reported and physical examination was unremarkable. Laboratory tests taken on July 26, 2010, were significant for tacrolimus level of <3 ng/mL (measured by liquid chromatography/tandem mass spectrometry) and serum creatinine of 1.2 mg/dL (106 μmol/L). Medications included tacrolimus 2 mg bid and mycophenolate 500 mg bid. On further inquiry, the patient admitted taking herbal medication, boldo 300 mg bid, for the last few weeks. There was no change in his regular ",
+   "pmid": "24981811",
+   "year": "2014"
+  },
+  {
+   "case_id": "extval_23770559",
+   "title": "Gastrointestinal bleeding secondary to interaction of Artemisia absinthium with warfarin.",
+   "abstract": "Artemisia absinthium, also known as wormwood, is used widely as an herbal medicine. In this report, we introduce an 82-year-old Turkish woman who was treated with warfarin for atrial fibrillation and was hospitalized for gastrointestinal bleeding as a result of extremely elevated international normalized ratio (INR) after consumption of A. absinthium. Naranjo adverse drug reaction probability scale score was 6, which indicated a probable relationship between the patient's elevated INR and her concomitant use of wormwood and warfarin. Clinicians should be vigilant about potential dangers of herbal medicines taken with conventional drugs, and patients taking drugs with a narrow therapeutic index, such as warfarin, should be educated about avoiding consumption of herbal medicines.",
+   "pmid": "23770559",
+   "year": "2013"
+  },
+  {
+   "case_id": "extval_33491130",
+   "title": "Severe skin toxicity during whole-brain radiotherapy, targeted therapy, and additional drug intake including St. John's wort skin oil.",
+   "abstract": "Metastatic non-small cell lung cancer (NSCLC) often requires a multimodal treatment including chemotherapy, targeted therapy and radiotherapy. In addition to this, many patients take supportive drugs. Since only scarce data on possible interactions between radiotherapy and pharmaceutical or herbal drugs exist, description of clinical cases is of special interest. A patient with stage IV NSCLC was treated with docetaxel/ramucirumab followed by radiotherapy for brain and bone metastases while taking several other over-the-counter drugs (OTCs) including topical St. John's wort skin oil. A 63-year-old female patient with stage IV NSCLC presented with 11 asymptomatic brain metastases and a painful osteolytic bone metastasis in the 12th thoracic vertebral body (T12). Four weeks before the start of palliative whole-brain radiotherapy and bone irradiation of T12, she was administered a combination of docetaxel and ramucirumab. At an administered dose of 24 Gy, the patient presented with severe",
+   "pmid": "33491130",
+   "year": "2021"
+  },
+  {
+   "case_id": "extval_25029655",
+   "title": "Simultaneous interstitial pneumonitis and cardiomyopathy induced by venlafaxine.",
+   "abstract": "Venlafaxine is a serotonin-norepinephrine reuptake inhibitor used as an antidepressant. Interindividual variability and herb-drug interactions can lead to drug-induced toxicity. We report the case of a 35-year-old female patient diagnosed with synchronous pneumonitis and acute cardiomyopathy attributed to venlafaxine. The patient sought medical attention due to dyspnea and dry cough that started three months after initiating treatment with venlafaxine for depression. The patient was concomitantly taking Centella asiatica and Fucus vesiculosus as phytotherapeutic agents. Chest CT angiography and chest X-ray revealed parenchymal lung disease (diffuse micronodules and focal ground-glass opacities) and simultaneous dilated cardiomyopathy. Ecocardiography revealed a left ventricular ejection fraction (LVEF) of 21%. A thorough investigation was carried out, including BAL, imaging studies, autoimmune testing, right heart catheterization, and myocardial biopsy. After excluding other etiologies",
+   "pmid": "25029655",
+   "year": "2014"
+  },
+  {
+   "case_id": "extval_24072635",
+   "title": "Red clover causing symptoms suggestive of methotrexate toxicity in a patient on high-dose methotrexate.",
+   "abstract": "The case report discusses a very serious interaction between red clover and methotrexate not previously documented. It highlights the potential pitfalls of concomitant use of herbal remedies and conventionally prescribed drugs and the importance of advising our patients about OTC drugs. A 52-year-old woman attended her general practitioner for advice on menopausal flushing. She was on methotrexate weekly injections for severe psoriasis and was not keen to consider anything that would possibly affect her skin. Alternative therapies were discussed and red clover was suggested. This was bought OTC. After the third day of taking red clover capsules (430 mg), the patient developed severe vomiting and epigastric pain. She contacted the dermatology clinic that administers the methotrexate injection and was thought to have symptoms suggestive of methotrexate toxicity even though her liver function tests remained within normal levels. She had been receiving methotrexate injections for nearly tw",
+   "pmid": "24072635",
+   "year": "2013"
+  },
+  {
+   "case_id": "extval_20635460",
+   "title": "Interaction between warfarin and the herbal product Shengmai-yin: a case report of intracerebral hematoma.",
+   "abstract": "A 71-year-old man was stable on warfarin (2.25 mg daily) therapy with an international normalized ratio (INR) of 1.8-2.2 after a heart valve replacement surgery. Recently, he consumed the liquid-like herbal product called shengmai-yin (10 mL daily) against medical advice. Seven days after the daily consumption of shengmai-yin, he was admitted to the intensive care unit because of consciousness disturbance [Glasgow Coma Scale (GCS) score 7] with an INR of 5.08. Head computed topography revealed intracerebral hematoma in the left temporoparietal region. Both warfarin therapy and the herbal product were withdrawn. At the same time, therapy with intravenous vitamin K1 40 mg was started. On the second day of admission, craniectomy was performed to remove the intacerebral hematoma under general anesthesia. He remained confused and restless for 2 days, but then showed progressive recovery in the consciousness level as well as motor and verbal functions. Shengmai-yin contains herbal ingredient",
+   "pmid": "20635460",
+   "year": "2010"
+  },
+  {
+   "case_id": "extval_40477485",
+   "title": "Case report on interaction of warfarin with herbal medicine \"kadha\".",
+   "abstract": "With the increase in the number of COVID-19 cases worldwide, and a lack of proper preventive and therapeutic treatment, herbal medicine is frequently used by many people to increase the immune status of the body. We describe a case of a 56 year-old-man stabilized on warfarin (7 mg daily) from 12 years, experienced an elevated international normalized ratio (INR) of 5.45 after the consumption of an Indian traditional herbal drink \"kadha\" as a precautionary measure to prevent COVID-19 infection.",
+   "pmid": "40477485",
+   "year": "2021"
+  },
+  {
+   "case_id": "extval_21098375",
+   "title": "Probable interaction between warfarin and bee pollen.",
+   "abstract": "A probable interaction between warfarin and honeybee-collected pollen is reported. A 71-year-old Caucasian man arrived at an anticoagulation clinic for routine warfarin monitoring with an International Normalized Ratio (INR) value of 7.1 (therapeutic range, 2.0-3.0). His medical history included atrial flutter, hypertension, hyperlipidemia, diabetes mellitus, erectile dysfunction, obesity, and hypothyroidism. His medication regimen included warfarin, hydrochlorothiazide, lisinopril, levothyroxine, simvastatin, glyburide, metformin, vardenafil, aspirin, a multivitamin, and the herbal products Cataplex E2, Cataplex B, and Cyruta. The dosages of all medications and herbal products had been stable for the previous nine months, including warfarin (INR, 1.9-3.3). The patient began taking bee pollen granules (one teaspoon orally twice daily) for a perceived general health benefit one month before this clinic visit. He denied use of alcohol and tobacco, changes in dietary phytonadione intake, ",
+   "pmid": "21098375",
+   "year": "2010"
+  },
+  {
+   "case_id": "extval_26830519",
+   "title": "When Nutraceuticals Reinforce Drugs Side Effects: A Case Report.",
+   "abstract": "Nutraceutical is a term applied for a plethora of products ranging from isolated nutrients, herbal products to dietary supplements and recently, the interest for a nutraceutical approach to lipid and metabolic disorders is growing. Patients with metabolic conditions seem to appreciate a therapeutic management that does not involve drug treatment, particularly for the side effects due to statins, a class of drug used for lipid disorders. Statins directly induce skeletal muscle injury and in the elderly patients, under polytherapy treatments, this risk relies to an increase in adverse drug reactions due to drug interactions. Herein we report a 70-year-old woman under polytherapy who developed rhabdomyolysis after starting the administration of a dietary supplement containing monacolin K. Using the Drug Interaction Probability Scale, we postulated that rhabdomyolysis was possibly related to a drug interaction between sertraline, rosuvastatin and monacolin K. These treatments were disconti",
+   "pmid": "26830519",
+   "year": "2016"
+  },
+  {
+   "case_id": "extval_38556373",
+   "title": "Black Cohosh Interactions with Prescription Medications Associated with Serotonin Toxicity and Rhabdomyolysis: A Case Report.",
+   "abstract": "Serotonin toxicity is a well-described phenomenon that is commonly attributed to a variety of drug-drug combinations. Some unregulated herbal supplements have been implicated in the onset of serotonin toxicity, however, there is currently minimal literature available on the potential for black cohosh to contribute to rhabdomyolysis and serotonin toxicity, in spite of its known serotonergic properties. A middle-aged woman presented to the emergency department with serotonin toxicity and rhabdomyolysis shortly after taking black cohosh supplements in the setting of long-term dual antidepressant use. The serotonin toxicity and rhabdomyolysis resolved with IV fluids, benzodiazepines, and discontinuation of the offending drugs. WHY SHOULD AN EMERGENCY PHYSICIAN BE AWARE OF THIS?: Patients are sometimes not aware of how over-the-counter supplements might interact with their prescription medications. Female patients taking black cohosh to manage hot flashes and menopausal symptoms could be at",
+   "pmid": "38556373",
+   "year": "2024"
+  },
+  {
+   "case_id": "extval_25923145",
+   "title": "Do cinnamon supplements cause acute hepatitis?",
+   "abstract": "The use of herbal medications to treat various diseases is on the rise. Cinnamon has been reported to improve glycolated hemoglobin and serum glucose levels. When patients consider the benefit of such substances, they are often not aware of potential adverse effects and drug interactions. Cinnamon, via coumarin, can cause liver toxicity. Therefore, its concomitant use with hepatotoxic drugs should be avoided. A 73-year-old woman was seen in the Emergency Department complaining of abdominal pain associated with vomiting and diarrhea after she started taking cinnamon supplements for about 1 week. The patient had been taking statin for coronary artery disease for many months. The laboratory workup and imaging studies confirmed the diagnosis of hepatitis. The detail workup did not reveal any specific cause. Cinnamon and statin were held. A few weeks after discharge, the statin was resumed without any further complications. This led to a diagnosis of cinnamon-statin combination-induced hepa",
+   "pmid": "25923145",
+   "year": "2015"
+  },
+  {
+   "case_id": "extval_28962463",
+   "title": "Bleeding due to a probable interaction between warfarin and Gouqizi (",
+   "abstract": "Unlike what is widely anticipated by the public, herbal medicines are not always safe despite being natural. We describe a 65-year-old Chinese man taking a prolonged maintenance dose of warfarin who experienced an elevated international normalized ratio (INR) with associated bleeding after drinking Gouqizi (goji berry) wine. This report illustrates that large doses (more than 6-12 g) of Gouqizi can significantly enhance the anticoagulant action of warfarin and may cause similar adverse effects in keeping with three previous reports. Therefore, the use of herbal medicines must adhere to pharmacopoeia-recommended guidelines, including dosage regimes. Doctors should advise patients regarding possible interactions between herbs and warfarin when prescribing and should increase the frequency of INR monitoring for those patients concurrently receiving warfarin and medicinal herbs. Further study is needed to do for the mechanism of interaction between Gouqizi and warfarin.",
+   "pmid": "28962463",
+   "year": "2015"
+  },
+  {
+   "case_id": "extval_20516361",
+   "title": "Probable hypoglycemic adverse drug reaction associated with prickly pear cactus, glipizide, and metformin in a patient with type 2 diabetes mellitus.",
+   "abstract": "To report a case of an adverse drug reaction (ADR) in a patient with type 2 diabetes mellitus taking prickly pear cactus (PPC), glipizide, and metformin. A 58-year-old Mexican male with type 2 diabetes mellitus being treated with metformin 1000 mg twice daily and extended-release glipizide 10 mg daily was referred to the pharmacist for medication education. He denied taking herbal supplements or experiencing hypoglycemia. Two hemoglobin A(1c) values (6.8% and 6.7%) obtained over the past year demonstrated glycemic control, which was supported by his reported fasting blood glucose readings of 113-132 mg/dL. One month later, the patient reported 4 hypoglycemic events with blood glucose readings of 49-68 mg/dL, which resulted in discontinuation of glipizide. One month later, the patient denied any further hypoglycemia. During medication reconciliation he reported consuming crude PPC pads daily for 2 months for glucose control. Literature suggests that PPC has an effect on lowering blood g",
+   "pmid": "20516361",
+   "year": "2010"
+  },
+  {
+   "case_id": "extval_27903949",
+   "title": "Possible Drug-Herb Interaction between Herbal Supplement Containing Horsetail ( Equisetum arvense) and Antiretroviral Drugs.",
+   "abstract": "The use of alternative medicines, including herbs, is common among HIV-positive patients, even in those on antiretroviral treatment. Equisetum arvense, known as \"horsetail,\" is mainly used for its diuretic properties. There are limited data about the pharmacological properties of this compound and the potential drug-herb interactions. The authors report 2 cases in which a possible drug-herb interaction may have led to virological breakthrough in patients who were maintained on the same regimen for many years, including lamivudine (3TC)/zidovudine (ZDV)/efavirenz (EFV) and emtricitabine (FTC)/tenofovir (TDF)/EFV, respectively. Therefore, a drug-herb interaction may be expected when these agents are taken concurrently. Until additional data are available, the authors advise clinicians to avoid this combination when possible.",
+   "pmid": "27903949",
+   "year": "2017"
+  },
+  {
+   "case_id": "extval_22864325",
+   "title": "[Three case reports of the use of herbal combinations resulted in stent thrombosis: herbal combinations; friend or foe?].",
+   "abstract": "Nowadays, herbal combinations are commonly used in Turkey and around the world. In particular, an herbal combination including Tribulus terrestris (TT), Avena sativa (AS), and Panax Ginseng (PG), which may be effective in treatment of atherosclerosis and thrombosis, is used by patients with coronary artery disease. In this paper, we will report three cases with coronary stents who were diagnosed with acute coronary syndrome while using this herbal combination of TT, AS and PG together with anti-aggregant medications. A 45-year-old man presented with chest pain and coronary angiography confirmed a total occluded stent in left anterior descending artery which was implanted a year ago. Balloon dialation was performed to dilate the stent, resulting in full opening of the vessel. The second case, a 53-year-old woman, was admitted to the hospital with chest pain. Coronary angiography confirmed a total occluded stent, which had been implanted three months ago. A balloon was performed to dilat",
+   "pmid": "22864325",
+   "year": "2012"
+  },
+  {
+   "case_id": "extval_31172083",
+   "title": "Coagulation Disorder following Red Clover (Trifolium Pratense) Misuse: a Case Report.",
+   "abstract": "An increasing variety of alternative health care products and supplements known as over-the-counter (OTC) or non-prescription herbal medicines are taken by patients for different reasons. Unfortunately, these self-prescribed remedies have many food and drug interactions and unknown adverse effects and can lead to some important consequences. Here a case of bleeding disorder in a 28-year-old woman taking red clover is reported. She had no history of warfarin use, but warfarin was detected in her blood serum analysis. This agent is a source of natural coumarin and can cause an increase of international normalized ratio (INR) and bleeding. It is important that prescribers be alert to the possible disadvantage of herbal remedies and also probable herb-drug and herb-food interactions.",
+   "pmid": "31172083",
+   "year": "2018"
+  },
+  {
+   "case_id": "extval_27543375",
+   "title": "Elevated International Normalized Ratio in a Patient Taking Warfarin and Mauby: A Case Report.",
+   "abstract": "We describe a 70-year-old Haitian man who had been taking warfarin for 5 years for atrial fibrillation and pulmonary hypertension. This patient had his international normalized ratio (INR) checked in the pharmacist-run anticoagulation clinic and was followed monthly. Prior to the interaction, his INR was therapeutic for 5 months while taking warfarin 10.5 mg/d. The patient presented with an INR > 8.0. Patient held 4 days of warfarin and restarted on warfarin 8.5 mg/d. Two weeks later, his INR was 2.5. After continuing dose, patient presented 2 weeks later and INR was 4.8. Upon further questioning, the patient stated he recently began ingesting mauby. Mauby is a bitter dark liquid extracted from the bark of the mauby tree that is commonly used in the Caribbean population as a folk remedy with many health benefits. This case report illustrates that mauby may have a probable drug-herb interaction (Naranjo Algorithm Score of 6) when given with warfarin. There is a lack of published literat",
+   "pmid": "27543375",
+   "year": "2017"
+  },
+  {
+   "case_id": "extval_32109544",
+   "title": "Medication with caution: Analysis of adverse reactions caused by a combination of Chinese medicine and warfarin sodium tablets.",
+   "abstract": "With the extensive recent use of warfarin and traditional Chinese medicine (TCM) in combination, TCM has been found to affect warfarin's pharmacokinetic and pharmacodynamic parameters. Warfarin is a widely used oral anticoagulant, which has a narrow therapeutic window and a high likelihood of interacting with other drugs and resulting in serious adverse reactions. Contrary to widespread public expectations, TCM, despite being natural, is not always safe. To report the adverse drug reactions (ADR) resulting from the use of Chinese medicine and warfarin sodium tablets in combination. According to a hospital ADR monitoring report, we collected data on four clinical cases involving warfarin and single Chinese herbal medicine, warfarin and proprietary traditional Chinese medicine product, warfarin and Chinese medicinal injection, and warfarin and compound decoction. The Naranjo ADR score evaluation scale was used to analyze the relationships between warfarin and Chinese medicines. Fluctuati",
+   "pmid": "32109544",
+   "year": "2020"
+  },
+  {
+   "case_id": "extval_21491099",
+   "title": "Serotonin toxicity: a short review of the literature and two case reports involving citalopram.",
+   "abstract": "The serotonin toxicity (ST) is a potentially life-threatening adverse drug reaction results from therapeutic drug use, intentional self-poisoning, or inadvertent interactions between drugs. ST can be caused by a single or a combination of drugs with serotonergic activity due to excessive serotonergic agonism on central nervous system and peripheral serotonergic receptors (monoamine oxidase inhibitors, tricyclic antidepressants, SSRIs, opiate analgesics, over-the-counter cough medicines, antibiotics, weight-reduction agents, antiemetics, antimigraine agents, drugs of abuse, H2-antagonist and herbal products). The serotonin toxicity is often described as a clinical triad of mental-status changes (agitation and excitement with confusion), autonomic hyperactivity (diaphoresis, fever, tachycardia, and tachypnea), neuromuscular abnormalities (tremor, clonus, myoclonus, and hyperreflexia) and, in the advanced stage, spasticity; not all of these findings are consistently present. In this artic",
+   "pmid": "21491099",
+   "year": "2011"
+  },
+  {
+   "case_id": "extval_32930420",
+   "title": "Marked decrease of tacrolimus blood concentration caused by compound Chinese herbal granules in a patient with refractory nephrotic syndrome.",
+   "abstract": "The blood concentration of tacrolimus can be affected by co-administrated drugs. The objective is to draw more attention to herb-drug interactions in China, where herbal medicines are commonly used. The blood concentration of tacrolimus in a girl with refractory nephrotic syndrome decreased nearly a half despite no change in dose. Nebulizer therapy, cyclophosphamide and a compound Chinese herbal medicine were the only additional treatments than usual. The most possible cause of the decrease in tacrolimus concentration was the administration of Radix Astragali among compound Chinese herbal medicine granules.",
+   "pmid": "32930420",
+   "year": "2021"
+  },
+  {
+   "case_id": "extval_35440328",
+   "title": "Bleeding Complication in a Patient with Concomitant Use of Rivaroxaban and Saffron Supplement: A Case Report.",
+   "abstract": "Direct oral anticoagulants (DOACs) carry a lower potential risk of food/herb and drug interactions compared to oral vitamin K antagonists. However, as a new class of medications, drug interactions of DOACs have not been fully known. We herein present the case of a 64-year old male with the complaint of acute onset epistaxis and bleeding gums following the concomitant use of rivaroxaban and saffron supplement. It seems that coadministration of DOACs and saffron supplements should be avoided due to the potential drug-herbal interactions and possible risk of subsequent bleeding complications. However, further larger-scale surveillance studies are needed to confirm the findings and assess the clinical significance.",
+   "pmid": "35440328",
+   "year": "2022"
+  },
+  {
+   "case_id": "extval_26179835",
+   "title": "Potentially Unsafe Herb-drug Interactions Between a Commercial Product of Noni Juice and Phenytoin- A Case Report.",
+   "abstract": "To report the unsafe herb-drug interactions between a commercial product of noni juice and phenytoin in a human case. A 49-year-old-male has been treated with phenytoin for epilepsy for more than ten years. In spite of his medication adherence, persistent sub-therapeutic phenytoin levels, which were sometimes from low to undetectable, with the result of having poor seizure control were noted as the noni fruit juice was co-administered daily. The possible mechanism is speculated to be due to noni juiceinduced cytochrome P-450 2C9 metabolism of phenytoin. Owing to many beneficial effects of noni juice, the patient was unwilling to accept our advice to quit taking it. Clobazam treatment was added, and with gradually reducing the amount of juice drunk over six months, the patient's epilepsy has been well controlled. Now only auras along with sometimes minor partial seizures occur, but no major attack has been reported for more than one year. Phenytoin had been commonly used for seizure con",
+   "pmid": "26179835",
+   "year": "2015"
+  },
+  {
+   "case_id": "extval_39793412",
+   "title": "[Origanum vulgare and hemorrhagic risk, about a case].",
+   "abstract": "The use of medicinal plants in Algeria is an ancestral practice that remains relevant today. The population relies on plants to treat various diseases and everyday ailments, which can be dangerous, especially when taking medication [1,2]. The interaction between plants and medication can lead to a modification of the plasma concentrations of the latter, which can impact its therapeutic effectiveness and be responsible for toxicity or therapeutic failure [1,2]. The interaction can also be pharmacodynamic, resulting in the potentiation of the effect or its antagonism. The risk is even higher when the medication has a narrow therapeutic range or presents high inter- or intra-individual variability, such as with vitamin K antagonist anticoagulants. We report the case of patient B.Z., aged 77, who is suffering from complete atrial fibrillation (ACFA). The patient has been under antivitamin K (AVK) treatment with acenocoumarol for 8 years and has been followed at the central laboratory of Di",
+   "pmid": "39793412",
+   "year": "2025"
+  },
+  {
+   "case_id": "extval_42226872",
+   "title": "Brewing an Interaction: Non-commercial Green Tea-Associated Supratherapeutic Tacrolimus Levels Presenting With Gastrointestinal Symptoms.",
+   "abstract": "Tacrolimus is a calcineurin inhibitor with a narrow therapeutic index and can have significant interactions with foods and herbs that affect CYP3A4 and P-gp metabolism. We report a case of gastrointestinal symptoms associated with supratherapeutic tacrolimus levels due to heavy consumption of non-commercial green tea with orange extract in a 44-year-old woman with Primary Sclerosing Cholangitis status post liver transplant and refractory Crohn's disease. She presented with worsening abdominal pain, nausea, and bloating while on a stable tacrolimus dose with previously therapeutic trough levels. Evaluation showed a supratherapeutic tacrolimus trough of 18.3 ng/mL without evidence of infection, hepatic dysfunction, or acute inflammatory bowel disease flare. Endoscopic findings were unchanged from prior examinations. Tacrolimus was held and green tea discontinued, leading to rapid normalization of tacrolimus levels and complete symptom resolution within 24 hours without corticosteroid esc",
+   "pmid": "42226872",
+   "year": "2026"
+  },
+  {
+   "case_id": "extval_30714173",
+   "title": "A case of simvastatin-induced myopathy with SLCO1B1 genetic predisposition and co-ingestion of linagliptin and Stevia rebaudiana.",
+   "abstract": "SLCO1B1 T521>C variant carriers are susceptible to simvastatin-induced myopathy. We report a patient who developed rhabdomyolysis possibly triggered by a drug-drug and/or herb-drug interaction. A 69-year-old man presented with myalgia and weakness progressing to severe rhabdomyolysis. He had been taking 40 mg simvastatin daily for 10 years and recently consumed supplements, including Stevia rebaudiana and linagliptin. Genotyping revealed he carried one copy of SLCO1B1 T521>C and two copies of ABCG2 C421>A. Despite apparent long-term safe administration, co-ingestion of simvastatin and other CYP3A4 inhibitors may result in severe myopathy in those at increased genetic risk.",
+   "pmid": "30714173",
+   "year": "2019"
+  },
+  {
+   "case_id": "extval_33780200",
+   "title": "Spinal and cerebral hematoma in systemic lupus erythematosus and antiphospholipid syndrome: is drug interaction the culprit?",
+   "abstract": "Thrombotic events are common in systemic lupus erythematosus (SLE) and antiphospholipid syndrome (APS). Warfarin is the most commonly used anticoagulant drug for thrombosis treatment, but it is can interact with many drugs, foods, or medicinal herbs. Herein, we presented a case with SLE and APS who was complicated by spinal and cerebral hematoma as a result of warfarin interaction. Spinal subdural hematoma and frontal intraparenchymal hematoma were occurred in our patient, who was in remission for 2 years with rituximab, hydroxychloroquine and warfarin. We learned that she had been using some herbal products (shepherd's purse and horsetail) and phenyramidol for a few days. Spinal and cerebral hematomas caused by the interaction of phenyramidol and warfarin were treated with fresh frozen plasma and vitamin K without the need for surgery. The drug interactions with warfarin can cause fatal hemorrhagic or thrombotic events. Especially, the patients with SLE and/or APS using warfarin shoul",
+   "pmid": "33780200",
+   "year": "2020"
+  },
+  {
+   "case_id": "extval_37637620",
+   "title": "Stevens-Johnson Syndrome Induced by Herbal Kadha.",
+   "abstract": "Stevens-Johnson syndrome (SJS) is a dreaded hypersensitivity reaction and a rare immune disorder. We present a Stevens-Johnson syndrome induced by herbal kadha, which may be the first case. A ten-year-old boy presented with massive sloughing, redness, oedematous skin, an oral ulcer, and an inability to feed or drink for two days. The present symptoms started after 12 hours of consuming herbal Kadha, given by a private practitioner in clinics where he was treated for fever. After not responding to earlier treatment, the patient was referred to the present Institute. The patient had a history of seizure disorder and had been on tablet phenytoin for seven months with no history of adverse reactions to it. He was treated in the intensive care unit. Fortunately, he responded to treatment and recovered fully. He received treatment in the form of immunoglobulin and steroids. Phenytoin and herbal kadha were withdrawn, and Clobazam was continued. Natural herbal medicines can develop severe adve",
+   "pmid": "37637620",
+   "year": "2023"
+  },
+  {
+   "case_id": "extval_20845605",
+   "title": "Herbal medicine--sets the heart racing!",
+   "abstract": "The potential for pharmaceuticals to produce side effects and drug interactions is well known to medical practitioners and the lay public alike. However, the potential for alternative medicines to produce such effects is less widely known. We describe a potentially dangerous interaction between a herbal medicine and concomitant selective serotonin re-uptake inhibitor (SSRI) ingestion.",
+   "pmid": "20845605",
+   "year": "2010"
+  },
+  {
+   "case_id": "extval_42367450",
+   "title": "Possible Interaction Between Hibiscus and Warfarin Resulting in Severe International Normalized Ratio Elevation: A Case Report.",
+   "abstract": "Warfarin has a narrow therapeutic window and is susceptible to interactions with medications, foods, and herbal products. We describe the case of a 59-year-old woman with a mechanical mitral valve receiving chronic warfarin therapy who developed a markedly elevated international normalized ratio (INR) after recently consuming hibiscus tea. No other clear precipitating factor for the supratherapeutic INR was identified. Warfarin was temporarily withheld, hibiscus intake was discontinued, and oral vitamin K was administered with subsequent normalization of the INR. This case highlights the importance of obtaining a thorough dietary and herbal history in patients receiving warfarin therapy and raises awareness of a possible interaction between warfarin and hibiscus products.",
+   "pmid": "42367450",
+   "year": "2026"
+  },
+  {
+   "case_id": "extval_20460352",
+   "title": "Atherothrombosis in 2 vascular territories in a young woman: importance of thrombophilia testing.",
+   "abstract": "The diagnosis and management of complex and multiple inherited thrombophilias is still a challenge for the clinicians involved in this field, clinical events being the result of the interaction between genes, environmental or other acquired factors, and age. Moreover, various clinical manifestations as regards severity or type of event (venous or arterial thrombotic event, obstetrical complications) are cited in these patients. We present the case of a 20-year-old woman, with a 2-month history of third-generation contraceptive use and with recently diagnosed hypercholesterolemia, who presented ischemic events in 2 arterial territories: acute left lower limb ischemia and silent myocardial infarction. Screening tests for thrombophilia, including genetic testing, showed moderate hyperhomocysteinemia and 2 inherited thrombophilic defects. Invasive investigation of the coronary arteries showed the presence of advanced atherosclerotic disease. Management of this complex thrombophilia include",
+   "pmid": "20460352",
+   "year": "2011"
+  },
+  {
+   "case_id": "extval_33753396",
+   "title": "Double-edged sword effect of anticoagulant in COVID-19 infection.",
+   "abstract": "Coagulation predominant-type coagulopathy such as microthrombosis and macrothrombosis is a well-known recognised complication found in COVID-19 infected critically ill patients. In the context of high incidence of thrombotic events in patients with COVID-19, supplementation with anticoagulant therapy has been routinely recommended and shown to reduce mortality. However, the recommended type, dose, duration and timing of anticoagulant has not been determined yet. Spontaneous retroperitoneal haematoma secondary to anticoagulant therapy is one of the well-known but self-limiting conditions. We report a 51-year-old COVID-19 positive woman, who was taking intermediate-intensity heparin therapy for venous thromboembolism prophylaxis and died from complication of retroperitoneal bleeding. Further studies are needed to verify the risk-benefit ratio of anticoagulant therapy in patients with COVID-19. Although anticoagulant deems appropriate to use in patients with COVID-19, clinicians should be",
+   "pmid": "33753396",
+   "year": "2021"
+  },
+  {
+   "case_id": "extval_24530714",
+   "title": "A 61-year-old man with disseminated intravascular coagulation: a case report.",
+   "abstract": "Disseminated intravascular coagulation (DIC) can frequently be observed in patients with severe inflammatory response. It is still correlated with a poor prognosis. Activation of coagulation activity leads to occlusions of small vessels resulting in various organ failure symptoms. In addition, secondary fibrinolysis leads to an increased risk of bleedings and means a therapeutic dilemma. Here, we present a case of a 61-year-old Caucasian man with a severe case of DIC and its clinical complications. We report the case of a man with a severe case of DIC. Data collection was performed retrospectively. We report the case of a 61-year-old Caucasian man with contact to pigeon droppings in his medical history. This was followed by a rhinopharyngitis, an exanthema, and a recurring priapism. Thrombotic occlusions were predominant on admission, and necrosis of the lower legs, the hands, and the genital resulted in amputation. Hypoperfusion of the rectum and the bladder lead to the creation of a ",
+   "pmid": "24530714",
+   "year": "2014"
+  },
+  {
+   "case_id": "extval_32384439",
+   "title": "Successful management of Klippel-Trenaunay syndrome in a pregnant Asian woman: A case report.",
+   "abstract": "Klippel-Trenaunay Syndrome (KTS) is a congenital vascular disease characterized by cutaneous hemangiomas, venous varicosities, and limb hypertrophy. Although extremely rare in pregnant women, the present vascular alterations may be aggravated, consequent to postural and hormonal changes inherent to the pregnancy. Pregnancy is not advised in KTS women due to increased obstetrical risk. A 31-year-old pregnancy woman presented with prominent vascularity in pelvis, right lower limb, spleen, and liver at 28 weeks of gestation. We started administration of anticoagulant therapy and obstetrics management. MRI and ultrasound revealed that multiple varicosities in her pelvis, right lower limb, spleen, and liver. She was diagnosed with KTS. At her first visit at 28 weeks of gestation, multidisciplinary evaluation had been done. Blood transfusion and iron supplement had been given for anemia correction. Anticoagulant therapy was performed to prevent potential thrombus risk. She had a vaginal deli",
+   "pmid": "32384439",
+   "year": "2020"
+  },
+  {
+   "case_id": "extval_33604067",
+   "title": "A trio of infectious diseases and pulmonary embolism: A developing world's reality.",
+   "abstract": "Human immunodeficiency virus (HIV), Tuberculosis (TB) and coronavirus disease (COVID-19) infections independently possess the ability to trigger formation of venous thromboembolism (VTE) and pulmonary embolism (PE). To the authors' knowledge, this is the first case report describing the presence of PE in a patient with all three aforementioned infectious co-morbidities. A patient living with HIV with virological failure secondary to defaulting antiretroviral therapy (ART) presented with hypoxia, clinical and radiological features suggestive of community-acquired pneumonia (CAP) with raised inflammatory markers and D-dimer levels. She was commenced on prophylactic anticoagulation, supplemental oxygen and empirical antibiotics targeting CAP and pneumocystis jiroveci pneumonia, swabbed for COVID-19 infection and had sputa sent for Gene Xpert® TB testing. A day later, COVID-19 results returned positive and the patient was transferred to isolation and added onto dexamethasone and therapeuti",
+   "pmid": "33604067",
+   "year": "2021"
+  },
+  {
+   "case_id": "extval_33183018",
+   "title": "Convulsive status epilepticus as the initial presentation of superwarfarin poisoning: a case report.",
+   "abstract": "Bromadiolone, a widely-used rodent control drug, could act as a long-acting anticoagulant. Patients of bromadiolone poisoning often present with multiorgan hemorrhage. However, neurological symptoms of bromadiolone poisoning are seldom reported. We report a rare case with convulsive status epilepticus as the initial presentation of bromadiolone poisoning. A previously healthy 18-year-old man presented with persistent unconsciousness and repeated convulsive seizures. Magnetic resonance imaging revealed lesions in the corpus callosum. Laboratory test revealed the microscopic hematuria, prolonged prothrombin time, prolonged activated partial thromboplastin time and the presence of bromadiolone. The patient was diagnosed as the bromadiolone poisoning and treated with hemofiltration, vitamin K and prothrombin complex. Consciousness of the patient was regained and all neurological symptoms diminished after 7 days. Coagulopathy was totally corrected after 3 weeks, and a 2-month regimen of vit",
+   "pmid": "33183018",
+   "year": "2021"
+  },
+  {
+   "case_id": "extval_26862345",
+   "title": "Acute myocardial infarction in a young male wrestler: A case report.",
+   "abstract": "Anabolic steroids have been widely used in recent years. It could adversely affect the cardiovascular system. Non-traditional risk factors for coronary heart diseases (CHDs) have raised great concern. A young bodybuilder was presented with crushing retrosternal chest pain, excessive diaphoresis, and vomiting. The symptoms began during wrestling. The patient did not have a history of traditional cardiovascular risk factors. He was using large quantities of nutritional and bodybuilding supplements with multiple intramuscular injections of dexamethasone during past 6 months. The electrocardiography (ECG) revealed ST-segment elevation in the precordial, I and aVL leads consistent with acute extensive myocardial infarction (MI). Lipid profile, cardiac troponin, and creatine phosphokinase-MB (CPK-MB) was abnormal. Transthoracic echocardiography (TTE) revealed mild left ventricular (LV) enlargement and reduced global systolic dysfunction with regional wall akinesia. The patient received throm",
+   "pmid": "26862345",
+   "year": "2015"
+  },
+  {
+   "case_id": "extval_26743925",
+   "title": "An 82-year-old woman with a cardiac mass.",
+   "abstract": "An 82-year-old woman suspected of a cardiac tumour was referred for evaluation. Patient's medical history included atrial fibrillation, implantation of a VVI (ventricular stimulation) pacemaker 3 years earlier due to advanced atrioventicular (AV) block, arterial hypertension and hypothyroidism. Patient was adequately anticoagulated with warfarin (international normalized ratio (INR) 3.0 at admission). She reported occasional palpitations and a 2 kg weight loss in the last 2 years, but denied shortness of breath, chest pain, malaise, fever, chills or cough. Blood samples were taken for tests and cultures. Red blood cells, haemoglobin, white blood cells, platelets, C- reactive protein (CRP) and erythrocyte sedimentation rate (ESR) were within normal ranges. Blood cultures were negative. Echocardiogram (figure 1A) (see online supplementary videos 1 and 2) and cardiac CT were performed (figure 1B). Which of the following is the most likely diagnosis?Caseous calcification of the mitral annu",
+   "pmid": "26743925",
+   "year": "2016"
+  },
+  {
+   "case_id": "extval_21400007",
+   "title": "Spontaneous intraventricular hemorrhage associated with prolonged diosmin therapy.",
+   "abstract": "The prevalent use of anticoagulation in a growing elderly population has led to an increasing incidence of intracerebral hemorrhage. Furthermore, the understanding of the interactions and adverse effects of oral anticoagulants when used with non-FDA approved drugs is limited. Diosmin is one such non-FDA approved drug which is a semisynthetic, phlebotropic supplement with multiple microcirculatory effects. We report a case of a patient on oral anticoagulation and diosmin, who presented with spontaneous intraventricular hemorrhage, and discuss the possible etiology behind this rare event. A retrospective chart review and a comprehensive search of the literature using the PubMed database were performed. A 77-year old female with a 6 week history of warfarin therapy and a several year history of diosmin use presented with severe bitemporal headache. Computed tomography scan revealed an acute hemorrhage within the right ventricle without associated intraparenchymal hemorrhage. International",
+   "pmid": "21400007",
+   "year": "2011"
+  },
+  {
+   "case_id": "extval_28438820",
+   "title": "Use of an argatroban-based purge solution in a percutaneous ventricular assist device.",
+   "abstract": "The use of an argatroban-based percutaneous ventricular assist device (pVAD) purge solution in a patient with suspected heparin-induced thrombocytopenia (HIT) is described. A 70-year-old woman in cardiogenic shock was admitted to a coronary care unit after being discovered unresponsive at home. A transthoracic echocardiogram revealed a low ejection fraction and findings consistent with takotsubo cardiomyopathy. Administration of multiple inotropes and vasopressors was initially required for hemodynamic support. The patient was implanted with an Impella pVAD (Abiomed, Inc., Danvers, MA) using a heparin-based purge solution; an i.v. heparin infusion was initiated for supplemental systemic anticoagulation. Over the next 24 hours, the patient's platelet count decreased from 168,000 to 37,000 cells/μL. Given a differential diagnosis that included HIT, the patient was transitioned to an argatroban-based purge solution. Due to prolonged activated partial thromboplastin times, a systemic argat",
+   "pmid": "28438820",
+   "year": "2017"
+  },
+  {
+   "case_id": "extval_32771937",
+   "title": "Sudden nasal bleeding and brodifacoum: A case of accidental exposure or attempted homicide?",
+   "abstract": "A 50-year-old man was admitted to the emergency department with abrupt massive epistaxis. An accurate anamnesis and physical evaluation could not reveal any other anomalies, while coagulation tests showed potentially life threatening prolonged prothrombin time, with activated partial thromboplastin and thrombin time, with fibrinogen and antithrombin III within limits. Despite the prompt pharmacological and compressive local treatment, bleeding continued and the patient was therefore hospitalized. Highly specific coagulation and toxicological testing-among others high-performance liquid chromatography assessment on plasma-were performed, leading to the unexpected identification of brodifacoum. Police and criminal justice authorities revealed the source of exposure to brodifacoum after several months of investigation, residing in his everyday life. Brodifacoum is a long-lasting anticoagulant, acting as a vitamin K antagonist, and belongs to the family of superwarfarins. Brodifacoum use i",
+   "pmid": "32771937",
+   "year": "2020"
+  },
+  {
+   "case_id": "extval_38181275",
+   "title": "Case report on postoperative coagulation abnormalities.",
+   "abstract": "Intracranial aneurysm (IA) is defined as a localized dilation of cerebral arteries. With the continuous development of modern medical technology, surgery is still one of the main treatment methods. Although there are various postoperative complications, abnormal coagulation function is rare, especially those caused by lupus antibodies after surgery. The patient not only experienced postoperative abnormalities in coagulation function, but also discovered the presence of lupus anticoagulants in their body. Is the patient suffering from coagulation dysfunction caused by lupus anticoagulants, how is lupus anticoagulant produced, and what's special about treatment. With these questions in mind, we reviewed the entire treatment process of the patient. A 69-year-old woman presented with \"headache and dizziness with neck pain\" and was eventually diagnosed with IA hemorrhage. The patient underwent craniotomy under general anesthesia, and provided targeted support and treatment. Postoperative sy",
+   "pmid": "38181275",
+   "year": "2024"
+  },
+  {
+   "case_id": "extval_31088720",
+   "title": "Hemorrhagic Cardiac Tamponade Associated with Apixaban: A Case Report and Systematic Review of Literature.",
+   "abstract": "Hemorrhagic cardiac tamponade (HCT) is characterized by rapid accumulation of blood in the pericardium causing hemodynamic collapse. We report a case of HCT due to Apixaban use in a patient with renal cell carcinoma, supplemented with a systematic review of pericardial tamponade associated with the use of direct oral anticoagulants (DOACs). A 62-year-old African American male with a history of metastatic renal cell carcinoma presented with dyspnea while taking Apixaban. He was diagnosed with pericardial tamponade and 800 ml of hemorrhagic effusion was drained. The pericardial fluid analysis was negative for malignancy and suggestive of HCT. He had a complicated hospital course and died several days later. We searched MEDLINE, EMBASE and other sources for published cases of pericardial tamponade associated with DOACs. Our outcomes of interest included patient characteristics, risk factors, timing from the start of anticoagulation to tamponade, treatment and mortality. Simple descriptive",
+   "pmid": "31088720",
+   "year": "2019"
+  },
+  {
+   "case_id": "extval_29728318",
+   "title": "Non-Vitamin K-Dependent Oral Anticoagulants for Nonvalvular Atrial Fibrillation in Patients With CKD: Pragmatic Considerations for the Clinician.",
+   "abstract": "Management of atrial fibrillation (AF) in patients with advanced chronic kidney disease (CKD) poses a complex conundrum because of higher risks for both thromboembolic and bleeding complications compared to the general population. This makes it particularly important for clinicians to carefully weigh the risks versus benefits of anticoagulation therapy to determine the individualized net clinical benefit for every patient. During the past few years, 4 non-vitamin K-dependent oral anticoagulant (NOAC) agents have supplemented warfarin in the therapeutic armamentarium for the prevention of systemic thromboembolism in nonvalvular AF. However, the use of NOACs in CKD specifically mandates a nuanced understanding due to their varying dependence on renal clearance, with resultant safety implications related to either underdosing (thromboembolism) or excessive drug exposure (bleeding). This pragmatic review highlights unique considerations pertaining to accurate estimation and temporal monito",
+   "pmid": "29728318",
+   "year": "2018"
+  },
+  {
+   "case_id": "extval_24488003",
+   "title": "Herbal medications and plastic surgery: a hidden danger.",
+   "abstract": "Herbal medicine is a multibillion-pound industry, and surveys suggest that ~10% of the UK population uses herbal supplements concurrently with prescription medications. Patients and health care practitioners are often unaware of the adverse side effects of herbal medicines. In addition, because many of these herbal supplements are available over the counter, many patients do not disclose these when listing medications to health care providers. A 39-year-old nurse underwent an abdominoplasty with rectus sheath plication after weight loss surgery. Postoperatively, she experienced persistent drain output, and after discharge, a seroma developed requiring repeated drainage in the clinic. After scar revision 10 months later, the woman bled postoperatively, requiring suturing. Again, a seroma developed, requiring repeated drainage. It was discovered that the patient had been taking a herbal menopause supplement containing ingredients known to have anticoagulant effects. Complementary medicin",
+   "pmid": "24488003",
+   "year": "2014"
+  },
+  {
+   "case_id": "extval_35907829",
+   "title": "Neglected vitamin K deficiency causing coagulation dysfunction in an older patient with pneumonia: a case report.",
+   "abstract": "The development of coagulation disorders can be dangerous and fatal in the older people, especially those with multiple medical conditions. Vitamin K-dependent coagulation disorders are easily overlooked when anticoagulant drugs are not used and the patient shows no signs of bleeding. We report a case of a 71-year-old male suffering from pulmonary infection with severe coagulation disorder without bleeding symptoms. He also had a history of Parkinson's disease, Alzheimer's disease and cardiac insufficiency. Coagulation tests were normal at the time of admission, prothrombin time (PT) is 13.9 (normal, 9.5-13.1) seconds and the activated partial thromboplastin time (APTT) is 30.2 (normal, 25.1-36.5) seconds. But it turned severely abnormal after 20 days (PT: 136.1 s, APTT: 54.8 s). However, no anticoagulants such as warfarin was used and no bleeding symptoms were observed. Subsequent mixing studies with normal plasma showed a decrease in prothrombin times. Vitamin K deficiency was though",
+   "pmid": "35907829",
+   "year": "2022"
+  },
+  {
+   "case_id": "extval_23378149",
+   "title": "Bilateral spontaneous hyphaema: case report and review of literature.",
+   "abstract": "To report a case of bilateral spontaneous hyphaema in a patient on warfarin sodium for atrial fibrillation and COPD. A case report and literature review. A 76-year-old man presented with bilateral spontaneous hyphaema. There was no anterior chamber pathology known to predispose for spontaneous bleeding except for a history of paroxysmal atrial fibrillation treated with a daily dose of 3 mg of warfarin sodium. In addition, he was also suffering from severe COPD and was on oxygen supplementation. This is a rare case of a bilateral spontaneous hyphaema. Although the patient was on warfarin sodium, his INR was only 2.6 at the onset of his symptoms. It may be possible that the combined action of anti-coagulant properties of warfarin sodium and hypoxic vasodilatation of iris vessels may be responsible for bilateral hyphaema in this case.",
+   "pmid": "23378149",
+   "year": "2013"
+  },
+  {
+   "case_id": "extval_23969472",
+   "title": "Iatrogenic venous thrombosis secondary to supplemental medicine toxicity.",
+   "abstract": "We described a case of cerebral venous sinus thrombosis in a patient taking multiple supplements as part of a naturopathic anti-aging regimen. Case report. The patient presented with a thalamic infarct associated with a thrombus in the vein of Galen. He reported no previous history of endocrinopathy and no known hypercoagulability risk factors. He was treated with therapeutic anticoagulation resulting in improvement. Diagnostic workup revealed hyperthyroidism and gonadotrophic deficiency attributed to significant supplement medicine usage. This case highlights a potential risk of dietary supplements. Use of these supplements may be a risk factor for idiopathic cerebral venous thrombosis.",
+   "pmid": "23969472",
+   "year": "2013"
+  },
+  {
+   "case_id": "extval_36229221",
+   "title": "[A case of bromadiolone poisoning leading to digestive tract, abdominal hemorrhage and secondary paralytic ileus].",
+   "abstract": "Bromadiolone, commonly known as super warfarin, is a long-acting coumarin dicoumarin rodenticide. The mechanism of bromadiolone is mainly to inhibit vitamin K1 epoxide reductase and affect the synthesis of coagulation factors Ⅱ, Ⅶ, Ⅸ and Ⅹ, which causes blood coagulation dysfunction and systemic multiple organ hemorrhage. Here, we report of a case of bromadiolone poisoning patient who had digestive tract, abdominal hemorrhage, as well as secondary paralytic ileus. After blood product transfusion and vitamin K1 supplementation, the patient was discharged after the physical condition was improved. It's suggestied that clinicians should pay attention to rare complications to prevent missed diagnosis when treating other bromadiolone poisoning.",
+   "pmid": "36229221",
+   "year": "2022"
+  },
+  {
+   "case_id": "extval_34650936",
+   "title": "Case Report: Successful Long-Term Management of a Low-Birth Weight Preterm Infant With Compound Heterozygous Protein C Deficiency With Subcutaneous Protein C Concentrate Up to Adolescence.",
+   "abstract": "Homozygous/compound heterozygous forms of congenital protein C deficiency are often associated with severe antenatal and postnatal thrombotic or hemorrhagic complications. Protein C deficiency frequently leads to severe adverse outcomes like blindness and neurodevelopmental delay in children and may even lead to death. The most widely used long-term postnatal treatment consists of oral anticoagulation with vitamin K antagonists (e.g., warfarin), which is supplemented with protein C concentrate in acute phases. Subcutaneous infusions have been described in infants mostly from 2 months of age after severe postnatal thrombosis, but not in newborns or premature infants without thromboembolism. We report the first case of a compound heterozygous protein C-deficient preterm infant, born at 31+5 weeks of gestation to parents with heterozygous protein C deficiency (protein C activity 0.9% at birth). We focus on both prenatal and perinatal management including antithrombotic treatment during pr",
+   "pmid": "34650936",
+   "year": "2021"
+  },
+  {
+   "case_id": "extval_23192448",
+   "title": "Vitamin C deficiency in an anticoagulated patient.",
+   "abstract": "A 64-year-old woman presented with a hemorrhagic perifollicular rash on her legs while taking warfarin. After biopsy, vitamin C deficiency was suggested as the diagnosis, which ascorbic acid assays later confirmed. Clinical resolution of the rash followed supplementation with vitamin C. Patients on a vitamin K limited diet may also be limiting their intake of vitamin C. Physicians should be aware of this possible correlation, and consider checking vitamin C levels in patients with a perifollicular hemorrhagic rash or other signs of vitamin C deficiency while on warfarin.",
+   "pmid": "23192448",
+   "year": "2013"
+  },
+  {
+   "case_id": "extval_38801389",
+   "title": "[Managing Superwarfarin Poisoning: A Challenging Case].",
+   "abstract": "Human intoxication by long-acting anticoagulant rodenticides, known as superwarfarins, causes coagulopathy that is difficult to manage. We present the case of a 42-year-old man who ingested a toxic dose of rodenticide in a suicide attempt, evolving with epistaxis, INR of 11.6, and needing hospitalization. For seven days, serial controls of coagulation tests were carried out, with optimization of different doses of Vitamin K supplementation. The case highlights this type of anticoagulant's potency and prolonged half-life (approximately six weeks), which requires regular clinical control and satisfactory treatment adherence.",
+   "pmid": "38801389",
+   "year": "2023"
+  },
+  {
+   "case_id": "extval_30095650",
+   "title": "A case report of pulmonary arterial hypertension in pregnancy and complications of anticoagulation therapy.",
+   "abstract": "Treprostinil, a potent vasodilator, is the treatment of choice for severe pulmonary arterial hypertension (PAH) during pregnancy. Its inhibition of platelet aggregation increases the risk of hemorrhage. In addition, anticoagulation therapy is widely used in pregnancy with PAH due to the hypercoagulable state. However, very little is known about the complications of anticoagulants' use in pregnancy with PAH. A 27-year-old pregnant woman was admitted to the hospital at 32weeks with progressive dyspnea. The pregnant was diagnosed with ventricular septal defect 12 years prior to presentation. Combining clinical manifestation with results of right heart catheterization (RHC) and echocardiography, it was consistent with severe World Health Organization (WHO) group I PAH. Supportive treatment included supplemental oxygen, intravenous treprostinil, sildenafil and prophylactic anticoagulation. Gastrointestinal bleeding is occurred in our patient when dalteparin were used in conjunction with tre",
+   "pmid": "30095650",
+   "year": "2018"
+  },
+  {
+   "case_id": "extval_21395940",
+   "title": "Multivitamin supplement interaction with warfarin therapy.",
+   "abstract": "",
+   "pmid": "21395940",
+   "year": "2011"
+  },
+  {
+   "case_id": "extval_35279045",
+   "title": "Pulmonary Embolism: The Battle to Save Life in a Resource Poor Setting.",
+   "abstract": "Pulmonary embolism (PE) is a cardiovascular emergency caused by occlusion of one or more pulmonary arteries by thrombi that originate from a deep venous thrombosis (subsequently called an embolus), typically in the large veins of the lower limb or pelvis. It is a common cause of preventable hospital death and a cause of mortality in obstetrics setting because it largely remains under diagnosed especially in a resource poor setting. Mrs OG, a 30-year-old primigravida, had a spontaneous delivery of a baby boy. A few hours after delivery, she had two episodes of syncope and was resuscitated with intra-venous fluids and blood transfusion. Further evaluation, with an abdominopelvic ultrasound scan, showed that she had supra-levator haematoma necessitating emergency exploratory laparotomy. During the induction of anaesthesia for the surgery, she had a cardiac arrest and was again resuscitated with cardiac compression and intravenous adrenaline. She was transferred to ICU on account of cardio",
+   "pmid": "35279045",
+   "year": "2022"
+  },
+  {
+   "case_id": "extval_38916655",
+   "title": "[Overdosing of direct oral anticoagulants].",
+   "abstract": "Direct oral anticoagulants (DOAC) are increasingly used for prophylaxis and treatment of thromboembolic events. Incorrectly dosed DOAC treatment is associated with excess mortality. This article aims at raising awareness of DOAC overdosing and its causes as well as presenting a diagnostic and therapeutic work-up. Based on a case presentation, a structured review of the current literature on DOAC overdosing was performed and treatment recommendations were extracted. In addition to wittingly or unwittingly increased DOAC intake, common causes of overdose are inadequate dose adjustment for concomitant medication or comorbidities. Global coagulation testing should be supplemented with DOAC-specific testing. Severe bleeding and the need for invasive diagnostics or urgent surgery represent indications for treating DOAC overdoses. Based on the cause of an DOAC overdose, active charcoal, endoscopic pill rescue, antagonization with idarucizumab or andexanet alfa and the targeted substitution of",
+   "pmid": "38916655",
+   "year": "2025"
+  },
+  {
+   "case_id": "extval_26137942",
+   "title": "Probable Interaction Between Warfarin and Banana Flakes Supplement.",
+   "abstract": "To describe a case of subtherapeutic international normalized ratio (INR) associated with concomitant use of warfarin and banana flakes in a patient with diarrhea. A man in his 30s was hospitalized for an elective procedure, but his stay was complicated by cerebral venous thrombosis requiring intravenous infusion of unfractionated heparin, ventilator-associated pneumonia, bacteremia requiring broad-spectrum antimicrobials and percutaneous endoscopic gastrostomy tube placement, and diarrhea. Eventually, the heparin was transitioned to warfarin. After several days of therapeutic INR, the INR became subtherapeutic and remained so for 3 days. The decreased INR correlated temporally with initiation of consistent administration of dried banana flakes to treat diarrhea and the subsequent decrease in the rate and extent of diarrhea. Diarrhea decreases the amount and activity of vitamin K-producing intestinal flora and dietary vitamin K absorption, resulting in increased INR. Resolution of diar",
+   "pmid": "26137942",
+   "year": "2016"
+  },
+  {
+   "case_id": "extval_39840185",
+   "title": "A Mysterious Cause of Coagulopathy With Bleeding Diathesis.",
+   "abstract": "Vitamin K is essential to produce functional vitamin K-dependent coagulation factors (prothrombin, factors VII, IX, and X). Vitamin K antagonists inhibit the normal activation of these factors, leading to bleeding manifestations of variable severity. Long-acting vitamin K antagonists or superwarfarins were developed as rodenticides and have a significantly longer half-life and greater potency when compared to warfarin. Intoxication with superwarfarins presents a typical clinical picture and evolution, but its diagnosis can be challenging without a clear ingestion history. We describe a case of a healthy 67-year-old man who presented with bleeding diathesis and severe anemia due to isolated coagulopathy. Laboratory evaluation showed prolonged coagulation times and very low levels of vitamin K-dependent coagulation factors. All other potential causes were ruled out, and superwarfarin intoxication was assumed, although we were unable to confirm unequivocal exposure. He was treated with hi",
+   "pmid": "39840185",
+   "year": "2024"
+  },
+  {
+   "case_id": "extval_31073352",
+   "title": "Interaction between warfarin and astaxanthin: A case report.",
+   "abstract": "This report explains the potential interaction between warfarin and astaxanthin in a 69-year-old Thai woman with history of ischemic stroke. Before taking astaxanthin, the patient used constant doses of warfarin, atenolol, digoxin, aspirin, omeprazole, and simvastatin concomitantly for 17 days without any signs and symptoms of adverse events. One day after astaxanthin was supplemented to her treatment regimen, ecchymosis was found on the right side of her groin and thigh. On the next day, area of ecchymosis was larger. International normalized ratio (INR) values increased from 1.4 to 10.38. Warfarin and astaxanthin were withheld and vitamin K was given. Two days later, INR reduced to 1.43 and symptoms of ecchymosis were better. Causality assessment of adverse drug reaction indicated a probable relationship between bleeding symptoms and astaxanthin supplementation. Counseling the patients and caregivers as well as monitoring for potential interactions with dietary supplements should be ",
+   "pmid": "31073352",
+   "year": "2019"
+  },
+  {
+   "case_id": "extval_22082896",
+   "title": "Notable pink excreta and severe myocardial suppression in superwarfarin (difethialone) intoxication.",
+   "abstract": "Patients rarely consult physicians before developing coagulopathy or bleeding in most reported cases of superwarfarin intoxication. A 57-year-old woman ingested red-dyed pellets of anticoagulant rodenticide containing difethialone and warfarin as well as tablets of nitrazepam. Although she presented to the hospital in a comatose state, notable pink-colored excreta hinted at the consumption of anticoagulant rodenticide, which led to the early diagnosis of superwarfarin intoxication. Supplementation of large doses of intravenous and oral vitamin K successfully prevented coagulopathy and bleeding. On the other hand, temporary and reversible myocardial suppression was extremely severe, and required the introduction of percutaneous cardiopulmonary support.",
+   "pmid": "22082896",
+   "year": "2011"
+  },
+  {
+   "case_id": "extval_21205949",
+   "title": "Elevated international normalized ratio from vitamin K supplement discontinuation.",
+   "abstract": "To report a case of a critically elevated international normalized ratio (INR) following discontinuation of a vitamin K supplement in a patient receiving warfarin. A 64-year-old man with atrial fibrillation received warfarin for primary stroke prevention. He was initiated on low-dose vitamin K supplementation therapy secondary to a high level of INR variability. The patient was stabilized on this therapy for approximately 9 months with a mean INR of 2.02 and a warfarin dose ranging from 6.5 to 7.5 mg/week. At a visit with his primary care physician, the patient's INR was subtherapeutic at 1.5. He had not been taking his vitamin K supplement for nearly a week, but had not missed any doses of warfarin. The vitamin K supplement was discontinued and his warfarin dose was increased by 14.3%. Nearly 2 weeks later the patient presented with a critically elevated INR of 8.5, but no acute bleeding. No other factors affecting the INR could be determined. After a dose of 2.5 mg of vitamin K was a",
+   "pmid": "21205949",
+   "year": "2011"
+  },
+  {
+   "case_id": "extval_31281366",
+   "title": "Effects of Oral Ginger Supplementation on the INR.",
+   "abstract": "Although there are competing options for anticoagulation, many Americans remain on warfarin. Concurrently, the use of alternative medicines is on the rise. With that, the potential for interactions between them is increasing. Ginger has gained popularity in its use. The literature has sparse recent information about the potential conflict between warfarin and ginger. This brief case report discusses the potential scope of the problem as well as the proposed pharmacokinetic and pharmacodynamic interactions between these two commonly used agents.",
+   "pmid": "31281366",
+   "year": "2019"
+  },
+  {
+   "case_id": "extval_35685257",
+   "title": "Does vitamin K supplementation improve vitamin K antagonist therapy? A case report and update of the literature.",
+   "abstract": "We report a multi-morbid patient with mechanical aortic valve and unstable and sub-therapeutic levels of international normalized ratio (INR), initially in phenprocoumon and later in warfarin therapy. All efforts, including self-testing using Point of Care Testing with telemedicine support to stabilize the patient's INR within the therapeutic range, were unsuccessful. Since INR fluctuations can occur due to poor or varied dietary vitamin K, 180 μg/day vitamin K was added to the patient's warfarin treatment in an attempt to stabilize INR fluctuations. Three weeks later INR was in therapeutic range and remained within range for two consecutive months suggesting beneficial effect of vitamin K. Our updated literature review demonstrates that vitamin K supplementation can improve the stability of INR without improvement of time therapeutic range. <",
+   "pmid": "35685257",
+   "year": "2022"
+  },
+  {
+   "case_id": "extval_40032349",
+   "title": "[Experience summary of coagulation rebalancing therapy for heat stroke-induced coagulopathy].",
+   "abstract": "This case report describes the treatment process of a severe exertional heat stroke-induced coagulopathy in a 20-year-old firefighter. Through a comprehensive treatment strategy of five early and one prevention, including early cooling, early anticoagulation, early coagulation factor supplementation, early anti-inflammation, early blood purification, and prevention of complications, the patient was successfully treated. For the management of heat stroke-induced coagulopathy, based on the coagulation rebalancing strategy-namely anticoagulation combined with goal-directed replacement therapy, along with plasma diafiltration (PDF) treatment-the patient's coagulation function was effectively improved without any bleeding or thrombotic events. The patient's coagulation function returned to normal by day 4 of hospitalization, the tracheal tube was removed on day 6, transferred to the general ward after 11 days, and was discharged after 21 days of rehabilitation.",
+   "pmid": "40032349",
+   "year": "2024"
+  },
+  {
+   "case_id": "extval_39923283",
+   "title": "Danaparoid failure in heparin-induced thrombocytopenia due to acquired antithrombin deficiency: A case report.",
+   "abstract": "Heparin-induced thrombocytopenia (HIT) is a severe immunological adverse effect of heparin therapy, characterized by thrombocytopenia and unpredictable thromboembolic complications. Rapid discontinuation of heparin and replacement by an alternative anticoagulant such as danaparoid is mandatory. We report the case of a 45-year-old woman with uterine sarcoma and acute HIT, who experienced treatment failure with danaparoid. Despite danaparoid dosage escalation, anti-Xa activity remained subtherapeutic, resulting in clinical deterioration. Acquired antithrombin (AT) deficiency in the context of cancer and HIT -associated disseminated intravascular coagulation was then diagnosed. The administration of AT concentrate corrected AT levels thereby restoring therapeutic anti-Xa levels. This is the first reported case of danaparoid failure due to a documented AT deficiency demonstrating the potential efficacy of AT supplementation in this context. This case highlights the importance of monitoring",
+   "pmid": "39923283",
+   "year": "2025"
+  },
+  {
+   "case_id": "extval_39687743",
+   "title": "Laparoscopic surgery for left ovarian hemorrhage in a patient with an implantable left ventricular assist device on antithrombotic therapy and a history of right salpingo-oophorectomy open surgery for",
+   "abstract": "Ovarian hemorrhage during antithrombotic therapy is sometimes difficult to manage. A 38-year-old woman, diagnosed with Marfan syndrome and implanted with a left ventricular assist device (LVAD) and taking aspirin and warfarin potassium, had a history of right adnexal oophorectomy via open surgery for a right ovarian hemorrhage at the age of 35 years. Thereafer, she had been treated with dienogest to suppress ovulation as much as possible. The patient was admitted to a local hospital with lower abdominal pain, and computed tomography showed a 10 cm left adnexal mass with suspected ovarian hemorrhage. Two days after the initiation of careful conservative treatment, with the cessation of antithrombotic therapy and monitoring of hemostasis, the patient was referred to a tertiary hospital. As the left ovarian hemorrhage continued 3 days after the transfer, emergency laparoscopic left salpingo-oophorectomy was performed due to the difficulty in conserving the left normal ovary. Although coag",
+   "pmid": "39687743",
+   "year": "2024"
+  },
+  {
+   "case_id": "extval_23592361",
+   "title": "Possible warfarin resistance due to interaction with ascorbic acid: case report and literature review.",
+   "abstract": "A potential interaction involving therapeutic doses of ascorbic acid and warfarin is described. A 65-year-old Caucasian man with chronic cardiac and pulmonary disorders was admitted to the emergency room for chest pain, shortness of breath, nausea, and diaphoresis. Imaging scans showed acute pulmonary embolism and deep venous thrombosis of the lower extremities. Anticoagulation therapy (enoxaparin 60 mg twice daily) was initiated on the day of admission; warfarin sodium (5 mg daily) was initiated on the next day. After admission to the hospital, the patient continued to use several home medications and vitamins, including ascorbic acid, which he reported taking for three months to facilitate the absorption of oral supplemental iron. For more than a week, his International Normalized Ratio (INR) values remained below target as the dosage of warfarin was gradually increased to 20 mg daily. After potential contributors to warfarin resistance (e.g., impaired liver or renal function, clotti",
+   "pmid": "23592361",
+   "year": "2013"
+  },
+  {
+   "case_id": "extval_37832057",
+   "title": "Right femoral vein and right dorsal artery thrombosis in childhood acute myeloid leukemia: A case report.",
+   "abstract": "It is rare for newly diagnosed (de novo) or newly treated acute myeloid leukemia (AML) complicated with thrombotic complications, especially combined arterial and venous thrombosis. We reported a 13-year-old boy diagnosed with AML and leukocytosis, who developed right femoral vein and right dorsal artery thrombosis during chemotherapy. After treatment with low molecular weight heparin, diosmin, and alprostadil, symptoms were relieved. Unfortunately, the child suffered from coagulopathy afterward, which was unexpectedly caused by vitamin K deficiency. After supplementation with vitamin K and prothrombin complex concentrate, coagulation function recovered. For childhood AML patients with high thrombotic risks, close monitoring during anticoagulant treatment was necessary. Concomitantly, we should be alert to past medication history and combined medication use, especially those that may lead to vitamin K deficiency, secondary bleeding, and coagulation disorders. Rational use of antibiotic",
+   "pmid": "37832057",
+   "year": "2023"
+  },
+  {
+   "case_id": "extval_27365061",
+   "title": "[Atrial Septal Defect with Hereditary Deficiency of Antithrombin III].",
+   "abstract": "A 41-year-old female with hereditary deficiency of antithrombin III (ATIII) was diagnosed with atrial septal defect( ASD) and scheduled for the closure of ASD. She had been taking warfarin since she suffered from deep vein thrombosis 10 years ago. Preoperative management of anticoagulation included discontinuation of warfarin, and supplementation of antithrombin with heparin infusion. On the day of operation, antithrombin activity was maintained above 80% by administering antithrombin, and closure of ASD was carried out under standard cardiopulmonary bypass support using heparin. Heparin infusion was continued with antithrombin supplementation until prothrombin time-international normalized ratio(PT-INR) recovered to around 2.5 with warfarin. Her intra-and postoperative courses did not show any thromboembolic events, and she was discharged 20 days after the surgery.",
+   "pmid": "27365061",
+   "year": "2016"
+  },
+  {
+   "case_id": "extval_38597576",
+   "title": "Small bowel intramural hematoma caused by warfarin: case report and literature review.",
+   "abstract": "Intramural hematoma of the small bowel is a rare yet acute gastrointestinal condition typically linked with impaired coagulation function, often posing diagnostic challenges. It is principally encountered in patients undergoing prolonged anticoagulant therapy, specifically warfarin. We reported a case of intramural hematoma associated with warfarin use. The patient was admitted to hospital with abdominal pain and had received anticoagulant therapy with warfarin 2.5 mg/day for 4 years. Laboratory examination showed decreased coagulation function, abdominal CT showed obvious thickening and swelling of part of the jejunal wall, and abdominal puncture found no gastroenteric fluid or purulent fluid. We treated the patient with vitamin K and fresh frozen plasma. The patient was discharged after the recovery of coagulation function. Then we undertaook a comprehensive review of relevant case reports to extract shared clinical features and effective therapeutic strategies. Our analysis highligh",
+   "pmid": "38597576",
+   "year": "2024"
+  },
+  {
+   "case_id": "extval_42261414",
+   "title": "Spontaneous Spinal Epidural Hematoma Presenting as Conus Medullaris Syndrome in a Patient with Protein C and S Deficiency on Warfarin Managed with Surgical Decompression.",
+   "abstract": "Spontaneous spinal epidural hematoma (SSEH) is a rare neurological emergency characterized by the accumulation of blood in the epidural space causing acute cord compression. We report a 42-year-old male with Protein C and S deficiency on long-term warfarin for deep venous thrombosis, who developed sudden low back pain and neurological deficit suggestive of conus medullaris syndrome. MRI revealed intradural hematoma at D12-L1 with cord edema. After urgent anticoagulation reversal and emergency decompression, an epidural hematoma was confirmed. Postoperatively, anticoagulation was resumed with heparin, later shifted to warfarin. With rehabilitation, neurological status improved from Frankel C to Frankel E, and follow-up MRI at one year showed complete hematoma resolution. SSEH is rarely reported in warfarinized patients with therapeutic INR and has not been linked to Protein C/S deficiency. Sudden spinal pain with rapid neurological deficit warrants immediate MRI, prompt anticoagulation ",
+   "pmid": "42261414",
+   "year": "2026"
+  },
+  {
+   "case_id": "extval_42812739",
+   "title": "A Case of Drug-Induced Liver Injury Associated With Saw Palmetto.",
+   "abstract": "Saw palmetto (SP) is a widely used herbal supplement for benign prostatic hyperplasia (BPH) and is generally considered safe. However, rare cases of SP-associated drug-induced liver injury (DILI) have been reported. We describe a case of cholestatic hepatitis attributed to SP, highlighting the diagnostic challenges associated with herbal supplement use and polypharmacy. A 70-year-old male with a history of BPH, hypertension, chronic obstructive pulmonary disease, atrial fibrillation, and cholecystectomy presented with one month of jaundice, pruritus, and pale stools. Physical examination demonstrated scleral icterus without abdominal tenderness. Laboratory evaluation revealed an alkaline phosphatase level of 215 U/L, total bilirubin of 7.3 mg/dL (direct bilirubin = 5.0 mg/dL), alanine aminotransferase of 305 U/L, aspartate aminotransferase of 133 U/L, and an international normalized ratio of 3.8 while receiving warfarin therapy for atrial fibrillation. Viral hepatitis serologies were n",
+   "pmid": "42812739",
+   "year": "2026"
+  },
+  {
+   "case_id": "extval_24966255",
+   "title": "Clinically relevant interaction between warfarin and scuppernongs, a quercetin containing muscadine grape: continued questions surrounding flavonoid-induced warfarin interactions.",
+   "abstract": "We present a case of clinically relevant and probable interaction between warfarin and scuppernongs in a 73-year-old woman where ingestion of scuppernongs, a variety of quercetin-containing muscadine grapes, over a period of 2 months was associated with elevations in the International Normalised Ratio to supratherapeutic levels. While muscadine grapes and specifically scuppernongs are found primarily in Southeastern USA, the flavonoid in questionand quercetin is found worldwide as a dietary supplement.",
+   "pmid": "24966255",
+   "year": "2014"
+  },
+  {
+   "case_id": "extval_36446317",
+   "title": "Drug Interactions Causing Warfarin Overdose in a Patient with Pancreatic Cancer: A Case Report.",
+   "abstract": "Mistletoe, Viscum album, is a medicinal plant used in complementary medicine in oncology. Patients do not necessarily mention to their oncologist this phytotherapeutic treatment which may be responsible for unsuspected drug interactions. Some patients are adept at taking medicinal plants, a practice often unknown to health professionals who take care of them. This case reports drug interactions leading to bleeding secondary to warfarin overdose. A patient over 75 years of age was treated with nab-paclitaxel and gemcitabine as a first course for metastatic pancreatic adenocarcinoma (day 0). He was also treated with warfarin for atrial fibrillation. At day 3, he reported faintness and melena. At day 5, the biological assessment revealed anemia with hemoglobinemia of 5.1 g/dL and an international normalized ratio of 7.3, indicating vitamin K antagonist (VKA) overdose. Warfarin was discontinued and the patient received vitamin K supplementation and transfusions. The final diagnosis was an ",
+   "pmid": "36446317",
+   "year": "2023"
+  },
+  {
+   "case_id": "extval_41994541",
+   "title": "An Unlikely Culprit of Hospital-Acquired Warfarin Resistance: A Case Report and Review of Literature.",
+   "abstract": "Warfarin is an anticoagulant medication used to prevent thromboembolic events in many conditions, but therapeutic monitoring requires close attention to prevent serious side effects. Resistance to warfarin can be acquired or hereditary, and many foods and medical conditions have been implicated in acquired warfarin resistance, such as supplemental nutrition shakes in this case presentation. A 65-year-old woman with a prior mechanical aortic valve replacement presented for an elective non-cardiac surgery. She was chronically stable at an international normalized ratio (INR) goal of 2.5-3.5. Surgery was performed without complication, and postoperative INRs were persistently low at 1.5-1.8, despite escalating warfarin doses up to 15 mg warfarin daily at day 12. After a thorough medication and dietary review, the culprit was identified as Boost Plus Nutritional Drinks, a significant source of vitamin K, that she had consumed only while hospitalized postoperatively. Her INR normalized afte",
+   "pmid": "41994541",
+   "year": "2026"
+  },
+  {
+   "case_id": "extval_41915300",
+   "title": "Open inguinal hernia repair under combined transversalis fascia plane and transversus abdominis plane blocks in a high-risk cardiac patient.",
+   "abstract": "BACKGROUND: Selecting an optimal anesthetic technique for inguinal hernia repair is particularly challenging in patients with severe cardiac comorbidities and ongoing anticoagulant therapy. General anesthesia may increase cardiopulmonary instability, whereas neuraxial techniques carry risks of hypotension and bleeding complications. CASE PRESENTATION: We report the case of a 76-year-old man with advanced heart failure (ejection fraction 20%), New York Heart Association (NYHA) class III symptoms, pacemaker dependency, and chronic warfarin therapy who underwent elective open right inguinal hernia repair. Ultrasound-guided unilateral transversalis fascia plane (TFP) block (30 mL of 0.25% bupivacaine) combined with a transversus abdominis plane (TAP) block (20 mL of 0.25% bupivacaine) was performed as the sole anesthetic technique. Adequate sensory blockade over T12–L1 dermatomes was achieved within 20 minutes. Surgery using the Lichtenstein technique was completed in 45 minutes with stabl",
+   "pmid": "41915300",
+   "year": "2026"
+  },
+  {
+   "case_id": "extval_39703766",
+   "title": "Unveiling the impact of water-boiled cannabis on warfarin: A case report of atrial fibrillation patients after cannabis legalization in Thailand.",
+   "abstract": "Warfarin, a commonly prescribed anticoagulant, is utilized to prevent thrombotic issues and requires careful dose adjustment due to its narrow therapeutic range. As warfarin is metabolized by essential drug-metabolizing enzymes (DMEs), it is prone to interactions with a wide range of therapeutic agents, including herbal medicines. In June 2022, Thailand became the first country in Asia to remove cannabis plants from its narcotics control list, allowing individuals to cultivate them for personal use. Consequently, this report aimed to examine the interaction between cannabis and warfarin in Thai patients following the legalization of cannabis from 2021 to 2023. These three case reports elucidated the potential for drug interactions arising from the concurrent use of warfarin and water-boiled cannabis. This process involved placing cannabis flowers into a boiling kettle and subsequently consuming the resulting cannabis-infused water instead of regular drinking water. Our findings reveale",
+   "pmid": "39703766",
+   "year": "2024"
+  },
+  {
+   "case_id": "extval_41024911",
+   "title": "Dual Thrombophilic Mutations in Cerebral Venous Sinus Thrombosis: A Case Report Emphasizing Thrombophilia Screening and Indefinite Anticoagulation.",
+   "abstract": "Cerebral venous sinus thrombosis (CVST), a rare stroke subtype, often involves inherited thrombophilias. We report a 40-year-old man presenting with progressive headache, blurred vision, and elevated intracranial pressure. Magnetic resonance venography confirmed CVST. Thrombophilia screening identified heterozygous methylenetetrahydrofolate reductase (MTHFR) C677T mutation and plasminogen activator inhibitor-1 (PAI-1) 4G/5G promoter polymorphism. These gene polymorphisms have been consistently associated with thrombosis development and prothrombotic states across studies, potentially indicating an underlying inherited thrombophilia in carriers. Initial therapy with anticoagulation (low molecular weight heparin/warfarin) and vitamin B supplementation resolved symptoms. Discontinuation of medication after 12 months resulted in thrombotic recurrence, which was reversed upon resumption of therapy. Serial monitoring showed sustained remission, normalized homocysteine, and therapeutic Intern",
+   "pmid": "41024911",
+   "year": "2025"
+  },
+  {
+   "case_id": "extval_34017803",
+   "title": "Case Report: Novel Dietary Supplementation Associated With Kidney Recovery and Reduction in Proteinuria in a Dialysis Dependent Patient Secondary to Steroid Resistant Minimal Change Disease.",
+   "abstract": "Minimal change disease (MCD) is the most common cause of nephrotic syndrome worldwide. For decades, the foundation of the treatment has been corticosteroids. However, relapse rate is high and up to 40% of patients develop frequent relapsing/steroid dependent course and one third become steroid resistant. This requires treatment with repeated courses of corticosteroids, and second and third line immunomodulators increasing the incidence of drug related adverse effects. More recently, there have been reports of a very small subset of Nephrotic Syndrome (NS) patients who are initially steroid sensitive and later become secondarily steroid resistant. The disease course in this small subset is often protracted leading ultimately to end stage kidney disease requiring dialysis or kidney transplantation. Unfortunately, patients with this disease course do not do well post transplantation because 80% of them will develop disease recurrence that will ultimately lead to graft failure. Few approac",
+   "pmid": "34017803",
+   "year": "2021"
+  },
+  {
+   "case_id": "extval_32279418",
+   "title": "Threatening drug-drug interaction in a kidney transplant patient with coronavirus disease 2019 (COVID-19).",
+   "abstract": "During the novel coronavirus pandemic, organ transplant recipients represent a frail susceptible category due to long-term immunosuppressive therapy. For this reason, clinical manifestations may differ from general population and different treatment approaches may be needed. We present the case of a 36-year-old kidney-transplanted woman affected by Senior-Loken syndrome diagnosed with COVID-19 pneumonia after a contact with her positive mother. Initial symptoms were fatigue, dry cough, and coryza; she never had fever nor oxygen supplementation. Hydroxychloroquine and lopinavir/ritonavir were started, and the antiviral drug was replaced with darunavir/cobicistat after 2 days for diarrhea. Immunosuppressant levels were closely monitored, and we observed very high tacrolimus trough levels despite initial dose reduction. The patient was left with steroid therapy alone. The peculiarity of clinical presentation and the management difficulties represent the flagship of our case report. We str",
+   "pmid": "32279418",
+   "year": "2020"
+  },
+  {
+   "case_id": "extval_33005819",
+   "title": "A case of reversible toxic optic neuropathy from tacrolimus (FK506).",
+   "abstract": "To report a rare case of reversible vision loss from tacrolimus-associated toxic optic neuropathy. A 30-year-old man with cystic fibrosis requiring bilateral lung transplantation developed painless, bilateral, gradual onset central vision loss with dyschromatopsia two years after starting tacrolimus. Visual fields revealed bilateral cecocentral scotomas. Fundoscopy demonstrated bilateral temporal pallor of the optic nerves. Testing for nutritional deficiencies was unremarkable. Tacrolimus was switched to cyclosporine and the patient was started on idebenone. Two months later, the patient demonstrated marked improvement in his visual acuity and dyschromatopsia. Neurotoxicity is a rare but major potential side effect of tacrolimus. Idebenone should be considered as a potential, low-risk supplement for transplant patients who are immunosuppressed in whom toxic optic neuropathy is a concern.",
+   "pmid": "33005819",
+   "year": "2020"
+  },
+  {
+   "case_id": "extval_21911165",
+   "title": "Sirolimus-induced pneumonitis complicated by pentamidine-induced phospholipidosis in a renal transplant recipient: a case report.",
+   "abstract": "The proliferation signal inhibitors (PSIs)-sirolimus, everolimus, and temsirolimus-have been associated with a noninfectious pneumonitis characterized by lymphocytic alveolitis and bronciolitis obliterans with organizing pneumonia (BOOP). This condition usually occurs within the first year. Herein we presented a case of a deceased donor renal transplant with interstitial pneumonitis developing 6 years after a switch from tacrolimus to sirolimus due to chronic graft dysfunction. After the addition of intravenous pentamidine due to the suspicion of Pneumocystis pneumonia, there was marked clinical deterioration requiring intubation. Open lung biopsy revealed sirolimus-induced pulmonary toxicity (BOOP) with the additional finding of a drug-induced phospholipidosis (DIPL) that we ascribe to pentamidine treatment. After cessation of both drugs and application of corticosteroid therapy, there was only partial improvement. Eight months later the residual interstitial fibrosis demands suppleme",
+   "pmid": "21911165",
+   "year": "2011"
+  },
+  {
+   "case_id": "extval_36824698",
+   "title": "Curcumin-QingDai Combination as Treatment for Moderate-Severe Ulcerative Colitis.",
+   "abstract": "Curcumin was shown in placebo-controlled trials to induce remission in mild-moderate ulcerative colitis (UC). QingDai (QD, Indigo), another herbal extract, showed efficacy in two UC trials from Japan, but evidence in the Western population is scant. We report on the use of curcumin-QingDai combination (CurQD) for the treatment of moderate-severe UC. Patient 1 was a 24-year-old male with severe UC refractory to cyclosporine and corticosteroids. He partially responded to infliximab but later lost response to an optimized dose of infliximab in combination with 6-mercaptopurine, presenting with worsening symptoms and severe Mayo 3 mucosal inflammation. Initiation of CurQD 2.5 g/day resulted in rapid cessation of blood per rectum. Complete clinical remission ensued within few weeks. Follow-up endoscopies performed 12 weeks later showed only minimal residual inflammation. Infliximab was later stopped due to reimbursement issues, and the patient was successfully maintained on lower doses of C",
+   "pmid": "36824698",
+   "year": "2022"
+  },
+  {
+   "case_id": "extval_27335715",
+   "title": "Suspected Interaction of Cranberry Juice Extracts and Tacrolimus Serum Levels: A Case Report.",
+   "abstract": "Cytochrome P450 inhibition through fruit supplement interactions often results in increased serum levels of calcineurin inhibitors, including tacrolimus. Cranberry extract is a supplement often used for the prevention of recurrent urinary tract infections (UTIs), which are common in renal allograft recipients. To our knowledge, a decrease in serum levels of tacrolimus as a result of cranberry extract interaction is unreported. A 40-year-old renal transplant patient taking cranberry extract capsules for her recurrent cystitis presented asymptomatically with low serum levels of tacrolimus. Dose increase had little effect on the level, and cessation of the cranberry extract returned levels to desired range. Cranberry extracts are an adjunctive therapy used in the management of recurrent UTIs. Tacrolimus, an immunosuppressive agent, is metabolized intestinally by isoenzymes of the P450 cytochrome. Cranberry extracts may alter this metabolism and lead to sub-therapeutic serum levels of tacr",
+   "pmid": "27335715",
+   "year": "2016"
+  },
+  {
+   "case_id": "extval_35119005",
+   "title": "Acute respiratory distress syndrome associated with macrophage activation syndrome in systemic lupus erythematosus: A case report and literature review.",
+   "abstract": "Previous treatment for macrophage activation syndrome (MAS) includes high-dose intravenous methylprednisolone along with intravenous immunoglobulin G. If MAS worsened, second-line therapy consisted of anakinra; if the disease remained refractory, third-line therapy with etoposide was considered. In addition, cyclosporine A plays a role in early MAS and in preventing recurrence. Some studies have reported the use of cytokine-targeting agents other than anakinra, such as canakinumab, tocilizumab, abatacept, and tofacitinib. The patient with systemic lupus erythematosus (SLE) had an uncommon combination of intermittent fever, hyperferritinemia, hypertriglyceridemia, jaundice, and significantly abnormal liver function test results. The patient reported a history of daily fever of 38 to 39°C, painful oral ulcer, anorexia, abdominal bloating, diarrhea, and malar rash progression for 2 weeks, and jaundice, tea-colored urine, and clay-colored stool for 1 week preceding hospital admission. SLE ",
+   "pmid": "35119005",
+   "year": "2022"
+  },
+  {
+   "case_id": "extval_30218442",
+   "title": "Increased tacrolimus blood concentration by Beni-Madonna - a new hybrid citrus cultivar categorized as 'Tangor', in a liver transplant patient: likely furanocoumarin-mediated inhibition of CYP3A4 or P",
+   "abstract": "A drug interaction leading to greater exposure to tacrolimus. Tacrolimus and Beni-Madonna (a new cultivar citrus categorized as 'Tangor'). A 9-month-old girl with biliary atresia (body weight, 7.5 kg) taking tacrolimus after liver transplantation. The time course was consistent with the appearance of the interaction, which was confirmed by an increase in the blood concentration of tacrolimus. Dihydroxybergamottin was detected in peel of Beni-Madonna and in peel and fruit pulp of grapefruit. Avoiding Beni-Madonna intake. Inhibition of activity of CYP3A4, P-glycoprotein, or both, by Beni-Madonna. Clinicians should be aware of this potential interaction, and patients taking drugs such as tacrolimus (the kinetics of which are affected by grapefruit juice) should avoid Beni-Madonna intake. Further study is required to determine if other Citrus species categorized as Tangor contain furanocoumarins.",
+   "pmid": "30218442",
+   "year": "2018"
+  },
+  {
+   "case_id": "extval_37385892",
+   "title": "Successful complementary therapy with Chinese herbal medicine in a patient with refractory symptoms from systemic lupus erythematosus: A case report.",
+   "abstract": "This study presents a unique case of a patient diagnosed with systemic lupus erythematosus and a relatively rare type of traditional Chinese medicine known as Qi deficiency and cold-dampness syndrome. The patient's condition was successfully treated using a combination of complementary therapies, specifically the modified Buzhong Yiqi decoction and the Erchen decoction. A 34-year-old female patient experienced intermittent arthralgia and skin rash over three years. She also developed recurrent arthralgia and skin rashes in the last month, followed by low-grade fever, vaginal bleeding, alopecia, and fatigue. The patient was diagnosed with systemic lupus erythematosus and was prescribed prednisone, tacrolimus, anti-allergic medications (ebastine and loratadine), and norethindrone. While the arthralgia improved, the low-grade fever and rash persisted and, in some instances, worsened. Based on the evaluation of tongue coating and pulses, the patient's symptoms were attributed to Qi deficie",
+   "pmid": "37385892",
+   "year": "2024"
+  },
+  {
+   "case_id": "extval_41322782",
+   "title": "Everolimus-Induced Pulmonary Toxicity in a Lung Transplant Recipient: A Case Report.",
+   "abstract": "Drug-induced pneumonitis is a recognized yet often underdiagnosed complication of mammalian target of rapamycin (mTOR) inhibitors - immunosuppressive agents such as everolimus that block cellular proliferation pathways - particularly among solid organ transplant recipients. Diagnosis is frequently delayed because clinical, radiologic, and histopathologic findings can overlap with infectious or autoimmune diseases. We describe a 66-year-old man who developed progressive exertional dyspnea and facial rash six months after initiation of everolimus and 18 months after undergoing bilateral lung transplantation. He required supplemental oxygen and was admitted to a step-down respiratory care unit. Extensive infectious and autoimmune workups were negative. Lung biopsy revealed acute fibrinous and organizing pneumonia (AFOP). Everolimus was discontinued, and his immunosuppression was switched back to low-dose tacrolimus plus prednisone, leading to rapid clinical improvement and complete radiol",
+   "pmid": "41322782",
+   "year": "2025"
+  },
+  {
+   "case_id": "extval_32268819",
+   "title": "Placenta accrete after a frozen-thawed embryo transfer in a systemic lupus erythematosus patient treated with hydroxychloroquine.",
+   "abstract": "Placenta accreta (PA) is a life-threatening disorder associated with decidual maldevelopment and a thin endometrium. Few cases of systemic lupus erythematosus (SLE) pregnancy complicated by PA have been reported, and the background pathophysiology remains elusive. Here, we report a case of PA in SLE pregnancy treated with hydroxychloroquine. A nulligravida woman with SLE, aged 41 years, visited our hospital because of infertility problems. Her SLE was treated with prednisolone and tacrolimus. We conducted assisted reproductive technology and gained several embryos. An artificial cycle successfully prepared the endometrium for embryo transfer with sufficient thickness. Over time, her SLE exacerbated, and we started hydroxychloroquine administration. Consequently, the endometrium did not respond to hormonal supplementation and remained thin, but we transferred the embryo and managed to achieve pregnancy. On the 38th week of gestation, we conducted labor induction because of elevated bloo",
+   "pmid": "32268819",
+   "year": "2020"
+  },
+  {
+   "case_id": "extval_37606624",
+   "title": "A case of anti-NPX-2 antibody-positive dermatomyositis resulting in massive haemothorax with acquired factor XIII deficiency.",
+   "abstract": "Autoimmune diseases, including dermatomyositis, can be complicated by an acquired autoimmune coagulation factor XIII deficiency, which sometimes results in fatal bleeding. Here, we report the case of a young woman with anti-NPX-2 antibody-positive dermatomyositis who developed massive haemothorax with acquired factor XIII deficiency during treatment, including plasma exchange therapy. Emergency transcatheter arterial embolisation was performed and coagulation factor XIII concentrates (Fibrogammin P® 240 U/day for 5 days) were supplemented. Subsequently, the patient was discharged and managed with oral prednisolone and tacrolimus. Coagulation system test results were followed up regularly and remained within normal limits and the patient progressed without recurrence of bleeding symptoms. Coagulation factor XIII deficiency cannot be assessed without measuring coagulation factor XIII activity because common coagulation-fibrinolytic system test results are not abnormal. The measurement of",
+   "pmid": "37606624",
+   "year": "2023"
+  }
+ ],
+ "negval_sample": [
+  {
+   "case_id": "negval_0001",
+   "food": "乌梅",
+   "drug": "拉坦前列素"
+  },
+  {
+   "case_id": "negval_0002",
+   "food": "白果",
+   "drug": "拉坦前列素"
+  },
+  {
+   "case_id": "negval_0003",
+   "food": "红曲",
+   "drug": "拉坦前列素"
+  },
+  {
+   "case_id": "negval_0004",
+   "food": "肉豆蔻",
+   "drug": "曲伏前列素"
+  },
+  {
+   "case_id": "negval_0005",
+   "food": "余甘子",
+   "drug": "曲伏前列素"
+  },
+  {
+   "case_id": "negval_0006",
+   "food": "纳豆",
+   "drug": "曲伏前列素"
+  },
+  {
+   "case_id": "negval_0007",
+   "food": "杜仲叶",
+   "drug": "贝美前列素"
+  },
+  {
+   "case_id": "negval_0008",
+   "food": "刀豆",
+   "drug": "贝美前列素"
+  },
+  {
+   "case_id": "negval_0009",
+   "food": "大蒜",
+   "drug": "贝美前列素"
+  },
+  {
+   "case_id": "negval_0010",
+   "food": "白扁豆",
+   "drug": "他氟前列素"
+  },
+  {
+   "case_id": "negval_0011",
+   "food": "草果",
+   "drug": "他氟前列素"
+  },
+  {
+   "case_id": "negval_0012",
+   "food": "菠菜",
+   "drug": "他氟前列素"
+  },
+  {
+   "case_id": "negval_0013",
+   "food": "桔梗",
+   "drug": "拉坦前列素布诺德"
+  },
+  {
+   "case_id": "negval_0014",
+   "food": "郁李仁",
+   "drug": "拉坦前列素布诺德"
+  },
+  {
+   "case_id": "negval_0015",
+   "food": "淡豆豉",
+   "drug": "拉坦前列素布诺德"
+  },
+  {
+   "case_id": "negval_0016",
+   "food": "黑胡椒",
+   "drug": "乌诺前列酮异丙酯"
+  },
+  {
+   "case_id": "negval_0017",
+   "food": "益智仁",
+   "drug": "乌诺前列酮异丙酯"
+  },
+  {
+   "case_id": "negval_0018",
+   "food": "菠菜",
+   "drug": "乌诺前列酮异丙酯"
+  },
+  {
+   "case_id": "negval_0019",
+   "food": "刀豆",
+   "drug": "奥米帕格异丙基"
+  },
+  {
+   "case_id": "negval_0020",
+   "food": "菊苣",
+   "drug": "奥米帕格异丙基"
+  },
+  {
+   "case_id": "negval_0021",
+   "food": "淡豆豉",
+   "drug": "奥米帕格异丙基"
+  },
+  {
+   "case_id": "negval_0022",
+   "food": "榧子",
+   "drug": "噻吗洛尔"
+  },
+  {
+   "case_id": "negval_0023",
+   "food": "山茱萸",
+   "drug": "噻吗洛尔"
+  },
+  {
+   "case_id": "negval_0024",
+   "food": "红曲",
+   "drug": "噻吗洛尔"
+  },
+  {
+   "case_id": "negval_0025",
+   "food": "杜仲叶",
+   "drug": "倍他洛尔"
+  },
+  {
+   "case_id": "negval_0026",
+   "food": "金银花",
+   "drug": "倍他洛尔"
+  },
+  {
+   "case_id": "negval_0027",
+   "food": "当归",
+   "drug": "倍他洛尔"
+  },
+  {
+   "case_id": "negval_0028",
+   "food": "鱼油",
+   "drug": "左布诺洛尔"
+  },
+  {
+   "case_id": "negval_0029",
+   "food": "葛根",
+   "drug": "左布诺洛尔"
+  },
+  {
+   "case_id": "negval_0030",
+   "food": "姜黄",
+   "drug": "左布诺洛尔"
+  },
+  {
+   "case_id": "negval_0031",
+   "food": "佛手",
+   "drug": "卡替洛尔"
+  },
+  {
+   "case_id": "negval_0032",
+   "food": "火麻仁",
+   "drug": "卡替洛尔"
+  },
+  {
+   "case_id": "negval_0033",
+   "food": "腌制熏制鱼",
+   "drug": "卡替洛尔"
+  },
+  {
+   "case_id": "negval_0034",
+   "food": "黑芝麻",
+   "drug": "美替洛尔"
+  },
+  {
+   "case_id": "negval_0035",
+   "food": "桔梗",
+   "drug": "美替洛尔"
+  },
+  {
+   "case_id": "negval_0036",
+   "food": "甜菜根",
+   "drug": "美替洛尔"
+  },
+  {
+   "case_id": "negval_0037",
+   "food": "玉竹",
+   "drug": "溴莫尼定"
+  },
+  {
+   "case_id": "negval_0038",
+   "food": "薄荷",
+   "drug": "溴莫尼定"
+  },
+  {
+   "case_id": "negval_0039",
+   "food": "枸杞子",
+   "drug": "溴莫尼定"
+  },
+  {
+   "case_id": "negval_0040",
+   "food": "蝮蛇",
+   "drug": "阿可乐定"
+  },
+  {
+   "case_id": "negval_0041",
+   "food": "黑芝麻",
+   "drug": "阿可乐定"
+  },
+  {
+   "case_id": "negval_0042",
+   "food": "姜",
+   "drug": "阿可乐定"
+  },
+  {
+   "case_id": "negval_0043",
+   "food": "昆布",
+   "drug": "可乐定(眼部)"
+  },
+  {
+   "case_id": "negval_0044",
+   "food": "高良姜",
+   "drug": "可乐定(眼部)"
+  },
+  {
+   "case_id": "negval_0045",
+   "food": "腌制熏制鱼",
+   "drug": "可乐定(眼部)"
+  },
+  {
+   "case_id": "negval_0046",
+   "food": "莱菔子",
+   "drug": "多佐胺"
+  },
+  {
+   "case_id": "negval_0047",
+   "food": "八角茴香",
+   "drug": "多佐胺"
+  },
+  {
+   "case_id": "negval_0048",
+   "food": "当归",
+   "drug": "多佐胺"
+  },
+  {
+   "case_id": "negval_0049",
+   "food": "黄精",
+   "drug": "布林佐胺"
+  },
+  {
+   "case_id": "negval_0050",
+   "food": "黑胡椒",
+   "drug": "布林佐胺"
+  },
+  {
+   "case_id": "negval_0051",
+   "food": "银杏叶",
+   "drug": "布林佐胺"
+  },
+  {
+   "case_id": "negval_0052",
+   "food": "百合",
+   "drug": "乙酰唑胺"
+  },
+  {
+   "case_id": "negval_0053",
+   "food": "荷叶",
+   "drug": "乙酰唑胺"
+  },
+  {
+   "case_id": "negval_0054",
+   "food": "西红花",
+   "drug": "乙酰唑胺"
+  },
+  {
+   "case_id": "negval_0055",
+   "food": "桔梗",
+   "drug": "醋甲唑胺"
+  },
+  {
+   "case_id": "negval_0056",
+   "food": "鱼腥草",
+   "drug": "醋甲唑胺"
+  },
+  {
+   "case_id": "negval_0057",
+   "food": "发酵豆制品",
+   "drug": "醋甲唑胺"
+  },
+  {
+   "case_id": "negval_0058",
+   "food": "益智仁",
+   "drug": "双氯非那胺"
+  },
+  {
+   "case_id": "negval_0059",
+   "food": "覆盆子",
+   "drug": "双氯非那胺"
+  },
+  {
+   "case_id": "negval_0060",
+   "food": "姜",
+   "drug": "双氯非那胺"
+  },
+  {
+   "case_id": "negval_0061",
+   "food": "白扁豆花",
+   "drug": "毛果芸香碱"
+  },
+  {
+   "case_id": "negval_0062",
+   "food": "木瓜",
+   "drug": "毛果芸香碱"
+  },
+  {
+   "case_id": "negval_0063",
+   "food": "当归",
+   "drug": "毛果芸香碱"
+  },
+  {
+   "case_id": "negval_0064",
+   "food": "槐花",
+   "drug": "卡巴胆碱"
+  },
+  {
+   "case_id": "negval_0065",
+   "food": "罗汉果",
+   "drug": "卡巴胆碱"
+  },
+  {
+   "case_id": "negval_0066",
+   "food": "银杏叶",
+   "drug": "卡巴胆碱"
+  },
+  {
+   "case_id": "negval_0067",
+   "food": "白果",
+   "drug": "碘依可酯"
+  },
+  {
+   "case_id": "negval_0068",
+   "food": "郁李仁",
+   "drug": "碘依可酯"
+  },
+  {
+   "case_id": "negval_0069",
+   "food": "红曲",
+   "drug": "碘依可酯"
+  },
+  {
+   "case_id": "negval_0070",
+   "food": "肉苁蓉",
+   "drug": "毒扁豆碱"
+  },
+  {
+   "case_id": "negval_0071",
+   "food": "益智仁",
+   "drug": "毒扁豆碱"
+  },
+  {
+   "case_id": "negval_0072",
+   "food": "丹参",
+   "drug": "毒扁豆碱"
+  },
+  {
+   "case_id": "negval_0073",
+   "food": "蝮蛇",
+   "drug": "乙酰胆碱(术中)"
+  },
+  {
+   "case_id": "negval_0074",
+   "food": "枣",
+   "drug": "乙酰胆碱(术中)"
+  },
+  {
+   "case_id": "negval_0075",
+   "food": "姜黄",
+   "drug": "乙酰胆碱(术中)"
+  },
+  {
+   "case_id": "negval_0076",
+   "food": "蝮蛇",
+   "drug": "奈他舒地尔"
+  },
+  {
+   "case_id": "negval_0077",
+   "food": "桔梗",
+   "drug": "奈他舒地尔"
+  },
+  {
+   "case_id": "negval_0078",
+   "food": "山楂",
+   "drug": "奈他舒地尔"
+  },
+  {
+   "case_id": "negval_0079",
+   "food": "佛手",
+   "drug": "拉坦前列素/噻吗洛尔"
+  },
+  {
+   "case_id": "negval_0080",
+   "food": "刀豆",
+   "drug": "拉坦前列素/噻吗洛尔"
+  },
+  {
+   "case_id": "negval_0081",
+   "food": "丹参",
+   "drug": "拉坦前列素/噻吗洛尔"
+  },
+  {
+   "case_id": "negval_0082",
+   "food": "橘红",
+   "drug": "曲伏前列素/噻吗洛尔"
+  },
+  {
+   "case_id": "negval_0083",
+   "food": "余甘子",
+   "drug": "曲伏前列素/噻吗洛尔"
+  },
+  {
+   "case_id": "negval_0084",
+   "food": "菠菜",
+   "drug": "曲伏前列素/噻吗洛尔"
+  },
+  {
+   "case_id": "negval_0085",
+   "food": "酸枣仁",
+   "drug": "贝美前列素/噻吗洛尔"
+  },
+  {
+   "case_id": "negval_0086",
+   "food": "罗汉果",
+   "drug": "贝美前列素/噻吗洛尔"
+  },
+  {
+   "case_id": "negval_0087",
+   "food": "姜黄",
+   "drug": "贝美前列素/噻吗洛尔"
+  },
+  {
+   "case_id": "negval_0088",
+   "food": "天麻",
+   "drug": "他氟前列素/噻吗洛尔"
+  },
+  {
+   "case_id": "negval_0089",
+   "food": "天冬",
+   "drug": "他氟前列素/噻吗洛尔"
+  },
+  {
+   "case_id": "negval_0090",
+   "food": "西柚",
+   "drug": "他氟前列素/噻吗洛尔"
+  },
+  {
+   "case_id": "negval_0091",
+   "food": "余甘子",
+   "drug": "多佐胺/噻吗洛尔"
+  },
+  {
+   "case_id": "negval_0092",
+   "food": "火麻仁",
+   "drug": "多佐胺/噻吗洛尔"
+  },
+  {
+   "case_id": "negval_0093",
+   "food": "西红花",
+   "drug": "多佐胺/噻吗洛尔"
+  },
+  {
+   "case_id": "negval_0094",
+   "food": "青果",
+   "drug": "布林佐胺/噻吗洛尔"
+  },
+  {
+   "case_id": "negval_0095",
+   "food": "麦冬",
+   "drug": "布林佐胺/噻吗洛尔"
+  },
+  {
+   "case_id": "negval_0096",
+   "food": "西柚",
+   "drug": "布林佐胺/噻吗洛尔"
+  },
+  {
+   "case_id": "negval_0097",
+   "food": "八角茴香",
+   "drug": "溴莫尼定/噻吗洛尔"
+  },
+  {
+   "case_id": "negval_0098",
+   "food": "薏苡仁",
+   "drug": "溴莫尼定/噻吗洛尔"
+  },
+  {
+   "case_id": "negval_0099",
+   "food": "红曲",
+   "drug": "溴莫尼定/噻吗洛尔"
+  },
+  {
+   "case_id": "negval_0100",
+   "food": "木瓜",
+   "drug": "布林佐胺/溴莫尼定"
+  },
+  {
+   "case_id": "negval_0101",
+   "food": "青果",
+   "drug": "布林佐胺/溴莫尼定"
+  },
+  {
+   "case_id": "negval_0102",
+   "food": "当归",
+   "drug": "布林佐胺/溴莫尼定"
+  },
+  {
+   "case_id": "negval_0103",
+   "food": "佛手",
+   "drug": "奈他舒地尔/拉坦前列素"
+  },
+  {
+   "case_id": "negval_0104",
+   "food": "橘红",
+   "drug": "奈他舒地尔/拉坦前列素"
+  },
+  {
+   "case_id": "negval_0105",
+   "food": "洋葱",
+   "drug": "奈他舒地尔/拉坦前列素"
+  },
+  {
+   "case_id": "negval_0106",
+   "food": "鱼油",
+   "drug": "甘露醇"
+  },
+  {
+   "case_id": "negval_0107",
+   "food": "覆盆子",
+   "drug": "甘露醇"
+  },
+  {
+   "case_id": "negval_0108",
+   "food": "丹参",
+   "drug": "甘露醇"
+  },
+  {
+   "case_id": "negval_0109",
+   "food": "白芷",
+   "drug": "甘油"
+  },
+  {
+   "case_id": "negval_0110",
+   "food": "肉桂",
+   "drug": "甘油"
+  },
+  {
+   "case_id": "negval_0111",
+   "food": "西兰花",
+   "drug": "甘油"
+  },
+  {
+   "case_id": "negval_0112",
+   "food": "杏仁",
+   "drug": "异山梨醇"
+  },
+  {
+   "case_id": "negval_0113",
+   "food": "肉豆蔻",
+   "drug": "异山梨醇"
+  },
+  {
+   "case_id": "negval_0114",
+   "food": "甜菜根",
+   "drug": "异山梨醇"
+  },
+  {
+   "case_id": "negval_0115",
+   "food": "白扁豆花",
+   "drug": "尿素"
+  },
+  {
+   "case_id": "negval_0116",
+   "food": "天麻",
+   "drug": "尿素"
+  },
+  {
+   "case_id": "negval_0117",
+   "food": "发酵豆制品",
+   "drug": "尿素"
+  },
+  {
+   "case_id": "negval_0118",
+   "food": "小茴香",
+   "drug": "肾上腺素(局部)"
+  },
+  {
+   "case_id": "negval_0119",
+   "food": "鱼油",
+   "drug": "肾上腺素(局部)"
+  },
+  {
+   "case_id": "negval_0120",
+   "food": "陈年奶酪",
+   "drug": "肾上腺素(局部)"
+  },
+  {
+   "case_id": "negval_0121",
+   "food": "黑胡椒",
+   "drug": "地匹福林"
+  },
+  {
+   "case_id": "negval_0122",
+   "food": "桑叶",
+   "drug": "地匹福林"
+  },
+  {
+   "case_id": "negval_0123",
+   "food": "腌制熏制鱼",
+   "drug": "地匹福林"
+  },
+  {
+   "case_id": "negval_0124",
+   "food": "益智仁",
+   "drug": "地塞米松(眼部)"
+  },
+  {
+   "case_id": "negval_0125",
+   "food": "金银花",
+   "drug": "地塞米松(眼部)"
+  },
+  {
+   "case_id": "negval_0126",
+   "food": "酒",
+   "drug": "地塞米松(眼部)"
+  },
+  {
+   "case_id": "negval_0127",
+   "food": "益智仁",
+   "drug": "醋酸泼尼松龙(眼部)"
+  },
+  {
+   "case_id": "negval_0128",
+   "food": "白扁豆花",
+   "drug": "醋酸泼尼松龙(眼部)"
+  },
+  {
+   "case_id": "negval_0129",
+   "food": "高糖饮料",
+   "drug": "醋酸泼尼松龙(眼部)"
+  },
+  {
+   "case_id": "negval_0130",
+   "food": "丁香",
+   "drug": "氯替泼诺"
+  },
+  {
+   "case_id": "negval_0131",
+   "food": "白芷",
+   "drug": "氯替泼诺"
+  },
+  {
+   "case_id": "negval_0132",
+   "food": "酒",
+   "drug": "氯替泼诺"
+  },
+  {
+   "case_id": "negval_0133",
+   "food": "蜂蜜",
+   "drug": "氟米龙"
+  },
+  {
+   "case_id": "negval_0134",
+   "food": "荷叶",
+   "drug": "氟米龙"
+  },
+  {
+   "case_id": "negval_0135",
+   "food": "大量快速饮水",
+   "drug": "氟米龙"
+  },
+  {
+   "case_id": "negval_0136",
+   "food": "枳椇子",
+   "drug": "阿托品(眼部)"
+  },
+  {
+   "case_id": "negval_0137",
+   "food": "鸡内金",
+   "drug": "阿托品(眼部)"
+  },
+  {
+   "case_id": "negval_0138",
+   "food": "酒",
+   "drug": "阿托品(眼部)"
+  },
+  {
+   "case_id": "negval_0139",
+   "food": "杏仁",
+   "drug": "托吡卡胺"
+  },
+  {
+   "case_id": "negval_0140",
+   "food": "西洋参",
+   "drug": "托吡卡胺"
+  },
+  {
+   "case_id": "negval_0141",
+   "food": "红酒",
+   "drug": "托吡卡胺"
+  },
+  {
+   "case_id": "negval_0142",
+   "food": "地黄",
+   "drug": "环喷托酯"
+  },
+  {
+   "case_id": "negval_0143",
+   "food": "鱼油",
+   "drug": "环喷托酯"
+  },
+  {
+   "case_id": "negval_0144",
+   "food": "山楂",
+   "drug": "环喷托酯"
+  },
+  {
+   "case_id": "negval_0145",
+   "food": "白扁豆花",
+   "drug": "去氧肾上腺素(眼部)"
+  },
+  {
+   "case_id": "negval_0146",
+   "food": "天冬",
+   "drug": "去氧肾上腺素(眼部)"
+  },
+  {
+   "case_id": "negval_0147",
+   "food": "甘草",
+   "drug": "去氧肾上腺素(眼部)"
+  },
+  {
+   "case_id": "negval_0148",
+   "food": "鱼油",
+   "drug": "后马托品"
+  },
+  {
+   "case_id": "negval_0149",
+   "food": "罗汉果",
+   "drug": "后马托品"
+  },
+  {
+   "case_id": "negval_0150",
+   "food": "洋葱",
+   "drug": "后马托品"
+  },
+  {
+   "case_id": "negval_0151",
+   "food": "天麻",
+   "drug": "雷珠单抗"
+  },
+  {
+   "case_id": "negval_0152",
+   "food": "香橼",
+   "drug": "雷珠单抗"
+  },
+  {
+   "case_id": "negval_0153",
+   "food": "浓茶",
+   "drug": "雷珠单抗"
+  },
+  {
+   "case_id": "negval_0154",
+   "food": "西洋参",
+   "drug": "阿柏西普"
+  },
+  {
+   "case_id": "negval_0155",
+   "food": "沙棘",
+   "drug": "阿柏西普"
+  },
+  {
+   "case_id": "negval_0156",
+   "food": "红茶",
+   "drug": "阿柏西普"
+  },
+  {
+   "case_id": "negval_0157",
+   "food": "赤小豆",
+   "drug": "贝伐珠单抗"
+  },
+  {
+   "case_id": "negval_0158",
+   "food": "郁李仁",
+   "drug": "贝伐珠单抗"
+  },
+  {
+   "case_id": "negval_0159",
+   "food": "圣约翰草",
+   "drug": "贝伐珠单抗"
+  },
+  {
+   "case_id": "negval_0160",
+   "food": "鲜芦根",
+   "drug": "布洛赛珠单抗"
+  },
+  {
+   "case_id": "negval_0161",
+   "food": "白扁豆花",
+   "drug": "布洛赛珠单抗"
+  },
+  {
+   "case_id": "negval_0162",
+   "food": "发酵豆制品",
+   "drug": "布洛赛珠单抗"
+  },
+  {
+   "case_id": "negval_0163",
+   "food": "黄芥子",
+   "drug": "法瑞西单抗"
+  },
+  {
+   "case_id": "negval_0164",
+   "food": "牡蛎",
+   "drug": "法瑞西单抗"
+  },
+  {
+   "case_id": "negval_0165",
+   "food": "酒",
+   "drug": "法瑞西单抗"
+  },
+  {
+   "case_id": "negval_0166",
+   "food": "紫苏",
+   "drug": "华法林"
+  },
+  {
+   "case_id": "negval_0167",
+   "food": "花椒",
+   "drug": "华法林"
+  },
+  {
+   "case_id": "negval_0168",
+   "food": "腌制熏制鱼",
+   "drug": "华法林"
+  },
+  {
+   "case_id": "negval_0169",
+   "food": "杏仁",
+   "drug": "阿司匹林"
+  },
+  {
+   "case_id": "negval_0170",
+   "food": "黄芥子",
+   "drug": "阿司匹林"
+  },
+  {
+   "case_id": "negval_0171",
+   "food": "浓茶",
+   "drug": "阿司匹林"
+  },
+  {
+   "case_id": "negval_0172",
+   "food": "莱菔子",
+   "drug": "氯吡格雷"
+  },
+  {
+   "case_id": "negval_0173",
+   "food": "葛根",
+   "drug": "氯吡格雷"
+  },
+  {
+   "case_id": "negval_0174",
+   "food": "圣约翰草",
+   "drug": "氯吡格雷"
+  },
+  {
+   "case_id": "negval_0175",
+   "food": "草果",
+   "drug": "利伐沙班"
+  },
+  {
+   "case_id": "negval_0176",
+   "food": "鱼油",
+   "drug": "利伐沙班"
+  },
+  {
+   "case_id": "negval_0177",
+   "food": "绿茶",
+   "drug": "利伐沙班"
+  },
+  {
+   "case_id": "negval_0178",
+   "food": "金银花",
+   "drug": "达比加群"
+  },
+  {
+   "case_id": "negval_0179",
+   "food": "胖大海",
+   "drug": "达比加群"
+  },
+  {
+   "case_id": "negval_0180",
+   "food": "西柚",
+   "drug": "达比加群"
+  },
+  {
+   "case_id": "negval_0181",
+   "food": "小蓟",
+   "drug": "环孢素"
+  },
+  {
+   "case_id": "negval_0182",
+   "food": "杏仁",
+   "drug": "环孢素"
+  },
+  {
+   "case_id": "negval_0183",
+   "food": "纳豆",
+   "drug": "环孢素"
+  },
+  {
+   "case_id": "negval_0184",
+   "food": "黑芝麻",
+   "drug": "他克莫司"
+  },
+  {
+   "case_id": "negval_0185",
+   "food": "郁李仁",
+   "drug": "他克莫司"
+  },
+  {
+   "case_id": "negval_0186",
+   "food": "丹参",
+   "drug": "他克莫司"
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+# Figure contract: Figure 5 — Failure-mode composition (v3.0)
+# Consumed by medical-agent-writer/scripts/build_figures.py (local override adds
+# per-panel csv_path support; see scripts/build_figures_local.py).
+# Project: mingmu (明目)
+
+figure_id: figure5_failure_modes
+title: "How each method fails on the external case series: predicted-level composition"
+figure_number: 5
+manuscript_section: Results → 3.8 External case series (baseline failure modes)
+
+core_conclusion: >-
+  On the same 31-case external series (five runs pooled, n=155 per method) the
+  baselines fail in structurally different ways — direct LLM and naive chunk
+  retrieval emit many LOW / UNKNOWN gradings that read as clearance, graph RAG
+  abstains on 66/155 predictions, whereas the full system never emits UNKNOWN
+  and never raises a false HIGH.
+
+archetype: quantitative_grid
+
+panels:
+  - id: panel_a_level_composition
+    role: primary
+    layout_template: single_bar
+    layout: full_width
+    title: "Predicted level composition per method (external case series, n=155 each)"
+    content: >-
+      Horizontal stacked bars, one per method, segments = share of predictions at
+      HIGH / MEDIUM / LOW / UNKNOWN. Reference grades on this series: 75 HIGH and
+      80 MEDIUM predictions. The full system concentrates on the graded levels
+      (63 HIGH / 83 MEDIUM / 9 LOW / 0 UNKNOWN); direct LLM produces 82 LOW
+      (false reassurance); naive retrieval abstains on 122.
+    plot_type: stacked_bar
+    x_axis: proportion
+    stacks: [high, medium, low, unknown]
+    colors:
+      high: "#A23B33"
+      medium: "#D9A441"
+      low: "#6F9E8E"
+      unknown: "#D8D8D8"
+    annotations:
+      - "segment share of the 155 pooled predictions; reference = 75 HIGH + 80 MEDIUM"
+      - "UNKNOWN is the safe abstention of the rejection design, LOW is the unsafe one"
+
+backend:
+  value: python
+  lock: true
+  fallback_policy: stop_and_report
+dependencies:
+  - matplotlib >= 3.7
+  - numpy
+
+export:
+  dimensions_mm: [180, 90]
+  dpi: 600
+  formats: [svg, pdf, tiff, png]
+  editable_text: true
+  svg_fonttype: none
+  pdf_fonttype: 42
+  font_type: arial
+  font_size_range_pt: [6, 11]
+  line_width_range_pt: [0.5, 1.2]
+  color_mode: cmyk_friendly
+
+style:
+  theme: nmi_pastel
+  font_family: Arial
+  font_size_pt: 7
+  axes_linewidth: 0.8
+
+color_palette:
+  name: mingmu-3
+  methods:
+    pure_llm: "#DBDAD3"       # palette grey — ungrounded baseline
+    naive_rag: "#ADE7A8"      # palette green — weaker baseline
+    lightrag: "#98CFE6"       # palette blue — strongest baseline
+    full_system: "#F39F4E"    # palette orange — proposed system
+  severity:
+    high: "#F39F4E"
+    medium: "#FFDF97"
+    low: "#ADE7A8"
+    unknown: "#DBDAD3"
+  heatmap_colormap: mingmu_blues   # single-hue sequential, colorblind-safe
+  note: >-
+    Six-colour project palette supplied by the author (2026-10-22), applied through
+    scripts/figstyle_mm.py (mingmu-3). Schematic blocks use the same six hues as fills;
+    data figures keep dark ink on light fills for legibility.
+
+source_data:
+  csv_path: outputs/figures/source_data/figure5_failure_modes.csv
+  schema:
+    - column: case_id
+      values: [full_system, lightrag, naive_rag, pure_llm]
+    - column: layer
+      values: [high, medium, low, unknown]
+    - column: proportion
+      note: "count / 155 pooled predictions"
+    - column: count
+
+legend:
+  position: right
+  font_size_pt: 7
+  items:
+    - "n = 31 cases x 5 runs = 155 predictions per method"
+    - "Reference standard: provisional literature-derived grades (75 HIGH, 80 MEDIUM)"
+    - "Shares sum to 1.00 per method"
+
+accessibility:
+  alt_text: >-
+    One horizontal stacked bar per method showing the share of HIGH, MEDIUM, LOW
+    and UNKNOWN predictions on the external case series; the full system is
+    concentrated in the graded levels while direct LLM shows a large LOW share.
+  color_blind_safe: true
+
+review_risks:
+  - id: composition_hides_accuracy
+    risk: "Level composition alone could be mistaken for accuracy"
+    mitigation: "Accuracy / sensitivity / kappa reported per method in Table 3 and §3.8"
+  - id: provisional_gold
+    risk: "Grades are provisional pending dual annotation"
+    mitigation: "Stated in the legend and in the limitations"

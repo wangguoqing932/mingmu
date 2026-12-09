@@ -1,0 +1,120 @@
+{
+  "phase": 4,
+  "rules_sha256": "7d4e9406cb2b9362858aee5f3eb450dc4a9b607b9f49530af15ba2bcb096dad9",
+  "corpus_units": 193,
+  "build_seconds": 1211.7,
+  "entities": 965,
+  "relations": 965,
+  "failed_batches": 0,
+  "degraded_mode": false,
+  "idempotency_pass": true,
+  "grounding": [
+    {
+      "query": "咖啡因 噻吗洛尔 眼压",
+      "expect_entities": [
+        "kafei",
+        "timolol"
+      ],
+      "food_kw": [
+        "咖啡因",
+        "咖啡"
+      ],
+      "drug_kw": [
+        "噻吗洛尔",
+        "timolol",
+        "眼压"
+      ],
+      "answer_chars": 1294,
+      "hit": true,
+      "head": "# 咖啡因与噻吗洛尔对眼压的影响\n\n## 咖啡因对眼压的影响\n\n咖啡因是一种广泛使用的精神兴奋剂，作为腺苷受体拮抗剂，是历史上使用最广泛的药物，被全世界人们每日消费。咖啡因常见于咖啡和茶中，通过阻断腺苷受体影响泪液分泌、眼内压、黄斑灌注和脉络膜厚度。咖啡是最重要的咖啡因摄入来源。\n\n关于咖啡因对眼压的影响，研究结果存在一定差异。**大量咖啡因摄入会对眼压产生暂时性升高作用**，这种效应可能对非青光"
+    },
+    {
+      "query": "甘草 乙酰唑胺 低钾",
+      "expect_entities": [
+        "gancao",
+        "acetazolamide"
+      ],
+      "food_kw": [
+        "甘草",
+        "licorice",
+        "glycyrrhiz"
+      ],
+      "drug_kw": [
+        "乙酰唑胺",
+        "acetazolamide",
+        "低钾"
+      ],
+      "answer_chars": 1503,
+      "hit": true,
+      "head": "# 甘草与乙酰唑胺的相互作用及低钾血症风险\n\n## 一、甘草与乙酰唑胺的药效学-电解质相互作用\n\n根据现有文献，甘草（Gancao/Licorice）与乙酰唑胺（Acetazolamide）之间存在明确的**药效学-电解质相互作用**（pharmacodynamic_electrolyte）。这一相互作用同样适用于与乙酰唑胺同属碳酸酐酶抑制剂类的其他药物，包括甲唑胺（Methazolamide）和"
+    },
+    {
+      "query": "圣约翰草 环孢素 移植排斥",
+      "expect_entities": [
+        "shengyantcao",
+        "cyclosporine"
+      ],
+      "food_kw": [
+        "圣约翰草",
+        "贯叶连翘",
+        "john"
+      ],
+      "drug_kw": [
+        "环孢素",
+        "tacrolimus",
+        "cyclosporin",
+        "移植"
+      ],
+      "answer_chars": 1445,
+      "hit": true,
+      "head": "# 圣约翰草（贯叶连翘）与环孢素的相互作用及移植排斥风险\n\n## 概述\n\n圣约翰草（St. John's Wort，学名 **Hypericum perforatum**，中文亦称**贯叶连翘**）是一种常用于治疗轻至中度抑郁症的药用草本植物，作为补充和替代医学被广泛使用，且无需处方即可获得。然而，其与免疫抑制剂**环孢素**（Cyclosporine，商品名如 Neoral/山地明）之间存在具有"
+    },
+    {
+      "query": "银杏 华法林 出血",
+      "expect_entities": [
+        "yinxingye",
+        "warfarin"
+      ],
+      "food_kw": [
+        "银杏",
+        "ginkgo"
+      ],
+      "drug_kw": [
+        "华法林",
+        "warfarin",
+        "出血"
+      ],
+      "answer_chars": 1241,
+      "hit": true,
+      "head": "银杏与华法林（Coumadin/可密定）同用是报告最多的草药-药物相互作用之一，存在明确的出血风险。\n\n**相互作用机制**\n\n银杏（Ginkgo biloba）单独服用时即可能引起出血事件，并可能具有抗凝、抗血小板和/或纤溶特性，其作用可能与 COUMADIN 的抗凝作用叠加。此外，银杏还可通过 CYP450 相互作用与 COUMADIN 发生交互。银杏叶提取物中的黄酮和萜内酯被认为是其抗血小板"
+    },
+    {
+      "query": "浓茶 乙酰唑胺 吸收",
+      "expect_entities": [
+        "nongcha",
+        "acetazolamide"
+      ],
+      "food_kw": [
+        "浓茶",
+        "茶",
+        "tannin"
+      ],
+      "drug_kw": [
+        "乙酰唑胺",
+        "acetazolamide",
+        "吸收"
+      ],
+      "answer_chars": 788,
+      "hit": true,
+      "head": "I do not have enough information in the provided context to answer this query.\n\nThe context contains information about acetazolamide (including its pharmacokinetics, contraindications, and interaction"
+    }
+  ],
+  "acceptance": {
+    "kv_complete": true,
+    "degraded_mode_false": true,
+    "graphml_nodes_500": true,
+    "graphml_edges_400": true,
+    "grounding_5of5": true,
+    "idempotent": true
+  }
+}

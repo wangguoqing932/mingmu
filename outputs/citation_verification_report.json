@@ -1,0 +1,1746 @@
+{
+  "generated_at": "2026-10-21T22:08:03",
+  "rules_yaml_sha256": "a3b5847c0ceedf1280892c9b965d16e69d6cc6d7cf6b2f07449997909d26356f",
+  "rule_count": 16,
+  "patient_factor_rule_count": 0,
+  "rules_added": true,
+  "rules_added_delta": 1,
+  "llm_enabled": true,
+  "network_enabled": true,
+  "mode": "strict",
+  "degraded_mode": false,
+  "overall": "pass",
+  "summary": {
+    "rules_pass": 16,
+    "rules_fail": 0,
+    "rules_total": 16,
+    "by_status": {
+      "verified": 26,
+      "report_ok": 11,
+      "db_ok": 0,
+      "authentic_only": 0,
+      "needs_identifier": 0,
+      "unverified": 0,
+      "retracted": 0,
+      "single_source": 0,
+      "source_type_mismatch": 0
+    }
+  },
+  "rules": [
+    {
+      "id": "caffeine_iop_monitoring",
+      "risk_type": "pharmacodynamic_iop",
+      "entity_a_flags": [
+        "caffeine_xanthine"
+      ],
+      "entity_b_flags": [
+        "any_iop_lowering"
+      ],
+      "pass": true,
+      "citations": [
+        {
+          "raw": {
+            "source_type": "guideline",
+            "ref": "AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma 2026 <https://www.aao.org/preferred-practice-pattern/primary-open-angle-glaucoma-ppp> <section: p.57; block-match caffeine|coffee> <access date 2026-10-08>"
+          },
+          "status": "report_ok",
+          "meta": null,
+          "relevance": null,
+          "reason": "guideline source with URL",
+          "declared_source_type": "guideline"
+        },
+        {
+          "raw": {
+            "source_type": "literature",
+            "ref": "Yoon et al., 2019, Survey of Ophthalmology, Caffeine and the eye, DOI:10.1016/j.survophthal.2018.10.005, PMID:https://pubmed.ncbi.nlm.nih.gov/30365973  [was: PMID:30365973 | DOI:10.1016/j.survophthal.2018.10.005 | Caffeine and the eye.]"
+          },
+          "status": "verified",
+          "meta": {
+            "title": "Caffeine and the eye",
+            "authors": [
+              "Yoon",
+              "Danesh-Meyer"
+            ],
+            "journal": "Survey of Ophthalmology",
+            "year": "2019",
+            "doi": "10.1016/j.survophthal.2018.10.005",
+            "pmid": "https://pubmed.ncbi.nlm.nih.gov/30365973",
+            "abstract": ""
+          },
+          "relevance": true,
+          "reason": "domain-relaxed (a+family) | kuku sources: ['crossref', 'openalex']",
+          "declared_source_type": "literature",
+          "sources": {
+            "crossref": {
+              "title": "Caffeine and the eye",
+              "authors": [
+                "Yoon",
+                "Danesh-Meyer"
+              ],
+              "journal": "Survey of Ophthalmology",
+              "year": "2019",
+              "doi": "10.1016/j.survophthal.2018.10.005",
+              "pmid": null,
+              "abstract": ""
+            },
+            "openalex": {
+              "title": "Caffeine and the eye",
+              "authors": [
+                "Yoon",
+                "Danesh-Meyer"
+              ],
+              "journal": "",
+              "year": "2018",
+              "doi": "10.1016/j.survophthal.2018.10.005",
+              "pmid": "https://pubmed.ncbi.nlm.nih.gov/30365973",
+              "is_retracted": false,
+              "abstract": ""
+            }
+          }
+        },
+        {
+          "raw": {
+            "source_type": "literature",
+            "ref": "Yan et al., 2024, Turkish Journal of Ophthalmology, Caffeine and Vision: Effects on the Eye, DOI:10.4274/tjo.galenos.2024.43895, PMID:https://pubmed.ncbi.nlm.nih.gov/39463170  [was: PMID:39463170 | DOI:10.4274/tjo.galenos.2024.43895 | Caffeine and Vision: Effects on the Eye.]"
+          },
+          "status": "verified",
+          "meta": {
+            "title": "Caffeine and Vision: Effects on the Eye",
+            "authors": [
+              "Yan",
+              "La Rosa",
+              "Patil Chhablani"
+            ],
+            "journal": "Turkish Journal of Ophthalmology",
+            "year": "2024",
+            "doi": "10.4274/tjo.galenos.2024.43895",
+            "pmid": "https://pubmed.ncbi.nlm.nih.gov/39463170",
+            "abstract": ""
+          },
+          "relevance": true,
+          "reason": "domain-relaxed (a+family) | kuku sources: ['crossref', 'openalex']",
+          "declared_source_type": "literature",
+          "sources": {
+            "crossref": {
+              "title": "Caffeine and Vision: Effects on the Eye",
+              "authors": [
+                "Yan",
+                "La Rosa",
+                "Patil Chhablani"
+              ],
+              "journal": "Turkish Journal of Ophthalmology",
+              "year": "2024",
+              "doi": "10.4274/tjo.galenos.2024.43895",
+              "pmid": null,
+              "abstract": ""
+            },
+            "openalex": {
+              "title": "Caffeine and Vision: Effects on the Eye",
+              "authors": [
+                "Yan",
+                "Rosa",
+                "Chhablani"
+              ],
+              "journal": "",
+              "year": "2024",
+              "doi": "10.4274/tjo.galenos.2024.43895",
+              "pmid": "https://pubmed.ncbi.nlm.nih.gov/39463170",
+              "is_retracted": false,
+              "abstract": ""
+            }
+          }
+        },
+        {
+          "raw": {
+            "source_type": "literature",
+            "ref": "Perez et al., 2019, Current Opinion in Ophthalmology, Relationship of lifestyle, exercise, and nutrition with glaucoma, DOI:10.1097/ICU.0000000000000553, PMID:https://pubmed.ncbi.nlm.nih.gov/30562241  [was: PMID:30562241 | DOI:10.1097/ICU.0000000000000553 | Relationship of lifestyle, exercise, and nutrition with glaucoma.]"
+          },
+          "status": "verified",
+          "meta": {
+            "title": "Relationship of lifestyle, exercise, and nutrition with glaucoma",
+            "authors": [
+              "Perez",
+              "Singh",
+              "Lin"
+            ],
+            "journal": "Current Opinion in Ophthalmology",
+            "year": "2019",
+            "doi": "10.1097/ICU.0000000000000553",
+            "pmid": "https://pubmed.ncbi.nlm.nih.gov/30562241",
+            "abstract": ""
+          },
+          "relevance": true,
+          "reason": "b=hit a=hit | kuku sources: ['crossref', 'semantic_scholar', 'openalex']",
+          "declared_source_type": "literature",
+          "sources": {
+            "crossref": {
+              "title": "Relationship of lifestyle, exercise, and nutrition with glaucoma",
+              "authors": [
+                "Perez",
+                "Singh",
+                "Lin"
+              ],
+              "journal": "Current Opinion in Ophthalmology",
+              "year": "2019",
+              "doi": "10.1097/ICU.0000000000000553",
+              "pmid": null,
+              "abstract": ""
+            },
+            "semantic_scholar": {
+              "title": "Relationship of lifestyle, exercise, and nutrition with glaucoma",
+              "authors": [
+                "Perez",
+                "Singh",
+                "Lin"
+              ],
+              "journal": "Current Opinion in Ophthalmology",
+              "year": "2019",
+              "doi": "10.1097/ICU.0000000000000553",
+              "pmid": "",
+              "is_retracted": false,
+              "abstract": ""
+            },
+            "openalex": {
+              "title": "Relationship of lifestyle, exercise, and nutrition with glaucoma",
+              "authors": [
+                "Pérez",
+                "Singh",
+                "Lin"
+              ],
+              "journal": "",
+              "year": "2018",
+              "doi": "10.1097/icu.0000000000000553",
+              "pmid": "https://pubmed.ncbi.nlm.nih.gov/30562241",
+              "is_retracted": false,
+              "abstract": ""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "alcohol_iop_fluctuation",
+      "risk_type": "pharmacodynamic_iop",
+      "entity_a_flags": [
+        "alcohol"
+      ],
+      "entity_b_flags": [
+        "any_iop_lowering"
+      ],
+      "pass": true,
+      "citations": [
+        {
+          "raw": {
+            "source_type": "guideline",
+            "ref": "AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma 2026 <https://www.aao.org/preferred-practice-pattern/primary-open-angle-glaucoma-ppp> <section: p.17; block-match alcohol|wine> <access date 2026-10-08>"
+          },
+          "status": "report_ok",
+          "meta": null,
+          "relevance": null,
+          "reason": "guideline source with URL",
+          "declared_source_type": "guideline"
+        },
+        {
+          "raw": {
+            "source_type": "literature",
+            "ref": "Stuart et al., 2022, Ophthalmology, Alcohol, Intraocular Pressure, and Open-Angle Glaucoma, DOI:10.1016/j.ophtha.2022.01.023, PMID:https://pubmed.ncbi.nlm.nih.gov/35101531  [was: PMID:35101531 | DOI:10.1016/j.ophtha.2022.01.023 | Alcohol, Intraocular Pressure, and Open-Angle Glaucoma: A Systematic Review and Meta-analysis.]"
+          },
+          "status": "verified",
+          "meta": {
+            "title": "Alcohol, Intraocular Pressure, and Open-Angle Glaucoma",
+            "authors": [
+              "Stuart",
+              "Madjedi",
+              "Luben"
+            ],
+            "journal": "Ophthalmology",
+            "year": "2022",
+            "doi": "10.1016/j.ophtha.2022.01.023",
+            "pmid": "https://pubmed.ncbi.nlm.nih.gov/35101531",
+            "abstract": ""
+          },
+          "relevance": true,
+          "reason": "b=hit a=hit | kuku sources: ['crossref', 'openalex']",
+          "declared_source_type": "literature",
+          "sources": {
+            "crossref": {
+              "title": "Alcohol, Intraocular Pressure, and Open-Angle Glaucoma",
+              "authors": [
+                "Stuart",
+                "Madjedi",
+                "Luben"
+              ],
+              "journal": "Ophthalmology",
+              "year": "2022",
+              "doi": "10.1016/j.ophtha.2022.01.023",
+              "pmid": null,
+              "abstract": ""
+            },
+            "openalex": {
+              "title": "Alcohol, Intraocular Pressure, and Open-Angle Glaucoma",
+              "authors": [
+                "Stuart",
+                "Madjedi",
+                "Luben"
+              ],
+              "journal": "",
+              "year": "2022",
+              "doi": "10.1016/j.ophtha.2022.01.023",
+              "pmid": "https://pubmed.ncbi.nlm.nih.gov/35101531",
+              "is_retracted": false,
+              "abstract": ""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "water_loading_iop_transient",
+      "risk_type": "physiological_iop",
+      "entity_a_flags": [
+        "hyperosmotic_load"
+      ],
+      "entity_b_flags": [
+        "any_iop_lowering"
+      ],
+      "pass": true,
+      "citations": [
+        {
+          "raw": {
+            "source_type": "guideline",
+            "ref": "AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma 2026 <https://www.aao.org/preferred-practice-pattern/primary-open-angle-glaucoma-ppp> <section: p.35; block-match exercise|yoga|physic> <access date 2026-10-08>"
+          },
+          "status": "report_ok",
+          "meta": null,
+          "relevance": null,
+          "reason": "guideline source with URL",
+          "declared_source_type": "guideline"
+        },
+        {
+          "raw": {
+            "source_type": "guideline",
+            "ref": "AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma 2026 <https://www.aao.org/preferred-practice-pattern/primary-open-angle-glaucoma-ppp> <section: p.7; block-match intraocular pressure> <access date 2026-10-08>"
+          },
+          "status": "report_ok",
+          "meta": null,
+          "relevance": null,
+          "reason": "guideline source with URL",
+          "declared_source_type": "guideline"
+        },
+        {
+          "raw": {
+            "source_type": "guideline",
+            "ref": "AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma 2026 <https://www.aao.org/preferred-practice-pattern/primary-open-angle-glaucoma-ppp> <section: p.11; block-match intraocular pressure> <access date 2026-10-08>"
+          },
+          "status": "report_ok",
+          "meta": null,
+          "relevance": null,
+          "reason": "guideline source with URL",
+          "declared_source_type": "guideline"
+        },
+        {
+          "raw": {
+            "source_type": "guideline",
+            "ref": "AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma 2026 <https://www.aao.org/preferred-practice-pattern/primary-open-angle-glaucoma-ppp> <section: p.12; block-match intraocular pressure> <access date 2026-10-08>"
+          },
+          "status": "report_ok",
+          "meta": null,
+          "relevance": null,
+          "reason": "guideline source with URL",
+          "declared_source_type": "guideline"
+        }
+      ]
+    },
+    {
+      "id": "glycyrrhizin_hypokalemia_cai",
+      "risk_type": "pharmacodynamic_electrolyte",
+      "entity_a_flags": [
+        "glycyrrhizin_licorice"
+      ],
+      "entity_b_flags": [
+        "carbonic_anhydrase_inhibitor"
+      ],
+      "pass": true,
+      "citations": [
+        {
+          "raw": {
+            "source_type": "guideline",
+            "ref": "FDA DailyMed SPL setid=e9152bc5-5817-4a6a-9d2a-0dd77074f501 <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9152bc5-5817-4a6a-9d2a-0dd77074f501> <section: warnings, hypokalemia/electrolyte> <access date 2026-10-08>"
+          },
+          "status": "report_ok",
+          "meta": null,
+          "relevance": null,
+          "reason": "guideline source with URL",
+          "declared_source_type": "guideline"
+        },
+        {
+          "raw": {
+            "source_type": "guideline",
+            "ref": "FDA DailyMed SPL setid=879a3c78-24dd-41f9-8fce-5f3166b0e2f4 <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=879a3c78-24dd-41f9-8fce-5f3166b0e2f4> <section: warnings> <access date 2026-10-08>"
+          },
+          "status": "report_ok",
+          "meta": null,
+          "relevance": null,
+          "reason": "guideline source with URL",
+          "declared_source_type": "guideline"
+        }
+      ]
+    },
+    {
+      "id": "oxalate_stone_risk_cai",
+      "risk_type": "physiological_nephrolithiasis",
+      "entity_a_flags": [
+        "high_oxalate_food"
+      ],
+      "entity_b_flags": [
+        "carbonic_anhydrase_inhibitor"
+      ],
+      "pass": true,
+      "citations": [
+        {
+          "raw": {
+            "source_type": "literature",
+            "ref": "Au et al., 2016, Journal of Neuro-Ophthalmology, Acetazolamide-Induced Nephrolithiasis in Idiopathic Intracranial Hypertension Pa, DOI:10.1097/WNO.0000000000000330, PMID:https://pubmed.ncbi.nlm.nih.gov/26606175  [was: PMID:26606175 | DOI:10.1097/WNO.0000000000000330 | Acetazolamide-Induced Nephrolithiasis in Idiopathic Intracranial Hypertension Patients.]"
+          },
+          "status": "verified",
+          "meta": {
+            "title": "Acetazolamide-Induced Nephrolithiasis in Idiopathic Intracranial Hypertension Patients",
+            "authors": [
+              "Au",
+              "Waslo",
+              "McGwin"
+            ],
+            "journal": "Journal of Neuro-Ophthalmology",
+            "year": "2016",
+            "doi": "10.1097/WNO.0000000000000330",
+            "pmid": "https://pubmed.ncbi.nlm.nih.gov/26606175",
+            "abstract": ""
+          },
+          "relevance": true,
+          "reason": "b=hit a=hit | kuku sources: ['crossref', 'openalex']",
+          "declared_source_type": "literature",
+          "sources": {
+            "crossref": {
+              "title": "Acetazolamide-Induced Nephrolithiasis in Idiopathic Intracranial Hypertension Patients",
+              "authors": [
+                "Au",
+                "Waslo",
+                "McGwin"
+              ],
+              "journal": "Journal of Neuro-Ophthalmology",
+              "year": "2016",
+              "doi": "10.1097/WNO.0000000000000330",
+              "pmid": null,
+              "abstract": ""
+            },
+            "openalex": {
+              "title": "Acetazolamide-Induced Nephrolithiasis in Idiopathic Intracranial Hypertension Patients",
+              "authors": [
+                "Au",
+                "Waslo",
+                "McGwin"
+              ],
+              "journal": "",
+              "year": "2015",
+              "doi": "10.1097/wno.0000000000000330",
+              "pmid": "https://pubmed.ncbi.nlm.nih.gov/26606175",
+              "is_retracted": false,
+              "abstract": ""
+            }
+          }
+        },
+        {
+          "raw": {
+            "source_type": "guideline",
+            "ref": "FDA DailyMed SPL setid=e9152bc5-5817-4a6a-9d2a-0dd77074f501 <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9152bc5-5817-4a6a-9d2a-0dd77074f501> <section: urolithiasis warning> <access date 2026-10-08>"
+          },
+          "status": "report_ok",
+          "meta": null,
+          "relevance": null,
+          "reason": "guideline source with URL",
+          "declared_source_type": "guideline"
+        }
+      ]
+    },
+    {
+      "id": "vitamin_k_warfarin_surgery",
+      "risk_type": "pharmacodynamic_anticoagulant",
+      "entity_a_flags": [
+        "high_vitamin_k"
+      ],
+      "entity_b_flags": [
+        "vitamin_k_sensitive_anticoagulant"
+      ],
+      "pass": true,
+      "citations": [
+        {
+          "raw": {
+            "source_type": "guideline",
+            "ref": "FDA DailyMed SPL setid=91fa852c-b43d-4a55-983b-74aa6827125d <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=91fa852c-b43d-4a55-983b-74aa6827125d> <section: food/dietary vitamin K counseling> <access date 2026-10-08>"
+          },
+          "status": "report_ok",
+          "meta": null,
+          "relevance": null,
+          "reason": "guideline source with URL",
+          "declared_source_type": "guideline"
+        },
+        {
+          "raw": {
+            "source_type": "literature",
+            "ref": "Tan et al., 2020, British Journal of Clinical Pharmacology, Warfarin and food, herbal or dietary supplement interactions: A systematic revie, DOI:10.1111/bcp.14404, PMID:https://pubmed.ncbi.nlm.nih.gov/32478963  [was: PMID:32478963 | DOI:10.1111/bcp.14404 | Warfarin and food, herbal or dietary supplement interactions: A systematic review.]"
+          },
+          "status": "verified",
+          "meta": {
+            "title": "Warfarin and food, herbal or dietary supplement interactions: A systematic review",
+            "authors": [
+              "Tan",
+              "Lee"
+            ],
+            "journal": "British Journal of Clinical Pharmacology",
+            "year": "2020",
+            "doi": "10.1111/bcp.14404",
+            "pmid": "https://pubmed.ncbi.nlm.nih.gov/32478963",
+            "abstract": ""
+          },
+          "relevance": true,
+          "reason": "b=hit a=hit | kuku sources: ['crossref', 'openalex']",
+          "declared_source_type": "literature",
+          "sources": {
+            "crossref": {
+              "title": "Warfarin and food, herbal or dietary supplement interactions: A systematic review",
+              "authors": [
+                "Tan",
+                "Lee"
+              ],
+              "journal": "British Journal of Clinical Pharmacology",
+              "year": "2020",
+              "doi": "10.1111/bcp.14404",
+              "pmid": null,
+              "abstract": ""
+            },
+            "openalex": {
+              "title": "Warfarin and food, herbal or dietary supplement interactions: A systematic review",
+              "authors": [
+                "Tan",
+                "Lee"
+              ],
+              "journal": "",
+              "year": "2020",
+              "doi": "10.1111/bcp.14404",
+              "pmid": "https://pubmed.ncbi.nlm.nih.gov/32478963",
+              "is_retracted": false,
+              "abstract": ""
+            }
+          }
+        },
+        {
+          "raw": {
+            "source_type": "literature",
+            "ref": "Chua et al., 2015, Singapore Medical Journal, Interaction between warfarin and Chinese herbal medicines, DOI:10.11622/smedj.2015004, PMID:https://pubmed.ncbi.nlm.nih.gov/25640094  [was: PMID:25640094 | DOI:10.11622/smedj.2015004 | Interaction between warfarin and Chinese herbal medicines.]"
+          },
+          "status": "verified",
+          "meta": {
+            "title": "Interaction between warfarin and Chinese herbal medicines",
+            "authors": [
+              "Chua",
+              "Ang",
+              "Zhong"
+            ],
+            "journal": "Singapore Medical Journal",
+            "year": "2015",
+            "doi": "10.11622/smedj.2015004",
+            "pmid": "https://pubmed.ncbi.nlm.nih.gov/25640094",
+            "abstract": ""
+          },
+          "relevance": true,
+          "reason": "b=hit a=hit | kuku sources: ['crossref', 'openalex']",
+          "declared_source_type": "literature",
+          "sources": {
+            "crossref": {
+              "title": "Interaction between warfarin and Chinese herbal medicines",
+              "authors": [
+                "Chua",
+                "Ang",
+                "Zhong"
+              ],
+              "journal": "Singapore Medical Journal",
+              "year": "2015",
+              "doi": "10.11622/smedj.2015004",
+              "pmid": null,
+              "abstract": ""
+            },
+            "openalex": {
+              "title": "Interaction between warfarin and Chinese herbal medicines",
+              "authors": [
+                "Chua",
+                "Ang",
+                "Zhong"
+              ],
+              "journal": "",
+              "year": "2015",
+              "doi": "10.11622/smedj.2015004",
+              "pmid": "https://pubmed.ncbi.nlm.nih.gov/25640094",
+              "is_retracted": false,
+              "abstract": ""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "antiplatelet_herb_bleeding",
+      "risk_type": "pharmacodynamic_bleeding",
+      "entity_a_flags": [
+        "circulation_activating_herb"
+      ],
+      "entity_b_flags": [
+        "antiplatelet_anticoagulant",
+        "anticoagulant_context"
+      ],
+      "pass": true,
+      "citations": [
+        {
+          "raw": {
+            "source_type": "literature",
+            "ref": "Tan et al., 2020, British Journal of Clinical Pharmacology, Warfarin and food, herbal or dietary supplement interactions: A systematic revie, DOI:10.1111/bcp.14404, PMID:https://pubmed.ncbi.nlm.nih.gov/32478963  [was: PMID:32478963 | DOI:10.1111/bcp.14404 | Warfarin and food, herbal or dietary supplement interactions: A systematic review.]"
+          },
+          "status": "verified",
+          "meta": {
+            "title": "Warfarin and food, herbal or dietary supplement interactions: A systematic review",
+            "authors": [
+              "Tan",
+              "Lee"
+            ],
+            "journal": "British Journal of Clinical Pharmacology",
+            "year": "2020",
+            "doi": "10.1111/bcp.14404",
+            "pmid": "https://pubmed.ncbi.nlm.nih.gov/32478963",
+            "abstract": ""
+          },
+          "relevance": true,
+          "reason": "b=hit a=hit | kuku sources: ['crossref', 'openalex']",
+          "declared_source_type": "literature",
+          "sources": {
+            "crossref": {
+              "title": "Warfarin and food, herbal or dietary supplement interactions: A systematic review",
+              "authors": [
+                "Tan",
+                "Lee"
+              ],
+              "journal": "British Journal of Clinical Pharmacology",
+              "year": "2020",
+              "doi": "10.1111/bcp.14404",
+              "pmid": null,
+              "abstract": ""
+            },
+            "openalex": {
+              "title": "Warfarin and food, herbal or dietary supplement interactions: A systematic review",
+              "authors": [
+                "Tan",
+                "Lee"
+              ],
+              "journal": "",
+              "year": "2020",
+              "doi": "10.1111/bcp.14404",
+              "pmid": "https://pubmed.ncbi.nlm.nih.gov/32478963",
+              "is_retracted": false,
+              "abstract": ""
+            }
+          }
+        },
+        {
+          "raw": {
+            "source_type": "literature",
+            "ref": "Rivera et al., 2012, Pharmacotherapy: The Journal of Human Pharmacology and Drug Therapy, Probable Interaction Between <i>Lycium barbarum</i> (Goji) and Warfarin, DOI:10.1002/j.1875-9114.2012.01018.x, PMID:https://pubmed.ncbi.nlm.nih.gov/22392461  [was: PMID:22392461 | DOI:10.1002/j.1875-9114.2012.01018.x | Probable interaction between Lycium barbarum (goji) and warfarin.]"
+          },
+          "status": "verified",
+          "meta": {
+            "title": "Probable Interaction Between <i>Lycium barbarum</i> (Goji) and Warfarin",
+            "authors": [
+              "Rivera",
+              "Ferro",
+              "Bursua"
+            ],
+            "journal": "Pharmacotherapy: The Journal of Human Pharmacology and Drug Therapy",
+            "year": "2012",
+            "doi": "10.1002/j.1875-9114.2012.01018.x",
+            "pmid": "https://pubmed.ncbi.nlm.nih.gov/22392461",
+            "abstract": ""
+          },
+          "relevance": true,
+          "reason": "b=hit a=hit | kuku sources: ['crossref', 'openalex']",
+          "declared_source_type": "literature",
+          "sources": {
+            "crossref": {
+              "title": "Probable Interaction Between <i>Lycium barbarum</i> (Goji) and Warfarin",
+              "authors": [
+                "Rivera",
+                "Ferro",
+                "Bursua"
+              ],
+              "journal": "Pharmacotherapy: The Journal of Human Pharmacology and Drug Therapy",
+              "year": "2012",
+              "doi": "10.1002/j.1875-9114.2012.01018.x",
+              "pmid": null,
+              "abstract": ""
+            },
+            "openalex": {
+              "title": "Probable Interaction Between Lycium barbarum (Goji) and Warfarin",
+              "authors": [
+                "Rivera",
+                "Ferro",
+                "Bursua"
+              ],
+              "journal": "",
+              "year": "2012",
+              "doi": "10.1002/j.1875-9114.2012.01018.x",
+              "pmid": "https://pubmed.ncbi.nlm.nih.gov/22392461",
+              "is_retracted": false,
+              "abstract": ""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hypotensive_food_additive",
+      "risk_type": "pharmacodynamic_hypotension",
+      "entity_a_flags": [
+        "hypotensive_food"
+      ],
+      "entity_b_flags": [
+        "systemic_hypotensive_relevance"
+      ],
+      "pass": true,
+      "citations": [
+        {
+          "raw": {
+            "source_type": "literature",
+            "ref": "Ried et al., 2016, The Journal of Nutrition, Garlic Lowers Blood Pressure in Hypertensive Individuals, Regulates Serum Choles, DOI:10.3945/jn.114.202192, PMID:https://pubmed.ncbi.nlm.nih.gov/26764326  [was: PMID:26764326 | DOI:10.3945/jn.114.202192 | Garlic Lowers Blood Pressure in Hypertensive Individuals.]"
+          },
+          "status": "verified",
+          "meta": {
+            "title": "Garlic Lowers Blood Pressure in Hypertensive Individuals, Regulates Serum Cholesterol, and Stimulates Immunity: An Updated Meta-analysis and Review",
+            "authors": [
+              "Ried"
+            ],
+            "journal": "The Journal of Nutrition",
+            "year": "2016",
+            "doi": "10.3945/jn.114.202192",
+            "pmid": "https://pubmed.ncbi.nlm.nih.gov/26764326",
+            "abstract": ""
+          },
+          "relevance": true,
+          "reason": "b=hit a=hit | kuku sources: ['crossref', 'semantic_scholar', 'openalex']",
+          "declared_source_type": "literature",
+          "sources": {
+            "crossref": {
+              "title": "Garlic Lowers Blood Pressure in Hypertensive Individuals, Regulates Serum Cholesterol, and Stimulates Immunity: An Updated Meta-analysis and Review",
+              "authors": [
+                "Ried"
+              ],
+              "journal": "The Journal of Nutrition",
+              "year": "2016",
+              "doi": "10.3945/jn.114.202192",
+              "pmid": null,
+              "abstract": ""
+            },
+            "semantic_scholar": {
+              "title": "Garlic Lowers Blood Pressure in Hypertensive Individuals, Regulates Serum Cholesterol, and Stimulates Immunity: An Updated Meta-analysis and Review.",
+              "authors": [
+                "Ried"
+              ],
+              "journal": "The Journal of nutrition",
+              "year": "2016",
+              "doi": "10.3945/jn.114.202192",
+              "pmid": "",
+              "is_retracted": false,
+              "abstract": ""
+            },
+            "openalex": {
+              "title": "Garlic Lowers Blood Pressure in Hypertensive Individuals, Regulates Serum Cholesterol, and Stimulates Immunity: An Updated Meta-analysis and Review",
+              "authors": [
+                "Ried"
+              ],
+              "journal": "",
+              "year": "2016",
+              "doi": "10.3945/jn.114.202192",
+              "pmid": "https://pubmed.ncbi.nlm.nih.gov/26764326",
+              "is_retracted": false,
+              "abstract": ""
+            }
+          }
+        },
+        {
+          "raw": {
+            "source_type": "literature",
+            "ref": "Ried et al., 2012, European Journal of Clinical Nutrition, Aged garlic extract reduces blood pressure in hypertensives: a dose–response tri, DOI:10.1038/ejcn.2012.178, PMID:https://pubmed.ncbi.nlm.nih.gov/23169470  [was: PMID:37686723 | DOI:10.1038/ejcn.2012.178 | Antihypertensive Effects of an Optimized Aged Garlic Extract.]"
+          },
+          "status": "verified",
+          "meta": {
+            "title": "Aged garlic extract reduces blood pressure in hypertensives: a dose–response trial",
+            "authors": [
+              "Ried",
+              "Frank",
+              "Stocks"
+            ],
+            "journal": "European Journal of Clinical Nutrition",
+            "year": "2012",
+            "doi": "10.1038/ejcn.2012.178",
+            "pmid": "https://pubmed.ncbi.nlm.nih.gov/23169470",
+            "abstract": ""
+          },
+          "relevance": true,
+          "reason": "b=hit a=hit | kuku sources: ['crossref', 'openalex']",
+          "declared_source_type": "literature",
+          "sources": {
+            "crossref": {
+              "title": "Aged garlic extract reduces blood pressure in hypertensives: a dose–response trial",
+              "authors": [
+                "Ried",
+                "Frank",
+                "Stocks"
+              ],
+              "journal": "European Journal of Clinical Nutrition",
+              "year": "2012",
+              "doi": "10.1038/ejcn.2012.178",
+              "pmid": null,
+              "abstract": ""
+            },
+            "openalex": {
+              "title": "Aged garlic extract reduces blood pressure in hypertensives: a dose–response trial",
+              "authors": [
+                "Ried",
+                "Frank",
+                "Stocks"
+              ],
+              "journal": "",
+              "year": "2012",
+              "doi": "10.1038/ejcn.2012.178",
+              "pmid": "https://pubmed.ncbi.nlm.nih.gov/23169470",
+              "is_retracted": false,
+              "abstract": ""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "grapefruit_cyp3a4_oral_bb",
+      "risk_type": "pharmacokinetic_cyp3a4",
+      "entity_a_flags": [
+        "flavonoid_cyp3a4_inhibitor_grapefruit"
+      ],
+      "entity_b_flags": [
+        "oral_beta_blocker"
+      ],
+      "pass": true,
+      "citations": [
+        {
+          "raw": {
+            "source_type": "literature",
+            "ref": "Seden et al., 2010, Drugs, Grapefruit-Drug Interactions, DOI:10.2165/11585250-000000000-00000, PMID:https://pubmed.ncbi.nlm.nih.gov/21142260  [was: PMID:21142260 | DOI:10.2165/11585250-000000000-00000 | Grapefruit-drug interactions.]"
+          },
+          "status": "verified",
+          "meta": {
+            "title": "Grapefruit-Drug Interactions",
+            "authors": [
+              "Seden",
+              "Dickinson",
+              "Khoo"
+            ],
+            "journal": "Drugs",
+            "year": "2010",
+            "doi": "10.2165/11585250-000000000-00000",
+            "pmid": "https://pubmed.ncbi.nlm.nih.gov/21142260",
+            "abstract": ""
+          },
+          "relevance": true,
+          "reason": "a-side-only hit | kuku sources: ['crossref', 'openalex']",
+          "declared_source_type": "literature",
+          "sources": {
+            "crossref": {
+              "title": "Grapefruit-Drug Interactions",
+              "authors": [
+                "Seden",
+                "Dickinson",
+                "Khoo"
+              ],
+              "journal": "Drugs",
+              "year": "2010",
+              "doi": "10.2165/11585250-000000000-00000",
+              "pmid": null,
+              "abstract": ""
+            },
+            "openalex": {
+              "title": "Grapefruit-Drug Interactions",
+              "authors": [
+                "Seden",
+                "Dickinson",
+                "Khoo"
+              ],
+              "journal": "",
+              "year": "2010",
+              "doi": "10.2165/11585250-000000000-00000",
+              "pmid": "https://pubmed.ncbi.nlm.nih.gov/21142260",
+              "is_retracted": false,
+              "abstract": ""
+            }
+          }
+        },
+        {
+          "raw": {
+            "source_type": "literature",
+            "ref": "Bailey et al., 1998, British Journal of Clinical Pharmacology, Grapefruit juice–drug interactions, DOI:10.1046/j.1365-2125.1998.00764.x, PMID:https://pubmed.ncbi.nlm.nih.gov/9723817  [was: PMID:9723817 | DOI:10.1046/j.1365-2125.1998.00764.x | Grapefruit juice-drug interactions.]"
+          },
+          "status": "verified",
+          "meta": {
+            "title": "Grapefruit juice–drug interactions",
+            "authors": [
+              "Bailey",
+              "Malcolm",
+              "Arnold"
+            ],
+            "journal": "British Journal of Clinical Pharmacology",
+            "year": "1998",
+            "doi": "10.1046/j.1365-2125.1998.00764.x",
+            "pmid": "https://pubmed.ncbi.nlm.nih.gov/9723817",
+            "abstract": ""
+          },
+          "relevance": true,
+          "reason": "a-side-only hit | kuku sources: ['crossref', 'openalex']",
+          "declared_source_type": "literature",
+          "sources": {
+            "crossref": {
+              "title": "Grapefruit juice–drug interactions",
+              "authors": [
+                "Bailey",
+                "Malcolm",
+                "Arnold"
+              ],
+              "journal": "British Journal of Clinical Pharmacology",
+              "year": "1998",
+              "doi": "10.1046/j.1365-2125.1998.00764.x",
+              "pmid": null,
+              "abstract": ""
+            },
+            "openalex": {
+              "title": "Grapefruit juice–drug interactions",
+              "authors": [
+                "Bailey",
+                "Malcolm",
+                "Arnold"
+              ],
+              "journal": "",
+              "year": "1998",
+              "doi": "10.1046/j.1365-2125.1998.00764.x",
+              "pmid": "https://pubmed.ncbi.nlm.nih.gov/9723817",
+              "is_retracted": false,
+              "abstract": ""
+            }
+          }
+        },
+        {
+          "raw": {
+            "source_type": "literature",
+            "ref": "Kane et al., 2000, Mayo Clinic Proceedings, Drug–Grapefruit Juice Interactions, DOI:10.4065/75.9.933, PMID:https://pubmed.ncbi.nlm.nih.gov/10994829  [was: PMID:10994829 | DOI:10.4065/75.9.933 | Drug-grapefruit juice interactions.]"
+          },
+          "status": "verified",
+          "meta": {
+            "title": "Drug–Grapefruit Juice Interactions",
+            "authors": [
+              "Kane",
+              "Lipsky"
+            ],
+            "journal": "Mayo Clinic Proceedings",
+            "year": "2000",
+            "doi": "10.4065/75.9.933",
+            "pmid": "https://pubmed.ncbi.nlm.nih.gov/10994829",
+            "abstract": ""
+          },
+          "relevance": true,
+          "reason": "a-side-only hit | kuku sources: ['crossref', 'openalex']",
+          "declared_source_type": "literature",
+          "sources": {
+            "crossref": {
+              "title": "Drug–Grapefruit Juice Interactions",
+              "authors": [
+                "Kane",
+                "Lipsky"
+              ],
+              "journal": "Mayo Clinic Proceedings",
+              "year": "2000",
+              "doi": "10.4065/75.9.933",
+              "pmid": null,
+              "abstract": ""
+            },
+            "openalex": {
+              "title": "Drug–Grapefruit Juice Interactions",
+              "authors": [
+                "Kane",
+                "Lipsky"
+              ],
+              "journal": "",
+              "year": "2000",
+              "doi": "10.4065/75.9.933",
+              "pmid": "https://pubmed.ncbi.nlm.nih.gov/10994829",
+              "is_retracted": false,
+              "abstract": ""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "green_tea_juice_pgp_oatp",
+      "risk_type": "pharmacokinetic_transporter",
+      "entity_a_flags": [
+        "pgp_oatp_modulating_food"
+      ],
+      "entity_b_flags": [
+        "immunosuppressant_context"
+      ],
+      "pass": true,
+      "citations": [
+        {
+          "raw": {
+            "source_type": "literature",
+            "ref": "Back et al., 2015, Transplantation Proceedings, Antiproteinuric Effects of Green Tea Extract on Tacrolimus-Induced Nephrotoxicit, DOI:10.1016/j.transproceed.2015.06.008, PMID:https://pubmed.ncbi.nlm.nih.gov/26293093  [was: PMID:26293093 | DOI:10.1016/j.transproceed.2015.06.008 | Antiproteinuric Effects of Green Tea Extract on Tacrolimus-Induced Nephrotoxicity in Mice.]"
+          },
+          "status": "verified",
+          "meta": {
+            "title": "Antiproteinuric Effects of Green Tea Extract on Tacrolimus-Induced Nephrotoxicity in Mice",
+            "authors": [
+              "Back",
+              "Ryu",
+              "Hong"
+            ],
+            "journal": "Transplantation Proceedings",
+            "year": "2015",
+            "doi": "10.1016/j.transproceed.2015.06.008",
+            "pmid": "https://pubmed.ncbi.nlm.nih.gov/26293093",
+            "abstract": ""
+          },
+          "relevance": true,
+          "reason": "b=hit a=hit | kuku sources: ['crossref', 'openalex']",
+          "declared_source_type": "literature",
+          "sources": {
+            "crossref": {
+              "title": "Antiproteinuric Effects of Green Tea Extract on Tacrolimus-Induced Nephrotoxicity in Mice",
+              "authors": [
+                "Back",
+                "Ryu",
+                "Hong"
+              ],
+              "journal": "Transplantation Proceedings",
+              "year": "2015",
+              "doi": "10.1016/j.transproceed.2015.06.008",
+              "pmid": null,
+              "abstract": ""
+            },
+            "openalex": {
+              "title": "Antiproteinuric Effects of Green Tea Extract on Tacrolimus-Induced Nephrotoxicity in Mice",
+              "authors": [
+                "Back",
+                "Ryu",
+                "Hong"
+              ],
+              "journal": "",
+              "year": "2015",
+              "doi": "10.1016/j.transproceed.2015.06.008",
+              "pmid": "https://pubmed.ncbi.nlm.nih.gov/26293093",
+              "is_retracted": false,
+              "abstract": ""
+            }
+          }
+        },
+        {
+          "raw": {
+            "source_type": "literature",
+            "ref": "Hisamura et al., 2006, Basic &amp; Clinical Pharmacology &amp; Toxicology, Protective Effect of Green Tea Extract and Tea Polyphenols against FK506‐Induced, DOI:10.1111/j.1742-7843.2006.pto_284.x, PMID:https://pubmed.ncbi.nlm.nih.gov/16445594  [was: PMID:16445594 | DOI:10.1111/j.1742-7843.2006.pto_284.x | Protective effect of green tea extract and tea polyphenols against FK506-induced cytotoxicity in renal cells.]"
+          },
+          "status": "verified",
+          "meta": {
+            "title": "Protective Effect of Green Tea Extract and Tea Polyphenols against FK506‐Induced Cytotoxicity in Renal Cells",
+            "authors": [
+              "Hisamura",
+              "Kojima‐Yuasa",
+              "Kennedy"
+            ],
+            "journal": "Basic &amp; Clinical Pharmacology &amp; Toxicology",
+            "year": "2006",
+            "doi": "10.1111/j.1742-7843.2006.pto_284.x",
+            "pmid": "https://pubmed.ncbi.nlm.nih.gov/16445594",
+            "abstract": ""
+          },
+          "relevance": true,
+          "reason": "b=hit a=hit | kuku sources: ['crossref', 'openalex']",
+          "declared_source_type": "literature",
+          "sources": {
+            "crossref": {
+              "title": "Protective Effect of Green Tea Extract and Tea Polyphenols against FK506‐Induced Cytotoxicity in Renal Cells",
+              "authors": [
+                "Hisamura",
+                "Kojima‐Yuasa",
+                "Kennedy"
+              ],
+              "journal": "Basic &amp; Clinical Pharmacology &amp; Toxicology",
+              "year": "2006",
+              "doi": "10.1111/j.1742-7843.2006.pto_284.x",
+              "pmid": null,
+              "abstract": ""
+            },
+            "openalex": {
+              "title": "Protective Effect of Green Tea Extract and Tea Polyphenols against FK506‐Induced Cytotoxicity in Renal Cells",
+              "authors": [
+                "Hisamura",
+                "Kojima‐Yuasa",
+                "Kennedy"
+              ],
+              "journal": "",
+              "year": "2006",
+              "doi": "10.1111/j.1742-7843.2006.pto_284.x",
+              "pmid": "https://pubmed.ncbi.nlm.nih.gov/16445594",
+              "is_retracted": false,
+              "abstract": ""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "turmeric_cyp3a4_immunosuppressant",
+      "risk_type": "pharmacokinetic_cyp3a4",
+      "entity_a_flags": [
+        "cyp3a4_inhibitor"
+      ],
+      "entity_b_flags": [
+        "immunosuppressant_context"
+      ],
+      "pass": true,
+      "citations": [
+        {
+          "raw": {
+            "source_type": "literature",
+            "ref": "Bahramsoltani R et al., 2017, Journal of ethnopharmacology, Pharmacokinetic interactions of curcuminoids with conventional drugs: A review, PMID:28734960, DOI:10.1016/j.jep.2017.07.022"
+          },
+          "status": "verified",
+          "meta": {
+            "title": "Pharmacokinetic interactions of curcuminoids with conventional drugs: A review",
+            "authors": [
+              "Bahramsoltani",
+              "Rahimi",
+              "Farzaei"
+            ],
+            "journal": "Journal of Ethnopharmacology",
+            "year": "2017",
+            "doi": "10.1016/j.jep.2017.07.022",
+            "pmid": "https://pubmed.ncbi.nlm.nih.gov/28734960",
+            "abstract": ""
+          },
+          "relevance": true,
+          "reason": "llm:Review directly covers curcuminoid pharmacokinetic interactions with co-administered drugs via CYP3A4/P-gp, supporting elevated immunosuppressant exposure. | kuku sources: ['crossref', 'openalex']",
+          "declared_source_type": "literature",
+          "sources": {
+            "crossref": {
+              "title": "Pharmacokinetic interactions of curcuminoids with conventional drugs: A review",
+              "authors": [
+                "Bahramsoltani",
+                "Rahimi",
+                "Farzaei"
+              ],
+              "journal": "Journal of Ethnopharmacology",
+              "year": "2017",
+              "doi": "10.1016/j.jep.2017.07.022",
+              "pmid": null,
+              "abstract": ""
+            },
+            "openalex": {
+              "title": "Pharmacokinetic interactions of curcuminoids with conventional drugs: A review",
+              "authors": [
+                "Bahramsoltani",
+                "Rahimi",
+                "Farzaei"
+              ],
+              "journal": "",
+              "year": "2017",
+              "doi": "10.1016/j.jep.2017.07.022",
+              "pmid": "https://pubmed.ncbi.nlm.nih.gov/28734960",
+              "is_retracted": false,
+              "abstract": ""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tyramine_maoi_context",
+      "risk_type": "pharmacodynamic_tyramine",
+      "entity_a_flags": [
+        "tyramine_rich"
+      ],
+      "entity_b_flags": [
+        "maoi_context"
+      ],
+      "pass": true,
+      "citations": [
+        {
+          "raw": {
+            "source_type": "literature",
+            "ref": "Brown et al., 1989, The Journal of Clinical Pharmacology, The Monoamine Oxidase Inhibitor—Tyramine Interaction, DOI:10.1002/j.1552-4604.1989.tb03376.x, PMID:https://pubmed.ncbi.nlm.nih.gov/2666453  [was: PMID:2666453 | DOI:10.1002/j.1552-4604.1989.tb03376.x | The monoamine oxidase inhibitor-tyramine interaction.]"
+          },
+          "status": "verified",
+          "meta": {
+            "title": "The Monoamine Oxidase Inhibitor—Tyramine Interaction",
+            "authors": [
+              "Brown",
+              "Taniguchi",
+              "Yip"
+            ],
+            "journal": "The Journal of Clinical Pharmacology",
+            "year": "1989",
+            "doi": "10.1002/j.1552-4604.1989.tb03376.x",
+            "pmid": "https://pubmed.ncbi.nlm.nih.gov/2666453",
+            "abstract": ""
+          },
+          "relevance": true,
+          "reason": "b=hit a=hit | kuku sources: ['crossref', 'semantic_scholar', 'openalex']",
+          "declared_source_type": "literature",
+          "sources": {
+            "crossref": {
+              "title": "The Monoamine Oxidase Inhibitor—Tyramine Interaction",
+              "authors": [
+                "Brown",
+                "Taniguchi",
+                "Yip"
+              ],
+              "journal": "The Journal of Clinical Pharmacology",
+              "year": "1989",
+              "doi": "10.1002/j.1552-4604.1989.tb03376.x",
+              "pmid": null,
+              "abstract": ""
+            },
+            "semantic_scholar": {
+              "title": "The Monoamine Oxidase Inhibitor—Tyramine Interaction",
+              "authors": [
+                "Brown",
+                "Taniguchi",
+                "Yip"
+              ],
+              "journal": "The Journal of Clinical Pharmacology",
+              "year": "1989",
+              "doi": "10.1002/j.1552-4604.1989.tb03376.x",
+              "pmid": "",
+              "is_retracted": false,
+              "abstract": ""
+            },
+            "openalex": {
+              "title": "The Monoamine Oxidase Inhibitor—Tyramine Interaction",
+              "authors": [
+                "Brown",
+                "Taniguchi",
+                "Yip"
+              ],
+              "journal": "",
+              "year": "1989",
+              "doi": "10.1002/j.1552-4604.1989.tb03376.x",
+              "pmid": "https://pubmed.ncbi.nlm.nih.gov/2666453",
+              "is_retracted": false,
+              "abstract": ""
+            }
+          }
+        },
+        {
+          "raw": {
+            "source_type": "literature",
+            "ref": "Gillman et al., 2017, CNS Spectrums, “Much ado about nothing”: monoamine oxidase inhibitors, drug interactions, and d, DOI:10.1017/S1092852916000651, PMID:https://pubmed.ncbi.nlm.nih.gov/28148312  [was: PMID:28148312 | DOI:10.1017/S1092852916000651 | Much ado about nothing: monoamine oxidase inhibitors, drug interactions, and dietary tyramine.]"
+          },
+          "status": "verified",
+          "meta": {
+            "title": "“Much ado about nothing”: monoamine oxidase inhibitors, drug interactions, and dietary tyramine",
+            "authors": [
+              "Gillman"
+            ],
+            "journal": "CNS Spectrums",
+            "year": "2017",
+            "doi": "10.1017/S1092852916000651",
+            "pmid": "https://pubmed.ncbi.nlm.nih.gov/28148312",
+            "abstract": ""
+          },
+          "relevance": true,
+          "reason": "b=hit a=hit | kuku sources: ['crossref', 'openalex']",
+          "declared_source_type": "literature",
+          "sources": {
+            "crossref": {
+              "title": "“Much ado about nothing”: monoamine oxidase inhibitors, drug interactions, and dietary tyramine",
+              "authors": [
+                "Gillman"
+              ],
+              "journal": "CNS Spectrums",
+              "year": "2017",
+              "doi": "10.1017/S1092852916000651",
+              "pmid": null,
+              "abstract": ""
+            },
+            "openalex": {
+              "title": "“Much ado about nothing”: monoamine oxidase inhibitors, drug interactions, and dietary tyramine",
+              "authors": [
+                "Gillman"
+              ],
+              "journal": "",
+              "year": "2017",
+              "doi": "10.1017/s1092852916000651",
+              "pmid": "https://pubmed.ncbi.nlm.nih.gov/28148312",
+              "is_retracted": false,
+              "abstract": ""
+            }
+          }
+        },
+        {
+          "raw": {
+            "source_type": "literature",
+            "ref": "Horwitz et al., 1964, JAMA, Monoamine Oxidase Inhibitors, Tyramine, and Cheese, DOI:10.1001/jama.1964.03060390010002, PMID:https://pubmed.ncbi.nlm.nih.gov/14163106  [was: PMID:14163106 | DOI:10.1001/jama.1964.03060390010002 | Monoamine oxidase inhibitors, tyramine, and cheese.]"
+          },
+          "status": "verified",
+          "meta": {
+            "title": "Monoamine Oxidase Inhibitors, Tyramine, and Cheese",
+            "authors": [
+              "Horwitz",
+              "Lovenberg",
+              "Engelman"
+            ],
+            "journal": "JAMA",
+            "year": "1964",
+            "doi": "10.1001/jama.1964.03060390010002",
+            "pmid": "https://pubmed.ncbi.nlm.nih.gov/14163106",
+            "abstract": ""
+          },
+          "relevance": true,
+          "reason": "b=hit a=hit | kuku sources: ['crossref', 'openalex']",
+          "declared_source_type": "literature",
+          "sources": {
+            "crossref": {
+              "title": "Monoamine Oxidase Inhibitors, Tyramine, and Cheese",
+              "authors": [
+                "Horwitz",
+                "Lovenberg",
+                "Engelman"
+              ],
+              "journal": "JAMA",
+              "year": "1964",
+              "doi": "10.1001/jama.1964.03060390010002",
+              "pmid": null,
+              "abstract": ""
+            },
+            "openalex": {
+              "title": "Monoamine Oxidase Inhibitors, Tyramine, and Cheese",
+              "authors": [
+                "Horwitz",
+                "Lovenberg",
+                "Engelman"
+              ],
+              "journal": "",
+              "year": "1964",
+              "doi": "10.1001/jama.1964.03060390010002",
+              "pmid": "https://pubmed.ncbi.nlm.nih.gov/14163106",
+              "is_retracted": false,
+              "abstract": ""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tannin_chelation_oral",
+      "risk_type": "physicochemical_chelation",
+      "entity_a_flags": [
+        "tannin_rich"
+      ],
+      "entity_b_flags": [
+        "oral_absorption_sensitive"
+      ],
+      "pass": true,
+      "citations": [
+        {
+          "raw": {
+            "source_type": "guideline",
+            "ref": "FDA DailyMed SPL setid=e9152bc5-5817-4a6a-9d2a-0dd77074f501 <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9152bc5-5817-4a6a-9d2a-0dd77074f501> <section: oral administration counseling> <access date 2026-10-08>"
+          },
+          "status": "report_ok",
+          "meta": null,
+          "relevance": null,
+          "reason": "guideline source with URL",
+          "declared_source_type": "guideline"
+        },
+        {
+          "raw": {
+            "source_type": "literature",
+            "ref": "Teng et al., 2019, Critical Reviews in Food Science and Nutrition, Polyphenols and bioavailability: an update, DOI:10.1080/10408398.2018.1437023, PMID:https://pubmed.ncbi.nlm.nih.gov/29405736  [was: PMID:29405736 | DOI:10.1080/10408398.2018.1437023 | Polyphenols and bioavailability: an update.]"
+          },
+          "status": "verified",
+          "meta": {
+            "title": "Polyphenols and bioavailability: an update",
+            "authors": [
+              "Teng",
+              "Chen"
+            ],
+            "journal": "Critical Reviews in Food Science and Nutrition",
+            "year": "2019",
+            "doi": "10.1080/10408398.2018.1437023",
+            "pmid": "https://pubmed.ncbi.nlm.nih.gov/29405736",
+            "abstract": ""
+          },
+          "relevance": true,
+          "reason": "b=hit a=hit | kuku sources: ['crossref', 'semantic_scholar', 'openalex']",
+          "declared_source_type": "literature",
+          "sources": {
+            "crossref": {
+              "title": "Polyphenols and bioavailability: an update",
+              "authors": [
+                "Teng",
+                "Chen"
+              ],
+              "journal": "Critical Reviews in Food Science and Nutrition",
+              "year": "2019",
+              "doi": "10.1080/10408398.2018.1437023",
+              "pmid": null,
+              "abstract": ""
+            },
+            "semantic_scholar": {
+              "title": "Polyphenols and bioavailability: an update",
+              "authors": [
+                "Teng",
+                "Chen"
+              ],
+              "journal": "Critical Reviews in Food Science and Nutrition",
+              "year": "2019",
+              "doi": "10.1080/10408398.2018.1437023",
+              "pmid": "",
+              "is_retracted": false,
+              "abstract": ""
+            },
+            "openalex": {
+              "title": "Polyphenols and bioavailability: an update",
+              "authors": [
+                "Teng",
+                "Chen"
+              ],
+              "journal": "",
+              "year": "2018",
+              "doi": "10.1080/10408398.2018.1437023",
+              "pmid": "https://pubmed.ncbi.nlm.nih.gov/29405736",
+              "is_retracted": false,
+              "abstract": ""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sjw_cyp3a4_pgp_induction",
+      "risk_type": "pharmacokinetic_cyp3a4_induction",
+      "entity_a_flags": [
+        "sjw_cyp3a4_pgp_inducer"
+      ],
+      "entity_b_flags": [
+        "immunosuppressant_context"
+      ],
+      "pass": true,
+      "citations": [
+        {
+          "raw": {
+            "source_type": "literature",
+            "ref": "Nicolussi et al., 2020, British Journal of Pharmacology, Clinical relevance of St. John's wort drug interactions revisited, DOI:10.1111/bph.14936, PMID:31742659"
+          },
+          "status": "verified",
+          "meta": {
+            "title": "Clinical relevance of St. John's wort drug interactions revisited",
+            "authors": [
+              "Nicolussi",
+              "Drewe",
+              "Butterweck"
+            ],
+            "journal": "British Journal of Pharmacology",
+            "year": "2020",
+            "doi": "10.1111/bph.14936",
+            "pmid": "https://pubmed.ncbi.nlm.nih.gov/31742659",
+            "abstract": ""
+          },
+          "relevance": true,
+          "reason": "llm:Review of SJW interactions directly covers CYP3A4/P-gp induction reducing cyclosporine/tacrolimus levels in transplant patients. | kuku sources: ['crossref', 'openalex']",
+          "declared_source_type": "literature",
+          "sources": {
+            "crossref": {
+              "title": "Clinical relevance of St. John's wort drug interactions revisited",
+              "authors": [
+                "Nicolussi",
+                "Drewe",
+                "Butterweck"
+              ],
+              "journal": "British Journal of Pharmacology",
+              "year": "2020",
+              "doi": "10.1111/bph.14936",
+              "pmid": null,
+              "abstract": ""
+            },
+            "openalex": {
+              "title": "Clinical relevance of St. John's wort drug interactions revisited",
+              "authors": [
+                "Nicolussi",
+                "Drewe",
+                "Butterweck"
+              ],
+              "journal": "",
+              "year": "2019",
+              "doi": "10.1111/bph.14936",
+              "pmid": "https://pubmed.ncbi.nlm.nih.gov/31742659",
+              "is_retracted": false,
+              "abstract": ""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ginkgo_anticoag_bleeding",
+      "risk_type": "pharmacodynamic_bleeding",
+      "entity_a_flags": [
+        "ginkgo_leaf_antiplatelet"
+      ],
+      "entity_b_flags": [
+        "antiplatelet_anticoagulant",
+        "anticoagulant_context"
+      ],
+      "pass": true,
+      "citations": [
+        {
+          "raw": {
+            "source_type": "literature",
+            "ref": "Mai et al., 2025, PLOS ONE, Impact of Ginkgo biloba drug interactions on bleeding risk and coagulation profi, DOI:10.1371/journal.pone.0321804, PMID:https://pubmed.ncbi.nlm.nih.gov/40198642  [was: PMID:40198642 | DOI:10.1371/journal.pone.0321804 | Impact of Ginkgo biloba drug interactions on bleeding risk and coagulation profiles.]"
+          },
+          "status": "verified",
+          "meta": {
+            "title": "Impact of Ginkgo biloba drug interactions on bleeding risk and coagulation profiles: A comprehensive analysis",
+            "authors": [
+              "Mai",
+              "Hieu",
+              "Ngan"
+            ],
+            "journal": "PLOS ONE",
+            "year": "2025",
+            "doi": "10.1371/journal.pone.0321804",
+            "pmid": "https://pubmed.ncbi.nlm.nih.gov/40198642",
+            "abstract": ""
+          },
+          "relevance": true,
+          "reason": "b=hit a=hit | kuku sources: ['crossref', 'openalex']",
+          "declared_source_type": "literature",
+          "sources": {
+            "crossref": {
+              "title": "Impact of Ginkgo biloba drug interactions on bleeding risk and coagulation profiles: A comprehensive analysis",
+              "authors": [
+                "Mai",
+                "Hieu",
+                "Ngan"
+              ],
+              "journal": "PLOS ONE",
+              "year": "2025",
+              "doi": "10.1371/journal.pone.0321804",
+              "pmid": null,
+              "abstract": ""
+            },
+            "openalex": {
+              "title": "Impact of Ginkgo biloba drug interactions on bleeding risk and coagulation profiles: A comprehensive analysis",
+              "authors": [
+                "Mai",
+                "Hieu",
+                "Ngan"
+              ],
+              "journal": "",
+              "year": "2025",
+              "doi": "10.1371/journal.pone.0321804",
+              "pmid": "https://pubmed.ncbi.nlm.nih.gov/40198642",
+              "is_retracted": false,
+              "abstract": ""
+            }
+          }
+        },
+        {
+          "raw": {
+            "source_type": "literature",
+            "ref": "Bone et al., 2008, Molecular Nutrition &amp; Food Research, Potential interaction of <i>Ginkgo biloba</i> leaf with antiplatelet or anticoag, DOI:10.1002/mnfr.200700098, PMID:https://pubmed.ncbi.nlm.nih.gov/18214851  [was: PMID:18214851 | DOI:10.1002/mnfr.200700098 | Potential interaction of Ginkgo biloba leaf with antiplatelet or anticoagulant drugs: what is the evidence?]"
+          },
+          "status": "verified",
+          "meta": {
+            "title": "Potential interaction of <i>Ginkgo biloba</i> leaf with antiplatelet or anticoagulant drugs: What is the evidence?",
+            "authors": [
+              "Bone"
+            ],
+            "journal": "Molecular Nutrition &amp; Food Research",
+            "year": "2008",
+            "doi": "10.1002/mnfr.200700098",
+            "pmid": "https://pubmed.ncbi.nlm.nih.gov/18214851",
+            "abstract": ""
+          },
+          "relevance": true,
+          "reason": "b=hit a=hit | kuku sources: ['crossref', 'semantic_scholar', 'openalex']",
+          "declared_source_type": "literature",
+          "sources": {
+            "crossref": {
+              "title": "Potential interaction of <i>Ginkgo biloba</i> leaf with antiplatelet or anticoagulant drugs: What is the evidence?",
+              "authors": [
+                "Bone"
+              ],
+              "journal": "Molecular Nutrition &amp; Food Research",
+              "year": "2008",
+              "doi": "10.1002/mnfr.200700098",
+              "pmid": null,
+              "abstract": ""
+            },
+            "semantic_scholar": {
+              "title": "Potential interaction of Ginkgo biloba leaf with antiplatelet or anticoagulant drugs: what is the evidence?",
+              "authors": [
+                "Bone"
+              ],
+              "journal": "Molecular nutrition & food research",
+              "year": "2008",
+              "doi": "10.1002/mnfr.200700098",
+              "pmid": "",
+              "is_retracted": false,
+              "abstract": ""
+            },
+            "openalex": {
+              "title": "Potential interaction of Ginkgo biloba leaf with antiplatelet or anticoagulant drugs: What is the evidence?",
+              "authors": [
+                "Bone"
+              ],
+              "journal": "",
+              "year": "2008",
+              "doi": "10.1002/mnfr.200700098",
+              "pmid": "https://pubmed.ncbi.nlm.nih.gov/18214851",
+              "is_retracted": false,
+              "abstract": ""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "piperine_pgp_cyp3a4_inhibition",
+      "risk_type": "pharmacokinetic_transporter",
+      "entity_a_flags": [
+        "piperine_pgp_cyp3a4_inhibitor"
+      ],
+      "entity_b_flags": [
+        "immunosuppressant_context"
+      ],
+      "pass": true,
+      "citations": [
+        {
+          "raw": {
+            "source_type": "literature",
+            "ref": "Bhardwaj et al., 2002, The Journal of Pharmacology and Experimental Therapeutics, Piperine, a Major Constituent of Black Pepper, Inhibits Human P-glycoprotein and, DOI:10.1124/jpet.102.034728, PMID:https://pubmed.ncbi.nlm.nih.gov/12130727  [was: PMID:12130727 | DOI:10.1124/jpet.102.034728 | Piperine, a major constituent of black pepper, inhibits human P-glycoprotein and CYP3A4.]"
+          },
+          "status": "verified",
+          "meta": {
+            "title": "Piperine, a Major Constituent of Black Pepper, Inhibits Human P-glycoprotein and CYP3A4",
+            "authors": [
+              "Bhardwaj",
+              "Glaeser",
+              "Becquemont"
+            ],
+            "journal": "The Journal of Pharmacology and Experimental Therapeutics",
+            "year": "2002",
+            "doi": "10.1124/jpet.102.034728",
+            "pmid": "https://pubmed.ncbi.nlm.nih.gov/12130727",
+            "abstract": ""
+          },
+          "relevance": true,
+          "reason": "llm: | kuku sources: ['crossref', 'openalex']",
+          "declared_source_type": "literature",
+          "sources": {
+            "crossref": {
+              "title": "Piperine, a Major Constituent of Black Pepper, Inhibits Human P-glycoprotein and CYP3A4",
+              "authors": [
+                "Bhardwaj",
+                "Glaeser",
+                "Becquemont"
+              ],
+              "journal": "The Journal of Pharmacology and Experimental Therapeutics",
+              "year": "2002",
+              "doi": "10.1124/jpet.102.034728",
+              "pmid": null,
+              "abstract": ""
+            },
+            "openalex": {
+              "title": "Piperine, a Major Constituent of Black Pepper, Inhibits Human P-glycoprotein and CYP3A4",
+              "authors": [
+                "Bhardwaj",
+                "Glaeser",
+                "Becquemont"
+              ],
+              "journal": "",
+              "year": "2002",
+              "doi": "10.1124/jpet.102.034728",
+              "pmid": "https://pubmed.ncbi.nlm.nih.gov/12130727",
+              "is_retracted": false,
+              "abstract": ""
+            }
+          }
+        },
+        {
+          "raw": {
+            "source_type": "literature",
+            "ref": "Lin et al., 2024, International Journal of Molecular Sciences, Predicting Food–Drug Interactions between Piperine and CYP3A4 Substrate Drugs Us, DOI:10.3390/ijms252010955, PMID:https://pubmed.ncbi.nlm.nih.gov/39456737  [was: PMID:39456737 | DOI:10.3390/ijms252010955 | Predicting Food-Drug Interactions between Piperine and CYP3A4 Substrate Drugs Using PBPK Modeling.]"
+          },
+          "status": "verified",
+          "meta": {
+            "title": "Predicting Food–Drug Interactions between Piperine and CYP3A4 Substrate Drugs Using PBPK Modeling",
+            "authors": [
+              "Lin",
+              "Hu",
+              "Zhang"
+            ],
+            "journal": "International Journal of Molecular Sciences",
+            "year": "2024",
+            "doi": "10.3390/ijms252010955",
+            "pmid": "https://pubmed.ncbi.nlm.nih.gov/39456737",
+            "abstract": ""
+          },
+          "relevance": true,
+          "reason": "llm:PBPK modeling directly quantifies piperine's CYP3A4 inhibition increasing substrate drug exposure—the rule's core mechanism. | kuku sources: ['crossref', 'openalex']",
+          "declared_source_type": "literature",
+          "sources": {
+            "crossref": {
+              "title": "Predicting Food–Drug Interactions between Piperine and CYP3A4 Substrate Drugs Using PBPK Modeling",
+              "authors": [
+                "Lin",
+                "Hu",
+                "Zhang"
+              ],
+              "journal": "International Journal of Molecular Sciences",
+              "year": "2024",
+              "doi": "10.3390/ijms252010955",
+              "pmid": null,
+              "abstract": ""
+            },
+            "openalex": {
+              "title": "Predicting Food–Drug Interactions between Piperine and CYP3A4 Substrate Drugs Using PBPK Modeling",
+              "authors": [
+                "Lin",
+                "Hu",
+                "Zhang"
+              ],
+              "journal": "",
+              "year": "2024",
+              "doi": "10.3390/ijms252010955",
+              "pmid": "https://pubmed.ncbi.nlm.nih.gov/39456737",
+              "is_retracted": false,
+              "abstract": ""
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{"rule_id": "grapefruit_cyp3a4_oral_bb", "citation_title": "Drug-grapefruit juice interactions.", "doi_or_url": "DOI 10.4065/75.9.933", "pmid": "10994829", "pmcid": "", "retrieved": "2026-12-08", "method": "pubmed efetch abstract", "chars": 1362}
+1. Mayo Clin Proc. 2000 Sep;75(9):933-42. doi: 10.4065/75.9.933.
+
+Drug-grapefruit juice interactions.
+
+Kane GC(1), Lipsky JJ.
+
+Author information:
+(1)Department of Internal Medicine, Mayo Clinic, Rochester, Minn. 55905, USA.
+
+Grapefruit juice, a beverage consumed in large quantities by the general 
+population, is an inhibitor of the intestinal cytochrome P-450 3A4 system, which 
+is responsible for the first-pass metabolism of many medications. Through the 
+inhibition of this enzyme system, grapefruit juice interacts with a variety of 
+medications, leading to elevation of their serum concentrations. Most notable 
+are its effects on cyclosporine, some 1,4-dihydropyridine calcium antagonists, 
+and some 3-hydroxy-3-methylglutaryl coenzyme A reductase inhibitors. In the case 
+of some drugs, these increased drug concentrations have been associated with an 
+increased frequency of dose-dependent adverse effects. The P-glycoprotein pump, 
+located in the brush border of the intestinal wall, also transports many 
+cytochrome P-450 3A4 substrates, and this transporter also may be affected by 
+grapefruit juice. This review discusses the proposed mechanisms of action and 
+the medications involved in drug-grapefruit juice interactions and addresses the 
+clinical implications of these interactions.
+
+DOI: 10.4065/75.9.933
+PMID: 10994829 [Indexed for MEDLINE]

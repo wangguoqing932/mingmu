@@ -1,0 +1,40 @@
+{"rule_id": "sjw_cyp3a4_pgp_induction", "citation_title": "Clinical risks of St John's Wort (Hypericum perforatum) co-administration", "doi_or_url": "DOI 10.1080/17425255.2017.1378342", "pmid": "28885074", "pmcid": "", "retrieved": "2026-12-08", "method": "pubmed efetch abstract", "chars": 2301}
+1. Expert Opin Drug Metab Toxicol. 2017 Oct;13(10):1047-1062. doi: 
+10.1080/17425255.2017.1378342. Epub 2017 Sep 13.
+
+Clinical risks of St John's Wort (Hypericum perforatum) co-administration.
+
+Soleymani S(1), Bahramsoltani R(1)(2), Rahimi R(1)(3), Abdollahi M(4)(5).
+
+Author information:
+(1)a Department of Traditional Pharmacy, School of Traditional Medicine , Tehran 
+University of Medical Sciences , Tehran , Iran.
+(2)b PhytoPharmacology Interest Group (PPIG) , Universal Scientific Education 
+and Research Network (USERN) , Tehran , Iran.
+(3)c Evidence-Based Medicine Group, Pharmaceutical Sciences Research Center , 
+Tehran University of Medical Sciences , Tehran , Iran.
+(4)d Toxicology and Diseases Group, Pharmaceutical Sciences Research Center , 
+Tehran University of Medical Sciences , Tehran , Iran.
+(5)e Department of Toxicology and Pharmacology, Faculty of Pharmacy , Tehran 
+University of Medical Sciences , Tehran , Iran.
+
+St. John's wort (SJW) is a common medicinal herb used for the treatment of mild 
+to moderate depression. Hyperforin, one of the chief components of SJW, plays an 
+important role in the induction of cytochrome P450 enzymes (CYP) and 
+P-glycoprotein transporter (P-gp), and therefore, affects the pharmacokinetics 
+of various drugs. There are several clinical studies demonstrating the 
+interaction of SJW with the metabolism of conventional drugs which may cause 
+life-threatening events. Areas covered: This review focuses on human studies 
+that have evaluated pharmacokinetic alterations of conventional drugs in 
+concomitant use with different SJW preparations. Expert opinion: SJW 
+preparations have demonstrated clinically important interactions with several 
+classes of conventional drugs such as immunosuppressants, anticancer agents, 
+cardiovascular drugs, oral contraceptives, and lipid lowering agents that caused 
+life-threatening events in several cases. The patient information label on the 
+SJW products should provide enough information regarding the possible risk of 
+interaction. Hyperforin seems to be the major ingredient responsible for CYP and 
+P-gp inducing activity of SJW; thus, hyperforin-free products may be future 
+candidates to decrease SJW's drug interactions.
+
+DOI: 10.1080/17425255.2017.1378342
+PMID: 28885074 [Indexed for MEDLINE]

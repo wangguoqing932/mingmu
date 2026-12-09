@@ -1,0 +1,47 @@
+{"rule_id": "green_tea_juice_pgp_oatp", "citation_title": "Antiproteinuric Effects of Green Tea Extract on Tacrolimus-Induced Nephrotoxicity in Mice.", "doi_or_url": "DOI 10.1016/j.transproceed.2015.06.008", "pmid": "26293093", "pmcid": "", "retrieved": "2026-12-08", "method": "pubmed efetch abstract", "chars": 2493}
+1. Transplant Proc. 2015 Jul-Aug;47(6):2032-4. doi: 
+10.1016/j.transproceed.2015.06.008.
+
+Antiproteinuric Effects of Green Tea Extract on Tacrolimus-Induced 
+Nephrotoxicity in Mice.
+
+Back JH(1), Ryu HH(2), Hong R(3), Han SA(1), Yoon YM(1), Kim DH(1), Hong SJ(1), 
+Kim HL(1), Chung JH(1), Shin BC(1), Kwon YE(4).
+
+Author information:
+(1)Department of Internal Medicine, Chosun University Hospital, Gwangju, 
+Republic of Korea.
+(2)Emergency Medicine, Chonnam National University Hospital, Gwangju, Republic 
+of Korea.
+(3)Department of Pathology, Chosun University Hospital, Gwangju, Republic of 
+Korea.
+(4)Department of Internal Medicine, Chosun University Hospital, Gwangju, 
+Republic of Korea. Electronic address: allergist@chosun.ac.kr.
+
+INTRODUCTION: It has been reported that proteinuria is an early predictive 
+marker in detection of tacrolimus (TAC) nephrotoxicity. The aim of this study 
+was to investigate the antiproteinuric effects of green tea extract (GTE) on 
+TAC-induced acute nephrotoxicity in mice.
+METHODS: The mice (n = 20) were divided into 4 groups (n = 5 per group); control 
+group mice were intraperitoneally (IP) injected with 0.9% saline, TAC group mice 
+were IP injected with TAC 1 mg/kg, and inducible nitric oxide synthase (iNOS) 
+inhibitor group mice were given in addition NG-nitro-L-arginine-methyl ester 12 
+mmol/L by subcutaneous injection. TAC-GTE group mice were given TAC by IP 
+injection and GTE 100 mg/kg by subcutaneous injection.
+RESULTS: The 24-hour urine protein amounts were significantly increased in TAC 
+group mice (36.1 ± 9.9 mg/d) compared with control group mice (13.3 ± 5.4 mg/d) 
+and significantly decreased in TAC-GTE group mice (19.1 ± 6.9 mg/d, P < .01) 
+compared with TAC group mice. The nitric oxide (NO) production by TAC was 
+significantly suppressed by GTE and iNOS inhibitor injection. Renal tissue 
+malondialdehyde (MDA) level was significantly increased in the TAC group 
+compared with the control group and was significantly decreased in the TAC-GTE 
+group compared with that of the TAC group. The antioxidant enzyme activities of 
+superoxide dismutase and catalase were significantly suppressed in the TAC group 
+compared with the control group and were restored in the GTE injection group.
+CONCLUSIONS: GTE treatment has beneficial antiproteinuric effects on TAC-induced 
+acute renal injury in mice.
+
+Copyright © 2015 Elsevier Inc. All rights reserved.
+
+DOI: 10.1016/j.transproceed.2015.06.008
+PMID: 26293093 [Indexed for MEDLINE]

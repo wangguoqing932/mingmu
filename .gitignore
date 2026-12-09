@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Env
+.env
+.env.local
+
+# Data and outputs (large/regenerable)
+data/raw/
+data/processed/
+outputs/figures/*.png
+outputs/figures/*.pdf
+outputs/paper/*.pdf
+outputs/baseline_predictions*.jsonl
+
+# OS
+.DS_Store
+Thumbs.db
+*.log
+scripts/_audit_probe_writer.py
+
+pytest-of-*/
+.pytest-of-*/
+data-gym-cache/
+._l1_trans_cache.json
+*.bak_*
+*.bak
+
+# 未脱敏的问卷原始作答：含参与者真实姓名，仅本地留存，不入公开仓库
+data/expert_consult_responses/
+
+# 本地构建/工具缓存与临时目录
+lo_profile_mingmu/
+mingmu_build/
+.tmp/
+.zcode/
+
+# 一次性诊断脚本（下划线开头，非流水线代码）
+scripts/_*.py

@@ -1,0 +1,7 @@
+LICENCE DECISION AID — the authors must choose before publication. Nothing below is a grant.
+
+MIT (proposed for code): a permissive licence letting anyone use, copy, modify and redistribute the code, including commercially, provided the copyright notice is preserved; it carries no patent grant and no warranty, and derivatives do not have to stay open.
+
+CC BY 4.0 (proposed for data and documentation): lets anyone share and adapt the datasets, frozen outputs and documents for any purpose, including commercial, as long as the authors are credited, changes are indicated, and users are linked to the licence; it does not cover software and does not restrict downstream licensing.
+
+Both choices are irrevocable for distributed copies and would permit redistribution of the included datasets and prediction files; a more restrictive alternative (e.g. CC BY-NC 4.0, or reserving all rights) remains available if the authors prefer to limit commercial reuse.

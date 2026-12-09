@@ -1,0 +1,33 @@
+{"rule_id": "ginkgo_anticoag_bleeding", "citation_title": "Potential interaction of Ginkgo biloba leaf with antiplatelet or anticoagulant drugs: what i...", "doi_or_url": "DOI 10.1002/mnfr.200700098", "pmid": "18214851", "pmcid": "", "retrieved": "2026-12-08", "method": "pubmed efetch abstract", "chars": 1752}
+1. Mol Nutr Food Res. 2008 Jul;52(7):764-71. doi: 10.1002/mnfr.200700098.
+
+Potential interaction of Ginkgo biloba leaf with antiplatelet or anticoagulant 
+drugs: what is the evidence?
+
+Bone KM(1).
+
+Author information:
+(1)School of Health, University of New England, Armidale, NSW 2350, Australia. 
+Kerry.Bone@mediherb.com.au
+
+Some writers hold the view that the combination of Ginkgo biloba with 
+anticoagulant or antiplatelet drugs represents a serious health risk. Such 
+concerns are largely based on the assumption that Ginkgo has clinically relevant 
+antiplatelet activity, as well as accounts of bleeding episodes associated with 
+Ginkgo consumption. To investigate whether these bleeding episodes have a 
+pharmacodynamic, idiosyncratic or coincidental basis, a review of controlled 
+clinical studies and case reports was undertaken. Results from controlled 
+studies consistently indicate that Ginkgo does not significantly impact 
+haemostasis nor adversely affect the safety of coadministered aspirin or 
+warfarin. Most of these studies were undertaken using EGb 761, a well-defined 
+extract of Ginkgo biloba. In contrast, EGb 761 has not generally been implicated 
+in the case reports. In general, the quality of these case reports is low. 
+Nevertheless, the possibility of an idiosyncratic bleeding event due to Ginkgo 
+use cannot be excluded on the basis of the available information. However, there 
+is scant information from case reports or controlled trials to support the 
+suggestion that Ginkgo potentiates the effects of anticoagulant or antiplatelet 
+drugs. Such high-level safety concerns for this herb are deemed to be 
+unsupported by the currently available evidence.
+
+DOI: 10.1002/mnfr.200700098
+PMID: 18214851 [Indexed for MEDLINE]

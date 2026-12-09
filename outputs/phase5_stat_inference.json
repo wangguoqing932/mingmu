@@ -1,0 +1,80 @@
+{
+  "design": "case-level majority (>=3/5 seeds); McNemar exact; bootstrap 1000x percentile CI; Holm correction. intval framed as design-conformance test (A1 2026-10-09): thresholds are conformance targets, not validation claims",
+  "n_cases": {
+    "intval": 233,
+    "inscope": 31
+  },
+  "mcnemar_full_system_vs_baselines": [
+    {
+      "dataset": "intval",
+      "baseline": "pure_llm",
+      "fs_only_correct": 92,
+      "bl_only_correct": 10,
+      "mcnemar_p": 0.0,
+      "holm_adjusted_p": 0.0
+    },
+    {
+      "dataset": "intval",
+      "baseline": "naive_rag",
+      "fs_only_correct": 204,
+      "bl_only_correct": 0,
+      "mcnemar_p": 0.0,
+      "holm_adjusted_p": 0.0
+    },
+    {
+      "dataset": "intval",
+      "baseline": "lightrag",
+      "fs_only_correct": 177,
+      "bl_only_correct": 3,
+      "mcnemar_p": 0.0,
+      "holm_adjusted_p": 0.0
+    },
+    {
+      "dataset": "inscope",
+      "baseline": "pure_llm",
+      "fs_only_correct": 30,
+      "bl_only_correct": 0,
+      "mcnemar_p": 0.0,
+      "holm_adjusted_p": 0.0
+    },
+    {
+      "dataset": "inscope",
+      "baseline": "naive_rag",
+      "fs_only_correct": 30,
+      "bl_only_correct": 0,
+      "mcnemar_p": 0.0,
+      "holm_adjusted_p": 0.0
+    },
+    {
+      "dataset": "inscope",
+      "baseline": "lightrag",
+      "fs_only_correct": 30,
+      "bl_only_correct": 0,
+      "mcnemar_p": 0.0,
+      "holm_adjusted_p": 0.0
+    }
+  ],
+  "full_system_intval_point_and_ci": {
+    "n_cases": 233,
+    "accuracy": 0.876,
+    "accuracy_ci95": [
+      0.833,
+      0.914
+    ],
+    "high_sensitivity": 0.811,
+    "high_sensitivity_ci95": [
+      0.698,
+      0.906
+    ]
+  },
+  "design_conformance_check": {
+    "criteria": "sens>=0.70, spec>=0.60, 4-level>=0.50 (conformance targets per A1 framing)",
+    "high_sensitivity": 0.811,
+    "specificity_high": 0.989,
+    "exact_4_level_accuracy": 0.876,
+    "sens_pass": true,
+    "spec_pass": true,
+    "acc_pass": true,
+    "overall": "PASS"
+  }
+}

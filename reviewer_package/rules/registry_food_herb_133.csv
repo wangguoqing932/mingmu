@@ -1,0 +1,134 @@
+﻿food_id,primary_name,aliases,category,active_mechanisms,flags,evidence_sources
+dingxiang,丁香,clove,温里药,,,卫健委目录2002首批
+bajiaohuixiang,八角茴香,star anise,解表药,,,卫健委目录2002首批
+daodou,刀豆,sword bean,理气药,,,卫健委目录2002首批
+xiaohuixiang,小茴香,fennel,温里药,,,卫健委目录2002首批
+xiaoji,小蓟,field thistle,止血药,,,卫健委目录2002首批
+shanyao,山药,Chinese yam,补虚药,,,卫健委目录2002首批
+shanzha,山楂,hawthorn; Crataegus,消食药,flavonoid,hypotensive_food,卫健委目录2002首批
+machixian,马齿苋,purslane,清热药,,,卫健委目录2002首批
+wushaoshe,乌梢蛇,black snake,平肝药,,,卫健委目录2002首批
+wumei,乌梅,dark plum,收涩药,,,卫健委目录2002首批
+mugua,木瓜,papaya; Chaenomeles,祛风湿药,,,卫健委目录2002首批
+huomaren,火麻仁,hemp seed,泻下药,,,卫健委目录2002首批
+daidaihua,代代花,Daidai flower,理气药,,,卫健委目录2002首批
+yuzhu,玉竹,Polygonatum odoratum,补虚药,,,卫健委目录2002首批
+gancao,甘草,licorice; glycyrrhiza,补虚药,glycyrrhizin; pseudoaldosteronism,glycyrrhizin_licorice,卫健委目录2002首批
+baizhi,白芷,Angelica dahurica,解表药,,,卫健委目录2002首批
+baiguo,白果,ginkgo seed,化痰药,,,卫健委目录2002首批
+baibiandou,白扁豆,white hyacinth bean,补虚药,,,卫健委目录2002首批
+baibiandouhua,白扁豆花,white hyacinth bean flower,解表药,,,卫健委目录2002首批
+longyanrou,龙眼肉,longan; 桂圆,补虚药,,,卫健委目录2002首批
+juezinzi,决明子,cassia seed,清热药,,,卫健委目录2002首批
+baihe,百合,lily bulb,补虚药,,,卫健委目录2002首批
+roudoukou,肉豆蔻,nutmeg,收涩药,,,卫健委目录2002首批
+rougui,肉桂,cinnamon bark,温里药,coumarin,,卫健委目录2002首批
+yuganzi,余甘子,amla; Phyllanthus emblica,清热药,,,卫健委目录2002首批
+foshou,佛手,Buddha's hand,理气药,,,卫健委目录2002首批
+xingren,杏仁,almond; 甜杏仁/苦杏仁,化痰药,amygdalin,,卫健委目录2002首批
+shaji,沙棘,sea buckthorn,消食药,,,卫健委目录2002首批
+muli,牡蛎,oyster; zinc-rich,平肝药,high_zinc,,卫健委目录2002首批
+qianshi,芡实,euryale seed,收涩药,,,卫健委目录2002首批
+huajiao,花椒,Sichuan pepper,温里药,,,卫健委目录2002首批
+chixiaodou,赤小豆,adzuki bean,利水药,,,卫健委目录2002首批
+ejiao,阿胶,donkey-hide gelatin,补虚药,,,卫健委目录2002首批
+jineijin,鸡内金,chicken gizzard lining,消食药,,,卫健委目录2002首批
+maiya,麦芽,malt,消食药,,,卫健委目录2002首批
+kunbu,昆布,kelp; high iodine,化痰药,high_iodine,,卫健委目录2002首批
+zao,枣,jujube; 大枣/酸枣/黑枣,补虚药,,,卫健委目录2002首批
+luohanuguo,罗汉果,monk fruit,化痰药,,,卫健委目录2002首批
+yuliren,郁李仁,Chinese dwarf cherry seed,泻下药,,,卫健委目录2002首批
+jinyinhua,金银花,honeysuckle,清热药,,,卫健委目录2002首批
+qingguo,青果,Chinese olive,清热药,,,卫健委目录2002首批
+yuxingcao,鱼腥草,heartleaf houttuynia,清热药,,,卫健委目录2002首批
+jiang,姜,ginger; 生姜/干姜,解表药,antiplatelet-lit; warfarin-interaction SR(PMID 32478963),circulation_activating_herb,卫健委目录2002首批
+zhijuzi,枳椇子,hovenia,利水药,,,卫健委目录2002首批
+gouqizi,枸杞子,goji; Lycium,补虚药,warfarin-INR case(PMID 22392461),circulation_activating_herb,卫健委目录2002首批
+zhizi,栀子,gardenia,清热药,,,卫健委目录2002首批
+shareni,砂仁,amomum,化湿药,,,卫健委目录2002首批
+pangdahai,胖大海,boat sterculia,化痰药,,,卫健委目录2002首批
+fuling,茯苓,Poria cocos,利水药,,,卫健委目录2002首批
+xiangyuan,香橼,citron,理气药,,,卫健委目录2002首批
+xiangru,香薷,Chinese mosla,解表药,,,卫健委目录2002首批
+taoren,桃仁,peach kernel,活血药,,,卫健委目录2002首批
+sangye,桑叶,mulberry leaf,解表药,,,卫健委目录2002首批
+sangshen,桑椹,mulberry fruit,补虚药,,,卫健委目录2002首批
+juhong,橘红,tangerine red peel,化痰药,,,卫健委目录2002首批
+jiegeng,桔梗,platycodon,化痰药,,,卫健委目录2002首批
+yizhiren,益智仁,alpinia oxyphylla,收涩药,,,卫健委目录2002首批
+heye,荷叶,lotus leaf,利水药,,,卫健委目录2002首批
+laifuzi,莱菔子,radish seed,消食药,,,卫健委目录2002首批
+lianzi,莲子,lotus seed,收涩药,,,卫健委目录2002首批
+gaoliangjiang,高良姜,galangal,温里药,,,卫健委目录2002首批
+danzhuye,淡竹叶,lophatherum,清热药,,,卫健委目录2002首批
+dandouchi,淡豆豉,fermented soybean; tyramine-rich,解表药,tyramine,tyramine_rich,卫健委目录2002首批
+juhua,菊花,chrysanthemum,解表药,,,卫健委目录2002首批
+juku,菊苣,chicory,清热药,,,卫健委目录2002首批
+huangjiezi,黄芥子,mustard seed,化痰药,,,卫健委目录2002首批
+huangjing,黄精,Polygonatum,补虚药,,,卫健委目录2002首批
+zisu,紫苏,perilla,解表药,,,卫健委目录2002首批
+zisuzi,紫苏籽,perilla seed,化痰药,,,卫健委目录2002首批
+gegen,葛根,kudzu; Pueraria,解表药,puerarin,,卫健委目录2002首批
+heizhima,黑芝麻,black sesame,补虚药,,,卫健委目录2002首批
+heihujiao,黑胡椒,black pepper,温里药,piperine; CYP3A4/P-gp inhibition,piperine_pgp_cyp3a4_inhibitor,卫健委目录2002首批
+huaimi,槐米,sophora bud,止血药,,,卫健委目录2002首批
+huaihua,槐花,sophora flower,止血药,,,卫健委目录2002首批
+pugongying,蒲公英,dandelion,清热药,,,卫健委目录2002首批
+fengmi,蜂蜜,honey,补虚药,,,卫健委目录2002首批
+feizi,榧子,torreya seed,杀虫药,,,卫健委目录2002首批
+suanzaoren,酸枣仁,sour jujube seed,安神药,,,卫健委目录2002首批
+xianbaimaogen,鲜白茅根,fresh imperata rhizome,止血药,,,卫健委目录2002首批
+xianlugen,鲜芦根,fresh reed rhizome,清热药,,,卫健委目录2002首批
+fushe,蝮蛇,pit viper,祛风湿药,,,卫健委目录2002首批
+jupi,橘皮,tangerine peel; 陈皮,理气药,,,卫健委目录2002首批
+bohe,薄荷,mint; Mentha,解表药,,,卫健委目录2002首批
+yiyiren,薏苡仁,coix seed,利水药,,,卫健委目录2002首批
+xiebai,薤白,longstamen onion bulb,理气药,,,卫健委目录2002首批
+fupenzi,覆盆子,raspberry,收涩药,,,卫健委目录2002首批
+huoxiang,藿香,patchouli; Agastache,化湿药,,,卫健委目录2002首批
+danggui,当归,angelica sinensis; danggui,补虚药,coumarin; antiplatelet,circulation_activating_herb,卫健委目录第二批
+shannai,山柰,kaempferia,温里药,,,卫健委目录第二批
+xihonghua,西红花,saffron; Crocus,活血药,crocin; antiplatelet(PMID 27881059); CYP-modulation(40167627),circulation_activating_herb,卫健委目录第二批
+caoguo,草果,tsaoko,化湿药,,,卫健委目录第二批
+jianghuang,姜黄,turmeric; curcumin,活血药,curcumin; antiplatelet; PK-interactions(PMID 28734960),circulation_activating_herb;cyp3a4_inhibitor;p_gp_inhibitor,卫健委目录第二批;PMID 28734960
+bibo,荜茇,long pepper; 富 piperine,温里药,piperine; CYP3A4/P-gp inhibition,piperine_pgp_cyp3a4_inhibitor,卫健委目录第二批
+dangshen,党参,Codonopsis,补虚药,,,卫健委目录第三批
+roucongrong,肉苁蓉,Cistanche; 荒漠肉苁蓉,补虚药,,,卫健委目录第三批
+tiepishihu,铁皮石斛,Dendrobium officinale,补虚药,,,卫健委目录第三批
+xiyangshen,西洋参,american ginseng; Panax quinquefolius,补虚药,ginsenoside,,卫健委目录第三批
+huangqi,黄芪,astragalus,补虚药,,,卫健委目录第三批
+lingzhi,灵芝,Ganoderma,安神药,,,卫健委目录第三批
+shanzhuyu,山茱萸,Cornus,收涩药,,,卫健委目录第三批
+tianma,天麻,gastrodia,平肝药,,,卫健委目录第三批
+duzhongye,杜仲叶,eucommia leaf,补虚药,,,卫健委目录第三批
+dihuang,地黄,Rehmannia; 生地/熟地,补虚药,,,卫健委目录2024第四批
+maidong,麦冬,Ophiopogon,补虚药,,,卫健委目录2024第四批
+huajuhong,化橘红,Exocarpium Citri Grandis,化痰药,,,卫健委目录2024第四批
+tiandong,天冬,asparagus root,补虚药,,,卫健委目录2024第四批
+xigrapefruit,西柚,grapefruit; 葡萄柚,水果(扩展),furanocoumarin; CYP3A4 intestinal inhibition,flavonoid_cyp3a4_inhibitor_grapefruit;pgp_oatp_modulating_food,扩展集(Phase2文献核验)
+jiu,酒,alcohol; 白酒/啤酒/黄酒,酒类(扩展),ethanol; IOP fluctuation; disulfiram-like,alcohol,扩展集(Phase2文献核验)
+hongjiu,红酒,red wine,酒类(扩展),ethanol; tyramine; histamine,alcohol;tyramine_rich,扩展集(Phase2文献核验)
+kafei,咖啡,coffee; caffeinated drink,饮料(扩展),caffeine; transient IOP elevation,caffeine_xanthine,扩展集(Phase2文献核验)
+nongcha,浓茶,strong tea; concentrated tea,饮料(扩展),caffeine; tannin; OATP/P-gp modulation,caffeine_xanthine;tannin_rich;pgp_oatp_modulating_food,扩展集(Phase2文献核验)
+lvcha,绿茶,green tea; matcha,饮料(扩展),EGCG; CYP3A4/P-gp inhibition; caffeine,caffeine_xanthine;tannin_rich;pgp_oatp_modulating_food,扩展集(Phase2文献核验)
+hongcha,红茶,black tea,饮料(扩展),caffeine; theaflavin,caffeine_xanthine;tannin_rich,扩展集(Phase2文献核验)
+gaotangyinliao,高糖饮料,sugary drink; hyperosmolar load,饮料(扩展),hyperosmolar load,hyperosmotic_load,扩展集(Phase2文献核验)
+shuifuhuo,大量快速饮水,water loading; rapid water intake,饮食行为(扩展),water-loading test; transient IOP elevation,hyperosmotic_load,扩展集(Phase2文献核验)
+bocai,菠菜,spinach,蔬菜(扩展),vitamin K; oxalate,high_vitamin_k;high_oxalate_food,扩展集(Phase2文献核验)
+xiancai,苋菜,amaranth,蔬菜(扩展),oxalate,high_oxalate_food,扩展集(Phase2文献核验)
+tiancaigen,甜菜根,beetroot,蔬菜(扩展),oxalate,high_oxalate_food,扩展集(Phase2文献核验)
+yuyigalan,羽衣甘蓝,kale,蔬菜(扩展),vitamin K,high_vitamin_k,扩展集(Phase2文献核验)
+xilanhua,西兰花,broccoli,蔬菜(扩展),vitamin K,high_vitamin_k,扩展集(Phase2文献核验)
+nadou,纳豆,natto; vitamin K2,豆制品(扩展),vitamin K2; nattokinase,high_vitamin_k,扩展集(Phase2文献核验)
+chennainailao,陈年奶酪,aged cheese; cheddar/parmesan,乳制品(扩展),tyramine,tyramine_rich,扩展集(Phase2文献核验)
+yanyuxunyu,腌制熏制鱼,cured/smoked fish,水产(扩展),tyramine,tyramine_rich,扩展集(Phase2文献核验)
+fajiaodouzhipin,发酵豆制品,fermented soy products; 豆瓣酱/味噌,豆制品(扩展),tyramine,tyramine_rich,扩展集(Phase2文献核验)
+dasuan,大蒜,garlic; allicin,调味蔬菜(扩展),allicin; BP-lowering; antiplatelet-lit,hypotensive_food,扩展集(Phase2文献核验)
+qincai,芹菜,celery; apigenin,蔬菜(扩展),BP-lowering-lit,hypotensive_food,扩展集(Phase2文献核验)
+yangcong,洋葱,onion; quercetin,调味蔬菜(扩展),quercetin; BP-lowering-lit,hypotensive_food,扩展集(Phase2文献核验)
+shengyantcao,圣约翰草,St. John's wort; 贯叶连翘; Hypericum perforatum,补充剂(扩展2),hyperforin; CYP3A4/P-gp induction,sjw_cyp3a4_pgp_inducer,"经典补充剂扩展集(Phase4-B,F5)"
+yinxingye,银杏叶,ginkgo leaf; Ginkgo biloba; ginkgolide,补充剂(扩展2),ginkgolides; PAF antagonism; antiplatelet,ginkgo_leaf_antiplatelet,"经典补充剂扩展集(Phase4-B,F5)"
+danshen,丹参,danshen; Salvia miltiorrhiza; tanshinone,补充剂(扩展2),tanshinones; antiplatelet; warfarin interaction,circulation_activating_herb,"经典补充剂扩展集(Phase4-B,F5)"
+renshen,人参,Asian ginseng; Panax ginseng; ginsenoside,补充剂(扩展2),ginsenosides; mixed-direction warfarin interaction (no directional flag),,"经典补充剂扩展集(Phase4-B,F5)"
+hongqu,红曲,red yeast rice; monacolin K,补充剂(扩展2),monacolin K (=lovastatin analog); statin-like,statin_like_monomacolin,"经典补充剂扩展集(Phase4-B,F5)"
+yuyou,鱼油,fish oil; omega-3,补充剂(扩展2),omega-3; weak/mixed antiplatelet signal (no flag),,"经典补充剂扩展集(Phase4-B,F5)"

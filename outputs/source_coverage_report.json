@@ -1,0 +1,235 @@
+{
+  "generated_at": "2026-10-21T22:03:23",
+  "rules_total": 16,
+  "rules_covered": 16,
+  "rules_under_sourced": 0,
+  "network_enabled": true,
+  "fix_mode": false,
+  "all_covered": true,
+  "by_source_type": {
+    "guideline": 7,
+    "authority_book": 0,
+    "database": 0,
+    "literature": 14
+  },
+  "rules": [
+    {
+      "id": "caffeine_iop_monitoring",
+      "covered": true,
+      "by_type": {
+        "guideline": [
+          "AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma 2026 <https://www.aao.org/preferred-practice-pattern/primary-open-angle-glaucoma-ppp> <section: p.57; block-match caffeine|coffee> <access date 2026-10-08>"
+        ],
+        "authority_book": [],
+        "database": [],
+        "literature": [
+          "Yoon et al., 2019, Survey of Ophthalmology, Caffeine and the eye, DOI:10.1016/j.survophthal.2018.10.005, PMID:https://pubmed.ncbi.nlm.nih.gov/30365973  [was: PMID:30365973 | DOI:10.1016/j.survophthal.2018.10.005 | Caffeine and the eye.]",
+          "Yan et al., 2024, Turkish Journal of Ophthalmology, Caffeine and Vision: Effects on the Eye, DOI:10.4274/tjo.galenos.2024.43895, PMID:https://pubmed.ncbi.nlm.nih.gov/39463170  [was: PMID:39463170 | DOI:10.4274/tjo.galenos.2024.43895 | Caffeine and Vision: Effects on the Eye.]",
+          "Perez et al., 2019, Current Opinion in Ophthalmology, Relationship of lifestyle, exercise, and nutrition with glaucoma, DOI:10.1097/ICU.0000000000000553, PMID:https://pubmed.ncbi.nlm.nih.gov/30562241  [was: PMID:30562241 | DOI:10.1097/ICU.0000000000000553 | Relationship of lifestyle, exercise, and nutrition with glaucoma.]"
+        ]
+      }
+    },
+    {
+      "id": "alcohol_iop_fluctuation",
+      "covered": true,
+      "by_type": {
+        "guideline": [
+          "AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma 2026 <https://www.aao.org/preferred-practice-pattern/primary-open-angle-glaucoma-ppp> <section: p.17; block-match alcohol|wine> <access date 2026-10-08>"
+        ],
+        "authority_book": [],
+        "database": [],
+        "literature": [
+          "Stuart et al., 2022, Ophthalmology, Alcohol, Intraocular Pressure, and Open-Angle Glaucoma, DOI:10.1016/j.ophtha.2022.01.023, PMID:https://pubmed.ncbi.nlm.nih.gov/35101531  [was: PMID:35101531 | DOI:10.1016/j.ophtha.2022.01.023 | Alcohol, Intraocular Pressure, and Open-Angle Glaucoma: A Systematic Review and Meta-analysis.]"
+        ]
+      }
+    },
+    {
+      "id": "water_loading_iop_transient",
+      "covered": true,
+      "by_type": {
+        "guideline": [
+          "AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma 2026 <https://www.aao.org/preferred-practice-pattern/primary-open-angle-glaucoma-ppp> <section: p.35; block-match exercise|yoga|physic> <access date 2026-10-08>",
+          "AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma 2026 <https://www.aao.org/preferred-practice-pattern/primary-open-angle-glaucoma-ppp> <section: p.7; block-match intraocular pressure> <access date 2026-10-08>",
+          "AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma 2026 <https://www.aao.org/preferred-practice-pattern/primary-open-angle-glaucoma-ppp> <section: p.11; block-match intraocular pressure> <access date 2026-10-08>",
+          "AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma 2026 <https://www.aao.org/preferred-practice-pattern/primary-open-angle-glaucoma-ppp> <section: p.12; block-match intraocular pressure> <access date 2026-10-08>"
+        ],
+        "authority_book": [],
+        "database": [],
+        "literature": []
+      }
+    },
+    {
+      "id": "glycyrrhizin_hypokalemia_cai",
+      "covered": true,
+      "by_type": {
+        "guideline": [
+          "FDA DailyMed SPL setid=e9152bc5-5817-4a6a-9d2a-0dd77074f501 <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9152bc5-5817-4a6a-9d2a-0dd77074f501> <section: warnings, hypokalemia/electrolyte> <access date 2026-10-08>",
+          "FDA DailyMed SPL setid=879a3c78-24dd-41f9-8fce-5f3166b0e2f4 <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=879a3c78-24dd-41f9-8fce-5f3166b0e2f4> <section: warnings> <access date 2026-10-08>"
+        ],
+        "authority_book": [],
+        "database": [],
+        "literature": []
+      }
+    },
+    {
+      "id": "oxalate_stone_risk_cai",
+      "covered": true,
+      "by_type": {
+        "guideline": [
+          "FDA DailyMed SPL setid=e9152bc5-5817-4a6a-9d2a-0dd77074f501 <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9152bc5-5817-4a6a-9d2a-0dd77074f501> <section: urolithiasis warning> <access date 2026-10-08>"
+        ],
+        "authority_book": [],
+        "database": [],
+        "literature": [
+          "Au et al., 2016, Journal of Neuro-Ophthalmology, Acetazolamide-Induced Nephrolithiasis in Idiopathic Intracranial Hypertension Pa, DOI:10.1097/WNO.0000000000000330, PMID:https://pubmed.ncbi.nlm.nih.gov/26606175  [was: PMID:26606175 | DOI:10.1097/WNO.0000000000000330 | Acetazolamide-Induced Nephrolithiasis in Idiopathic Intracranial Hypertension Patients.]"
+        ]
+      }
+    },
+    {
+      "id": "vitamin_k_warfarin_surgery",
+      "covered": true,
+      "by_type": {
+        "guideline": [
+          "FDA DailyMed SPL setid=91fa852c-b43d-4a55-983b-74aa6827125d <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=91fa852c-b43d-4a55-983b-74aa6827125d> <section: food/dietary vitamin K counseling> <access date 2026-10-08>"
+        ],
+        "authority_book": [],
+        "database": [],
+        "literature": [
+          "Tan et al., 2020, British Journal of Clinical Pharmacology, Warfarin and food, herbal or dietary supplement interactions: A systematic revie, DOI:10.1111/bcp.14404, PMID:https://pubmed.ncbi.nlm.nih.gov/32478963  [was: PMID:32478963 | DOI:10.1111/bcp.14404 | Warfarin and food, herbal or dietary supplement interactions: A systematic review.]",
+          "Chua et al., 2015, Singapore Medical Journal, Interaction between warfarin and Chinese herbal medicines, DOI:10.11622/smedj.2015004, PMID:https://pubmed.ncbi.nlm.nih.gov/25640094  [was: PMID:25640094 | DOI:10.11622/smedj.2015004 | Interaction between warfarin and Chinese herbal medicines.]"
+        ]
+      }
+    },
+    {
+      "id": "antiplatelet_herb_bleeding",
+      "covered": true,
+      "by_type": {
+        "guideline": [],
+        "authority_book": [],
+        "database": [],
+        "literature": [
+          "Tan et al., 2020, British Journal of Clinical Pharmacology, Warfarin and food, herbal or dietary supplement interactions: A systematic revie, DOI:10.1111/bcp.14404, PMID:https://pubmed.ncbi.nlm.nih.gov/32478963  [was: PMID:32478963 | DOI:10.1111/bcp.14404 | Warfarin and food, herbal or dietary supplement interactions: A systematic review.]",
+          "Rivera et al., 2012, Pharmacotherapy: The Journal of Human Pharmacology and Drug Therapy, Probable Interaction Between <i>Lycium barbarum</i> (Goji) and Warfarin, DOI:10.1002/j.1875-9114.2012.01018.x, PMID:https://pubmed.ncbi.nlm.nih.gov/22392461  [was: PMID:22392461 | DOI:10.1002/j.1875-9114.2012.01018.x | Probable interaction between Lycium barbarum (goji) and warfarin.]"
+        ]
+      }
+    },
+    {
+      "id": "hypotensive_food_additive",
+      "covered": true,
+      "by_type": {
+        "guideline": [],
+        "authority_book": [],
+        "database": [],
+        "literature": [
+          "Ried et al., 2016, The Journal of Nutrition, Garlic Lowers Blood Pressure in Hypertensive Individuals, Regulates Serum Choles, DOI:10.3945/jn.114.202192, PMID:https://pubmed.ncbi.nlm.nih.gov/26764326  [was: PMID:26764326 | DOI:10.3945/jn.114.202192 | Garlic Lowers Blood Pressure in Hypertensive Individuals.]",
+          "Ried et al., 2012, European Journal of Clinical Nutrition, Aged garlic extract reduces blood pressure in hypertensives: a dose–response tri, DOI:10.1038/ejcn.2012.178, PMID:https://pubmed.ncbi.nlm.nih.gov/23169470  [was: PMID:37686723 | DOI:10.1038/ejcn.2012.178 | Antihypertensive Effects of an Optimized Aged Garlic Extract.]"
+        ]
+      }
+    },
+    {
+      "id": "grapefruit_cyp3a4_oral_bb",
+      "covered": true,
+      "by_type": {
+        "guideline": [],
+        "authority_book": [],
+        "database": [],
+        "literature": [
+          "Seden et al., 2010, Drugs, Grapefruit-Drug Interactions, DOI:10.2165/11585250-000000000-00000, PMID:https://pubmed.ncbi.nlm.nih.gov/21142260  [was: PMID:21142260 | DOI:10.2165/11585250-000000000-00000 | Grapefruit-drug interactions.]",
+          "Bailey et al., 1998, British Journal of Clinical Pharmacology, Grapefruit juice–drug interactions, DOI:10.1046/j.1365-2125.1998.00764.x, PMID:https://pubmed.ncbi.nlm.nih.gov/9723817  [was: PMID:9723817 | DOI:10.1046/j.1365-2125.1998.00764.x | Grapefruit juice-drug interactions.]",
+          "Kane et al., 2000, Mayo Clinic Proceedings, Drug–Grapefruit Juice Interactions, DOI:10.4065/75.9.933, PMID:https://pubmed.ncbi.nlm.nih.gov/10994829  [was: PMID:10994829 | DOI:10.4065/75.9.933 | Drug-grapefruit juice interactions.]"
+        ]
+      }
+    },
+    {
+      "id": "green_tea_juice_pgp_oatp",
+      "covered": true,
+      "by_type": {
+        "guideline": [],
+        "authority_book": [],
+        "database": [],
+        "literature": [
+          "Back et al., 2015, Transplantation Proceedings, Antiproteinuric Effects of Green Tea Extract on Tacrolimus-Induced Nephrotoxicit, DOI:10.1016/j.transproceed.2015.06.008, PMID:https://pubmed.ncbi.nlm.nih.gov/26293093  [was: PMID:26293093 | DOI:10.1016/j.transproceed.2015.06.008 | Antiproteinuric Effects of Green Tea Extract on Tacrolimus-Induced Nephrotoxicity in Mice.]",
+          "Hisamura et al., 2006, Basic &amp; Clinical Pharmacology &amp; Toxicology, Protective Effect of Green Tea Extract and Tea Polyphenols against FK506‐Induced, DOI:10.1111/j.1742-7843.2006.pto_284.x, PMID:https://pubmed.ncbi.nlm.nih.gov/16445594  [was: PMID:16445594 | DOI:10.1111/j.1742-7843.2006.pto_284.x | Protective effect of green tea extract and tea polyphenols against FK506-induced cytotoxicity in renal cells.]"
+        ]
+      }
+    },
+    {
+      "id": "turmeric_cyp3a4_immunosuppressant",
+      "covered": true,
+      "by_type": {
+        "guideline": [],
+        "authority_book": [],
+        "database": [],
+        "literature": [
+          "Bahramsoltani R et al., 2017, Journal of ethnopharmacology, Pharmacokinetic interactions of curcuminoids with conventional drugs: A review, PMID:28734960, DOI:10.1016/j.jep.2017.07.022"
+        ]
+      }
+    },
+    {
+      "id": "tyramine_maoi_context",
+      "covered": true,
+      "by_type": {
+        "guideline": [],
+        "authority_book": [],
+        "database": [],
+        "literature": [
+          "Brown et al., 1989, The Journal of Clinical Pharmacology, The Monoamine Oxidase Inhibitor—Tyramine Interaction, DOI:10.1002/j.1552-4604.1989.tb03376.x, PMID:https://pubmed.ncbi.nlm.nih.gov/2666453  [was: PMID:2666453 | DOI:10.1002/j.1552-4604.1989.tb03376.x | The monoamine oxidase inhibitor-tyramine interaction.]",
+          "Gillman et al., 2017, CNS Spectrums, “Much ado about nothing”: monoamine oxidase inhibitors, drug interactions, and d, DOI:10.1017/S1092852916000651, PMID:https://pubmed.ncbi.nlm.nih.gov/28148312  [was: PMID:28148312 | DOI:10.1017/S1092852916000651 | Much ado about nothing: monoamine oxidase inhibitors, drug interactions, and dietary tyramine.]",
+          "Horwitz et al., 1964, JAMA, Monoamine Oxidase Inhibitors, Tyramine, and Cheese, DOI:10.1001/jama.1964.03060390010002, PMID:https://pubmed.ncbi.nlm.nih.gov/14163106  [was: PMID:14163106 | DOI:10.1001/jama.1964.03060390010002 | Monoamine oxidase inhibitors, tyramine, and cheese.]"
+        ]
+      }
+    },
+    {
+      "id": "tannin_chelation_oral",
+      "covered": true,
+      "by_type": {
+        "guideline": [
+          "FDA DailyMed SPL setid=e9152bc5-5817-4a6a-9d2a-0dd77074f501 <https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9152bc5-5817-4a6a-9d2a-0dd77074f501> <section: oral administration counseling> <access date 2026-10-08>"
+        ],
+        "authority_book": [],
+        "database": [],
+        "literature": [
+          "Teng et al., 2019, Critical Reviews in Food Science and Nutrition, Polyphenols and bioavailability: an update, DOI:10.1080/10408398.2018.1437023, PMID:https://pubmed.ncbi.nlm.nih.gov/29405736  [was: PMID:29405736 | DOI:10.1080/10408398.2018.1437023 | Polyphenols and bioavailability: an update.]"
+        ]
+      }
+    },
+    {
+      "id": "sjw_cyp3a4_pgp_induction",
+      "covered": true,
+      "by_type": {
+        "guideline": [],
+        "authority_book": [],
+        "database": [],
+        "literature": [
+          "Nicolussi et al., 2020, British Journal of Pharmacology, Clinical relevance of St. John's wort drug interactions revisited, DOI:10.1111/bph.14936, PMID:31742659"
+        ]
+      }
+    },
+    {
+      "id": "ginkgo_anticoag_bleeding",
+      "covered": true,
+      "by_type": {
+        "guideline": [],
+        "authority_book": [],
+        "database": [],
+        "literature": [
+          "Mai et al., 2025, PLOS ONE, Impact of Ginkgo biloba drug interactions on bleeding risk and coagulation profi, DOI:10.1371/journal.pone.0321804, PMID:https://pubmed.ncbi.nlm.nih.gov/40198642  [was: PMID:40198642 | DOI:10.1371/journal.pone.0321804 | Impact of Ginkgo biloba drug interactions on bleeding risk and coagulation profiles.]",
+          "Bone et al., 2008, Molecular Nutrition &amp; Food Research, Potential interaction of <i>Ginkgo biloba</i> leaf with antiplatelet or anticoag, DOI:10.1002/mnfr.200700098, PMID:https://pubmed.ncbi.nlm.nih.gov/18214851  [was: PMID:18214851 | DOI:10.1002/mnfr.200700098 | Potential interaction of Ginkgo biloba leaf with antiplatelet or anticoagulant drugs: what is the evidence?]"
+        ]
+      }
+    },
+    {
+      "id": "piperine_pgp_cyp3a4_inhibition",
+      "covered": true,
+      "by_type": {
+        "guideline": [],
+        "authority_book": [],
+        "database": [],
+        "literature": [
+          "Bhardwaj et al., 2002, The Journal of Pharmacology and Experimental Therapeutics, Piperine, a Major Constituent of Black Pepper, Inhibits Human P-glycoprotein and, DOI:10.1124/jpet.102.034728, PMID:https://pubmed.ncbi.nlm.nih.gov/12130727  [was: PMID:12130727 | DOI:10.1124/jpet.102.034728 | Piperine, a major constituent of black pepper, inhibits human P-glycoprotein and CYP3A4.]",
+          "Lin et al., 2024, International Journal of Molecular Sciences, Predicting Food–Drug Interactions between Piperine and CYP3A4 Substrate Drugs Us, DOI:10.3390/ijms252010955, PMID:https://pubmed.ncbi.nlm.nih.gov/39456737  [was: PMID:39456737 | DOI:10.3390/ijms252010955 | Predicting Food-Drug Interactions between Piperine and CYP3A4 Substrate Drugs Using PBPK Modeling.]"
+        ]
+      }
+    }
+  ]
+}

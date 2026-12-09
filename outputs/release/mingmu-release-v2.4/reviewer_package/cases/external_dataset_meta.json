@@ -1,0 +1,42 @@
+{
+  "id": "extval-literature-cases",
+  "role": "external_validation",
+  "source_type": "literature",
+  "source_ref": "PubMed case reports 2010-2026 三池合并去重（食物/饮食×药物 32 + 草药×西药 85 + 补充剂×抗凝 105 ≈ 200 候选）——118 例作为范围外拒识层（安全降级不变量验证，期望 UNKNOWN、误 LOW=0 硬约束）；域内阳性见 cases_inscope.jsonl（5 例，年窗 2000-2026 榨干）；阴性对照见 negval.jsonl（186 例 label-absence matched）——与 OSF §4 分层口径一致",
+  "expected_size": 100,
+  "ground_truth_method": "expert_adjudication (pending dual annotation — C4)",
+  "independence_axis": "source",
+  "enabled": true,
+  "created_date": "2026-10-06",
+  "built_date": "2026-10-08",
+  "built_by": "scripts/build_dataset_extval.py (de-leakage vs evidence pool enforced)",
+  "n_cases": 115,
+  "gold_workflow": "provisional now; formal gold = dual annotation (2 raters + adjudicator, kappa>=0.7) at Phase 4/5",
+  "knowledge_cutoff_axis": "publication year recorded per case for cutoff sensitivity analysis",
+  "n_cases_negative": 186,
+  "negval_file": "negval.jsonl",
+  "negative_design": "label-absence matched negatives (FDA/NMPA label without food warnings x no-mechanism-flag foods; engine-zero-fire asserted); dual annotation same as positives",
+  "specificity_note": "F1 fix: specificity/alert-burden now measurable on external set (118 pos + negatives)",
+  "structure": {
+    "design_decision": "D+hybrid (author 2026-10-08): three-layer external validation",
+    "layer1_out_of_scope_detection": {
+      "file": "cases.jsonl",
+      "n": 115,
+      "metric": "UNKNOWN rate >= 0.95, false-LOW = 0 (hard)"
+    },
+    "layer2_specificity": {
+      "file": "negval.jsonl",
+      "n": 186,
+      "metric": "TN rate >= 0.80"
+    },
+    "layer3_in_scope_case_series": {
+      "file": "cases_inscope.jsonl",
+      "n": 8,
+      "metric": "case-series, per-case report, no powered inference"
+    }
+  },
+  "external_sens_disclosure": "powered external sensitivity infeasible (domain sparsity, measured); sensitivity primary on intval with self-authored disclosure",
+  "n_cases_inscope": 31,
+  "split_note": "D-decision 2026-10-08: layer1(115 rejection) + inscope(8 graded, 3 moved via moved_from) + negval(186)",
+  "inscope_expansion_note": "31 unique cases after deduplication (8 original + 23 systematic PubMed expansion; some overlaps removed)"
+}

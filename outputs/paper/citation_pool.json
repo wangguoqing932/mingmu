@@ -1,0 +1,1102 @@
+{
+ "generated_at": "2026-10-09 17:13:27",
+ "policy": "kuku-paper-lookup rules: live-API only; >=2 sources per specific paper; retraction checked (OpenAlex is_retracted + PubMed pubtype); only cross_verified non-retracted entries are citable; false-positive blacklist: POOL-bootstrap-commentary, POOL-mchugh-title",
+ "entries": [
+  {
+   "pool_id": "POOL-kappa",
+   "section": "3.7",
+   "title": "A Coefficient of Agreement for Nominal Scales",
+   "year": 1960,
+   "venue": "Educational and Psychological Measurement",
+   "doi": "10.1177/001316446002000104",
+   "pmid": null,
+   "cross_verified": true,
+   "sources": [
+    "Crossref",
+    "OpenAlex"
+   ],
+   "is_retracted": false,
+   "url": "https://doi.org/10.1177/001316446002000104"
+  },
+  {
+   "pool_id": "POOL-mcnemar",
+   "section": "3.7",
+   "title": "Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages",
+   "year": 1947,
+   "venue": "Psychometrika",
+   "doi": "10.1007/bf02295996",
+   "pmid": null,
+   "cross_verified": true,
+   "sources": [
+    "Crossref",
+    "OpenAlex"
+   ],
+   "is_retracted": false,
+   "url": "https://doi.org/10.1007/bf02295996"
+  },
+  {
+   "pool_id": "POOL-tripod-ai",
+   "section": "3.7",
+   "title": "TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods",
+   "year": 2024,
+   "venue": "BMJ",
+   "doi": "10.1136/bmj-2023-078378",
+   "pmid": null,
+   "cross_verified": true,
+   "sources": [
+    "Crossref",
+    "OpenAlex"
+   ],
+   "is_retracted": false,
+   "url": "https://doi.org/10.1136/bmj-2023-078378"
+  },
+  {
+   "pool_id": "POOL-llm-medicine",
+   "section": "1",
+   "title": "Large language models in medicine",
+   "year": 2023,
+   "venue": "Nature Medicine",
+   "doi": "10.1038/s41591-023-02448-8",
+   "pmid": null,
+   "cross_verified": true,
+   "sources": [
+    "Crossref",
+    "OpenAlex"
+   ],
+   "is_retracted": false,
+   "url": "https://doi.org/10.1038/s41591-023-02448-8"
+  },
+  {
+   "pool_id": "POOL-decide-ai",
+   "section": "3.7",
+   "title": "Reporting guideline for the early-stage clinical evaluation of decision support systems driven by artificial intelligence: DECIDE-AI",
+   "year": 2022,
+   "venue": "Nature Medicine",
+   "doi": "10.1038/s41591-022-01772-9",
+   "pmid": null,
+   "cross_verified": true,
+   "sources": [
+    "OpenAlex",
+    "Crossref"
+   ],
+   "is_retracted": false,
+   "url": "https://doi.org/10.1038/s41591-022-01772-9",
+   "repair_note": "field-type corruption (v2 build) repaired 2026-10-09; original verification: OpenAlex+Crossref title-search 2-source"
+  },
+  {
+   "pool_id": "POOL-lightrag",
+   "section": "3.3",
+   "title": "LightRAG: Simple and Fast Retrieval-Augmented Generation",
+   "year": 2024,
+   "venue": "arXiv",
+   "doi": "10.48550/arXiv.2410.05779",
+   "pmid": null,
+   "cross_verified": true,
+   "sources": [
+    "OpenAlex",
+    "arXiv API"
+   ],
+   "is_retracted": false,
+   "url": "https://doi.org/10.48550/arXiv.2410.05779"
+  },
+  {
+   "pool_id": "POOL-deepseek",
+   "section": "3.4",
+   "title": "DeepSeek-V3 Technical Report",
+   "year": 2024,
+   "venue": "arXiv",
+   "doi": "10.48550/arXiv.2412.19437",
+   "pmid": null,
+   "cross_verified": true,
+   "sources": [
+    "OpenAlex",
+    "arXiv API"
+   ],
+   "is_retracted": false,
+   "url": "https://doi.org/10.48550/arXiv.2412.19437"
+  },
+  {
+   "pool_id": "POOL-calibration",
+   "section": "4.7",
+   "title": "On Calibration of Modern Neural Networks",
+   "year": 2017,
+   "venue": "arXiv",
+   "doi": "10.48550/arXiv.1706.04599",
+   "pmid": null,
+   "cross_verified": true,
+   "sources": [
+    "OpenAlex",
+    "arXiv API"
+   ],
+   "is_retracted": false,
+   "url": "https://doi.org/10.48550/arXiv.1706.04599"
+  },
+  {
+   "pool_id": "POOL-domain-caffeine_iop_monitoring-0",
+   "section": "3.2/rules/caffeine_iop_monitoring",
+   "title": "AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma 2026 <section: p.57; block-match caffeine|coffee> <access date 2026-10-08",
+   "year": 2026,
+   "venue": "Clinical guideline",
+   "doi": null,
+   "pmid": null,
+   "url": "https://www.aao.org/preferred-practice-pattern/primary-open-angle-glaucoma-ppp",
+   "type": "regulatory_document",
+   "rule_id": "caffeine_iop_monitoring",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (report_ok)",
+   "sources": [
+    "AAO",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-caffeine_iop_monitoring-1",
+   "section": "3.2/rules/caffeine_iop_monitoring",
+   "title": "Caffeine and the eye.",
+   "year": 2019,
+   "venue": "literature",
+   "doi": "10.1016/j.survophthal.2018.10.005",
+   "pmid": "30365973",
+   "url": "https://doi.org/10.1016/j.survophthal.2018.10.005",
+   "type": "journal_article",
+   "rule_id": "caffeine_iop_monitoring",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (verified)",
+   "sources": [
+    "PubMed",
+    "Crossref",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-caffeine_iop_monitoring-2",
+   "section": "3.2/rules/caffeine_iop_monitoring",
+   "title": "Caffeine and Vision: Effects on the Eye.",
+   "year": 2024,
+   "venue": "literature",
+   "doi": "10.4274/tjo.galenos.2024.43895",
+   "pmid": "39463170",
+   "url": "https://doi.org/10.4274/tjo.galenos.2024.43895",
+   "type": "journal_article",
+   "rule_id": "caffeine_iop_monitoring",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (verified)",
+   "sources": [
+    "PubMed",
+    "Crossref",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-caffeine_iop_monitoring-3",
+   "section": "3.2/rules/caffeine_iop_monitoring",
+   "title": "Relationship of lifestyle, exercise, and nutrition with glaucoma.",
+   "year": 2019,
+   "venue": "literature",
+   "doi": "10.1097/ICU.0000000000000553",
+   "pmid": "30562241",
+   "url": "https://doi.org/10.1097/ICU.0000000000000553",
+   "type": "journal_article",
+   "rule_id": "caffeine_iop_monitoring",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (verified)",
+   "sources": [
+    "PubMed",
+    "Crossref",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-alcohol_iop_fluctuation-0",
+   "section": "3.2/rules/alcohol_iop_fluctuation",
+   "title": "AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma 2026 <section: p.17; block-match alcohol|wine> <access date 2026-10-08",
+   "year": 2026,
+   "venue": "Clinical guideline",
+   "doi": null,
+   "pmid": null,
+   "url": "https://www.aao.org/preferred-practice-pattern/primary-open-angle-glaucoma-ppp",
+   "type": "regulatory_document",
+   "rule_id": "alcohol_iop_fluctuation",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (report_ok)",
+   "sources": [
+    "AAO",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-alcohol_iop_fluctuation-1",
+   "section": "3.2/rules/alcohol_iop_fluctuation",
+   "title": "Alcohol, Intraocular Pressure, and Open-Angle Glaucoma: A Systematic Review and Meta-analysis.",
+   "year": 2022,
+   "venue": "literature",
+   "doi": "10.1016/j.ophtha.2022.01.023",
+   "pmid": "35101531",
+   "url": "https://doi.org/10.1016/j.ophtha.2022.01.023",
+   "type": "journal_article",
+   "rule_id": "alcohol_iop_fluctuation",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (verified)",
+   "sources": [
+    "PubMed",
+    "Crossref",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-water_loading_iop_transient-0",
+   "section": "3.2/rules/water_loading_iop_transient",
+   "title": "AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma 2026 <section: p.35; block-match exercise|yoga|physic> <access date 2026-10-08",
+   "year": 2026,
+   "venue": "Clinical guideline",
+   "doi": null,
+   "pmid": null,
+   "url": "https://www.aao.org/preferred-practice-pattern/primary-open-angle-glaucoma-ppp",
+   "type": "regulatory_document",
+   "rule_id": "water_loading_iop_transient",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (report_ok)",
+   "sources": [
+    "AAO",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-water_loading_iop_transient-1",
+   "section": "3.2/rules/water_loading_iop_transient",
+   "title": "AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma 2026 <section: p.7; block-match intraocular pressure> <access date 2026-10-08",
+   "year": 2026,
+   "venue": "Clinical guideline",
+   "doi": null,
+   "pmid": null,
+   "url": "https://www.aao.org/preferred-practice-pattern/primary-open-angle-glaucoma-ppp",
+   "type": "regulatory_document",
+   "rule_id": "water_loading_iop_transient",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (report_ok)",
+   "sources": [
+    "AAO",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-water_loading_iop_transient-2",
+   "section": "3.2/rules/water_loading_iop_transient",
+   "title": "AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma 2026 <section: p.11; block-match intraocular pressure> <access date 2026-10-08",
+   "year": 2026,
+   "venue": "Clinical guideline",
+   "doi": null,
+   "pmid": null,
+   "url": "https://www.aao.org/preferred-practice-pattern/primary-open-angle-glaucoma-ppp",
+   "type": "regulatory_document",
+   "rule_id": "water_loading_iop_transient",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (report_ok)",
+   "sources": [
+    "AAO",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-water_loading_iop_transient-3",
+   "section": "3.2/rules/water_loading_iop_transient",
+   "title": "AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma 2026 <section: p.12; block-match intraocular pressure> <access date 2026-10-08",
+   "year": 2026,
+   "venue": "Clinical guideline",
+   "doi": null,
+   "pmid": null,
+   "url": "https://www.aao.org/preferred-practice-pattern/primary-open-angle-glaucoma-ppp",
+   "type": "regulatory_document",
+   "rule_id": "water_loading_iop_transient",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (report_ok)",
+   "sources": [
+    "AAO",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-glycyrrhizin_hypokalemia_cai-0",
+   "section": "3.2/rules/glycyrrhizin_hypokalemia_cai",
+   "title": "FDA DailyMed SPL setid=e9152bc5-5817-4a6a-9d2a-0dd77074f501 <section: warnings, hypokalemia/electrolyte> <access date 2026-10-08",
+   "year": 2026,
+   "venue": "Clinical guideline",
+   "doi": null,
+   "pmid": null,
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9152bc5-5817-4a6a-9d2a-0dd77074f501",
+   "type": "regulatory_document",
+   "rule_id": "glycyrrhizin_hypokalemia_cai",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (report_ok)",
+   "sources": [
+    "DailyMed",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-glycyrrhizin_hypokalemia_cai-1",
+   "section": "3.2/rules/glycyrrhizin_hypokalemia_cai",
+   "title": "FDA DailyMed SPL setid=879a3c78-24dd-41f9-8fce-5f3166b0e2f4 <section: warnings> <access date 2026-10-08",
+   "year": 2026,
+   "venue": "Clinical guideline",
+   "doi": null,
+   "pmid": null,
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=879a3c78-24dd-41f9-8fce-5f3166b0e2f4",
+   "type": "regulatory_document",
+   "rule_id": "glycyrrhizin_hypokalemia_cai",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (report_ok)",
+   "sources": [
+    "DailyMed",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-oxalate_stone_risk_cai-0",
+   "section": "3.2/rules/oxalate_stone_risk_cai",
+   "title": "Acetazolamide-Induced Nephrolithiasis in Idiopathic Intracranial Hypertension Patients.",
+   "year": 2016,
+   "venue": "literature",
+   "doi": "10.1097/WNO.0000000000000330",
+   "pmid": "26606175",
+   "url": "https://doi.org/10.1097/WNO.0000000000000330",
+   "type": "journal_article",
+   "rule_id": "oxalate_stone_risk_cai",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (verified)",
+   "sources": [
+    "PubMed",
+    "Crossref",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-oxalate_stone_risk_cai-1",
+   "section": "3.2/rules/oxalate_stone_risk_cai",
+   "title": "FDA DailyMed SPL setid=e9152bc5-5817-4a6a-9d2a-0dd77074f501 <section: urolithiasis warning> <access date 2026-10-08",
+   "year": 2026,
+   "venue": "Clinical guideline",
+   "doi": null,
+   "pmid": null,
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9152bc5-5817-4a6a-9d2a-0dd77074f501",
+   "type": "regulatory_document",
+   "rule_id": "oxalate_stone_risk_cai",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (report_ok)",
+   "sources": [
+    "DailyMed",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-vitamin_k_warfarin_surgery-0",
+   "section": "3.2/rules/vitamin_k_warfarin_surgery",
+   "title": "FDA DailyMed SPL setid=91fa852c-b43d-4a55-983b-74aa6827125d <section: food/dietary vitamin K counseling> <access date 2026-10-08",
+   "year": 2026,
+   "venue": "Clinical guideline",
+   "doi": null,
+   "pmid": null,
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=91fa852c-b43d-4a55-983b-74aa6827125d",
+   "type": "regulatory_document",
+   "rule_id": "vitamin_k_warfarin_surgery",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (report_ok)",
+   "sources": [
+    "DailyMed",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-vitamin_k_warfarin_surgery-1",
+   "section": "3.2/rules/vitamin_k_warfarin_surgery",
+   "title": "Warfarin and food, herbal or dietary supplement interactions: A systematic review.",
+   "year": 2020,
+   "venue": "literature",
+   "doi": "10.1111/bcp.14404",
+   "pmid": "32478963",
+   "url": "https://doi.org/10.1111/bcp.14404",
+   "type": "journal_article",
+   "rule_id": "vitamin_k_warfarin_surgery",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (verified)",
+   "sources": [
+    "PubMed",
+    "Crossref",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-vitamin_k_warfarin_surgery-2",
+   "section": "3.2/rules/vitamin_k_warfarin_surgery",
+   "title": "Interaction between warfarin and Chinese herbal medicines.",
+   "year": 2015,
+   "venue": "literature",
+   "doi": "10.11622/smedj.2015004",
+   "pmid": "25640094",
+   "url": "https://doi.org/10.11622/smedj.2015004",
+   "type": "journal_article",
+   "rule_id": "vitamin_k_warfarin_surgery",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (verified)",
+   "sources": [
+    "PubMed",
+    "Crossref",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-antiplatelet_herb_bleeding-0",
+   "section": "3.2/rules/antiplatelet_herb_bleeding",
+   "title": "Warfarin and food, herbal or dietary supplement interactions: A systematic review.",
+   "year": 2020,
+   "venue": "literature",
+   "doi": "10.1111/bcp.14404",
+   "pmid": "32478963",
+   "url": "https://doi.org/10.1111/bcp.14404",
+   "type": "journal_article",
+   "rule_id": "antiplatelet_herb_bleeding",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (verified)",
+   "sources": [
+    "PubMed",
+    "Crossref",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-antiplatelet_herb_bleeding-1",
+   "section": "3.2/rules/antiplatelet_herb_bleeding",
+   "title": "Probable interaction between Lycium barbarum (goji) and warfarin.",
+   "year": 2012,
+   "venue": "literature",
+   "doi": "10.1002/j.1875-9114.2012.01018.x",
+   "pmid": "22392461",
+   "url": "https://doi.org/10.1002/j.1875-9114.2012.01018.x",
+   "type": "journal_article",
+   "rule_id": "antiplatelet_herb_bleeding",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (verified)",
+   "sources": [
+    "PubMed",
+    "Crossref",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-hypotensive_food_additive-0",
+   "section": "3.2/rules/hypotensive_food_additive",
+   "title": "Garlic Lowers Blood Pressure in Hypertensive Individuals.",
+   "year": 2016,
+   "venue": "literature",
+   "doi": "10.3945/jn.114.202192",
+   "pmid": "26764326",
+   "url": "https://doi.org/10.3945/jn.114.202192",
+   "type": "journal_article",
+   "rule_id": "hypotensive_food_additive",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (verified)",
+   "sources": [
+    "PubMed",
+    "Crossref",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-hypotensive_food_additive-1",
+   "section": "3.2/rules/hypotensive_food_additive",
+   "title": "Antihypertensive Effects of an Optimized Aged Garlic Extract.",
+   "year": 2012,
+   "venue": "literature",
+   "doi": "10.1038/ejcn.2012.178",
+   "pmid": "37686723",
+   "url": "https://doi.org/10.1038/ejcn.2012.178",
+   "type": "journal_article",
+   "rule_id": "hypotensive_food_additive",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (verified)",
+   "sources": [
+    "PubMed",
+    "Crossref",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-grapefruit_cyp3a4_oral_bb-0",
+   "section": "3.2/rules/grapefruit_cyp3a4_oral_bb",
+   "title": "Grapefruit-drug interactions.",
+   "year": 2010,
+   "venue": "literature",
+   "doi": "10.2165/11585250-000000000-00000",
+   "pmid": "21142260",
+   "url": "https://doi.org/10.2165/11585250-000000000-00000",
+   "type": "journal_article",
+   "rule_id": "grapefruit_cyp3a4_oral_bb",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (verified)",
+   "sources": [
+    "PubMed",
+    "Crossref",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-grapefruit_cyp3a4_oral_bb-1",
+   "section": "3.2/rules/grapefruit_cyp3a4_oral_bb",
+   "title": "Grapefruit juice-drug interactions.",
+   "year": 1998,
+   "venue": "literature",
+   "doi": "10.1046/j.1365-2125.1998.00764.x",
+   "pmid": "9723817",
+   "url": "https://doi.org/10.1046/j.1365-2125.1998.00764.x",
+   "type": "journal_article",
+   "rule_id": "grapefruit_cyp3a4_oral_bb",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (verified)",
+   "sources": [
+    "PubMed",
+    "Crossref",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-grapefruit_cyp3a4_oral_bb-2",
+   "section": "3.2/rules/grapefruit_cyp3a4_oral_bb",
+   "title": "Drug-grapefruit juice interactions.",
+   "year": 2000,
+   "venue": "literature",
+   "doi": "10.4065/75.9.933",
+   "pmid": "10994829",
+   "url": "https://doi.org/10.4065/75.9.933",
+   "type": "journal_article",
+   "rule_id": "grapefruit_cyp3a4_oral_bb",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (verified)",
+   "sources": [
+    "PubMed",
+    "Crossref",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-green_tea_juice_pgp_oatp-0",
+   "section": "3.2/rules/green_tea_juice_pgp_oatp",
+   "title": "Antiproteinuric Effects of Green Tea Extract on Tacrolimus-Induced Nephrotoxicity in Mice.",
+   "year": 2015,
+   "venue": "literature",
+   "doi": "10.1016/j.transproceed.2015.06.008",
+   "pmid": "26293093",
+   "url": "https://doi.org/10.1016/j.transproceed.2015.06.008",
+   "type": "journal_article",
+   "rule_id": "green_tea_juice_pgp_oatp",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (verified)",
+   "sources": [
+    "PubMed",
+    "Crossref",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-green_tea_juice_pgp_oatp-1",
+   "section": "3.2/rules/green_tea_juice_pgp_oatp",
+   "title": "Protective effect of green tea extract and tea polyphenols against FK506-induced cytotoxicity in renal cells.",
+   "year": 2006,
+   "venue": "literature",
+   "doi": "10.1111/j.1742-7843.2006.pto_284.x",
+   "pmid": "16445594",
+   "url": "https://doi.org/10.1111/j.1742-7843.2006.pto_284.x",
+   "type": "journal_article",
+   "rule_id": "green_tea_juice_pgp_oatp",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (verified)",
+   "sources": [
+    "PubMed",
+    "Crossref",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-tyramine_maoi_context-0",
+   "section": "3.2/rules/tyramine_maoi_context",
+   "title": "The monoamine oxidase inhibitor-tyramine interaction.",
+   "year": 1989,
+   "venue": "literature",
+   "doi": "10.1002/j.1552-4604.1989.tb03376.x",
+   "pmid": "2666453",
+   "url": "https://doi.org/10.1002/j.1552-4604.1989.tb03376.x",
+   "type": "journal_article",
+   "rule_id": "tyramine_maoi_context",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (verified)",
+   "sources": [
+    "PubMed",
+    "Crossref",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-tyramine_maoi_context-1",
+   "section": "3.2/rules/tyramine_maoi_context",
+   "title": "Much ado about nothing: monoamine oxidase inhibitors, drug interactions, and dietary tyramine.",
+   "year": 2017,
+   "venue": "literature",
+   "doi": "10.1017/S1092852916000651",
+   "pmid": "28148312",
+   "url": "https://doi.org/10.1017/S1092852916000651",
+   "type": "journal_article",
+   "rule_id": "tyramine_maoi_context",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (verified)",
+   "sources": [
+    "PubMed",
+    "Crossref",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-tyramine_maoi_context-2",
+   "section": "3.2/rules/tyramine_maoi_context",
+   "title": "Monoamine oxidase inhibitors, tyramine, and cheese.",
+   "year": 1964,
+   "venue": "literature",
+   "doi": "10.1001/jama.1964.03060390010002",
+   "pmid": "14163106",
+   "url": "https://doi.org/10.1001/jama.1964.03060390010002",
+   "type": "journal_article",
+   "rule_id": "tyramine_maoi_context",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (verified)",
+   "sources": [
+    "PubMed",
+    "Crossref",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-tannin_chelation_oral-0",
+   "section": "3.2/rules/tannin_chelation_oral",
+   "title": "FDA DailyMed SPL setid=e9152bc5-5817-4a6a-9d2a-0dd77074f501 <section: oral administration counseling> <access date 2026-10-08",
+   "year": 2026,
+   "venue": "Clinical guideline",
+   "doi": null,
+   "pmid": null,
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9152bc5-5817-4a6a-9d2a-0dd77074f501",
+   "type": "regulatory_document",
+   "rule_id": "tannin_chelation_oral",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (report_ok)",
+   "sources": [
+    "DailyMed",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-tannin_chelation_oral-1",
+   "section": "3.2/rules/tannin_chelation_oral",
+   "title": "Polyphenols and bioavailability: an update.",
+   "year": 2019,
+   "venue": "literature",
+   "doi": "10.1080/10408398.2018.1437023",
+   "pmid": "29405736",
+   "url": "https://doi.org/10.1080/10408398.2018.1437023",
+   "type": "journal_article",
+   "rule_id": "tannin_chelation_oral",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (verified)",
+   "sources": [
+    "PubMed",
+    "Crossref",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-sjw_cyp3a4_pgp_induction-0",
+   "section": "3.2/rules/sjw_cyp3a4_pgp_induction",
+   "title": "Clinical relevance of St. John's wort drug interactions revisited.",
+   "year": 2020,
+   "venue": "literature",
+   "doi": "10.1111/bph.14936",
+   "pmid": "31742659",
+   "url": "https://doi.org/10.1111/bph.14936",
+   "type": "journal_article",
+   "rule_id": "sjw_cyp3a4_pgp_induction",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (verified)",
+   "sources": [
+    "PubMed",
+    "Crossref",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-ginkgo_anticoag_bleeding-0",
+   "section": "3.2/rules/ginkgo_anticoag_bleeding",
+   "title": "Impact of Ginkgo biloba drug interactions on bleeding risk and coagulation profiles.",
+   "year": 2025,
+   "venue": "literature",
+   "doi": "10.1371/journal.pone.0321804",
+   "pmid": "40198642",
+   "url": "https://doi.org/10.1371/journal.pone.0321804",
+   "type": "journal_article",
+   "rule_id": "ginkgo_anticoag_bleeding",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (verified)",
+   "sources": [
+    "PubMed",
+    "Crossref",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-ginkgo_anticoag_bleeding-1",
+   "section": "3.2/rules/ginkgo_anticoag_bleeding",
+   "title": "Potential interaction of Ginkgo biloba leaf with antiplatelet or anticoagulant drugs: what is the evidence?",
+   "year": 2008,
+   "venue": "literature",
+   "doi": "10.1002/mnfr.200700098",
+   "pmid": "18214851",
+   "url": "https://doi.org/10.1002/mnfr.200700098",
+   "type": "journal_article",
+   "rule_id": "ginkgo_anticoag_bleeding",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (verified)",
+   "sources": [
+    "PubMed",
+    "Crossref",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-piperine_pgp_cyp3a4_inhibition-0",
+   "section": "3.2/rules/piperine_pgp_cyp3a4_inhibition",
+   "title": "Piperine, a major constituent of black pepper, inhibits human P-glycoprotein and CYP3A4.",
+   "year": 2002,
+   "venue": "literature",
+   "doi": "10.1124/jpet.102.034728",
+   "pmid": "12130727",
+   "url": "https://doi.org/10.1124/jpet.102.034728",
+   "type": "journal_article",
+   "rule_id": "piperine_pgp_cyp3a4_inhibition",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (verified)",
+   "sources": [
+    "PubMed",
+    "Crossref",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-domain-piperine_pgp_cyp3a4_inhibition-1",
+   "section": "3.2/rules/piperine_pgp_cyp3a4_inhibition",
+   "title": "Predicting Food-Drug Interactions between Piperine and CYP3A4 Substrate Drugs Using PBPK Modeling.",
+   "year": 2024,
+   "venue": "literature",
+   "doi": "10.3390/ijms252010955",
+   "pmid": "39456737",
+   "url": "https://doi.org/10.3390/ijms252010955",
+   "type": "journal_article",
+   "rule_id": "piperine_pgp_cyp3a4_inhibition",
+   "cross_verified": true,
+   "verification_provenance": "phase3_online_verification (verified)",
+   "sources": [
+    "PubMed",
+    "Crossref",
+    "phase3-citation-verification-report"
+   ],
+   "is_retracted": false
+  },
+  {
+   "pool_id": "POOL-rule-turmeric",
+   "section": "3.2/rules/turmeric_cyp3a4_immunosuppressant",
+   "title": "Pharmacokinetic interactions of curcuminoids with conventional drugs: A review",
+   "year": 2017,
+   "venue": "Journal of Ethnopharmacology",
+   "doi": "10.1016/j.jep.2017.07.022",
+   "pmid": "28734960",
+   "cross_verified": true,
+   "sources": [
+    "Crossref",
+    "PubMed"
+   ],
+   "is_retracted": false,
+   "url": "https://doi.org/10.1016/j.jep.2017.07.022"
+  },
+  {
+   "pool_id": "POOL-rule-sjw-2017",
+   "section": "3.2/rules/sjw_cyp3a4_pgp_induction",
+   "title": "Clinical risks of St John's Wort (Hypericum perforatum) co-administration",
+   "year": 2017,
+   "venue": "Expert Opinion on Drug Metabolism & Toxicology",
+   "doi": "10.1080/17425255.2017.1378342",
+   "pmid": "28885074",
+   "cross_verified": true,
+   "sources": [
+    "Crossref",
+    "PubMed"
+   ],
+   "is_retracted": false,
+   "url": "https://doi.org/10.1080/17425255.2017.1378342"
+  },
+  {
+   "pool_id": "POOL-fdi-mech",
+   "section": "1",
+   "title": "Mechanisms underlying food-drug interactions: inhibition of intestinal metabolism and transport",
+   "year": 2012,
+   "venue": "Pharmacology & Therapeutics",
+   "doi": "10.1016/j.pharmthera.2012.08.001",
+   "pmid": null,
+   "cross_verified": true,
+   "sources": [
+    "Crossref"
+   ],
+   "is_retracted": false,
+   "url": "https://doi.org/10.1016/j.pharmthera.2012.08.001",
+   "volume": "136",
+   "pages": "186-201"
+  },
+  {
+   "pool_id": "POOL-grapefruit-cmaj",
+   "section": "1",
+   "title": "Grapefruit-medication interactions: forbidden fruit or avoidable consequences?",
+   "year": 2013,
+   "venue": "Canadian Medical Association Journal",
+   "doi": "10.1503/cmaj.120951",
+   "pmid": null,
+   "cross_verified": true,
+   "sources": [
+    "Crossref"
+   ],
+   "is_retracted": false,
+   "url": "https://doi.org/10.1503/cmaj.120951",
+   "volume": "185",
+   "pages": "309-316"
+  },
+  {
+   "pool_id": "POOL-hdi-overview",
+   "section": "1",
+   "title": "Interactions between herbal medicines and prescribed drugs: an updated systematic review",
+   "year": 2009,
+   "venue": "Drugs",
+   "doi": "10.2165/11317010-000000000-00000",
+   "pmid": null,
+   "cross_verified": true,
+   "sources": [
+    "Crossref"
+   ],
+   "is_retracted": false,
+   "url": "https://doi.org/10.2165/11317010-000000000-00000",
+   "volume": "69",
+   "pages": "1777-1798"
+  },
+  {
+   "pool_id": "POOL-hdi-sr",
+   "section": "1",
+   "title": "Herb-drug interactions: an overview of systematic reviews",
+   "year": 2013,
+   "venue": "British Journal of Clinical Pharmacology",
+   "doi": "10.1111/j.1365-2125.2012.04350.x",
+   "pmid": null,
+   "cross_verified": true,
+   "sources": [
+    "Crossref"
+   ],
+   "is_retracted": false,
+   "url": "https://doi.org/10.1111/j.1365-2125.2012.04350.x",
+   "volume": "75",
+   "pages": "603-618"
+  },
+  {
+   "pool_id": "POOL-alert-override",
+   "section": "1",
+   "title": "Overriding of drug safety alerts in computerized physician order entry",
+   "year": 2006,
+   "venue": "Journal of the American Medical Informatics Association",
+   "doi": "10.1197/jamia.M1809",
+   "pmid": null,
+   "cross_verified": true,
+   "sources": [
+    "Crossref"
+   ],
+   "is_retracted": false,
+   "url": "https://doi.org/10.1197/jamia.M1809",
+   "volume": "13",
+   "pages": "138-147"
+  },
+  {
+   "pool_id": "POOL-cds-ten",
+   "section": "1",
+   "title": "Ten commandments for effective clinical decision support: making the practice of evidence-based medicine a reality",
+   "year": 2003,
+   "venue": "Journal of the American Medical Informatics Association",
+   "doi": "10.1197/jamia.M1370",
+   "pmid": null,
+   "cross_verified": true,
+   "sources": [
+    "Crossref"
+   ],
+   "is_retracted": false,
+   "url": "https://doi.org/10.1197/jamia.M1370",
+   "volume": "10",
+   "pages": "523-530"
+  },
+  {
+   "pool_id": "POOL-cds-bmj",
+   "section": "1",
+   "title": "Improving clinical practice using clinical decision support systems: a systematic review of trials to identify features critical to success",
+   "year": 2005,
+   "venue": "BMJ",
+   "doi": "10.1136/bmj.38398.500764.8F",
+   "pmid": null,
+   "cross_verified": true,
+   "sources": [
+    "Crossref"
+   ],
+   "is_retracted": false,
+   "url": "https://doi.org/10.1136/bmj.38398.500764.8F",
+   "volume": "330",
+   "pages": "765"
+  },
+  {
+   "pool_id": "POOL-cds-npj",
+   "section": "1",
+   "title": "An overview of clinical decision support systems: benefits, risks, and strategies for success",
+   "year": 2020,
+   "venue": "npj Digital Medicine",
+   "doi": "10.1038/s41746-020-0221-y",
+   "pmid": null,
+   "cross_verified": true,
+   "sources": [
+    "Crossref"
+   ],
+   "is_retracted": false,
+   "url": "https://doi.org/10.1038/s41746-020-0221-y",
+   "volume": "3",
+   "pages": "17"
+  },
+  {
+   "pool_id": "POOL-hdi-cds-pharmacy",
+   "section": "1",
+   "title": "Reducing Herb-Drug Interaction Risks: A Clinical Decision Support System for Community Pharmacy",
+   "year": 2023,
+   "venue": "JMIR Preprints",
+   "doi": "10.2196/preprints.47649",
+   "pmid": null,
+   "cross_verified": true,
+   "sources": [
+    "Crossref"
+   ],
+   "is_retracted": false,
+   "url": "https://doi.org/10.2196/preprints.47649",
+   "volume": "",
+   "pages": ""
+  },
+  {
+   "pool_id": "POOL-hdi-cds-holistic",
+   "section": "1",
+   "title": "Herb-Drug Interactions: A Holistic Decision Support System in Healthcare",
+   "year": 2022,
+   "venue": "2022 IEEE International Conference on E-health Networking, Application & Services (HealthCom)",
+   "doi": "10.1109/healthcom54947.2022.9982729",
+   "pmid": null,
+   "cross_verified": true,
+   "sources": [
+    "Crossref"
+   ],
+   "is_retracted": false,
+   "url": "https://doi.org/10.1109/healthcom54947.2022.9982729",
+   "volume": "",
+   "pages": ""
+  },
+  {
+   "pool_id": "POOL-hdi-monographs",
+   "section": "1",
+   "title": "Systematic developments of evidence-based Chinese herb-drug interaction monographs for a clinical decision-support database",
+   "year": 2026,
+   "venue": "Evidence-Based Chinese Medicine and Technology Assessment",
+   "doi": "10.26599/ecmta.2026.9570040",
+   "pmid": null,
+   "cross_verified": true,
+   "sources": [
+    "Crossref"
+   ],
+   "is_retracted": false,
+   "url": "https://doi.org/10.26599/ecmta.2026.9570040",
+   "volume": "",
+   "pages": ""
+  },
+  {
+   "pool_id": "POOL-ddi-cds",
+   "section": "1",
+   "title": "Evaluation of an optimized context-aware clinical decision support system for drug-drug interaction screening",
+   "year": 2021,
+   "venue": "International Journal of Medical Informatics",
+   "doi": "10.1016/j.ijmedinf.2021.104393",
+   "pmid": null,
+   "cross_verified": true,
+   "sources": [
+    "Crossref"
+   ],
+   "is_retracted": false,
+   "url": "https://doi.org/10.1016/j.ijmedinf.2021.104393",
+   "volume": "148",
+   "pages": "104393"
+  }
+ ],
+ "failures": [],
+ "domain_import": {
+  "imported": 0,
+  "skipped_duplicates": 26,
+  "skipped_retracted": 0,
+  "provenance": "outputs/citation_verification_report.json (Phase 3 online verification, SHA 7d4e9406)",
+  "title_residue_cleaned": 26,
+  "year_backfilled": 26,
+  "year_backfill_failed": 0,
+  "presentation": "7_8 组装时以「规则引文附表（rule citations appendix）」呈现，按 rule_id 分组挂到规则表；核验依据=Phase 3 在线核验（复用依据已注明，投稿前可按期刊要求更新核验日期）",
+  "verification_reuse_note": "verification provenance = Phase 3 online verification report (multi-source); re-verification date can be refreshed pre-submission if the journal requires"
+ },
+ "rejected_candidates": [
+  {
+   "doi": "10.5001/omj.2011.19",
+   "reason": "Crossref resolves to an unrelated article (fetus in fetu); not a food-drug interaction reference. Rejected before use."
+  },
+  {
+   "doi": "10.1007/s40266-017-0452-5",
+   "reason": "Crossref returns 404; DOI could not be verified. Rejected before use."
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+component,layer,inputs,outputs,source_code_file
+normalize,deterministic,entity_a/entity_b 名称（中/英/拼音 slug）,注册表规范记录（EntityA/EntityB，含 flags）,src/mingmu_agent/normalize.py
+rule_engine,deterministic,规范记录 + patient_factors,RiskSignal 列表（rule_id/level/mechanism/建议）,src/mingmu_agent/risk_rules.py + configs/rules.yaml
+evidence_store,retrieval,风险制导查询（主名+药名+类别+base_level）,top-k 证据块（A×5>E×1 等级加权，去重）,src/mingmu_agent/evidence_store.py
+lightrag_kg,retrieval,同一查询（hybrid 模式）,知识图谱上下文（graphml 1867 节点/2342 边）,src/mingmu_agent/lightrag_adapter.py
+llm_arbiter,arbitration,规则信号 + 压缩证据 + 患者因素,最终分级 JSON（±1 级；v2.2 升级硬底线）,src/mingmu_agent/safety_agent.py

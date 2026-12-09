@@ -1,0 +1,90 @@
+# Figure contract: Figure 1 — Architecture (v3.0)
+# Rendered by scripts/draw_schematics.py (schematic; the generic data renderer
+# cannot draw boxes/arrows). Style comes from figure_style.py, so typography
+# matches the data figures.
+# Project: mingmu (明目)
+
+figure_id: figure1_architecture
+title: "System architecture of Mingmu"
+figure_number: 1
+manuscript_section: Methods → 2.1 System overview
+
+core_conclusion: >-
+  Grading authority belongs to a deterministic, citation-backed rule layer; evidence
+  retrieval and the LLM only supply evidence and bounded review. Every report is
+  traceable to rule IDs, numbered evidence chunks and a recorded arbitration chain.
+
+archetype: schematic_led_composite
+
+panels:
+  - id: panel_a_architecture
+    role: primary
+    layout: full_width
+    title: "Three-layer pipeline with a traceability contract"
+    content: >-
+      Query → normalization (133 × 62 registries; UNKNOWN for unregistered entities) →
+      deterministic rule engine (16 rules, 38 citations, owns the grade) → risk-guided
+      retrieval (evidence store + LightRAG knowledge graph) → LLM arbiter (±1 corridor,
+      escalation floor) → structured report carrying rule IDs, evidence chunks and the
+      arbitration chain.
+    plot_type: schematic
+    rendered_by: scripts/figures_v2.py
+    annotations:
+      - "Colour bands carry role, not decoration: orange = the only layer that may set the grade, pink = bounded review, blue/green = the two evidence sources, grey/yellow = input/output"
+      - "Unfilled body areas keep type contrast and stop the diagram from reading as a set of filled blocks"
+      - "Stage numbers 1-4 run above the spine; arrows are labelled at the line, not inside chips"
+
+backend:
+  value: python
+  lock: true
+  fallback_policy: stop_and_report
+
+export:
+  dimensions_mm: [180, 96]
+  dpi: 600
+  formats: [svg, pdf, tiff, png]
+  editable_text: true
+  svg_fonttype: none
+  pdf_fonttype: 42
+  font_type: arial
+  font_size_range_pt: [5, 11]
+  line_width_range_pt: [0.4, 0.8]
+
+style:
+  theme: nmi_pastel
+  font_family: Arial
+  font_size_pt: 7
+  axes_linewidth: 0.8
+
+source_data:
+  csv_path: outputs/figures/source_data/figure1_architecture.csv
+  schema:
+    - column: component
+      values: [normalize, rule_engine, evidence_store, lightrag_kg, llm_arbiter]
+    - column: layer
+      values: [deterministic, retrieval, arbitration]
+    - column: inputs
+    - column: outputs
+    - column: source_code_file
+
+legend:
+  position: below
+  font_size_pt: 7
+  items:
+    - "Deterministic layer — the rule engine, not the LLM, owns the grade"
+    - "Retrieval layer — evidence and context only; never grades"
+    - "Arbitration layer — bounded ±1 review with a safety floor"
+
+accessibility:
+  alt_text: >-
+    Flow diagram: query, normalization, rule engine, parallel evidence store and
+    knowledge graph, LLM arbiter, structured report, with a traceability note.
+  color_blind_safe: true
+
+review_risks:
+  - id: llm_blackbox_appearance
+    risk: "A box diagram can imply the LLM decides"
+    mitigation: "Figure states 'owns the grade' on the rule engine and '±1 max' on the arbiter"
+  - id: missing_baseline_compare
+    risk: "Architecture alone does not show value"
+    mitigation: "Figure 2 and Table 3 carry the quantitative comparison"

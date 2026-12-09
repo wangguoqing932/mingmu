@@ -1,0 +1,195 @@
+明目项目 修复清单（完整版）
+日期：2026-10-09
+说明：含第一轮 A1-C7 全部条目，每条附进展标注；末尾为本轮新增 10 条
+
+
+================================================================
+【致命 · 先决定】
+================================================================
+
+A1 内部题库循环论证
+ - gold 由 build_dataset_intval.py 第160行 gold=rule severity 生成
+ - 233例里105例无证据锚定
+ - 三处口径打架：meta.json 写 exam_answer_key / construction_disclosure 承认非真题
+   / dataset_summary 写 rule_engine_reconstruction
+ - 三选一：(1) 降级为 consistency test，摘要删 internal validation sensitivity
+           (2) 只用128例有锚子集
+           (3) 人类专家双标注重建
+ - 验收：全文搜索 internal validation 无旧表述
+ - 进展：已选 (1)+(2)。role 改为 internal_consistency_test，
+         ground_truth_method 改为 rule_engine_design_intent，
+         新增 phase5_anchored_subset.json
+         （128例有锚 acc 0.859 / 105例纯设计表 acc 1.000）
+ - 残留：dataset.meta.json 的 source_ref 仍写"执业药师历年真题…自带标准答案"，
+         与同文件新字段矛盾 → 见新增第 1 条
+
+A2 泛化落差未产出
+ - PLAN 第308行要求 generalization gap = 内部减外部
+ - figure2 契约有 panel_c_generalization_gap
+ - 做：performance_by_dataset.csv 加 generalization_gap 列 + 补 figure2 panel C 数据
+ - 进展：列已加，但 performance_by_dataset.csv 只有 inscope 一行有值；
+         figure2 源数据 40 行，有 gap 值的行 = 0
+ - 残留：见新增第 3、4 条
+
+
+================================================================
+【严重】
+================================================================
+
+B1 稳健性扰动没做
+ - PLAN 第328行要求 >=50 对同义词/别名/中英互换，落差 <=0.05
+ - crosscut_analysis.json 里 robustness_perturbation 还是 TODO
+ - 进展：已跑 58 对，但设计只是"别名→归一化→同一ID"，必然通过
+         （drop=0.0，flips=0），测的是归一化层不是稳健性
+ - 残留：见新增第 5 条
+
+B2 校准严重超标
+ - calibration_ece = 0.502，目标 <=0.15
+ - 在 dev 上做温度缩放或 isotonic 后重算
+ - 进展：已做 isotonic，intval ECE 0.521 -> 0.027，达标并已披露
+ - 残留：校准未接进预测导出（新增第9条）；置信度阶梯过粗（新增第10条）
+
+B3 消融只跑了3/5
+ - 只有 rule_only / rule_kg
+ - 缺 outputs/phase5_ablation.json 和 outputs/tables/ablation_matrix.csv
+ - run_ablation.py 和 ablation_predictions.jsonl 未 git 提交
+ - 进展：已补齐 5 变体，矩阵已生成，脚本已入 git → 已完成
+
+B4 专家面板未落地
+ - figure3_expert_agreement.csv 只有表头 0 行
+ - EXPERT_PANEL.md 还有 9 处待填，双标注 0 例，无 kappa 文件
+ - 先统一设计：契约说4人 / PLAN说3人 / 文档说2+1
+ - 进展：无变化，仍 9 处待填、figure3 仍 96 字节 0 行
+ - 另：F4 判定快照过期（10-08），必须重跑 → 见新增第 7 条
+
+B5 唯一独立外部集只有8例
+ - cases_inscope.jsonl 全部 gold_status = provisional_pending_dual_annotation
+ - 这里系统只有 62.5% 准确率，对比自编题库 92.3%
+ - 状态：未变，依赖专家双标注（同 B4）
+
+B6 样本量四处打架
+ - layer1：meta 写118 / 表写115 / 实际115
+ - inscope：meta 写5 / 表写8 / 实际8
+ - 统一为 115 / 186 / 8
+ - 进展：表已统一（dataset_summary 与 validation_distribution 均已正确）
+ - 残留：extval 的 dataset.meta.json 仍写 118 与 5 → 见新增第 2 条
+
+
+================================================================
+【清理】
+================================================================
+
+C1 progress.json 数字漂移：entity_a 127->133，entity_b 60->62
+ - 已完成（现为 133 / 62）
+
+C2 performance_by_dataset.csv 列名 n->n_predictions
+ - 已完成（现为 n_predictions 加 n_cases 两列）
+
+C3 state.json lifecycle_stage 还是 executor，应切 writer
+ - 已完成（现为 writer，in_progress 为 writer.t7.1_outline）
+
+C4 中文路径致 venv 崩溃：.pth 指向含中文路径，必须设 PYTHONUTF8=1
+ - 已缓解：新增 docs/DEV_RUNBOOK.md 写明前置条件与迁移方案
+ - 可选未做：挪到纯 ASCII 路径
+
+C5 git add run_ablation.py 加 ablation_predictions.jsonl
+ - 已完成（工作区干净，三个新脚本均已跟踪）
+
+C6 configs/rules.yaml 第1行注释写 13 条，实际 15 条
+ - 判定不改：SHA 已冻结，改注释会触发 LightRAG 索引重建，
+   已在 DEV_RUNBOOK.md 记录，以 rule_list.csv 为准 → 维持现状
+
+C7 确认 OSF 跳过写进稿件 Limitations
+ - 已确认：PLAN.md 第13节已写明
+
+
+================================================================
+【本轮新发现，需修】
+================================================================
+
+1. intval 的 dataset.meta.json - source_ref 文字订正
+   文件：data/datasets/intval-exam-bank/dataset.meta.json
+   动作：source_ref 改为 exam-style self-authored vignettes
+         （照同文件 construction_disclosure 的口径）
+
+2. extval 的 dataset.meta.json - 三处订正
+   文件：data/datasets/extval-literature-cases/dataset.meta.json
+   (a) layer1 的 n：118 改为 115
+   (b) layer3 的 n：5 改为 8
+   (c) ground_truth_method：expert_adjudication 改为与实际情况一致
+       （如 provisional_pending_dual_annotation）
+
+3. 填 figure2 源数据的 gap 列
+   文件：outputs/figures/source_data/figure2_performance.csv
+   现状：40 行，有 generalization_gap 值的行 = 0
+   动作：按 metric 逐项算（内部一致性减外部迁移），
+         至少覆盖 4 个基线加 full_system
+
+4. 补全 performance_by_dataset.csv 的 gap 列
+   文件：outputs/tables/performance_by_dataset.csv
+   现状：只有 inscope 一行有值（accuracy 为 -0.298）
+   动作：其余行按同一口径补齐，或明确留空并说明为何不适用
+
+5. B1 扰动测试重做或改名
+   文件：outputs/phase5_perturbation.json、scripts/run_perturbation.py
+   动作二选一：
+     方案A：加真正的同义词替换、中英互换、句式变换，重新跑
+     方案B：改名为"别名归一化测试"，不要叫稳健性检验
+
+6. 专家名单（作者侧）
+   文件：docs/expert_review/EXPERT_PANEL.md
+   动作：填写 9 处待填；并统一设计（契约4人 / PLAN3人 / 文档2+1 三选一）
+
+7. F4 判定快照过期（第一优先，卡流程）
+   文件：outputs/phase5_f4_decision.json
+   现状：checked_at 为 2026-10-08 14:16，而 state 已进 writer.t7.1_outline
+   动作：重跑 python scripts/f4_decision.py 取当次快照
+
+8. figure3 无法渲染
+   文件：outputs/figures/source_data/figure3_expert_agreement.csv
+   动作：等专家 JSON 回传后重跑 scripts/generate_figure_source_data.py
+
+9. 校准没接进系统
+   文件：outputs/baseline_predictions.jsonl
+   现状：10840 行里没有任何 calibrated 字段
+   动作二选一：
+     方案A：把 isotonic 映射接进预测导出与界面
+     方案B：披露里明确写"校准仅用于报告 ECE，系统输出置信度未校准"
+
+10. 置信度阶梯过粗，需换说法
+    文件：outputs/phase5_calibration.json、outputs/methods_disclosure_notes.md D4
+    现状：predicted_confidence 只有 4 个非空取值（0.0 / 0.4 / 0.6 / 0.8），
+          且 10840 行里 8130 行置信度为空（75%）
+    动作：表述为"置信度阶梯过粗"这一发现，而非"校准问题已解决"；
+          空置信度 75% 一并披露
+
+
+================================================================
+修复优先级
+================================================================
+
+第一档 立刻（卡流程）
+  第 7 条  重跑 F4 快照
+
+第二档 论文硬伤（会被审稿人抓）
+  第 3 条  figure2 的 gap 列必须有数
+  第 5 条  扰动测试重做或改名
+  第 9 条  校准闭环或明确声明
+
+第三档 文字订正（十分钟）
+  第 1、2 条  元数据订正
+  第 10 条     校准表述
+
+第四档 依赖外部
+  第 6、8 条  专家名单与 figure3
+
+
+================================================================
+注意事项
+================================================================
+
+- 所有命令前先 set PYTHONUTF8=1
+- A1 虽已定调为方案 (1)+(2)，但第 1 条文字订正未完成前，
+  仍不要对外发布 internal validation sensitivity 类表述
+- validate_handoff.py 只查文件存在与非空，查不出 A1、A2 这类内容缺陷，
+  四个门全绿不等于可以开写，以本清单为准

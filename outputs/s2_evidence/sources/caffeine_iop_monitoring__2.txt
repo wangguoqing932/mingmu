@@ -1,0 +1,25 @@
+{"rule_id": "caffeine_iop_monitoring", "citation_title": "Caffeine and the eye.", "doi_or_url": "DOI 10.1016/j.survophthal.2018.10.005", "pmid": "30365973", "pmcid": "", "retrieved": "2026-12-08", "method": "pubmed efetch abstract", "chars": 1013}
+1. Surv Ophthalmol. 2019 May-Jun;64(3):334-344. doi: 
+10.1016/j.survophthal.2018.10.005. Epub 2018 Oct 24.
+
+Caffeine and the eye.
+
+Yoon JJ(1), Danesh-Meyer HV(2).
+
+Author information:
+(1)Department of Ophthalmology, University of Auckland, New Zealand.
+(2)Department of Ophthalmology, University of Auckland, New Zealand. Electronic 
+address: helendm@gmail.com.
+
+Caffeine, a popular psychostimulant that acts as an adenosine receptor 
+antagonist, is the most widely used drug in history, consumed daily by people 
+worldwide. Knowledge of the physiological and pathological effects of caffeine 
+is crucial in improving public health because of its widespread use. We provide 
+a summary of the current evidence on the effect of caffeine on the eye. Most of 
+the research conducted to date is in relation to cataract and glaucoma, two of 
+the most common eye diseases among the elderly.
+
+Copyright © 2018 Elsevier Inc. All rights reserved.
+
+DOI: 10.1016/j.survophthal.2018.10.005
+PMID: 30365973 [Indexed for MEDLINE]

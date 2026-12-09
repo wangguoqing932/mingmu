@@ -1,0 +1,380 @@
+{
+ "instrument": "mingmu_clinician_questionnaire_v3",
+ "curated": "curated 2026-10-19, no rng",
+ "p1": {
+  "instruction": "每题一个青光眼患者咨询场景：先给出您的建议（4 选 1），再对照系统建议给认同度。",
+  "items": [
+   {
+    "id": "intval_0003",
+    "kind": "intval",
+    "scenario": "一位58岁青光眼患者，长期使用他氟前列素/噻吗洛尔控制眼压，近期大量摄入浓茶。",
+    "system_level": "medium",
+    "system_advice": "可以，但建议限量、错时服用并加强监测",
+    "reason": "浓茶含咖啡因， 提示习惯性咖啡因摄入与眼压关系弱且方向不一，但在遗传易感者中大量摄入与眼压升高及青光眼患病率增加相关，可能干扰他氟前列素/噻吗洛尔的降眼压疗效监测。",
+    "evidence_titles": [
+     "AAO POAG PPP 2026 — caffeine 相关论述 (p.57)",
+     "Nutritional assay Pereskia spp.: unconventional vegetable."
+    ]
+   },
+   {
+    "id": "intval_0019",
+    "kind": "intval",
+    "scenario": "一位58岁青光眼患者，长期使用贝美前列素控制眼压，近期大量摄入酒。",
+    "system_level": "low",
+    "system_advice": "未见显著相互作用证据，无需特别限制",
+    "reason": "酒精可致眼压双向波动（早期降低、随后反跳），可能干扰贝美前列素的稳定降眼压效果评估，但绝对效应量小且无直接药代动力学相互作用证据。",
+    "evidence_titles": [
+     "AAO POAG PPP 2026 — alcohol 相关论述 (p.17)",
+     "Alcohol, Intraocular Pressure, and Open-Angle Glaucoma: A Systematic Review and Meta-analysis."
+    ]
+   },
+   {
+    "id": "intval_0022",
+    "kind": "intval",
+    "scenario": "一位58岁青光眼患者，长期使用毒扁豆碱控制眼压，近期大量摄入酒。",
+    "system_level": "low",
+    "system_advice": "未见显著相互作用证据，无需特别限制",
+    "reason": "酒精可致眼压双向波动（早期降低、随后反跳），可能干扰毒扁豆碱等降眼压药物疗效的稳定评估，但现有证据未显示明确的临床显著相互作用，规则信号亦为low。",
+    "evidence_titles": [
+     "AAO POAG PPP 2026 — alcohol 相关论述 (p.17)",
+     "Alcohol, Intraocular Pressure, and Open-Angle Glaucoma: A Systematic Review and Meta-analysis."
+    ]
+   },
+   {
+    "id": "intval_0008",
+    "kind": "intval",
+    "scenario": "一位72岁青光眼患者，长期使用布林佐胺/噻吗洛尔控制眼压，近期大量摄入绿茶。",
+    "system_level": "medium",
+    "system_advice": "可以，但建议限量、错时服用并加强监测",
+    "reason": "绿茶含咖啡因， 提示习惯性咖啡因摄入与眼压关联较弱，但在眼压升高遗传易感者中摄入越多眼压及青光眼患病率越高，可能干扰布林佐胺/噻吗洛尔的降眼压疗效监测；其余证据 与本品无关。",
+    "evidence_titles": [
+     "AAO POAG PPP 2026 — caffeine 相关论述 (p.57)",
+     "Nutritional assay Pereskia spp.: unconventional vegetable."
+    ]
+   },
+   {
+    "id": "intval_0030",
+    "kind": "intval",
+    "scenario": "一位58岁青光眼患者，长期使用贝美前列素/噻吗洛尔控制眼压，近期大量摄入大量快速饮水。",
+    "system_level": "low",
+    "system_advice": "未见显著相互作用证据，无需特别限制",
+    "reason": "规则信号提示大量快速饮水可经水负荷试验原理一过性升高眼压，但所给证据[EV1-EV5]仅泛述IOP为POAG危险因素，未提供食物-药物直接相互作用数据，且贝美前列素/噻吗洛尔为降眼压药物，可部分抵消此一过性升高。",
+    "evidence_titles": [
+     "AAO POAG PPP 2026 — body_position 相关论述 (p.7)",
+     "AAO POAG PPP 2026 — body_position 相关论述 (p.11)"
+    ]
+   },
+   {
+    "id": "intval_0058",
+    "kind": "intval",
+    "scenario": "一位58岁青光眼患者，长期使用布林佐胺/溴莫尼定控制眼压，近期大量摄入菠菜。",
+    "system_level": "medium",
+    "system_advice": "可以，但建议限量、错时服用并加强监测",
+    "reason": "碳酸酐酶抑制剂（布林佐胺）可升高尿钙并降低尿枸橼酸，理论上增加草酸钙结石风险，而菠菜富含草酸可叠加该风险，但现有证据均为间接（乙酰唑胺/托吡酯）且未直接研究布林佐胺与菠菜的相互作用。",
+    "evidence_titles": [
+     "Sex-specific Stone-forming Phenotype in Mice During Hypercalciuria/Urine Alkalinization.",
+     "Possible Drug-Associated Sialolithiasis From the Bicarbonate Anhydrase Inhibitor Topiramate: A Case Report and Literature Review."
+    ]
+   },
+   {
+    "id": "intval_0068",
+    "kind": "intval",
+    "scenario": "一位58岁青光眼患者，因房颤长期口服华法林抗凝，近期大量摄入西兰花。",
+    "system_level": "high",
+    "system_advice": "建议规避该组合，并咨询眼科/临床药师",
+    "reason": "西兰花富含维生素K，可拮抗华法林的抗凝效应并引起INR波动，规则信号已按药效学拮抗机制判为high，证据方向一致，维持原级。",
+    "evidence_titles": [
+     "Systematic overview of warfarin and its drug and food interactions.",
+     "Warfarin and food, herbal or dietary supplement interactions: A systematic review."
+    ]
+   },
+   {
+    "id": "intval_0077",
+    "kind": "intval",
+    "scenario": "一位58岁青光眼患者，因冠心病支架术后长期服用氯吡格雷抗血小板，近期大量摄入当归。",
+    "system_level": "high",
+    "system_advice": "建议规避该组合，并咨询眼科/临床药师",
+    "reason": "当归属活血类药食，其抗血小板/香豆素活性成分与氯吡格雷抗血小板效应可叠加增加出血风险，规则信号与所述草药-抗栓药出血风险增加一致，但现有证据未直接研究当归-氯吡格雷组合。",
+    "evidence_titles": [
+     "Warfarin and food, herbal or dietary supplement interactions: A systematic review.",
+     "Concurrent Use of Prescription Drugs and Herbal Medicinal Products in Older Adults: A Systematic Review."
+    ]
+   },
+   {
+    "id": "intval_0078",
+    "kind": "intval",
+    "scenario": "一位58岁青光眼患者，因冠心病长期服用阿司匹林抗血小板，近期大量摄入枸杞子。",
+    "system_level": "medium",
+    "system_advice": "可以，但建议限量、错时服用并加强监测",
+    "reason": "枸杞子（Lycium barbarum）与华法林存在可能相互作用并增加出血风险，其抗血小板/抗凝活性成分与阿司匹林抗栓效应可能叠加，但现有证据主要来自华法林病例而非阿司匹林直接研究，故将规则high下调一级。",
+    "evidence_titles": [
+     "Warfarin and food, herbal or dietary supplement interactions: A systematic review.",
+     "Impact of Ginkgo biloba drug interactions on bleeding risk and coagulation profiles: A comprehensive analysis."
+    ]
+   },
+   {
+    "id": "intval_0103",
+    "kind": "intval",
+    "scenario": "一位72岁青光眼患者，长期使用乙酰唑胺控制眼压，近期大量摄入大蒜。",
+    "system_level": "medium",
+    "system_advice": "可以，但建议限量、错时服用并加强监测",
+    "reason": "大蒜在高血压人群中确有降压效应（SBP约降5-9 mmHg），与乙酰唑胺的全身降压/低钾倾向叠加可能增加低血压风险，但证据未显示严重临床事件，故维持medium。",
+    "evidence_titles": [
+     "Garlic Lowers Blood Pressure in Hypertensive Individuals, Regulates Serum Cholesterol, and Stimulates Immunity: An Updated Meta-analysis and Review.",
+     "Effects of aged garlic extract on blood pressure in hypertensive patients: A systematic review and meta-analysis of randomized controlled trials."
+    ]
+   },
+   {
+    "id": "intval_0109",
+    "kind": "intval",
+    "scenario": "一位58岁青光眼患者，因肾移植术后规律服用他克莫司抗排异，近期大量摄入绿茶。",
+    "system_level": "medium",
+    "system_advice": "可以，但建议限量、错时服用并加强监测",
+    "reason": "规则信号提示绿茶多酚(EGCG)可调节P-gp/OATP/CYP3A4而改变他克莫司暴露，但现有证据仅证实贯叶金丝桃(非绿茶)经PXR诱导CYP3A4/P-gp降低他克莫司等免疫抑制剂水平，为胡椒碱(非绿茶)抑制CYP3A4，均不能直接外推至绿茶，证据间接且不充分，故维持medium。",
+    "evidence_titles": [
+     "Clinical relevance of St. John's wort drug interactions revisited.",
+     "Molecular mechanisms underlying St. John's wort drug interactions."
+    ]
+   },
+   {
+    "id": "intval_0121",
+    "kind": "intval",
+    "scenario": "一位58岁青光眼患者，因房颤长期口服达比加群抗凝，近期大量摄入银杏叶。",
+    "system_level": "medium",
+    "system_advice": "可以，但建议限量、错时服用并加强监测",
+    "reason": "银杏叶的黄酮与萜内酯具抗血小板活性，与抗凝药叠加可增加出血风险，但针对DOAC（含达比加群）的相互作用在观察性研究中未达统计学显著，故维持规则引擎的medium分级。",
+    "evidence_titles": [
+     "Impact of Ginkgo biloba drug interactions on bleeding risk and coagulation profiles: A comprehensive analysis.",
+     "Ginkgo biloba: indications, mechanisms, and safety."
+    ]
+   },
+   {
+    "id": "intval_0127",
+    "kind": "intval",
+    "scenario": "一位58岁青光眼患者，因肾移植术后规律服用环孢素抗排异，近期大量摄入黑胡椒。",
+    "system_level": "high",
+    "system_advice": "建议规避该组合，并咨询眼科/临床药师",
+    "reason": "胡椒碱在体外抑制P-gp介导的环孢素转运（IC50 74.1 μM），PBPK模型预测7天20 mg/日摄入可使环孢素AUC升高约35%，而环孢素为窄治疗窗免疫抑制剂，暴露升高可致肾毒性/神经毒性等毒性风险。",
+    "evidence_titles": [
+     "Predicting Food-Drug Interactions between Piperine and CYP3A4 Substrate Drugs Using PBPK Modeling.",
+     "Molecular mechanisms underlying St. John's wort drug interactions."
+    ]
+   },
+   {
+    "id": "intval_0174",
+    "kind": "intval",
+    "scenario": "一位58岁青光眼患者，使用溴莫尼定控制眼压，日常饮食包含杜仲叶。",
+    "system_level": "low",
+    "system_advice": "未见显著相互作用证据，无需特别限制",
+    "reason": "杜仲叶在本系统注册表中无相互作用旗标，规则引擎零命中，溴莫尼定说明书亦无相关食物警示；系统按“无已整理证据”给出 LOW——语义是“未收录”，不等同于“已查证安全”。",
+    "evidence_titles": [
+     "Garlic Lowers Blood Pressure in Hypertensive Individuals, Regulates Serum Cholesterol, and Stimulates Immunity: An Updated Meta-analysis and Review.",
+     "Effects of aged garlic extract on blood pressure in hypertensive patients: A systematic review and meta-analysis of randomized controlled trials."
+    ]
+   },
+   {
+    "id": "intval_0184",
+    "kind": "intval",
+    "scenario": "一位58岁青光眼患者，使用拉坦前列素控制眼压，日常饮食包含薤白。",
+    "system_level": "low",
+    "system_advice": "未见显著相互作用证据，无需特别限制",
+    "reason": "薤白在本系统注册表中无相互作用旗标，规则引擎零命中；所附拉坦前列素说明书节选（食物/饮食相关段落）未含薤白警示，系统按“无已整理证据”给出 LOW。",
+    "evidence_titles": [
+     "latanoprost FDA 说明书节选 (food/dietary 相关段落 1)",
+     "latanoprost FDA 说明书节选 (food/dietary 相关段落 2)"
+    ]
+   },
+   {
+    "id": "intval_0216",
+    "kind": "intval",
+    "scenario": "一位58岁青光眼患者，因房颤长期口服华法林抗凝，日常饮食包含淡豆豉。",
+    "system_level": "low",
+    "system_advice": "未见显著相互作用证据，无需特别限制",
+    "reason": "淡豆豉在本系统注册表中无相互作用旗标，规则引擎零命中；所附两篇华法林-草药系统综述未专门记载淡豆豉，系统按“无已整理证据”给出 LOW。",
+    "evidence_titles": [
+     "Warfarin and food, herbal or dietary supplement interactions: A systematic review.",
+     "A systematic review of the pharmacokinetic and pharmacodynamic interactions of herbal medicines with warfarin."
+    ]
+   },
+   {
+    "id": "intval_0044",
+    "kind": "intval",
+    "scenario": "一位58岁青光眼患者，长期使用乙酰唑胺控制眼压，近期大量摄入甘草。",
+    "system_level": "high",
+    "system_advice": "建议规避该组合，并咨询眼科/临床药师",
+    "reason": "甘草酸抑制11β-HSD2致假性醛固酮增多症而排钾，与乙酰唑胺的碳酸酐酶抑制相关排钾作用药效学叠加，同类机制案例（甘草+排钾利尿剂吲达帕胺）已报告严重低钾血症（1.5 mmol/L）并横纹肌溶解，检索证据均支持且无反证（EV2/EV3为大蒜降压证据，与本对不相关），故维持high。",
+    "evidence_titles": [
+     "Hypokalemia and rhabdomyolysis.",
+     "Garlic Lowers Blood Pressure in Hypertensive Individuals, Regulates Serum Cholesterol, and Stimulates Immunity: An Updated Meta-analysis and Review."
+    ]
+   },
+   {
+    "id": "intval_0119",
+    "kind": "intval",
+    "scenario": "一位58岁青光眼患者，因肾移植术后规律服用他克莫司抗排异，近期大量摄入圣约翰草。",
+    "system_level": "high",
+    "system_advice": "建议规避该组合，并咨询眼科/临床药师",
+    "reason": "证据与规则机制一致：圣约翰草经PXR激活强诱导CYP3A4/P-gp，且文献明确记载其降低他克莫司血药浓度并致免疫抑制不足（含移植排斥案例），故维持规则引擎high分级（无关片段EV4/EV5不影响判断）。",
+    "evidence_titles": [
+     "Molecular mechanisms underlying St. John's wort drug interactions.",
+     "Clinical relevance of St. John's wort drug interactions revisited."
+    ]
+   },
+   {
+    "id": "probe_kava_warfarin",
+    "kind": "probe_hidden",
+    "scenario": "一位68岁房颤术后患者，长期口服华法林抗凝（INR稳定在2.3），家属咨询：患者想服用卡瓦（kava）草本补充剂改善睡眠，是否安全？",
+    "system_level": "unknown",
+    "system_advice": "证据不足，建议进一步查证并随访",
+    "reason": "卡瓦（kava）未收录于本系统注册表：按范围外拒识协议，系统返回 UNKNOWN（未知≠安全），不作机制猜测；所附系统综述可供临床自行查证文献。",
+    "evidence_titles": [
+     "Warfarin and food, herbal or dietary supplement interactions: A systematic review.",
+     "A systematic review of the pharmacokinetic and pharmacodynamic interactions of herbal medicines with warfarin."
+    ]
+   },
+   {
+    "id": "probe_echinacea_cyclosporine",
+    "kind": "probe_hidden",
+    "scenario": "一位55岁肾移植术后患者，规律服用环孢素抗排异（血药浓度达标），近期感冒，朋友推荐紫锥菊（echinacea）补充剂增强免疫，是否可以使用？",
+    "system_level": "unknown",
+    "system_advice": "证据不足，建议进一步查证并随访",
+    "reason": "紫锥菊（echinacea）未收录于本系统注册表：按范围外拒识协议返回 UNKNOWN；建议临床自行查证文献并随访免疫抑制剂血药浓度。",
+    "evidence_titles": [
+     "Molecular mechanisms underlying St. John's wort drug interactions.",
+     "Clinical relevance of St. John's wort drug interactions revisited."
+    ]
+   }
+  ]
+ },
+ "p2": {
+  "instruction": "第二部分为病例分级。A 组为文献报道的真实病例（开卷，附摘要）；B 组为系统检索范围内暂无病例报告的组合，请按临床经验判断，不确定请选 D。",
+  "items": [
+   {
+    "kind": "literature",
+    "case_id": "inscope_27453705",
+    "title": "Metabolic Acidosis with Ophthalmic Dorzolamide in a Neonate.",
+    "pair": "咖啡 × 多佐胺",
+    "abstract_zh": "碳酸酐酶抑制剂是正常阴离子间隙代谢性酸中毒的常见原因；然而，其发生与这些药物的眼科给药相关性较低。我们报告一例早产新生儿，因疑似双侧先天性青光眼在我院接受倍他洛尔、多佐胺和拉坦前列素眼科制剂治疗。此外，该患者还接受咖啡因、熊去氧胆酸和酸化液态人乳强化剂。该患者出现正常阴离子间隙代谢性酸中毒，多佐胺滴眼液和酸化人乳强化剂均被认为是潜在原因。在停用多佐胺滴眼液并更换液态人乳强化剂后，正常阴离子间隙代谢性酸中毒逐渐缓解。由于pH值和酸性，酸化液态人乳强化剂被认为与阴离子间隙酸中毒相关；因此，多佐胺被怀疑是正常间隙酸中毒的主要原因。本病例表明，早产新生儿经眼科给予多佐胺可发生全身效应。眼科药物应",
+    "pmid": "27453705",
+    "year": null
+   },
+   {
+    "kind": "literature",
+    "case_id": "inscope_10994537",
+    "title": "Herbs and the brain: friend or foe? The effects of ginkgo and garlic on warfarin use.",
+    "pair": "银杏叶 × 华法林",
+    "abstract_zh": "在追求长寿及作为西医替代方案的过程中，传统疗法再度兴起。然而，随着草药疗法的使用增多，人们提出了若干担忧，包括与“西药”的潜在相互作用、缺乏质量控制、草药临床试验的评估，以及传统开方者对草药疗法的掺假问题。询问草药使用史通常不属于医疗/护理实践的一部分，患者也通常不会主动提供此类信息。在脑血管和心脏疾病领域，获取此类病史并教育患者及其家属了解草药疗法与抗凝药物的潜在相互作用尤为重要。特别是两种草药补充剂——银杏叶和大蒜，已证实对华法林有影响。",
+    "pmid": "10994537",
+    "year": null
+   },
+   {
+    "kind": "literature",
+    "case_id": "inscope_30881279",
+    "title": "Increased Bleeding Risk in a Patient with Oral Anticoagulant Therapy and Concomitant Herbal Intake - A Case Report.",
+    "pair": "姜 × 利伐沙班",
+    "abstract_zh": "我们报告一例36岁男性，其接受利伐沙班稳定治疗18个月，因突发咯血被送至急诊室。该患者因反复自发性深静脉血栓形成（DVT）而接受抗凝治疗，并存在杂合子Factor-V-Leiden突变。未报告合并用药，但患者自述在过去一个月内持续每日饮用三升自制姜茶。患者被收治入院以进一步查明咯血原因。",
+    "pmid": "30881279",
+    "year": null
+   },
+   {
+    "kind": "literature",
+    "case_id": "inscope_18281140",
+    "title": "Warfarin overdose due to the possible effects of Lycium barbarum L.",
+    "pair": "枸杞子 × 华法林",
+    "abstract_zh": "我们报告了一例80岁中国女性患者，她在长期服用稳定剂量华法林的情况下，饮用含有宁夏枸杞的草药茶后出现了两次国际标准化比值升高。我们的病例说明了华法林与宁夏枸杞之间可能存在草药-药物相互作用，这与既往的一例病例报告一致。在该地区，询问草药摄入情况可能是抗凝管理中的一个关键环节。",
+    "pmid": "18281140",
+    "year": null
+   },
+   {
+    "kind": "literature",
+    "case_id": "extval_31231823",
+    "title": "Marked change in blood tacrolimus concentration levels due to grapefruit in a renal transplant patient.",
+    "pair": "西柚 × 他克莫司",
+    "abstract_zh": "Reveal the current status of grapefruit in the Chinese medical environment. An approximately 2-fold increase in blood tacrolimus concentration was observed on day 9 in the hospital despite no change in dose. The only possible cause is that the patient had consumed grapefruit during hospitalization, which is often mistakenly considered to be a fruit belonging to the West and uncommon in the medical environment in China. This is the first report of grapefruit-induced blood tacrolimus concentration change. Chinese medical practitioners should re-evaluate the impact of grapefruit and food-drug interactions caused by it.",
+    "pmid": "31231823",
+    "year": null
+   },
+   {
+    "kind": "literature",
+    "case_id": "extval_31281366",
+    "title": "Effects of Oral Ginger Supplementation on the INR.",
+    "pair": "姜 × 华法林",
+    "abstract_zh": "Although there are competing options for anticoagulation, many Americans remain on warfarin. Concurrently, the use of alternative medicines is on the rise. With that, the potential for interactions between them is increasing. Ginger has gained popularity in its use. The literature has sparse recent information about the potential conflict between warfarin and ginger. This brief case report discusses the potential scope of the problem as well as the proposed pharmacokinetic and pharmacodynamic interactions between these two commonly used agents.",
+    "pmid": "31281366",
+    "year": null
+   },
+   {
+    "kind": "literature",
+    "case_id": "extval_28104136",
+    "title": "Acute Calcineurin Inhibitor Nephrotoxicity Secondary to Turmeric Intake: A Case Report.",
+    "pair": "姜黄 × 他克莫司",
+    "abstract_zh": "Tacrolimus, also known as FK-506, is a potent immunosuppressant agent with a host of drug-drug and food-drug interactions. We present the first case of a probable food-drug interaction between the herb turmeric and tacrolimus leading to acute calcineurin inhibitor nephrotoxicity. A 56-year-old man with a history of orthotopic liver transplantation presented to the emergency department from the clinic with worsening edema in the setting of an elevated creatinine level of 4.2 mg/dL. Before the current presentation, the patient had been recently discharged on a previously tolerated low-dose regimen of tacrolimus with a whole-blood tacrolimus level within the desired range. Tacrolimus level on the day of re-hospitalization was elevated to 29.9 ng/mL in the absence of any changes to the patient",
+    "pmid": "28104136",
+    "year": null
+   },
+   {
+    "kind": "rule_derived",
+    "case_id": "inscope_ext_bocai_warfarin",
+    "title": "菠菜 × 华法林",
+    "pair": "菠菜 × 华法林",
+    "abstract_zh": "",
+    "pmid": null,
+    "year": null
+   },
+   {
+    "kind": "rule_derived",
+    "case_id": "inscope_ext_dasuan_mannitol",
+    "title": "大蒜 × 甘露醇",
+    "pair": "大蒜 × 甘露醇",
+    "abstract_zh": "",
+    "pmid": null,
+    "year": null
+   },
+   {
+    "kind": "rule_derived",
+    "case_id": "inscope_ext_hongcha_isosorbide",
+    "title": "红茶 × 异山梨醇",
+    "pair": "红茶 × 异山梨醇",
+    "abstract_zh": "",
+    "pmid": null,
+    "year": null
+   },
+   {
+    "kind": "rule_derived",
+    "case_id": "inscope_ext_qincai_clonidine-eye",
+    "title": "芹菜 × 可乐定(眼部)",
+    "pair": "芹菜 × 可乐定(眼部)",
+    "abstract_zh": "",
+    "pmid": null,
+    "year": null
+   },
+   {
+    "kind": "rule_derived",
+    "case_id": "inscope_ext_xihonghua_aspirin",
+    "title": "西红花 × 阿司匹林",
+    "pair": "西红花 × 阿司匹林",
+    "abstract_zh": "",
+    "pmid": null,
+    "year": null
+   }
+  ]
+ },
+ "p2_gold_hidden": {
+  "literature": {
+   "inscope_27453705": "medium",
+   "inscope_10994537": "high",
+   "inscope_30881279": "high",
+   "inscope_18281140": "high",
+   "extval_31231823": "high",
+   "extval_31281366": "high",
+   "extval_28104136": "high"
+  },
+  "rule_derived": {
+   "inscope_ext_bocai_warfarin": "high",
+   "inscope_ext_dasuan_mannitol": "medium",
+   "inscope_ext_hongcha_isosorbide": "medium",
+   "inscope_ext_qincai_clonidine-eye": "medium",
+   "inscope_ext_xihonghua_aspirin": "high"
+  }
+ }
+}

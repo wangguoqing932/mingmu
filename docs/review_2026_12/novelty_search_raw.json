@@ -1,0 +1,203 @@
+{
+ "executed": "2026-12-06",
+ "databases": {
+  "PubMed": {
+   "P1": {
+    "query": "(\"food-drug interactions\"[tiab] OR \"herb-drug interactions\"[tiab] OR \"food drug interaction\"[tiab] OR \"dietary supplement-drug\"[tiab]) AND (ophthalmic[tiab] OR ophthalmology[tiab] OR glaucoma[tiab] OR \"intraocular pressure\"[tiab] OR \"eye drops\"[tiab])",
+    "count": 0,
+    "ids": []
+   },
+   "P2": {
+    "query": "(\"food-drug interactions\"[MeSH] AND glaucoma[MeSH])",
+    "count": 0,
+    "ids": []
+   },
+   "P3": {
+    "query": "(\"decision support system\"[tiab] OR \"clinical decision support\"[tiab]) AND (\"food-drug\"[tiab] OR \"herb-drug\"[tiab] OR \"food drug\"[tiab]) AND (screening[tiab] OR ophthalm*[tiab])",
+    "count": 1,
+    "ids": [
+     "42536629"
+    ]
+   }
+  },
+  "EuropePMC": {
+   "E1": {
+    "query": "(TITLE_ABS:\"food-drug interaction\" OR TITLE_ABS:\"herb-drug interaction\" OR TITLE_ABS:\"dietary supplement-drug\") AND (TITLE_ABS:ophthalmic OR TITLE_ABS:ophthalmology OR TITLE_ABS:glaucoma OR TITLE_ABS:\"intraocular pressure\")",
+    "count": 0,
+    "titles": []
+   },
+   "E2": {
+    "query": "(TITLE_ABS:\"clinical decision support\" OR TITLE_ABS:\"decision support system\") AND (TITLE_ABS:\"food-drug\" OR TITLE_ABS:\"herb-drug\") AND (TITLE_ABS:screening OR TITLE_ABS:ophthalm*)",
+    "count": 1,
+    "titles": [
+     "Herbal medicine use disclosure, database-flagged potential herb-drug interactions, and inter - interaction database concordance among patients with non-communicable diseases in Vietnam: A multicenter "
+    ]
+   },
+   "E3": {
+    "query": "(TITLE_ABS:\"herbal medicine\" OR TITLE_ABS:\"traditional Chinese medicine\") AND TITLE_ABS:glaucoma AND (TITLE_ABS:interaction OR TITLE_ABS:safety)",
+    "count": 10,
+    "titles": [
+     "Advances in Traditional Chinese Medicine for Diabetic Glaucoma: A Systematic Review From Holistic Pathogenesis to Multi-Target Interventions.",
+     "A review of using Traditional Chinese Medicine in the management of glaucoma and cataract.",
+     "Exploring the potential mechanisms of Erigeron breviscapus in the treatment of glaucoma based on network pharmacology and molecular docking.",
+     "Effects and Safety of Press-Needle Therapy for Improving Visual Function and Eye Blood Circulation in Patients With Glaucoma With Controlled Intraocular Pressure: Study Protocol for a Multicenter Rand",
+     "Effects and safety of press-needle therapy for improving visual function and eye blood circulation in glaucoma patients with controlled IOP: Study protocol for a multi-centre randomized controlled tri",
+     "Study on the mechanism of Qiju Dihuang pill in the treatment of ophthalmic diseases based on systems pharmacology.",
+     "Mechanisms of Qing-Gan Li-Shui Formulation in Ameliorating Primary Open Angle Glaucoma: An Analysis Based on Network Pharmacology.",
+     "Efficacy and safety of Bujing Yishi tablet for glaucoma with controlled IOP: study protocol for a multi-centre randomized controlled trial.",
+     "The effect of Bushen Huoxue method in treating glaucoma: A protocol for systematic review and meta-analysis.",
+     "Areview of botanical characteristics, phytochemistry, clinical relevance in efficacy and safety of Lycium barbarum fruit (Goji)"
+    ]
+   }
+  },
+  "Crossref": {
+   "C1": {
+    "query": "food drug interaction screening glaucoma ophthalmic decision support",
+    "total": 5006253,
+    "items": [
+     {
+      "title": "An Intelligent Clinical Decision Support Framework for Automated Glaucoma Screening Using a Dual-Architecture Deep Ensemble of Mobilenetv2 and Inceptionv3",
+      "year": 2026,
+      "type": "journal-article",
+      "doi": "10.25258/ijddt.16.56s.19",
+      "venue": "International Journal of Drug Delivery Technology"
+     },
+     {
+      "title": "Issues in Screening for Glaucoma",
+      "year": 2007,
+      "type": "journal-article",
+      "doi": "10.1080/09286580701427053",
+      "venue": "Ophthalmic Epidemiology"
+     },
+     {
+      "title": "Differences between screening sites in a glaucoma screening program",
+      "year": 2002,
+      "type": "journal-article",
+      "doi": "10.1076/opep.9.4.225.1510",
+      "venue": "Ophthalmic Epidemiology"
+     },
+     {
+      "title": "Introduction to Ocular Hypertension and Glaucoma and an Overview of Drug Screening Funnels for Discovering and Characterizing New Intraocular Pressure-Reducing Compounds",
+      "year": 2025,
+      "type": "book-chapter",
+      "doi": "10.2174/9789815324334125010005",
+      "venue": "Research Protocols for Ophthalmic Disease Mechanisms and Therapeutics: Glaucoma - Ocular Hypertension"
+     },
+     {
+      "title": "Evaluation of an optimized context-aware clinical decision support system for drug-drug interaction screening",
+      "year": 2021,
+      "type": "journal-article",
+      "doi": "10.1016/j.ijmedinf.2021.104393",
+      "venue": "International Journal of Medical Informatics"
+     },
+     {
+      "title": "Ophthalmic Drug Development",
+      "year": 1998,
+      "type": "journal-article",
+      "doi": "10.1097/00061198-199806000-00009",
+      "venue": "Journal of Glaucoma"
+     },
+     {
+      "title": "Screening for primary open‐angle glaucoma: a review",
+      "year": 1995,
+      "type": "journal-article",
+      "doi": "10.1046/j.1475-1313.1995.0150s2s27.x",
+      "venue": "Ophthalmic and Physiological Optics"
+     },
+     {
+      "title": "SSRN Research Integrity Decision Support (AURA): an LLM-assisted decision-support layer for preprint screening at scale",
+      "year": 2026,
+      "type": "proceedings-article",
+      "doi": "10.14293/s2199-ssp-am26-01004",
+      "venue": "SSRN Research Integrity Decision Support (AURA): an LLM-assisted decision-support layer for preprint screening at scale"
+     }
+    ]
+   },
+   "C2": {
+    "query": "herb drug interaction clinical decision support system screening",
+    "total": 11007009,
+    "items": [
+     {
+      "title": "Reducing Herb-Drug Interaction Risks: A Clinical Decision Support System for Community Pharmacy (Preprint)",
+      "year": 2023,
+      "type": "posted-content",
+      "doi": "10.2196/preprints.47649",
+      "venue": ""
+     },
+     {
+      "title": "Evaluation of an optimized context-aware clinical decision support system for drug-drug interaction screening",
+      "year": 2021,
+      "type": "journal-article",
+      "doi": "10.1016/j.ijmedinf.2021.104393",
+      "venue": "International Journal of Medical Informatics"
+     },
+     {
+      "title": "Systematic developments of evidence-based Chinese herb-drug interaction monographs for a clinical decision-support database",
+      "year": 2026,
+      "type": "journal-article",
+      "doi": "10.26599/ecmta.2026.9570040",
+      "venue": "Evidence-Based Chinese Medicine and Technology Assessment"
+     },
+     {
+      "title": "Med Guard: An AI-Assisted Clinical Decision Support System for Drug-to-Drug Interaction Analysis",
+      "year": 2026,
+      "type": "proceedings-article",
+      "doi": "10.1109/ickecs70176.2026.11527507",
+      "venue": "2026 4th International Conference on Knowledge Engineering and Communication Systems (ICKECS)"
+     },
+     {
+      "title": "Herb–Drug Interactions: A Holistic Decision Support System in Healthcare",
+      "year": 2022,
+      "type": "proceedings-article",
+      "doi": "10.1109/healthcom54947.2022.9982729",
+      "venue": "2022 IEEE International Conference on E-health Networking, Application &amp; Services (HealthCom)"
+     },
+     {
+      "title": "An Evaluation of Drug-Drug Interaction Alerts Produced by Clinical Decision Support Systems in a Tertiary Hospital",
+      "year": 2023,
+      "type": "journal-article",
+      "doi": "10.7759/cureus.43141",
+      "venue": "Cureus"
+     },
+     {
+      "title": "The Sfinx/Pharao Computerized Decision Support System (Cdss) On Drug-Drug Interactions And Pharmacodynamics",
+      "year": 2015,
+      "type": "journal-article",
+      "doi": "10.1016/j.clinthera.2015.05.455",
+      "venue": "Clinical Therapeutics"
+     },
+     {
+      "title": "Frequency of drug and herb use, drug-drug interaction and drug-herb interaction among elderly",
+      "year": 2018,
+      "type": "journal-article",
+      "doi": "10.1093/eurpub/cky212.421",
+      "venue": "European Journal of Public Health"
+     }
+    ]
+   }
+  }
+ },
+ "prior_art_confirmed": [
+  {
+   "title": "Reducing Herb-Drug Interaction Risks: A Clinical Decision Support System for Community Pharmacy (Preprint)",
+   "year": 2023,
+   "doi": "10.2196/preprints.47649"
+  },
+  {
+   "title": "Herb-Drug Interactions: A Holistic Decision Support System in Healthcare",
+   "year": 2022,
+   "doi": "10.1109/healthcom54947.2022.9982729"
+  },
+  {
+   "title": "Systematic developments of evidence-based Chinese herb-drug interaction monographs for a clinical decision-support database",
+   "year": 2026,
+   "doi": "10.26599/ecmta.2026.9570040"
+  },
+  {
+   "title": "Evaluation of an optimized context-aware clinical decision support system for drug-drug interaction screening",
+   "year": 2021,
+   "doi": "10.1016/j.ijmedinf.2021.104393"
+  }
+ ],
+ "narrowed_claim": "No ophthalmology-specialised food-drug interaction screening and grading decision support system was identified in PubMed, Europe PMC or Crossref. Herb-drug interaction decision support systems do exist and are cited; the difference claimed here is the ophthalmic route context and the evaluation design, not first construction."
+}

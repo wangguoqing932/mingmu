@@ -1,0 +1,12 @@
+{
+  "design": "alias-swap perturbation (first registry alias, CN↔EN), full_system v2.2, 5-seed case-majority",
+  "n_pairs": 58,
+  "acceptance": "accuracy drop <= 0.05",
+  "accuracy_original": 0.948,
+  "accuracy_perturbed": 0.948,
+  "accuracy_drop": 0.0,
+  "pass": true,
+  "n_flipped_cases": 0,
+  "flips": [],
+  "note": "扰动仅替换输入表面名称（别名→归一化→同一注册表 ID），gold 不变；系统应在归一化层吸收扰动"
+}

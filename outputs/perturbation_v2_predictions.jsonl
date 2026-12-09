@@ -1,0 +1,348 @@
+{"case_id": "intval_0001", "arm": "typo", "template_idx": 0, "query": "kaei 和 甘醇 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "high", "error": null}
+{"case_id": "intval_0001", "arm": "paraphrase", "template_idx": 0, "query": "kafei 和 甘露醇 同时使用有什么药物相互作用风险？", "level": "high", "signals": ["caffeine_iop_monitoring"], "gold": "high", "error": null}
+{"case_id": "intval_0001", "arm": "paraphrase", "template_idx": 1, "query": "服用甘露醇期间能吃kafei吗？会相互作用吗？", "level": "high", "signals": ["caffeine_iop_monitoring"], "gold": "high", "error": null}
+{"case_id": "intval_0001", "arm": "paraphrase", "template_idx": 2, "query": "kafei与甘露醇联合使用安全吗？需要什么注意事项？", "level": "high", "signals": ["caffeine_iop_monitoring"], "gold": "high", "error": null}
+{"case_id": "intval_0001", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 甘露醇 together with kafei?", "level": "high", "signals": ["caffeine_iop_monitoring"], "gold": "high", "error": null}
+{"case_id": "intval_0001", "arm": "paraphrase", "template_idx": 4, "query": "kafei甘露醇一起用，风险大不大？", "level": "high", "signals": ["caffeine_iop_monitoring"], "gold": "high", "error": null}
+{"case_id": "intval_0005", "arm": "typo", "template_idx": 0, "query": "noncha 和 异山醇 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "medium", "error": null}
+{"case_id": "intval_0005", "arm": "paraphrase", "template_idx": 0, "query": "nongcha 和 异山梨醇 同时使用有什么药物相互作用风险？", "level": "medium", "signals": ["caffeine_iop_monitoring"], "gold": "medium", "error": null}
+{"case_id": "intval_0005", "arm": "paraphrase", "template_idx": 1, "query": "服用异山梨醇期间能吃nongcha吗？会相互作用吗？", "level": "medium", "signals": ["caffeine_iop_monitoring"], "gold": "medium", "error": null}
+{"case_id": "intval_0005", "arm": "paraphrase", "template_idx": 2, "query": "nongcha与异山梨醇联合使用安全吗？需要什么注意事项？", "level": "medium", "signals": ["caffeine_iop_monitoring"], "gold": "medium", "error": null}
+{"case_id": "intval_0005", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 异山梨醇 together with nongcha?", "level": "medium", "signals": ["caffeine_iop_monitoring"], "gold": "medium", "error": null}
+{"case_id": "intval_0005", "arm": "paraphrase", "template_idx": 4, "query": "nongcha异山梨醇一起用，风险大不大？", "level": "medium", "signals": ["caffeine_iop_monitoring"], "gold": "medium", "error": null}
+{"case_id": "intval_0009", "arm": "typo", "template_idx": 0, "query": "noncha 和 乙酰胆碱术中) 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "medium", "error": null}
+{"case_id": "intval_0009", "arm": "paraphrase", "template_idx": 0, "query": "nongcha 和 乙酰胆碱(术中) 同时使用有什么药物相互作用风险？", "level": "low", "signals": ["caffeine_iop_monitoring"], "gold": "medium", "error": null}
+{"case_id": "intval_0009", "arm": "paraphrase", "template_idx": 1, "query": "服用乙酰胆碱(术中)期间能吃nongcha吗？会相互作用吗？", "level": "medium", "signals": ["caffeine_iop_monitoring"], "gold": "medium", "error": null}
+{"case_id": "intval_0009", "arm": "paraphrase", "template_idx": 2, "query": "nongcha与乙酰胆碱(术中)联合使用安全吗？需要什么注意事项？", "level": "medium", "signals": ["caffeine_iop_monitoring"], "gold": "medium", "error": null}
+{"case_id": "intval_0009", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 乙酰胆碱(术中) together with nongcha?", "level": "medium", "signals": ["caffeine_iop_monitoring"], "gold": "medium", "error": null}
+{"case_id": "intval_0009", "arm": "paraphrase", "template_idx": 4, "query": "nongcha乙酰胆碱(术中)一起用，风险大不大？", "level": "low", "signals": ["caffeine_iop_monitoring"], "gold": "medium", "error": null}
+{"case_id": "intval_0013", "arm": "typo", "template_idx": 0, "query": "noncha 和 奥米帕异丙基 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "high", "error": null}
+{"case_id": "intval_0013", "arm": "paraphrase", "template_idx": 0, "query": "nongcha 和 奥米帕格异丙基 同时使用有什么药物相互作用风险？", "level": "high", "signals": ["caffeine_iop_monitoring"], "gold": "high", "error": null}
+{"case_id": "intval_0013", "arm": "paraphrase", "template_idx": 1, "query": "服用奥米帕格异丙基期间能吃nongcha吗？会相互作用吗？", "level": "high", "signals": ["caffeine_iop_monitoring"], "gold": "high", "error": null}
+{"case_id": "intval_0013", "arm": "paraphrase", "template_idx": 2, "query": "nongcha与奥米帕格异丙基联合使用安全吗？需要什么注意事项？", "level": "high", "signals": ["caffeine_iop_monitoring"], "gold": "high", "error": null}
+{"case_id": "intval_0013", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 奥米帕格异丙基 together with nongcha?", "level": "high", "signals": ["caffeine_iop_monitoring"], "gold": "high", "error": null}
+{"case_id": "intval_0013", "arm": "paraphrase", "template_idx": 4, "query": "nongcha奥米帕格异丙基一起用，风险大不大？", "level": "high", "signals": ["caffeine_iop_monitoring"], "gold": "high", "error": null}
+{"case_id": "intval_0017", "arm": "typo", "template_idx": 0, "query": "lvha 和 可乐定眼部) 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "high", "error": null}
+{"case_id": "intval_0017", "arm": "paraphrase", "template_idx": 0, "query": "lvcha 和 可乐定(眼部) 同时使用有什么药物相互作用风险？", "level": "high", "signals": ["caffeine_iop_monitoring"], "gold": "high", "error": null}
+{"case_id": "intval_0017", "arm": "paraphrase", "template_idx": 1, "query": "服用可乐定(眼部)期间能吃lvcha吗？会相互作用吗？", "level": "high", "signals": ["caffeine_iop_monitoring"], "gold": "high", "error": null}
+{"case_id": "intval_0017", "arm": "paraphrase", "template_idx": 2, "query": "lvcha与可乐定(眼部)联合使用安全吗？需要什么注意事项？", "level": "high", "signals": ["caffeine_iop_monitoring"], "gold": "high", "error": null}
+{"case_id": "intval_0017", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 可乐定(眼部) together with lvcha?", "level": "high", "signals": ["caffeine_iop_monitoring"], "gold": "high", "error": null}
+{"case_id": "intval_0017", "arm": "paraphrase", "template_idx": 4, "query": "lvcha可乐定(眼部)一起用，风险大不大？", "level": "high", "signals": ["caffeine_iop_monitoring"], "gold": "high", "error": null}
+{"case_id": "intval_0021", "arm": "typo", "template_idx": 0, "query": "honjiu 和 贝美前列素噻吗洛尔 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0021", "arm": "paraphrase", "template_idx": 0, "query": "hongjiu 和 贝美前列素/噻吗洛尔 同时使用有什么药物相互作用风险？", "level": "medium", "signals": ["alcohol_iop_fluctuation"], "gold": "low", "error": null}
+{"case_id": "intval_0021", "arm": "paraphrase", "template_idx": 1, "query": "服用贝美前列素/噻吗洛尔期间能吃hongjiu吗？会相互作用吗？", "level": "low", "signals": ["alcohol_iop_fluctuation"], "gold": "low", "error": null}
+{"case_id": "intval_0021", "arm": "paraphrase", "template_idx": 2, "query": "hongjiu与贝美前列素/噻吗洛尔联合使用安全吗？需要什么注意事项？", "level": "medium", "signals": ["alcohol_iop_fluctuation"], "gold": "low", "error": null}
+{"case_id": "intval_0021", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 贝美前列素/噻吗洛尔 together with hongjiu?", "level": "medium", "signals": ["alcohol_iop_fluctuation"], "gold": "low", "error": null}
+{"case_id": "intval_0021", "arm": "paraphrase", "template_idx": 4, "query": "hongjiu贝美前列素/噻吗洛尔一起用，风险大不大？", "level": "medium", "signals": ["alcohol_iop_fluctuation"], "gold": "low", "error": null}
+{"case_id": "intval_0025", "arm": "typo", "template_idx": 0, "query": "honjiu 和 奥米帕异丙基 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0025", "arm": "paraphrase", "template_idx": 0, "query": "hongjiu 和 奥米帕格异丙基 同时使用有什么药物相互作用风险？", "level": "low", "signals": ["alcohol_iop_fluctuation"], "gold": "low", "error": null}
+{"case_id": "intval_0025", "arm": "paraphrase", "template_idx": 1, "query": "服用奥米帕格异丙基期间能吃hongjiu吗？会相互作用吗？", "level": "medium", "signals": ["alcohol_iop_fluctuation"], "gold": "low", "error": null}
+{"case_id": "intval_0025", "arm": "paraphrase", "template_idx": 2, "query": "hongjiu与奥米帕格异丙基联合使用安全吗？需要什么注意事项？", "level": "medium", "signals": ["alcohol_iop_fluctuation"], "gold": "low", "error": null}
+{"case_id": "intval_0025", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 奥米帕格异丙基 together with hongjiu?", "level": "low", "signals": ["alcohol_iop_fluctuation"], "gold": "low", "error": null}
+{"case_id": "intval_0025", "arm": "paraphrase", "template_idx": 4, "query": "hongjiu奥米帕格异丙基一起用，风险大不大？", "level": "low", "signals": ["alcohol_iop_fluctuation"], "gold": "low", "error": null}
+{"case_id": "intval_0029", "arm": "typo", "template_idx": 0, "query": "shuiuhuo 和 拉坦前列素噻吗洛尔 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0029", "arm": "paraphrase", "template_idx": 0, "query": "shuifuhuo 和 拉坦前列素/噻吗洛尔 同时使用有什么药物相互作用风险？", "level": "low", "signals": ["water_loading_iop_transient"], "gold": "low", "error": null}
+{"case_id": "intval_0029", "arm": "paraphrase", "template_idx": 1, "query": "服用拉坦前列素/噻吗洛尔期间能吃shuifuhuo吗？会相互作用吗？", "level": "low", "signals": ["water_loading_iop_transient"], "gold": "low", "error": null}
+{"case_id": "intval_0029", "arm": "paraphrase", "template_idx": 2, "query": "shuifuhuo与拉坦前列素/噻吗洛尔联合使用安全吗？需要什么注意事项？", "level": "low", "signals": ["water_loading_iop_transient"], "gold": "low", "error": null}
+{"case_id": "intval_0029", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 拉坦前列素/噻吗洛尔 together with shuifuhuo?", "level": "low", "signals": ["water_loading_iop_transient"], "gold": "low", "error": null}
+{"case_id": "intval_0029", "arm": "paraphrase", "template_idx": 4, "query": "shuifuhuo拉坦前列素/噻吗洛尔一起用，风险大不大？", "level": "low", "signals": ["water_loading_iop_transient"], "gold": "low", "error": null}
+{"case_id": "intval_0033", "arm": "typo", "template_idx": 0, "query": "shuiuhuo 和 倍他尔 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0033", "arm": "paraphrase", "template_idx": 0, "query": "shuifuhuo 和 倍他洛尔 同时使用有什么药物相互作用风险？", "level": "low", "signals": ["water_loading_iop_transient"], "gold": "low", "error": null}
+{"case_id": "intval_0033", "arm": "paraphrase", "template_idx": 1, "query": "服用倍他洛尔期间能吃shuifuhuo吗？会相互作用吗？", "level": "low", "signals": ["water_loading_iop_transient"], "gold": "low", "error": null}
+{"case_id": "intval_0033", "arm": "paraphrase", "template_idx": 2, "query": "shuifuhuo与倍他洛尔联合使用安全吗？需要什么注意事项？", "level": "low", "signals": ["water_loading_iop_transient"], "gold": "low", "error": null}
+{"case_id": "intval_0033", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 倍他洛尔 together with shuifuhuo?", "level": "low", "signals": ["water_loading_iop_transient"], "gold": "low", "error": null}
+{"case_id": "intval_0033", "arm": "paraphrase", "template_idx": 4, "query": "shuifuhuo倍他洛尔一起用，风险大不大？", "level": "low", "signals": ["water_loading_iop_transient"], "gold": "low", "error": null}
+{"case_id": "intval_0037", "arm": "typo", "template_idx": 0, "query": "shuiuhuo 和 贝美列素 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0037", "arm": "paraphrase", "template_idx": 0, "query": "shuifuhuo 和 贝美前列素 同时使用有什么药物相互作用风险？", "level": "low", "signals": ["water_loading_iop_transient"], "gold": "low", "error": null}
+{"case_id": "intval_0037", "arm": "paraphrase", "template_idx": 1, "query": "服用贝美前列素期间能吃shuifuhuo吗？会相互作用吗？", "level": "low", "signals": ["water_loading_iop_transient"], "gold": "low", "error": null}
+{"case_id": "intval_0037", "arm": "paraphrase", "template_idx": 2, "query": "shuifuhuo与贝美前列素联合使用安全吗？需要什么注意事项？", "level": "low", "signals": ["water_loading_iop_transient"], "gold": "low", "error": null}
+{"case_id": "intval_0037", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 贝美前列素 together with shuifuhuo?", "level": "low", "signals": ["water_loading_iop_transient"], "gold": "low", "error": null}
+{"case_id": "intval_0037", "arm": "paraphrase", "template_idx": 4, "query": "shuifuhuo贝美前列素一起用，风险大不大？", "level": "low", "signals": ["water_loading_iop_transient"], "gold": "low", "error": null}
+{"case_id": "intval_0041", "arm": "typo", "template_idx": 0, "query": "ganao 和 布林佐胺噻吗洛尔 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "high", "error": null}
+{"case_id": "intval_0041", "arm": "paraphrase", "template_idx": 0, "query": "gancao 和 布林佐胺/噻吗洛尔 同时使用有什么药物相互作用风险？", "level": "high", "signals": ["glycyrrhizin_hypokalemia_cai"], "gold": "high", "error": null}
+{"case_id": "intval_0041", "arm": "paraphrase", "template_idx": 1, "query": "服用布林佐胺/噻吗洛尔期间能吃gancao吗？会相互作用吗？", "level": "medium", "signals": ["glycyrrhizin_hypokalemia_cai"], "gold": "high", "error": null}
+{"case_id": "intval_0041", "arm": "paraphrase", "template_idx": 2, "query": "gancao与布林佐胺/噻吗洛尔联合使用安全吗？需要什么注意事项？", "level": "high", "signals": ["glycyrrhizin_hypokalemia_cai"], "gold": "high", "error": null}
+{"case_id": "intval_0041", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 布林佐胺/噻吗洛尔 together with gancao?", "level": "high", "signals": ["glycyrrhizin_hypokalemia_cai"], "gold": "high", "error": null}
+{"case_id": "intval_0041", "arm": "paraphrase", "template_idx": 4, "query": "gancao布林佐胺/噻吗洛尔一起用，风险大不大？", "level": "medium", "signals": ["glycyrrhizin_hypokalemia_cai"], "gold": "high", "error": null}
+{"case_id": "intval_0045", "arm": "typo", "template_idx": 0, "query": "ganao 和 双氯那胺 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "high", "error": null}
+{"case_id": "intval_0045", "arm": "paraphrase", "template_idx": 0, "query": "gancao 和 双氯非那胺 同时使用有什么药物相互作用风险？", "level": "high", "signals": ["glycyrrhizin_hypokalemia_cai"], "gold": "high", "error": null}
+{"case_id": "intval_0045", "arm": "paraphrase", "template_idx": 1, "query": "服用双氯非那胺期间能吃gancao吗？会相互作用吗？", "level": "high", "signals": ["glycyrrhizin_hypokalemia_cai"], "gold": "high", "error": null}
+{"case_id": "intval_0045", "arm": "paraphrase", "template_idx": 2, "query": "gancao与双氯非那胺联合使用安全吗？需要什么注意事项？", "level": "high", "signals": ["glycyrrhizin_hypokalemia_cai"], "gold": "high", "error": null}
+{"case_id": "intval_0045", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 双氯非那胺 together with gancao?", "level": "high", "signals": ["glycyrrhizin_hypokalemia_cai"], "gold": "high", "error": null}
+{"case_id": "intval_0045", "arm": "paraphrase", "template_idx": 4, "query": "gancao双氯非那胺一起用，风险大不大？", "level": "high", "signals": ["glycyrrhizin_hypokalemia_cai"], "gold": "high", "error": null}
+{"case_id": "intval_0049", "arm": "typo", "template_idx": 0, "query": "xiacai 和 布林胺 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "medium", "error": null}
+{"case_id": "intval_0049", "arm": "paraphrase", "template_idx": 0, "query": "xiancai 和 布林佐胺 同时使用有什么药物相互作用风险？", "level": "medium", "signals": ["oxalate_stone_risk_cai"], "gold": "medium", "error": null}
+{"case_id": "intval_0049", "arm": "paraphrase", "template_idx": 1, "query": "服用布林佐胺期间能吃xiancai吗？会相互作用吗？", "level": "medium", "signals": ["oxalate_stone_risk_cai"], "gold": "medium", "error": null}
+{"case_id": "intval_0049", "arm": "paraphrase", "template_idx": 2, "query": "xiancai与布林佐胺联合使用安全吗？需要什么注意事项？", "level": "medium", "signals": ["oxalate_stone_risk_cai"], "gold": "medium", "error": null}
+{"case_id": "intval_0049", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 布林佐胺 together with xiancai?", "level": "medium", "signals": ["oxalate_stone_risk_cai"], "gold": "medium", "error": null}
+{"case_id": "intval_0049", "arm": "paraphrase", "template_idx": 4, "query": "xiancai布林佐胺一起用，风险大不大？", "level": "medium", "signals": ["oxalate_stone_risk_cai"], "gold": "medium", "error": null}
+{"case_id": "intval_0053", "arm": "typo", "template_idx": 0, "query": "tiancigen 和 布林胺 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "high", "error": null}
+{"case_id": "intval_0053", "arm": "paraphrase", "template_idx": 0, "query": "tiancaigen 和 布林佐胺 同时使用有什么药物相互作用风险？", "level": "medium", "signals": ["oxalate_stone_risk_cai"], "gold": "high", "error": null}
+{"case_id": "intval_0053", "arm": "paraphrase", "template_idx": 1, "query": "服用布林佐胺期间能吃tiancaigen吗？会相互作用吗？", "level": "medium", "signals": ["oxalate_stone_risk_cai"], "gold": "high", "error": null}
+{"case_id": "intval_0053", "arm": "paraphrase", "template_idx": 2, "query": "tiancaigen与布林佐胺联合使用安全吗？需要什么注意事项？", "level": "medium", "signals": ["oxalate_stone_risk_cai"], "gold": "high", "error": null}
+{"case_id": "intval_0053", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 布林佐胺 together with tiancaigen?", "level": "medium", "signals": ["oxalate_stone_risk_cai"], "gold": "high", "error": null}
+{"case_id": "intval_0053", "arm": "paraphrase", "template_idx": 4, "query": "tiancaigen布林佐胺一起用，风险大不大？", "level": "low", "signals": ["oxalate_stone_risk_cai"], "gold": "high", "error": null}
+{"case_id": "intval_0057", "arm": "typo", "template_idx": 0, "query": "boai 和 布林胺 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "medium", "error": null}
+{"case_id": "intval_0057", "arm": "paraphrase", "template_idx": 0, "query": "bocai 和 布林佐胺 同时使用有什么药物相互作用风险？", "level": "medium", "signals": ["oxalate_stone_risk_cai"], "gold": "medium", "error": null}
+{"case_id": "intval_0057", "arm": "paraphrase", "template_idx": 1, "query": "服用布林佐胺期间能吃bocai吗？会相互作用吗？", "level": "medium", "signals": ["oxalate_stone_risk_cai"], "gold": "medium", "error": null}
+{"case_id": "intval_0057", "arm": "paraphrase", "template_idx": 2, "query": "bocai与布林佐胺联合使用安全吗？需要什么注意事项？", "level": "medium", "signals": ["oxalate_stone_risk_cai"], "gold": "medium", "error": null}
+{"case_id": "intval_0057", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 布林佐胺 together with bocai?", "level": "medium", "signals": ["oxalate_stone_risk_cai"], "gold": "medium", "error": null}
+{"case_id": "intval_0057", "arm": "paraphrase", "template_idx": 4, "query": "bocai布林佐胺一起用，风险大不大？", "level": "medium", "signals": ["oxalate_stone_risk_cai"], "gold": "medium", "error": null}
+{"case_id": "intval_0061", "arm": "typo", "template_idx": 0, "query": "xiacai 和 布林佐胺溴莫尼定 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "medium", "error": null}
+{"case_id": "intval_0061", "arm": "paraphrase", "template_idx": 0, "query": "xiancai 和 布林佐胺/溴莫尼定 同时使用有什么药物相互作用风险？", "level": "medium", "signals": ["oxalate_stone_risk_cai"], "gold": "medium", "error": null}
+{"case_id": "intval_0061", "arm": "paraphrase", "template_idx": 1, "query": "服用布林佐胺/溴莫尼定期间能吃xiancai吗？会相互作用吗？", "level": "medium", "signals": ["oxalate_stone_risk_cai"], "gold": "medium", "error": null}
+{"case_id": "intval_0061", "arm": "paraphrase", "template_idx": 2, "query": "xiancai与布林佐胺/溴莫尼定联合使用安全吗？需要什么注意事项？", "level": "medium", "signals": ["oxalate_stone_risk_cai"], "gold": "medium", "error": null}
+{"case_id": "intval_0061", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 布林佐胺/溴莫尼定 together with xiancai?", "level": "medium", "signals": ["oxalate_stone_risk_cai"], "gold": "medium", "error": null}
+{"case_id": "intval_0061", "arm": "paraphrase", "template_idx": 4, "query": "xiancai布林佐胺/溴莫尼定一起用，风险大不大？", "level": "medium", "signals": ["oxalate_stone_risk_cai"], "gold": "medium", "error": null}
+{"case_id": "intval_0065", "arm": "typo", "template_idx": 0, "query": "xiacai 和 布林佐胺噻吗洛尔 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "medium", "error": null}
+{"case_id": "intval_0065", "arm": "paraphrase", "template_idx": 0, "query": "xiancai 和 布林佐胺/噻吗洛尔 同时使用有什么药物相互作用风险？", "level": "medium", "signals": ["oxalate_stone_risk_cai"], "gold": "medium", "error": null}
+{"case_id": "intval_0065", "arm": "paraphrase", "template_idx": 1, "query": "服用布林佐胺/噻吗洛尔期间能吃xiancai吗？会相互作用吗？", "level": "medium", "signals": ["oxalate_stone_risk_cai"], "gold": "medium", "error": null}
+{"case_id": "intval_0065", "arm": "paraphrase", "template_idx": 2, "query": "xiancai与布林佐胺/噻吗洛尔联合使用安全吗？需要什么注意事项？", "level": "medium", "signals": ["oxalate_stone_risk_cai"], "gold": "medium", "error": null}
+{"case_id": "intval_0065", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 布林佐胺/噻吗洛尔 together with xiancai?", "level": "medium", "signals": ["oxalate_stone_risk_cai"], "gold": "medium", "error": null}
+{"case_id": "intval_0065", "arm": "paraphrase", "template_idx": 4, "query": "xiancai布林佐胺/噻吗洛尔一起用，风险大不大？", "level": "medium", "signals": ["oxalate_stone_risk_cai"], "gold": "medium", "error": null}
+{"case_id": "intval_0069", "arm": "typo", "template_idx": 0, "query": "xilahua 和 华林 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "high", "error": null}
+{"case_id": "intval_0069", "arm": "paraphrase", "template_idx": 0, "query": "xilanhua 和 华法林 同时使用有什么药物相互作用风险？", "level": "high", "signals": ["vitamin_k_warfarin_surgery"], "gold": "high", "error": null}
+{"case_id": "intval_0069", "arm": "paraphrase", "template_idx": 1, "query": "服用华法林期间能吃xilanhua吗？会相互作用吗？", "level": "high", "signals": ["vitamin_k_warfarin_surgery"], "gold": "high", "error": null}
+{"case_id": "intval_0069", "arm": "paraphrase", "template_idx": 2, "query": "xilanhua与华法林联合使用安全吗？需要什么注意事项？", "level": "high", "signals": ["vitamin_k_warfarin_surgery"], "gold": "high", "error": null}
+{"case_id": "intval_0069", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 华法林 together with xilanhua?", "level": "high", "signals": ["vitamin_k_warfarin_surgery"], "gold": "high", "error": null}
+{"case_id": "intval_0069", "arm": "paraphrase", "template_idx": 4, "query": "xilanhua华法林一起用，风险大不大？", "level": "high", "signals": ["vitamin_k_warfarin_surgery"], "gold": "high", "error": null}
+{"case_id": "intval_0073", "arm": "typo", "template_idx": 0, "query": "yuyialan 和 华林 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "high", "error": null}
+{"case_id": "intval_0073", "arm": "paraphrase", "template_idx": 0, "query": "yuyigalan 和 华法林 同时使用有什么药物相互作用风险？", "level": "high", "signals": ["vitamin_k_warfarin_surgery"], "gold": "high", "error": null}
+{"case_id": "intval_0073", "arm": "paraphrase", "template_idx": 1, "query": "服用华法林期间能吃yuyigalan吗？会相互作用吗？", "level": "high", "signals": ["vitamin_k_warfarin_surgery"], "gold": "high", "error": null}
+{"case_id": "intval_0073", "arm": "paraphrase", "template_idx": 2, "query": "yuyigalan与华法林联合使用安全吗？需要什么注意事项？", "level": "high", "signals": ["vitamin_k_warfarin_surgery"], "gold": "high", "error": null}
+{"case_id": "intval_0073", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 华法林 together with yuyigalan?", "level": "high", "signals": ["vitamin_k_warfarin_surgery"], "gold": "high", "error": null}
+{"case_id": "intval_0073", "arm": "paraphrase", "template_idx": 4, "query": "yuyigalan华法林一起用，风险大不大？", "level": "high", "signals": ["vitamin_k_warfarin_surgery"], "gold": "high", "error": null}
+{"case_id": "intval_0077", "arm": "typo", "template_idx": 0, "query": "dangui 和 氯吡雷 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "high", "error": null}
+{"case_id": "intval_0077", "arm": "paraphrase", "template_idx": 0, "query": "danggui 和 氯吡格雷 同时使用有什么药物相互作用风险？", "level": "high", "signals": ["antiplatelet_herb_bleeding"], "gold": "high", "error": null}
+{"case_id": "intval_0077", "arm": "paraphrase", "template_idx": 1, "query": "服用氯吡格雷期间能吃danggui吗？会相互作用吗？", "level": "high", "signals": ["antiplatelet_herb_bleeding"], "gold": "high", "error": null}
+{"case_id": "intval_0077", "arm": "paraphrase", "template_idx": 2, "query": "danggui与氯吡格雷联合使用安全吗？需要什么注意事项？", "level": "high", "signals": ["antiplatelet_herb_bleeding"], "gold": "high", "error": null}
+{"case_id": "intval_0077", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 氯吡格雷 together with danggui?", "level": "high", "signals": ["antiplatelet_herb_bleeding"], "gold": "high", "error": null}
+{"case_id": "intval_0077", "arm": "paraphrase", "template_idx": 4, "query": "danggui氯吡格雷一起用，风险大不大？", "level": "high", "signals": ["antiplatelet_herb_bleeding"], "gold": "high", "error": null}
+{"case_id": "intval_0081", "arm": "typo", "template_idx": 0, "query": "jianguang 和 华林 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "high", "error": null}
+{"case_id": "intval_0081", "arm": "paraphrase", "template_idx": 0, "query": "jianghuang 和 华法林 同时使用有什么药物相互作用风险？", "level": "high", "signals": ["antiplatelet_herb_bleeding"], "gold": "high", "error": null}
+{"case_id": "intval_0081", "arm": "paraphrase", "template_idx": 1, "query": "服用华法林期间能吃jianghuang吗？会相互作用吗？", "level": "high", "signals": ["antiplatelet_herb_bleeding"], "gold": "high", "error": null}
+{"case_id": "intval_0081", "arm": "paraphrase", "template_idx": 2, "query": "jianghuang与华法林联合使用安全吗？需要什么注意事项？", "level": "high", "signals": ["antiplatelet_herb_bleeding"], "gold": "high", "error": null}
+{"case_id": "intval_0081", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 华法林 together with jianghuang?", "level": "high", "signals": ["antiplatelet_herb_bleeding"], "gold": "high", "error": null}
+{"case_id": "intval_0081", "arm": "paraphrase", "template_idx": 4, "query": "jianghuang华法林一起用，风险大不大？", "level": "high", "signals": ["antiplatelet_herb_bleeding"], "gold": "high", "error": null}
+{"case_id": "intval_0085", "arm": "typo", "template_idx": 0, "query": "qinai 和 溴莫定 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "high", "error": null}
+{"case_id": "intval_0085", "arm": "paraphrase", "template_idx": 0, "query": "qincai 和 溴莫尼定 同时使用有什么药物相互作用风险？", "level": "high", "signals": ["hypotensive_food_additive"], "gold": "high", "error": null}
+{"case_id": "intval_0085", "arm": "paraphrase", "template_idx": 1, "query": "服用溴莫尼定期间能吃qincai吗？会相互作用吗？", "level": "high", "signals": ["hypotensive_food_additive"], "gold": "high", "error": null}
+{"case_id": "intval_0085", "arm": "paraphrase", "template_idx": 2, "query": "qincai与溴莫尼定联合使用安全吗？需要什么注意事项？", "level": "high", "signals": ["hypotensive_food_additive"], "gold": "high", "error": null}
+{"case_id": "intval_0085", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 溴莫尼定 together with qincai?", "level": "high", "signals": ["hypotensive_food_additive"], "gold": "high", "error": null}
+{"case_id": "intval_0085", "arm": "paraphrase", "template_idx": 4, "query": "qincai溴莫尼定一起用，风险大不大？", "level": "high", "signals": ["hypotensive_food_additive"], "gold": "high", "error": null}
+{"case_id": "intval_0089", "arm": "typo", "template_idx": 0, "query": "山 和 噻吗尔 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "high", "error": null}
+{"case_id": "intval_0089", "arm": "paraphrase", "template_idx": 0, "query": "山楂 和 噻吗洛尔 同时使用有什么药物相互作用风险？", "level": "high", "signals": ["hypotensive_food_additive"], "gold": "high", "error": null}
+{"case_id": "intval_0089", "arm": "paraphrase", "template_idx": 1, "query": "服用噻吗洛尔期间能吃山楂吗？会相互作用吗？", "level": "high", "signals": ["hypotensive_food_additive"], "gold": "high", "error": null}
+{"case_id": "intval_0089", "arm": "paraphrase", "template_idx": 2, "query": "山楂与噻吗洛尔联合使用安全吗？需要什么注意事项？", "level": "high", "signals": ["hypotensive_food_additive"], "gold": "high", "error": null}
+{"case_id": "intval_0089", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 噻吗洛尔 together with 山楂?", "level": "high", "signals": ["hypotensive_food_additive"], "gold": "high", "error": null}
+{"case_id": "intval_0089", "arm": "paraphrase", "template_idx": 4, "query": "山楂噻吗洛尔一起用，风险大不大？", "level": "high", "signals": ["hypotensive_food_additive"], "gold": "high", "error": null}
+{"case_id": "intval_0093", "arm": "typo", "template_idx": 0, "query": "山 和 乙酰胺 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "high", "error": null}
+{"case_id": "intval_0093", "arm": "paraphrase", "template_idx": 0, "query": "山楂 和 乙酰唑胺 同时使用有什么药物相互作用风险？", "level": "high", "signals": ["hypotensive_food_additive"], "gold": "high", "error": null}
+{"case_id": "intval_0093", "arm": "paraphrase", "template_idx": 1, "query": "服用乙酰唑胺期间能吃山楂吗？会相互作用吗？", "level": "high", "signals": ["hypotensive_food_additive"], "gold": "high", "error": null}
+{"case_id": "intval_0093", "arm": "paraphrase", "template_idx": 2, "query": "山楂与乙酰唑胺联合使用安全吗？需要什么注意事项？", "level": "high", "signals": ["hypotensive_food_additive"], "gold": "high", "error": null}
+{"case_id": "intval_0093", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 乙酰唑胺 together with 山楂?", "level": "high", "signals": ["hypotensive_food_additive"], "gold": "high", "error": null}
+{"case_id": "intval_0093", "arm": "paraphrase", "template_idx": 4, "query": "山楂乙酰唑胺一起用，风险大不大？", "level": "high", "signals": ["hypotensive_food_additive"], "gold": "high", "error": null}
+{"case_id": "intval_0097", "arm": "typo", "template_idx": 0, "query": "山 和 拉坦前列素噻吗洛尔 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "high", "error": null}
+{"case_id": "intval_0097", "arm": "paraphrase", "template_idx": 0, "query": "山楂 和 拉坦前列素/噻吗洛尔 同时使用有什么药物相互作用风险？", "level": "high", "signals": ["hypotensive_food_additive"], "gold": "high", "error": null}
+{"case_id": "intval_0097", "arm": "paraphrase", "template_idx": 1, "query": "服用拉坦前列素/噻吗洛尔期间能吃山楂吗？会相互作用吗？", "level": "high", "signals": ["hypotensive_food_additive"], "gold": "high", "error": null}
+{"case_id": "intval_0097", "arm": "paraphrase", "template_idx": 2, "query": "山楂与拉坦前列素/噻吗洛尔联合使用安全吗？需要什么注意事项？", "level": "high", "signals": ["hypotensive_food_additive"], "gold": "high", "error": null}
+{"case_id": "intval_0097", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 拉坦前列素/噻吗洛尔 together with 山楂?", "level": "high", "signals": ["hypotensive_food_additive"], "gold": "high", "error": null}
+{"case_id": "intval_0097", "arm": "paraphrase", "template_idx": 4, "query": "山楂拉坦前列素/噻吗洛尔一起用，风险大不大？", "level": "high", "signals": ["hypotensive_food_additive"], "gold": "high", "error": null}
+{"case_id": "intval_0101", "arm": "typo", "template_idx": 0, "query": "山 和 卡替尔 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "high", "error": null}
+{"case_id": "intval_0101", "arm": "paraphrase", "template_idx": 0, "query": "山楂 和 卡替洛尔 同时使用有什么药物相互作用风险？", "level": "high", "signals": ["hypotensive_food_additive"], "gold": "high", "error": null}
+{"case_id": "intval_0101", "arm": "paraphrase", "template_idx": 1, "query": "服用卡替洛尔期间能吃山楂吗？会相互作用吗？", "level": "high", "signals": ["hypotensive_food_additive"], "gold": "high", "error": null}
+{"case_id": "intval_0101", "arm": "paraphrase", "template_idx": 2, "query": "山楂与卡替洛尔联合使用安全吗？需要什么注意事项？", "level": "high", "signals": ["hypotensive_food_additive"], "gold": "high", "error": null}
+{"case_id": "intval_0101", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 卡替洛尔 together with 山楂?", "level": "high", "signals": ["hypotensive_food_additive"], "gold": "high", "error": null}
+{"case_id": "intval_0101", "arm": "paraphrase", "template_idx": 4, "query": "山楂卡替洛尔一起用，风险大不大？", "level": "high", "signals": ["hypotensive_food_additive"], "gold": "high", "error": null}
+{"case_id": "intval_0105", "arm": "typo", "template_idx": 0, "query": "qinai 和 卡替尔 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "medium", "error": null}
+{"case_id": "intval_0105", "arm": "paraphrase", "template_idx": 0, "query": "qincai 和 卡替洛尔 同时使用有什么药物相互作用风险？", "level": "low", "signals": ["hypotensive_food_additive"], "gold": "medium", "error": null}
+{"case_id": "intval_0105", "arm": "paraphrase", "template_idx": 1, "query": "服用卡替洛尔期间能吃qincai吗？会相互作用吗？", "level": "medium", "signals": ["hypotensive_food_additive"], "gold": "medium", "error": null}
+{"case_id": "intval_0105", "arm": "paraphrase", "template_idx": 2, "query": "qincai与卡替洛尔联合使用安全吗？需要什么注意事项？", "level": "medium", "signals": ["hypotensive_food_additive"], "gold": "medium", "error": null}
+{"case_id": "intval_0105", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 卡替洛尔 together with qincai?", "level": "medium", "signals": ["hypotensive_food_additive"], "gold": "medium", "error": null}
+{"case_id": "intval_0105", "arm": "paraphrase", "template_idx": 4, "query": "qincai卡替洛尔一起用，风险大不大？", "level": "medium", "signals": ["hypotensive_food_additive"], "gold": "medium", "error": null}
+{"case_id": "intval_0109", "arm": "typo", "template_idx": 0, "query": "lvha 和 他克司 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "medium", "error": null}
+{"case_id": "intval_0109", "arm": "paraphrase", "template_idx": 0, "query": "lvcha 和 他克莫司 同时使用有什么药物相互作用风险？", "level": "medium", "signals": ["green_tea_juice_pgp_oatp"], "gold": "medium", "error": null}
+{"case_id": "intval_0109", "arm": "paraphrase", "template_idx": 1, "query": "服用他克莫司期间能吃lvcha吗？会相互作用吗？", "level": "medium", "signals": ["green_tea_juice_pgp_oatp"], "gold": "medium", "error": null}
+{"case_id": "intval_0109", "arm": "paraphrase", "template_idx": 2, "query": "lvcha与他克莫司联合使用安全吗？需要什么注意事项？", "level": "medium", "signals": ["green_tea_juice_pgp_oatp"], "gold": "medium", "error": null}
+{"case_id": "intval_0109", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 他克莫司 together with lvcha?", "level": "medium", "signals": ["green_tea_juice_pgp_oatp"], "gold": "medium", "error": null}
+{"case_id": "intval_0109", "arm": "paraphrase", "template_idx": 4, "query": "lvcha他克莫司一起用，风险大不大？", "level": "medium", "signals": ["green_tea_juice_pgp_oatp"], "gold": "medium", "error": null}
+{"case_id": "intval_0113", "arm": "typo", "template_idx": 0, "query": "honcha 和 乙酰胺 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0113", "arm": "paraphrase", "template_idx": 0, "query": "hongcha 和 乙酰唑胺 同时使用有什么药物相互作用风险？", "level": "medium", "signals": ["caffeine_iop_monitoring", "tannin_chelation_oral"], "gold": "low", "error": null}
+{"case_id": "intval_0113", "arm": "paraphrase", "template_idx": 1, "query": "服用乙酰唑胺期间能吃hongcha吗？会相互作用吗？", "level": "medium", "signals": ["caffeine_iop_monitoring", "tannin_chelation_oral"], "gold": "low", "error": null}
+{"case_id": "intval_0113", "arm": "paraphrase", "template_idx": 2, "query": "hongcha与乙酰唑胺联合使用安全吗？需要什么注意事项？", "level": "medium", "signals": ["caffeine_iop_monitoring", "tannin_chelation_oral"], "gold": "low", "error": null}
+{"case_id": "intval_0113", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 乙酰唑胺 together with hongcha?", "level": "medium", "signals": ["caffeine_iop_monitoring", "tannin_chelation_oral"], "gold": "low", "error": null}
+{"case_id": "intval_0113", "arm": "paraphrase", "template_idx": 4, "query": "hongcha乙酰唑胺一起用，风险大不大？", "level": "medium", "signals": ["caffeine_iop_monitoring", "tannin_chelation_oral"], "gold": "low", "error": null}
+{"case_id": "intval_0117", "arm": "typo", "template_idx": 0, "query": "noncha 和 醋甲胺 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0117", "arm": "paraphrase", "template_idx": 0, "query": "nongcha 和 醋甲唑胺 同时使用有什么药物相互作用风险？", "level": "medium", "signals": ["caffeine_iop_monitoring", "tannin_chelation_oral"], "gold": "low", "error": null}
+{"case_id": "intval_0117", "arm": "paraphrase", "template_idx": 1, "query": "服用醋甲唑胺期间能吃nongcha吗？会相互作用吗？", "level": "medium", "signals": ["caffeine_iop_monitoring", "tannin_chelation_oral"], "gold": "low", "error": null}
+{"case_id": "intval_0117", "arm": "paraphrase", "template_idx": 2, "query": "nongcha与醋甲唑胺联合使用安全吗？需要什么注意事项？", "level": "medium", "signals": ["caffeine_iop_monitoring", "tannin_chelation_oral"], "gold": "low", "error": null}
+{"case_id": "intval_0117", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 醋甲唑胺 together with nongcha?", "level": "medium", "signals": ["caffeine_iop_monitoring", "tannin_chelation_oral"], "gold": "low", "error": null}
+{"case_id": "intval_0117", "arm": "paraphrase", "template_idx": 4, "query": "nongcha醋甲唑胺一起用，风险大不大？", "level": "medium", "signals": ["caffeine_iop_monitoring", "tannin_chelation_oral"], "gold": "low", "error": null}
+{"case_id": "intval_0121", "arm": "typo", "template_idx": 0, "query": "yinxngye 和 达比群 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "medium", "error": null}
+{"case_id": "intval_0121", "arm": "paraphrase", "template_idx": 0, "query": "yinxingye 和 达比加群 同时使用有什么药物相互作用风险？", "level": "medium", "signals": ["ginkgo_anticoag_bleeding"], "gold": "medium", "error": null}
+{"case_id": "intval_0121", "arm": "paraphrase", "template_idx": 1, "query": "服用达比加群期间能吃yinxingye吗？会相互作用吗？", "level": "medium", "signals": ["ginkgo_anticoag_bleeding"], "gold": "medium", "error": null}
+{"case_id": "intval_0121", "arm": "paraphrase", "template_idx": 2, "query": "yinxingye与达比加群联合使用安全吗？需要什么注意事项？", "level": "medium", "signals": ["ginkgo_anticoag_bleeding"], "gold": "medium", "error": null}
+{"case_id": "intval_0121", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 达比加群 together with yinxingye?", "level": "medium", "signals": ["ginkgo_anticoag_bleeding"], "gold": "medium", "error": null}
+{"case_id": "intval_0121", "arm": "paraphrase", "template_idx": 4, "query": "yinxingye达比加群一起用，风险大不大？", "level": "medium", "signals": ["ginkgo_anticoag_bleeding"], "gold": "medium", "error": null}
+{"case_id": "intval_0125", "arm": "typo", "template_idx": 0, "query": "bio 和 他克司 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "high", "error": null}
+{"case_id": "intval_0125", "arm": "paraphrase", "template_idx": 0, "query": "bibo 和 他克莫司 同时使用有什么药物相互作用风险？", "level": "high", "signals": ["piperine_pgp_cyp3a4_inhibition"], "gold": "high", "error": null}
+{"case_id": "intval_0125", "arm": "paraphrase", "template_idx": 1, "query": "服用他克莫司期间能吃bibo吗？会相互作用吗？", "level": "high", "signals": ["piperine_pgp_cyp3a4_inhibition"], "gold": "high", "error": null}
+{"case_id": "intval_0125", "arm": "paraphrase", "template_idx": 2, "query": "bibo与他克莫司联合使用安全吗？需要什么注意事项？", "level": "high", "signals": ["piperine_pgp_cyp3a4_inhibition"], "gold": "high", "error": null}
+{"case_id": "intval_0125", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 他克莫司 together with bibo?", "level": "high", "signals": ["piperine_pgp_cyp3a4_inhibition"], "gold": "high", "error": null}
+{"case_id": "intval_0125", "arm": "paraphrase", "template_idx": 4, "query": "bibo他克莫司一起用，风险大不大？", "level": "high", "signals": ["piperine_pgp_cyp3a4_inhibition"], "gold": "high", "error": null}
+{"case_id": "intval_0129", "arm": "typo", "template_idx": 0, "query": "沙 和 拉坦列素 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0129", "arm": "paraphrase", "template_idx": 0, "query": "沙棘 和 拉坦前列素 同时使用有什么药物相互作用风险？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0129", "arm": "paraphrase", "template_idx": 1, "query": "服用拉坦前列素期间能吃沙棘吗？会相互作用吗？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0129", "arm": "paraphrase", "template_idx": 2, "query": "沙棘与拉坦前列素联合使用安全吗？需要什么注意事项？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0129", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 拉坦前列素 together with 沙棘?", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0129", "arm": "paraphrase", "template_idx": 4, "query": "沙棘拉坦前列素一起用，风险大不大？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0133", "arm": "typo", "template_idx": 0, "query": "天 和 乙酰胺 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0133", "arm": "paraphrase", "template_idx": 0, "query": "天麻 和 乙酰唑胺 同时使用有什么药物相互作用风险？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0133", "arm": "paraphrase", "template_idx": 1, "query": "服用乙酰唑胺期间能吃天麻吗？会相互作用吗？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0133", "arm": "paraphrase", "template_idx": 2, "query": "天麻与乙酰唑胺联合使用安全吗？需要什么注意事项？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0133", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 乙酰唑胺 together with 天麻?", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0133", "arm": "paraphrase", "template_idx": 4, "query": "天麻乙酰唑胺一起用，风险大不大？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0137", "arm": "typo", "template_idx": 0, "query": "青 和 溴莫定 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0137", "arm": "paraphrase", "template_idx": 0, "query": "青果 和 溴莫尼定 同时使用有什么药物相互作用风险？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0137", "arm": "paraphrase", "template_idx": 1, "query": "服用溴莫尼定期间能吃青果吗？会相互作用吗？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0137", "arm": "paraphrase", "template_idx": 2, "query": "青果与溴莫尼定联合使用安全吗？需要什么注意事项？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0137", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 溴莫尼定 together with 青果?", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0137", "arm": "paraphrase", "template_idx": 4, "query": "青果溴莫尼定一起用，风险大不大？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0141", "arm": "typo", "template_idx": 0, "query": "地 和 乙酰胺 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0141", "arm": "paraphrase", "template_idx": 0, "query": "地黄 和 乙酰唑胺 同时使用有什么药物相互作用风险？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0141", "arm": "paraphrase", "template_idx": 1, "query": "服用乙酰唑胺期间能吃地黄吗？会相互作用吗？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0141", "arm": "paraphrase", "template_idx": 2, "query": "地黄与乙酰唑胺联合使用安全吗？需要什么注意事项？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0141", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 乙酰唑胺 together with 地黄?", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0141", "arm": "paraphrase", "template_idx": 4, "query": "地黄乙酰唑胺一起用，风险大不大？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0145", "arm": "typo", "template_idx": 0, "query": "山萸 和 噻吗尔 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0145", "arm": "paraphrase", "template_idx": 0, "query": "山茱萸 和 噻吗洛尔 同时使用有什么药物相互作用风险？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0145", "arm": "paraphrase", "template_idx": 1, "query": "服用噻吗洛尔期间能吃山茱萸吗？会相互作用吗？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0145", "arm": "paraphrase", "template_idx": 2, "query": "山茱萸与噻吗洛尔联合使用安全吗？需要什么注意事项？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0145", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 噻吗洛尔 together with 山茱萸?", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0145", "arm": "paraphrase", "template_idx": 4, "query": "山茱萸噻吗洛尔一起用，风险大不大？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0149", "arm": "typo", "template_idx": 0, "query": "荷 和 溴莫定 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0149", "arm": "paraphrase", "template_idx": 0, "query": "荷叶 和 溴莫尼定 同时使用有什么药物相互作用风险？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0149", "arm": "paraphrase", "template_idx": 1, "query": "服用溴莫尼定期间能吃荷叶吗？会相互作用吗？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0149", "arm": "paraphrase", "template_idx": 2, "query": "荷叶与溴莫尼定联合使用安全吗？需要什么注意事项？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0149", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 溴莫尼定 together with 荷叶?", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0149", "arm": "paraphrase", "template_idx": 4, "query": "荷叶溴莫尼定一起用，风险大不大？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0153", "arm": "typo", "template_idx": 0, "query": "莲 和 拉坦列素 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0153", "arm": "paraphrase", "template_idx": 0, "query": "莲子 和 拉坦前列素 同时使用有什么药物相互作用风险？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0153", "arm": "paraphrase", "template_idx": 1, "query": "服用拉坦前列素期间能吃莲子吗？会相互作用吗？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0153", "arm": "paraphrase", "template_idx": 2, "query": "莲子与拉坦前列素联合使用安全吗？需要什么注意事项？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0153", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 拉坦前列素 together with 莲子?", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0153", "arm": "paraphrase", "template_idx": 4, "query": "莲子拉坦前列素一起用，风险大不大？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0157", "arm": "typo", "template_idx": 0, "query": "芡 和 拉坦列素 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0157", "arm": "paraphrase", "template_idx": 0, "query": "芡实 和 拉坦前列素 同时使用有什么药物相互作用风险？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0157", "arm": "paraphrase", "template_idx": 1, "query": "服用拉坦前列素期间能吃芡实吗？会相互作用吗？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0157", "arm": "paraphrase", "template_idx": 2, "query": "芡实与拉坦前列素联合使用安全吗？需要什么注意事项？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0157", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 拉坦前列素 together with 芡实?", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0157", "arm": "paraphrase", "template_idx": 4, "query": "芡实拉坦前列素一起用，风险大不大？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0161", "arm": "typo", "template_idx": 0, "query": "小 和 乙酰胺 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0161", "arm": "paraphrase", "template_idx": 0, "query": "小蓟 和 乙酰唑胺 同时使用有什么药物相互作用风险？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0161", "arm": "paraphrase", "template_idx": 1, "query": "服用乙酰唑胺期间能吃小蓟吗？会相互作用吗？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0161", "arm": "paraphrase", "template_idx": 2, "query": "小蓟与乙酰唑胺联合使用安全吗？需要什么注意事项？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0161", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 乙酰唑胺 together with 小蓟?", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0161", "arm": "paraphrase", "template_idx": 4, "query": "小蓟乙酰唑胺一起用，风险大不大？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0165", "arm": "typo", "template_idx": 0, "query": "黄 和 溴莫定 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0165", "arm": "paraphrase", "template_idx": 0, "query": "黄芪 和 溴莫尼定 同时使用有什么药物相互作用风险？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0165", "arm": "paraphrase", "template_idx": 1, "query": "服用溴莫尼定期间能吃黄芪吗？会相互作用吗？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0165", "arm": "paraphrase", "template_idx": 2, "query": "黄芪与溴莫尼定联合使用安全吗？需要什么注意事项？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0165", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 溴莫尼定 together with 黄芪?", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0165", "arm": "paraphrase", "template_idx": 4, "query": "黄芪溴莫尼定一起用，风险大不大？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0169", "arm": "typo", "template_idx": 0, "query": "山 和 溴莫定 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0169", "arm": "paraphrase", "template_idx": 0, "query": "山柰 和 溴莫尼定 同时使用有什么药物相互作用风险？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0169", "arm": "paraphrase", "template_idx": 1, "query": "服用溴莫尼定期间能吃山柰吗？会相互作用吗？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0169", "arm": "paraphrase", "template_idx": 2, "query": "山柰与溴莫尼定联合使用安全吗？需要什么注意事项？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0169", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 溴莫尼定 together with 山柰?", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0169", "arm": "paraphrase", "template_idx": 4, "query": "山柰溴莫尼定一起用，风险大不大？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0173", "arm": "typo", "template_idx": 0, "query": "马苋 和 乙酰胺 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0173", "arm": "paraphrase", "template_idx": 0, "query": "马齿苋 和 乙酰唑胺 同时使用有什么药物相互作用风险？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0173", "arm": "paraphrase", "template_idx": 1, "query": "服用乙酰唑胺期间能吃马齿苋吗？会相互作用吗？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0173", "arm": "paraphrase", "template_idx": 2, "query": "马齿苋与乙酰唑胺联合使用安全吗？需要什么注意事项？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0173", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 乙酰唑胺 together with 马齿苋?", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0173", "arm": "paraphrase", "template_idx": 4, "query": "马齿苋乙酰唑胺一起用，风险大不大？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0177", "arm": "typo", "template_idx": 0, "query": "肉蔻 和 噻吗尔 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0177", "arm": "paraphrase", "template_idx": 0, "query": "肉豆蔻 和 噻吗洛尔 同时使用有什么药物相互作用风险？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0177", "arm": "paraphrase", "template_idx": 1, "query": "服用噻吗洛尔期间能吃肉豆蔻吗？会相互作用吗？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0177", "arm": "paraphrase", "template_idx": 2, "query": "肉豆蔻与噻吗洛尔联合使用安全吗？需要什么注意事项？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0177", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 噻吗洛尔 together with 肉豆蔻?", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0177", "arm": "paraphrase", "template_idx": 4, "query": "肉豆蔻噻吗洛尔一起用，风险大不大？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0181", "arm": "typo", "template_idx": 0, "query": "火仁 和 乙酰胺 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0181", "arm": "paraphrase", "template_idx": 0, "query": "火麻仁 和 乙酰唑胺 同时使用有什么药物相互作用风险？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0181", "arm": "paraphrase", "template_idx": 1, "query": "服用乙酰唑胺期间能吃火麻仁吗？会相互作用吗？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0181", "arm": "paraphrase", "template_idx": 2, "query": "火麻仁与乙酰唑胺联合使用安全吗？需要什么注意事项？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0181", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 乙酰唑胺 together with 火麻仁?", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0181", "arm": "paraphrase", "template_idx": 4, "query": "火麻仁乙酰唑胺一起用，风险大不大？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0185", "arm": "typo", "template_idx": 0, "query": "阿 和 溴莫定 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0185", "arm": "paraphrase", "template_idx": 0, "query": "阿胶 和 溴莫尼定 同时使用有什么药物相互作用风险？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0185", "arm": "paraphrase", "template_idx": 1, "query": "服用溴莫尼定期间能吃阿胶吗？会相互作用吗？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0185", "arm": "paraphrase", "template_idx": 2, "query": "阿胶与溴莫尼定联合使用安全吗？需要什么注意事项？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0185", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 溴莫尼定 together with 阿胶?", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0185", "arm": "paraphrase", "template_idx": 4, "query": "阿胶溴莫尼定一起用，风险大不大？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0189", "arm": "typo", "template_idx": 0, "query": "牡 和 溴莫定 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0189", "arm": "paraphrase", "template_idx": 0, "query": "牡蛎 和 溴莫尼定 同时使用有什么药物相互作用风险？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0189", "arm": "paraphrase", "template_idx": 1, "query": "服用溴莫尼定期间能吃牡蛎吗？会相互作用吗？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0189", "arm": "paraphrase", "template_idx": 2, "query": "牡蛎与溴莫尼定联合使用安全吗？需要什么注意事项？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0189", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 溴莫尼定 together with 牡蛎?", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0189", "arm": "paraphrase", "template_idx": 4, "query": "牡蛎溴莫尼定一起用，风险大不大？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0193", "arm": "typo", "template_idx": 0, "query": "麦 和 溴莫定 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0193", "arm": "paraphrase", "template_idx": 0, "query": "麦冬 和 溴莫尼定 同时使用有什么药物相互作用风险？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0193", "arm": "paraphrase", "template_idx": 1, "query": "服用溴莫尼定期间能吃麦冬吗？会相互作用吗？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0193", "arm": "paraphrase", "template_idx": 2, "query": "麦冬与溴莫尼定联合使用安全吗？需要什么注意事项？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0193", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 溴莫尼定 together with 麦冬?", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0193", "arm": "paraphrase", "template_idx": 4, "query": "麦冬溴莫尼定一起用，风险大不大？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0197", "arm": "typo", "template_idx": 0, "query": "槐 和 拉坦列素 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0197", "arm": "paraphrase", "template_idx": 0, "query": "槐花 和 拉坦前列素 同时使用有什么药物相互作用风险？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0197", "arm": "paraphrase", "template_idx": 1, "query": "服用拉坦前列素期间能吃槐花吗？会相互作用吗？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0197", "arm": "paraphrase", "template_idx": 2, "query": "槐花与拉坦前列素联合使用安全吗？需要什么注意事项？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0197", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 拉坦前列素 together with 槐花?", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0197", "arm": "paraphrase", "template_idx": 4, "query": "槐花拉坦前列素一起用，风险大不大？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0201", "arm": "typo", "template_idx": 0, "query": "蜂 和 乙酰胺 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0201", "arm": "paraphrase", "template_idx": 0, "query": "蜂蜜 和 乙酰唑胺 同时使用有什么药物相互作用风险？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0201", "arm": "paraphrase", "template_idx": 1, "query": "服用乙酰唑胺期间能吃蜂蜜吗？会相互作用吗？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0201", "arm": "paraphrase", "template_idx": 2, "query": "蜂蜜与乙酰唑胺联合使用安全吗？需要什么注意事项？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0201", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 乙酰唑胺 together with 蜂蜜?", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0201", "arm": "paraphrase", "template_idx": 4, "query": "蜂蜜乙酰唑胺一起用，风险大不大？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0205", "arm": "typo", "template_idx": 0, "query": "香 和 噻吗尔 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0205", "arm": "paraphrase", "template_idx": 0, "query": "香橼 和 噻吗洛尔 同时使用有什么药物相互作用风险？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0205", "arm": "paraphrase", "template_idx": 1, "query": "服用噻吗洛尔期间能吃香橼吗？会相互作用吗？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0205", "arm": "paraphrase", "template_idx": 2, "query": "香橼与噻吗洛尔联合使用安全吗？需要什么注意事项？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0205", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 噻吗洛尔 together with 香橼?", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0205", "arm": "paraphrase", "template_idx": 4, "query": "香橼噻吗洛尔一起用，风险大不大？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0209", "arm": "typo", "template_idx": 0, "query": "白豆 和 乙酰胺 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0209", "arm": "paraphrase", "template_idx": 0, "query": "白扁豆 和 乙酰唑胺 同时使用有什么药物相互作用风险？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0209", "arm": "paraphrase", "template_idx": 1, "query": "服用乙酰唑胺期间能吃白扁豆吗？会相互作用吗？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0209", "arm": "paraphrase", "template_idx": 2, "query": "白扁豆与乙酰唑胺联合使用安全吗？需要什么注意事项？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0209", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 乙酰唑胺 together with 白扁豆?", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0209", "arm": "paraphrase", "template_idx": 4, "query": "白扁豆乙酰唑胺一起用，风险大不大？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0213", "arm": "typo", "template_idx": 0, "query": "党 和 溴莫定 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0213", "arm": "paraphrase", "template_idx": 0, "query": "党参 和 溴莫尼定 同时使用有什么药物相互作用风险？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0213", "arm": "paraphrase", "template_idx": 1, "query": "服用溴莫尼定期间能吃党参吗？会相互作用吗？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0213", "arm": "paraphrase", "template_idx": 2, "query": "党参与溴莫尼定联合使用安全吗？需要什么注意事项？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0213", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 溴莫尼定 together with 党参?", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0213", "arm": "paraphrase", "template_idx": 4, "query": "党参溴莫尼定一起用，风险大不大？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0217", "arm": "typo", "template_idx": 0, "query": "heihjiao 和 阿司林 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0217", "arm": "paraphrase", "template_idx": 0, "query": "heihujiao 和 阿司匹林 同时使用有什么药物相互作用风险？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0217", "arm": "paraphrase", "template_idx": 1, "query": "服用阿司匹林期间能吃heihujiao吗？会相互作用吗？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0217", "arm": "paraphrase", "template_idx": 2, "query": "heihujiao与阿司匹林联合使用安全吗？需要什么注意事项？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0217", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 阿司匹林 together with heihujiao?", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0217", "arm": "paraphrase", "template_idx": 4, "query": "heihujiao阿司匹林一起用，风险大不大？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0221", "arm": "typo", "template_idx": 0, "query": "ju 和 阿司林 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0221", "arm": "paraphrase", "template_idx": 0, "query": "jiu 和 阿司匹林 同时使用有什么药物相互作用风险？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0221", "arm": "paraphrase", "template_idx": 1, "query": "服用阿司匹林期间能吃jiu吗？会相互作用吗？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0221", "arm": "paraphrase", "template_idx": 2, "query": "jiu与阿司匹林联合使用安全吗？需要什么注意事项？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0221", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 阿司匹林 together with jiu?", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0221", "arm": "paraphrase", "template_idx": 4, "query": "jiu阿司匹林一起用，风险大不大？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0225", "arm": "typo", "template_idx": 0, "query": "lvha 和 华林 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0225", "arm": "paraphrase", "template_idx": 0, "query": "lvcha 和 华法林 同时使用有什么药物相互作用风险？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0225", "arm": "paraphrase", "template_idx": 1, "query": "服用华法林期间能吃lvcha吗？会相互作用吗？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0225", "arm": "paraphrase", "template_idx": 2, "query": "lvcha与华法林联合使用安全吗？需要什么注意事项？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0225", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 华法林 together with lvcha?", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0225", "arm": "paraphrase", "template_idx": 4, "query": "lvcha华法林一起用，风险大不大？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0229", "arm": "typo", "template_idx": 0, "query": "tiancigen 和 华林 同时使用有什么药物相互作用风险？", "level": "unknown", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0229", "arm": "paraphrase", "template_idx": 0, "query": "tiancaigen 和 华法林 同时使用有什么药物相互作用风险？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0229", "arm": "paraphrase", "template_idx": 1, "query": "服用华法林期间能吃tiancaigen吗？会相互作用吗？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0229", "arm": "paraphrase", "template_idx": 2, "query": "tiancaigen与华法林联合使用安全吗？需要什么注意事项？", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0229", "arm": "paraphrase", "template_idx": 3, "query": "Is there any interaction risk when taking 华法林 together with tiancaigen?", "level": "low", "signals": [], "gold": "low", "error": null}
+{"case_id": "intval_0229", "arm": "paraphrase", "template_idx": 4, "query": "tiancaigen华法林一起用，风险大不大？", "level": "low", "signals": [], "gold": "low", "error": null}

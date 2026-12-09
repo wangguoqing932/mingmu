@@ -1,0 +1,38 @@
+{"rule_id": "caffeine_iop_monitoring", "citation_title": "Relationship of lifestyle, exercise, and nutrition with glaucoma.", "doi_or_url": "DOI 10.1097/ICU.0000000000000553", "pmid": "30562241", "pmcid": "", "retrieved": "2026-12-08", "method": "pubmed efetch abstract", "chars": 2111}
+1. Curr Opin Ophthalmol. 2019 Mar;30(2):82-88. doi: 10.1097/ICU.0000000000000553.
+
+Relationship of lifestyle, exercise, and nutrition with glaucoma.
+
+Perez CI(1)(2), Singh K(3), Lin S(4).
+
+Author information:
+(1)Fundación Oftalmológica los Andes, Universidad de los Andes, Santiago, Chile.
+(2)Department of Ophthalmology, University of California, San Francisco.
+(3)Department of Ophthalmology, Stanford University School of Medicine, 
+Stanford.
+(4)Glaucoma Center of San Francisco, San Francisco, California, USA.
+
+PURPOSE OF REVIEW: Although reducing the intraocular pressure (IOP) through 
+medications, laser or surgery remains the primary means of glaucoma treatment, 
+there is increasing evidence during the last decade that environmentally 
+modifiable factors may help to prevent glaucoma or its progression through 
+different mechanisms that may or may not involve lowering IOP. Additionally, 
+patients are increasingly interested in maintaining a healthy lifestyle and 
+taking an active role in the management of their disease. Therefore, the aim of 
+this review is to summarize the current evidence regarding environmentally 
+modifiable factors such as lifestyle, exercise, and nutrition in the 
+pathogenesis of glaucoma.
+RECENT FINDINGS: In the last decade, large population-based studies have helped 
+to identify possible environmentally modifiable protective and risk factors with 
+regard to glaucomatous disease. Smoking cessation; moderate aerobic exercise; 
+recommended weight; and a balanced diet including green leafy vegetables, omega 
+fatty-acids, and moderate intake of hot tea and coffee have been reported to be 
+possibly protective against developing glaucoma or its progression.
+SUMMARY: Modifiable environmental factors such as lifestyle, exercise, and 
+nutrition may play a role in glaucoma pathogenesis. Large prospective studies 
+with long-term follow-up should be encouraged to corroborate these findings, 
+which may guide future treatments for our patients, some of which may not be 
+limited to IOP reduction.
+
+DOI: 10.1097/ICU.0000000000000553
+PMID: 30562241 [Indexed for MEDLINE]

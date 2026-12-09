@@ -1,0 +1,11 @@
+{"rule_id": "vitamin_k_warfarin_surgery", "citation_title": "Interaction between warfarin and Chinese herbal medicines.", "doi_or_url": "DOI 10.11622/smedj.2015004", "pmid": "25640094", "pmcid": "PMC4325561", "retrieved": "2026-12-08", "method": "pmc efetch fulltext", "chars": 1106}
+Interaction between warfarin and Chinese herbal medicines
+1
+2
+3
+In traditional Chinese medicine (TCM), the human body is divided into Yin and Yang. Diseases occur when the Yin and Yang balance is disrupted. Different herbs are used to restore this balance, achieving the goal of treatment. However, inherent difficulties in designing experimental trials have left much of TCM yet to be substantiated by science. Despite that, TCM not only remains a popular form of medical treatment among the Chinese, but is also gaining popularity in the West. This phenomenon has brought along with it increasing reports on herb-drug interactions, beckoning the attention of Western physicians, who will find it increasingly difficult to ignore the impact of TCM on Western therapies. This paper aims to facilitate the education of Western physicians on common Chinese herbs and raise awareness about potential interactions between these herbs and warfarin, a drug that is especially susceptible to herb-drug interactions due to its narrow therapeutic range.
+drugs
+herbs
+interaction
+traditional Chinese medicine
+warfarin

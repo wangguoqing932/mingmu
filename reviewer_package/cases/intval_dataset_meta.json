@@ -1,0 +1,16 @@
+{
+  "id": "intval-exam-bank",
+  "role": "internal_consistency_test",
+  "source_type": "exam_bank",
+  "source_ref": "自编 exam-style 病例（非真题；真实题库因版权+获取约束放弃——构建披露）；设计参照药师考试饮食指导/用药教育考点",
+  "expected_size": 200,
+  "ground_truth_method": "rule_engine_design_intent (self-authored vignettes; gold derived from rule severity + escalation — NOT independent labels)",
+  "independence_axis": "source",
+  "enabled": true,
+  "created_date": "2026-10-06",
+  "built_date": "2026-10-08",
+  "built_by": "scripts/build_dataset_intval.py (seed=20261008; stems 2026-10-19 corrected)",
+  "n_items": 233,
+  "construction_disclosure": "exam-style self-authored vignettes anchored to evidence-pool chunks / design table; NOT real licensure exam items (copyright + acquisition constraint) — disclosed in paper; external validity carried by extval + expert panel | A1 reframing: reported as design-conformance test, not validation | 2026-10-19 stem wording correction: 47/233 items with systemic comorbidity drugs (warfarin/dabigatran/rivaroxaban/aspirin/clopidogrel/cyclosporine/tacrolimus) reworded from erroneous 控制(眼压) to true indication (anticoagulation/antiplatelet/anti-rejection); item ids, entity pairs, patient factors, gold levels, provenance unchanged (script-asserted); stems are not system inputs, so all recorded conformance results remain valid; patch: scripts/fix_stems_20261019.py",
+  "framing_decision": "A1 2026-10-09 author decision: 降级为一致性检验（三选一取①）；摘要删除内部验证敏感性表述；128 例有锚子集作敏感性分析"
+}

@@ -1,0 +1,35 @@
+{"rule_id": "green_tea_juice_pgp_oatp", "citation_title": "Protective effect of green tea extract and tea polyphenols against FK506-induced cytotoxicit...", "doi_or_url": "DOI 10.1111/j.1742-7843.2006.pto_284.x", "pmid": "16445594", "pmcid": "", "retrieved": "2026-12-08", "method": "pubmed efetch abstract", "chars": 1917}
+1. Basic Clin Pharmacol Toxicol. 2006 Feb;98(2):192-6. doi: 
+10.1111/j.1742-7843.2006.pto_284.x.
+
+Protective effect of green tea extract and tea polyphenols against FK506-induced 
+cytotoxicity in renal cells.
+
+Hisamura F(1), Kojima-Yuasa A, Kennedy DO, Matsui-Yuasa I.
+
+Author information:
+(1)Department of Food and Human Health Sciences, Graduate School of Human Life 
+Science, Osaka City University, Osaka, Japan.
+
+The nephrotoxicity induced by the immunosuppressive drug FK506 (tacrolimus or 
+fujimycin), limits its usefulness in widespread application, and the underlying 
+mechanism has not been completely understood. The primary targets of FK506 in 
+the kidney are the proximal tubular epithelial cells. In this study, the 
+protection of green tea extract against FK506-induced cell death of LLC-PK1 
+cells was investigated. FK506 caused a significant decrease in survival of the 
+cells, but the addition of green tea extract reduced this effect in a 
+dose-dependent manner. Treatment of the cells with 50 microM (41.1 microg/ml) 
+FK506 induced a significant increase in annexin V-positive/propidium 
+iodide-negative cells from 2.68 to 14.5%, whereas the addition of 6.25, 12.5, 
+and 25 microg/ml of green tea extract caused a significant protective effect in 
+apoptotic cells from 14.5 to 6.51, 3.20 and 3.02%, respectively. The effect of 
+five different constituent tea polyphenols was also examined. 
+Epigallocatechin-gallate and epigallocatechin significantly reduced 
+FK506-induced cytotoxicity but epicatechin and catechin had no effect on cell 
+viability. Furthermore, changes in cytochrome c release and caspase activation, 
+which characterize apoptosis, were studied. Epigallocatechin-gallate and 
+epigallocatechin suppressed a significant release of cytochrome c and activation 
+of caspase-3 in FK506-treated LLC-PK1 cells.
+
+DOI: 10.1111/j.1742-7843.2006.pto_284.x
+PMID: 16445594 [Indexed for MEDLINE]

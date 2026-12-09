@@ -1,0 +1,103 @@
+{
+ "_note": "Style layer for the reference list. Authors, DOIs, volumes and pages come from reference_meta.json (fetched live by scripts/fetch_reference_meta.py); this file only holds journal abbreviations, sentence-case titles, locators and print-issue years. No bibliographic fact is typed here from memory.",
+ "POOL-fdi-mech": {
+  "title": "Mechanisms underlying food–drug interactions: inhibition of intestinal metabolism and transport",
+  "container": "Pharmacol. Ther.",
+  "locator": " 136, 186–201."
+ },
+ "POOL-grapefruit-cmaj": {
+  "title": "Grapefruit–medication interactions: forbidden fruit or avoidable consequences?",
+  "container": "CMAJ",
+  "locator": " 185, 309–316.",
+  "year": 2013,
+  "note": "print-issue year (185(4), February 2013); Crossref 'issued' is the online-first date 2012"
+ },
+ "POOL-hdi-overview": {
+  "title": "Interactions between herbal medicines and prescribed drugs: an updated systematic review",
+  "container": "Drugs",
+  "locator": " 69, 1777–1798."
+ },
+ "POOL-hdi-sr": {
+  "title": "Herb–drug interactions: an overview of systematic reviews",
+  "container": "Br. J. Clin. Pharmacol.",
+  "locator": " 75, 603–618."
+ },
+ "POOL-hdi-cds-pharmacy": {
+  "title": "Reducing herb–drug interaction risks: a clinical decision support system for community pharmacy",
+  "container": "JMIR Preprints [Preprint].",
+  "locator": ""
+ },
+ "POOL-hdi-cds-holistic": {
+  "title": "Herb–drug interactions: a holistic decision support system in healthcare",
+  "container": "2022 IEEE International Conference on E-health Networking, Application & Services (HealthCom)",
+  "locator": ", 1–6.",
+  "family_fix": {"Praca": "Praça"},
+  "note_family_fix": "the IEEE-deposited Crossref record spells this author without the cedilla; the same author's JMIR Preprints record (10.2196/preprints.47649) carries 'Praça'"
+ },
+ "POOL-hdi-monographs": {
+  "title": "Systematic developments of evidence-based Chinese herb–drug interaction monographs for a clinical decision-support database",
+  "container": "Evid. Based Chin. Med. Technol. Assess.",
+  "locator": " 2:9570040."
+ },
+ "POOL-ddi-cds": {
+  "title": "Evaluation of an optimized context-aware clinical decision support system for drug-drug interaction screening",
+  "container": "Int. J. Med. Inform.",
+  "locator": " 148:104393."
+ },
+ "POOL-alert-override": {
+  "title": "Overriding of drug safety alerts in computerized physician order entry",
+  "container": "J. Am. Med. Inform. Assoc.",
+  "locator": " 13, 138–147."
+ },
+ "POOL-cds-ten": {
+  "title": "Ten commandments for effective clinical decision support: making the practice of evidence-based medicine a reality",
+  "container": "J. Am. Med. Inform. Assoc.",
+  "locator": " 10, 523–530."
+ },
+ "POOL-cds-bmj": {
+  "title": "Improving clinical practice using clinical decision support systems: a systematic review of trials to identify features critical to success",
+  "container": "BMJ",
+  "locator": " 330:765."
+ },
+ "POOL-cds-npj": {
+  "title": "An overview of clinical decision support systems: benefits, risks, and strategies for success",
+  "container": "NPJ Digit. Med.",
+  "locator": " 3:17."
+ },
+ "POOL-lightrag": {
+  "title": "LightRAG: simple and fast retrieval-augmented generation",
+  "container": "arXiv [Preprint].",
+  "locator": ""
+ },
+ "POOL-deepseek": {
+  "title": "DeepSeek-V3 technical report",
+  "container": "arXiv [Preprint].",
+  "locator": "",
+  "group_author": "DeepSeek-AI"
+ },
+ "POOL-mcnemar": {
+  "title": "Note on the sampling error of the difference between correlated proportions or percentages",
+  "container": "Psychometrika",
+  "locator": " 12, 153–157."
+ },
+ "POOL-tripod-ai": {
+  "title": "TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods",
+  "container": "BMJ",
+  "locator": " 385:e078378."
+ },
+ "POOL-decide-ai": {
+  "title": "Reporting guideline for the early-stage clinical evaluation of decision support systems driven by artificial intelligence: DECIDE-AI",
+  "container": "Nat. Med.",
+  "locator": " 28, 924–933."
+ },
+ "POOL-calibration": {
+  "title": "On calibration of modern neural networks",
+  "container": "arXiv [Preprint].",
+  "locator": ""
+ },
+ "POOL-kappa": {
+  "title": "A coefficient of agreement for nominal scales",
+  "container": "Educ. Psychol. Meas.",
+  "locator": " 20, 37–46."
+ }
+}

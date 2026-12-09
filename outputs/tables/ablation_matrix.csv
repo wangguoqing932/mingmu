@@ -1,0 +1,11 @@
+ablation_config,dataset,n,accuracy,high_sensitivity,under_warning_rate
+rule_only,intval,1165,0.927,0.887,0.047
+rule_only,inscope,155,0.935,0.867,0.065
+rule_kg,intval,1165,0.927,0.887,0.047
+rule_kg,inscope,155,0.935,0.867,0.065
+kg_only,intval,1165,0.127,0.377,0.833
+kg_only,inscope,0,,,
+llm_only,intval,1165,0.518,0.136,0.397
+llm_only,inscope,0,,,
+full,intval,1165,0.862,0.811,0.071
+full,inscope,155,0.884,0.907,0.116

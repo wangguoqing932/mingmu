@@ -1,0 +1,25 @@
+{
+  "title": "Mingmu: a rule-based food\u2013drug interaction screening prototype for glaucoma pharmacotherapy \u2014 artefacts for the preliminary safety-focused evaluation",
+  "creators": [
+    {
+      "name": "Wang, Guoqing"
+    },
+    {
+      "name": "Yi, Xianglong"
+    }
+  ],
+  "publication_date": "2026-12-08",
+  "description": "<p>LICENCE TO BE CONFIRMED BY THE AUTHORS. Draft Zenodo metadata for the Mingmu artefact release: source code, rule layer, evaluation datasets, redacted evidence index, frozen prediction outputs and the two verification scripts behind the numbers reported in the manuscript on a rule-based food&ndash;drug interaction screening prototype for glaucoma pharmacotherapy. The date is a placeholder pending author confirmation. No licence has been selected yet.</p>",
+  "access_right": "closed",
+  "license": "LICENCE-TO-BE-CONFIRMED-BY-THE-AUTHORS",
+  "keywords": [
+    "food-drug interaction",
+    "drug safety",
+    "glaucoma",
+    "ophthalmology",
+    "clinical decision support",
+    "rule-based screening"
+  ],
+  "upload_type": "dataset",
+  "notes": "LICENCE TO BE CONFIRMED BY THE AUTHORS. publication_date 2026-12-08 is a placeholder. access_right is set to 'closed' only as a conservative draft default; the authors must choose licence and access conditions before publication."
+}

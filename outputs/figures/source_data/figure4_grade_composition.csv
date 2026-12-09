@@ -1,0 +1,9 @@
+case_id,layer,proportion
+dev,high,0.19
+dev,medium,0.2679
+dev,low,0.5421
+intval,high,0.2275
+intval,medium,0.2275
+intval,low,0.5451
+inscope,high,0.4839
+inscope,medium,0.5161

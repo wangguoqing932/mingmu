@@ -1,0 +1,21 @@
+{
+ "POOL-fdi-mech": 1,
+ "POOL-grapefruit-cmaj": 2,
+ "POOL-hdi-overview": 3,
+ "POOL-hdi-sr": 4,
+ "POOL-hdi-cds-pharmacy": 5,
+ "POOL-hdi-cds-holistic": 6,
+ "POOL-hdi-monographs": 7,
+ "POOL-ddi-cds": 8,
+ "POOL-alert-override": 9,
+ "POOL-cds-ten": 10,
+ "POOL-cds-bmj": 11,
+ "POOL-cds-npj": 12,
+ "POOL-lightrag": 13,
+ "POOL-deepseek": 14,
+ "POOL-mcnemar": 15,
+ "POOL-tripod-ai": 16,
+ "POOL-decide-ai": 17,
+ "POOL-calibration": 18,
+ "POOL-kappa": 19
+}

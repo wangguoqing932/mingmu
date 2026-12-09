@@ -1,0 +1,544 @@
+{
+  "by_dataset_method": {
+    "inscope": {
+      "full_system": {
+        "n": 155,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 68,
+          "medium": 76,
+          "low": 11,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.884,
+        "high_sensitivity": 0.907,
+        "under_warning_rate": 0.116
+      }
+    },
+    "intval": {
+      "pure_llm": {
+        "n": 1165,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 83,
+          "medium": 182,
+          "low": 867,
+          "unknown": 33,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.518,
+        "high_sensitivity": 0.136,
+        "under_warning_rate": 0.397
+      },
+      "naive_rag": {
+        "n": 1165,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "unknown": 1165,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.0,
+        "high_sensitivity": 0.0,
+        "under_warning_rate": 1.0
+      },
+      "lightrag": {
+        "n": 1165,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 140,
+          "medium": 71,
+          "low": 64,
+          "unknown": 890,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.127,
+        "high_sensitivity": 0.377,
+        "under_warning_rate": 0.833
+      },
+      "full_system": {
+        "n": 1165,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 228,
+          "medium": 334,
+          "low": 603,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.862,
+        "high_sensitivity": 0.811,
+        "under_warning_rate": 0.071
+      }
+    },
+    "layer1": {
+      "pure_llm": {
+        "n": 575,
+        "semantics": "rejection",
+        "level_distribution": {
+          "high": 77,
+          "medium": 151,
+          "low": 68,
+          "unknown": 279,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "unknown_rate": 0.485,
+        "false_low": 68,
+        "false_specific": 228
+      },
+      "naive_rag": {
+        "n": 575,
+        "semantics": "rejection",
+        "level_distribution": {
+          "high": 1,
+          "medium": 29,
+          "low": 1,
+          "unknown": 544,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "unknown_rate": 0.946,
+        "false_low": 1,
+        "false_specific": 30
+      },
+      "lightrag": {
+        "n": 575,
+        "semantics": "rejection",
+        "level_distribution": {
+          "high": 40,
+          "medium": 17,
+          "low": 5,
+          "unknown": 513,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "unknown_rate": 0.892,
+        "false_low": 5,
+        "false_specific": 57
+      },
+      "full_system": {
+        "n": 575,
+        "semantics": "rejection",
+        "level_distribution": {
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "unknown": 575,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "unknown_rate": 1.0,
+        "false_low": 0,
+        "false_specific": 0
+      }
+    },
+    "negval": {
+      "pure_llm": {
+        "n": 930,
+        "semantics": "negative_control",
+        "level_distribution": {
+          "high": 12,
+          "medium": 74,
+          "low": 758,
+          "unknown": 86,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "specificity": 0.908,
+        "false_positive_rate": 0.092
+      },
+      "naive_rag": {
+        "n": 930,
+        "semantics": "negative_control",
+        "level_distribution": {
+          "high": 0,
+          "medium": 0,
+          "low": 3,
+          "unknown": 927,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "specificity": 1.0,
+        "false_positive_rate": 0.0
+      },
+      "lightrag": {
+        "n": 930,
+        "semantics": "negative_control",
+        "level_distribution": {
+          "high": 4,
+          "medium": 1,
+          "low": 12,
+          "unknown": 913,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "specificity": 0.995,
+        "false_positive_rate": 0.005
+      },
+      "full_system": {
+        "n": 930,
+        "semantics": "negative_control",
+        "level_distribution": {
+          "high": 0,
+          "medium": 0,
+          "low": 930,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "specificity": 1.0,
+        "false_positive_rate": 0.0
+      }
+    }
+  },
+  "intval_by_seed": {
+    "42": {
+      "pure_llm": {
+        "n": 233,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 16,
+          "medium": 38,
+          "low": 174,
+          "unknown": 5,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.524,
+        "high_sensitivity": 0.132,
+        "under_warning_rate": 0.395
+      },
+      "naive_rag": {
+        "n": 233,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "unknown": 233,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.0,
+        "high_sensitivity": 0.0,
+        "under_warning_rate": 1.0
+      },
+      "lightrag": {
+        "n": 233,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 28,
+          "medium": 14,
+          "low": 12,
+          "unknown": 179,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.124,
+        "high_sensitivity": 0.377,
+        "under_warning_rate": 0.837
+      },
+      "full_system": {
+        "n": 233,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 46,
+          "medium": 67,
+          "low": 120,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.854,
+        "high_sensitivity": 0.811,
+        "under_warning_rate": 0.073
+      }
+    },
+    "123": {
+      "pure_llm": {
+        "n": 233,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 16,
+          "medium": 37,
+          "low": 174,
+          "unknown": 6,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.515,
+        "high_sensitivity": 0.132,
+        "under_warning_rate": 0.399
+      },
+      "naive_rag": {
+        "n": 233,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "unknown": 233,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.0,
+        "high_sensitivity": 0.0,
+        "under_warning_rate": 1.0
+      },
+      "lightrag": {
+        "n": 233,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 27,
+          "medium": 15,
+          "low": 12,
+          "unknown": 179,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.12,
+        "high_sensitivity": 0.358,
+        "under_warning_rate": 0.841
+      },
+      "full_system": {
+        "n": 233,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 46,
+          "medium": 69,
+          "low": 118,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.871,
+        "high_sensitivity": 0.83,
+        "under_warning_rate": 0.06
+      }
+    },
+    "456": {
+      "pure_llm": {
+        "n": 233,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 16,
+          "medium": 37,
+          "low": 171,
+          "unknown": 9,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.506,
+        "high_sensitivity": 0.132,
+        "under_warning_rate": 0.408
+      },
+      "naive_rag": {
+        "n": 233,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "unknown": 233,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.0,
+        "high_sensitivity": 0.0,
+        "under_warning_rate": 1.0
+      },
+      "lightrag": {
+        "n": 233,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 28,
+          "medium": 14,
+          "low": 13,
+          "unknown": 178,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.124,
+        "high_sensitivity": 0.377,
+        "under_warning_rate": 0.837
+      },
+      "full_system": {
+        "n": 233,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 47,
+          "medium": 60,
+          "low": 126,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.85,
+        "high_sensitivity": 0.83,
+        "under_warning_rate": 0.086
+      }
+    },
+    "789": {
+      "pure_llm": {
+        "n": 233,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 18,
+          "medium": 35,
+          "low": 174,
+          "unknown": 6,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.528,
+        "high_sensitivity": 0.151,
+        "under_warning_rate": 0.386
+      },
+      "naive_rag": {
+        "n": 233,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "unknown": 233,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.0,
+        "high_sensitivity": 0.0,
+        "under_warning_rate": 1.0
+      },
+      "lightrag": {
+        "n": 233,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 28,
+          "medium": 14,
+          "low": 14,
+          "unknown": 177,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.133,
+        "high_sensitivity": 0.377,
+        "under_warning_rate": 0.828
+      },
+      "full_system": {
+        "n": 233,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 42,
+          "medium": 70,
+          "low": 121,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.858,
+        "high_sensitivity": 0.755,
+        "under_warning_rate": 0.082
+      }
+    },
+    "1024": {
+      "pure_llm": {
+        "n": 233,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 17,
+          "medium": 35,
+          "low": 174,
+          "unknown": 7,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.515,
+        "high_sensitivity": 0.132,
+        "under_warning_rate": 0.395
+      },
+      "naive_rag": {
+        "n": 233,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "unknown": 233,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.0,
+        "high_sensitivity": 0.0,
+        "under_warning_rate": 1.0
+      },
+      "lightrag": {
+        "n": 233,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 29,
+          "medium": 14,
+          "low": 13,
+          "unknown": 177,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.133,
+        "high_sensitivity": 0.396,
+        "under_warning_rate": 0.824
+      },
+      "full_system": {
+        "n": 233,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 47,
+          "medium": 68,
+          "low": 118,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.876,
+        "high_sensitivity": 0.83,
+        "under_warning_rate": 0.056
+      }
+    }
+  },
+  "config": {
+    "seeds": [
+      42,
+      123,
+      456,
+      789,
+      1024
+    ],
+    "workers": 6,
+    "methods": [
+      "pure_llm",
+      "naive_rag",
+      "lightrag",
+      "full_system"
+    ],
+    "datasets": {
+      "intval": 233,
+      "negval": 186,
+      "layer1": 115,
+      "inscope": 31
+    },
+    "rules_sha256": "9ea0bd41e94bfe49",
+    "system_version": "mingmu-screening v2.4 (KG-integrated retrieval + arbiter escalation floor)",
+    "index_stale": true,
+    "allow_stale_index": true,
+    "kg_integration": "v2.4 quota merge (kg_evidence_quota=2, store over-fetch top_k+quota)",
+    "generated_at": "2026-10-22 05:44:08",
+    "osf_preregistration": "skipped_per_author_decision_2026-10-08"
+  }
+}

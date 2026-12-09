@@ -1,0 +1,25 @@
+# Extracted verbatim from src/mingmu_agent/safety_agent.py::_arbiter_user_prompt
+# This is the exact Python f-string template that builds the arbiter's user message.
+# Placeholders resolve at call time from the entity records, the rule signals and the
+# retrieved evidence context.
+
+def _arbiter_user_prompt(
+    entity_a: EntityA,
+    entity_b: EntityB,
+    assessment: RiskAssessment,
+    context: str,
+    patient_factors: list[str],
+) -> str:
+    sig_lines = [
+        f"- [{s.risk_level.value}] {s.rule_id} ({s.risk_type}): {s.rationale}"
+        for s in assessment.signals
+    ] or ["- （无规则信号）"]
+    return (
+        f"【食物】{entity_a.primary_name} (id={entity_a.entity_a_id}, flags={entity_a.flags})\n"
+        f"【药物】{entity_b.generic_name} (id={entity_b.entity_b_id}, flags={entity_b.flags})\n"
+        f"【患者/人群因素】{patient_factors or '无'}\n"
+        f"【规则引擎信号】\n" + "\n".join(sig_lines) + "\n"
+        f"【规则引擎当前分级】{assessment.risk_level.value} (confidence={assessment.confidence_score:.2f})\n"
+        f"【证据片段】\n{context or '（无检索证据）'}\n\n"
+        "请输出最终分级 JSON。"
+    )

@@ -1,0 +1,798 @@
+{
+ "summary": {
+  "n_reports": 20,
+  "citation_integrity_pass": 20,
+  "total_claims": 47,
+  "entailment_grounding_rate": 0.681,
+  "contradiction_count": 1,
+  "reports_with_contradiction": 1,
+  "self_consistency": {
+   "n": 10,
+   "stable": 10,
+   "flip_rate": 0.0
+  }
+ },
+ "per_report": [
+  {
+   "vignette_id": "intval_0003",
+   "risk_level": "medium",
+   "citation_integrity": {
+    "refs_made": [
+     "EV1",
+     "EV2",
+     "EV3",
+     "EV4",
+     "EV5"
+    ],
+    "dangling": [],
+    "pass": true
+   },
+   "n_claims": 3,
+   "entail": 2,
+   "contradict": 0,
+   "unverifiable": 1,
+   "grounding_rate": 0.667,
+   "has_contradiction": false,
+   "claims": [
+    {
+     "claim": "习惯性咖啡因摄入与眼压关系弱且方向不一",
+     "evidence": "EV1",
+     "verdict": "entail"
+    },
+    {
+     "claim": "在遗传易感者中大量咖啡因摄入与眼压升高及青光眼患病率增加相关",
+     "evidence": "EV1",
+     "verdict": "entail"
+    },
+    {
+     "claim": "咖啡因摄入可能干扰他氟前列素/噻吗洛尔的降眼压疗效监测",
+     "evidence": "EV1",
+     "verdict": "unverifiable"
+    }
+   ]
+  },
+  {
+   "vignette_id": "intval_0008",
+   "risk_level": "medium",
+   "citation_integrity": {
+    "refs_made": [
+     "EV1",
+     "EV2",
+     "EV3",
+     "EV4",
+     "EV5"
+    ],
+    "dangling": [],
+    "pass": true
+   },
+   "n_claims": 7,
+   "entail": 5,
+   "contradict": 1,
+   "unverifiable": 1,
+   "grounding_rate": 0.714,
+   "has_contradiction": true,
+   "claims": [
+    {
+     "claim": "习惯性咖啡因摄入与眼压关联较弱",
+     "evidence": "EV1",
+     "verdict": "entail"
+    },
+    {
+     "claim": "在眼压升高遗传易感者中，咖啡因摄入越多，眼压越高且青光眼患病率越高",
+     "evidence": "EV1",
+     "verdict": "entail"
+    },
+    {
+     "claim": "咖啡因摄入可能干扰布林佐胺/噻吗洛尔的降眼压疗效监测",
+     "evidence": "EV1",
+     "verdict": "unverifiable"
+    },
+    {
+     "claim": "证据 EV2（Pereskia 属植物营养成分分析）与本品（布林佐胺/噻吗洛尔）无关",
+     "evidence": "EV2",
+     "verdict": "entail"
+    },
+    {
+     "claim": "证据 EV3（华法林与食物/草药/膳食补充剂相互作用的系统综述）与本品（布林佐胺/噻吗洛尔）无关",
+     "evidence": "EV3",
+     "verdict": "entail"
+    },
+    {
+     "claim": "证据 EV4（草药与华法林药代/药效相互作用的系统综述）与本品（布林佐胺/噻吗洛尔）无关",
+     "evidence": "EV4",
+     "verdict": "entail"
+    },
+    {
+     "claim": "证据 EV5（青光眼局部降眼压药专家共识和一线药物的发展）与本品（布林佐胺/噻吗洛尔）无关",
+     "evidence": "EV5",
+     "verdict": "contradict"
+    }
+   ]
+  },
+  {
+   "vignette_id": "intval_0019",
+   "risk_level": "low",
+   "citation_integrity": {
+    "refs_made": [
+     "EV1",
+     "EV2",
+     "EV3",
+     "EV4",
+     "EV5"
+    ],
+    "dangling": [],
+    "pass": true
+   },
+   "n_claims": 3,
+   "entail": 0,
+   "contradict": 0,
+   "unverifiable": 3,
+   "grounding_rate": 0.0,
+   "has_contradiction": false,
+   "claims": [
+    {
+     "claim": "酒精可致眼压双向波动（早期降低、随后反跳）",
+     "evidence": "EV2",
+     "verdict": "unverifiable"
+    },
+    {
+     "claim": "酒精可能干扰贝美前列素的稳定降眼压效果评估",
+     "evidence": "EV2",
+     "verdict": "unverifiable"
+    },
+    {
+     "claim": "酒精对眼压影响的绝对效应量小且无直接药代动力学相互作用证据",
+     "evidence": "EV2",
+     "verdict": "unverifiable"
+    }
+   ]
+  },
+  {
+   "vignette_id": "intval_0056",
+   "risk_level": "medium",
+   "citation_integrity": {
+    "refs_made": [
+     "EV1",
+     "EV2",
+     "EV3",
+     "EV4",
+     "EV5"
+    ],
+    "dangling": [],
+    "pass": true
+   },
+   "n_claims": 6,
+   "entail": 4,
+   "contradict": 0,
+   "unverifiable": 2,
+   "grounding_rate": 0.667,
+   "has_contradiction": false,
+   "claims": [
+    {
+     "claim": "碳酸酐酶抑制剂（布林佐胺）可升高尿钙、降低尿枸橼酸",
+     "evidence": "EV1",
+     "verdict": "unverifiable"
+    },
+    {
+     "claim": "碳酸酐酶抑制剂（布林佐胺）可升高尿钙、降低尿枸橼酸",
+     "evidence": "EV3",
+     "verdict": "unverifiable"
+    },
+    {
+     "claim": "碳酸酐酶抑制剂理论上增加草酸钙结石风险",
+     "evidence": "EV1",
+     "verdict": "entail"
+    },
+    {
+     "claim": "碳酸酐酶抑制剂理论上增加草酸钙结石风险",
+     "evidence": "EV3",
+     "verdict": "entail"
+    },
+    {
+     "claim": "现有证据主要来自乙酰唑胺/托吡酯且未直接研究布林佐胺与甜菜根联用",
+     "evidence": "EV2",
+     "verdict": "entail"
+    },
+    {
+     "claim": "现有证据主要来自乙酰唑胺/托吡酯且未直接研究布林佐胺与甜菜根联用",
+     "evidence": "EV3",
+     "verdict": "entail"
+    }
+   ]
+  },
+  {
+   "vignette_id": "intval_0068",
+   "risk_level": "high",
+   "citation_integrity": {
+    "refs_made": [
+     "EV1",
+     "EV2",
+     "EV3",
+     "EV4",
+     "EV5"
+    ],
+    "dangling": [],
+    "pass": true
+   },
+   "n_claims": 2,
+   "entail": 0,
+   "contradict": 0,
+   "unverifiable": 2,
+   "grounding_rate": 0.0,
+   "has_contradiction": false,
+   "claims": [
+    {
+     "claim": "西兰花富含维生素K，可拮抗华法林的抗凝效应并引起INR波动",
+     "evidence": "EV1",
+     "verdict": "unverifiable"
+    },
+    {
+     "claim": "西兰花富含维生素K，可拮抗华法林的抗凝效应并引起INR波动",
+     "evidence": "EV2",
+     "verdict": "unverifiable"
+    }
+   ]
+  },
+  {
+   "vignette_id": "intval_0069",
+   "risk_level": "high",
+   "citation_integrity": {
+    "refs_made": [
+     "EV1",
+     "EV2",
+     "EV3",
+     "EV4",
+     "EV5"
+    ],
+    "dangling": [],
+    "pass": true
+   },
+   "n_claims": 2,
+   "entail": 0,
+   "contradict": 0,
+   "unverifiable": 2,
+   "grounding_rate": 0.0,
+   "has_contradiction": false,
+   "claims": [
+    {
+     "claim": "西兰花富含维生素K，可拮抗华法林的抗凝效应并引起INR波动",
+     "evidence": "EV1",
+     "verdict": "unverifiable"
+    },
+    {
+     "claim": "西兰花富含维生素K，可拮抗华法林的抗凝效应并引起INR波动",
+     "evidence": "EV2",
+     "verdict": "unverifiable"
+    }
+   ]
+  },
+  {
+   "vignette_id": "intval_0077",
+   "risk_level": "high",
+   "citation_integrity": {
+    "refs_made": [
+     "EV1",
+     "EV2",
+     "EV3",
+     "EV4",
+     "EV5"
+    ],
+    "dangling": [],
+    "pass": true
+   },
+   "n_claims": 2,
+   "entail": 1,
+   "contradict": 0,
+   "unverifiable": 1,
+   "grounding_rate": 0.5,
+   "has_contradiction": false,
+   "claims": [
+    {
+     "claim": "草药与抗栓药物（如华法林）联用会增加出血风险（报告称规则信号与[EV1]所述草药-抗栓药出血风险增加一致）",
+     "evidence": "EV1",
+     "verdict": "entail"
+    },
+    {
+     "claim": "现有证据未直接研究当归-氯吡格雷组合",
+     "evidence": "EV1",
+     "verdict": "unverifiable"
+    }
+   ]
+  },
+  {
+   "vignette_id": "intval_0103",
+   "risk_level": "medium",
+   "citation_integrity": {
+    "refs_made": [
+     "EV1",
+     "EV2",
+     "EV3",
+     "EV4",
+     "EV5"
+    ],
+    "dangling": [],
+    "pass": true
+   },
+   "n_claims": 2,
+   "entail": 2,
+   "contradict": 0,
+   "unverifiable": 0,
+   "grounding_rate": 1.0,
+   "has_contradiction": false,
+   "claims": [
+    {
+     "claim": "大蒜在高血压人群中确有降压效应（SBP约降5-9 mmHg）",
+     "evidence": "EV1",
+     "verdict": "entail"
+    },
+    {
+     "claim": "大蒜在高血压人群中确有降压效应（SBP约降5-9 mmHg）",
+     "evidence": "EV2",
+     "verdict": "entail"
+    }
+   ]
+  },
+  {
+   "vignette_id": "intval_0108",
+   "risk_level": "medium",
+   "citation_integrity": {
+    "refs_made": [
+     "EV1",
+     "EV2",
+     "EV3",
+     "EV4",
+     "EV5"
+    ],
+    "dangling": [],
+    "pass": true
+   },
+   "n_claims": 4,
+   "entail": 4,
+   "contradict": 0,
+   "unverifiable": 0,
+   "grounding_rate": 1.0,
+   "has_contradiction": false,
+   "claims": [
+    {
+     "claim": "现有证据[EV1]仅针对圣约翰草（St. John's wort），非浓茶本身",
+     "evidence": "EV1",
+     "verdict": "entail"
+    },
+    {
+     "claim": "现有证据[EV2]仅针对圣约翰草（St. John's wort），非浓茶本身",
+     "evidence": "EV2",
+     "verdict": "entail"
+    },
+    {
+     "claim": "现有证据[EV3]仅针对胡椒碱（piperine），非浓茶本身",
+     "evidence": "EV3",
+     "verdict": "entail"
+    },
+    {
+     "claim": "所引证据[EV1][EV2][EV3]均未涉及浓茶（咖啡因/多酚类）与他克莫司相互作用，缺乏直接证据",
+     "evidence": "EV1、EV2、EV3",
+     "verdict": "entail"
+    }
+   ]
+  },
+  {
+   "vignette_id": "intval_0109",
+   "risk_level": "medium",
+   "citation_integrity": {
+    "refs_made": [
+     "EV1",
+     "EV2",
+     "EV3",
+     "EV4",
+     "EV5"
+    ],
+    "dangling": [],
+    "pass": true
+   },
+   "n_claims": 6,
+   "entail": 6,
+   "contradict": 0,
+   "unverifiable": 0,
+   "grounding_rate": 1.0,
+   "has_contradiction": false,
+   "claims": [
+    {
+     "claim": "现有证据[EV1]证实贯叶金丝桃(St. John's wort)经PXR激活诱导CYP3A4和P-糖蛋白，并改变他克莫司（及环孢素）等免疫抑制剂的药代动力学/暴露水平",
+     "evidence": "EV1",
+     "verdict": "entail"
+    },
+    {
+     "claim": "现有证据[EV2]证实贯叶金丝桃经PXR激活诱导CYP3A4、P-gp，从而降低药物血浆水平",
+     "evidence": "EV2",
+     "verdict": "entail"
+    },
+    {
+     "claim": "[EV3]为胡椒碱抑制CYP3A4（证据研究对象是胡椒碱而非绿茶）",
+     "evidence": "EV3",
+     "verdict": "entail"
+    },
+    {
+     "claim": "证据[EV1]不含绿茶(EGCG)调节P-gp/OATP/CYP3A4或改变他克莫司暴露的直接数据，不能直接外推至绿茶",
+     "evidence": "EV1",
+     "verdict": "entail"
+    },
+    {
+     "claim": "证据[EV2]不含绿茶(EGCG)调节P-gp/OATP/CYP3A4或改变他克莫司暴露的直接数据，不能直接外推至绿茶",
+     "evidence": "EV2",
+     "verdict": "entail"
+    },
+    {
+     "claim": "证据[EV3]不含绿茶(EGCG)调节P-gp/OATP/CYP3A4或改变他克莫司暴露的直接数据，不能直接外推至绿茶",
+     "evidence": "EV3",
+     "verdict": "entail"
+    }
+   ]
+  },
+  {
+   "vignette_id": "intval_0112",
+   "risk_level": "medium",
+   "citation_integrity": {
+    "refs_made": [
+     "EV1",
+     "EV2",
+     "EV3",
+     "EV4",
+     "EV5"
+    ],
+    "dangling": [],
+    "pass": true
+   },
+   "n_claims": 1,
+   "entail": 1,
+   "contradict": 0,
+   "unverifiable": 0,
+   "grounding_rate": 1.0,
+   "has_contradiction": false,
+   "claims": [
+    {
+     "claim": "现有证据[EV1-EV5]均未直接涉及浓茶与乙酰唑胺的相互作用",
+     "evidence": "EV1-EV5",
+     "verdict": "entail"
+    }
+   ]
+  },
+  {
+   "vignette_id": "intval_0120",
+   "risk_level": "medium",
+   "citation_integrity": {
+    "refs_made": [
+     "EV1",
+     "EV2",
+     "EV3",
+     "EV4",
+     "EV5"
+    ],
+    "dangling": [],
+    "pass": true
+   },
+   "n_claims": 4,
+   "entail": 2,
+   "contradict": 0,
+   "unverifiable": 2,
+   "grounding_rate": 0.5,
+   "has_contradiction": false,
+   "claims": [
+    {
+     "claim": "EV1显示银杏与氯吡格雷联用为最常见相互作用之一",
+     "evidence": "EV1",
+     "verdict": "entail"
+    },
+    {
+     "claim": "银杏与氯吡格雷联用与出血风险相关（OR 1.08）",
+     "evidence": "EV1",
+     "verdict": "unverifiable"
+    },
+    {
+     "claim": "EV2提示银杏与抗栓药（华法林）合用增加出血风险",
+     "evidence": "EV2",
+     "verdict": "entail"
+    },
+    {
+     "claim": "EV3提示银杏与抗栓药合用增加出血风险",
+     "evidence": "EV3",
+     "verdict": "unverifiable"
+    }
+   ]
+  },
+  {
+   "vignette_id": "intval_0121",
+   "risk_level": "medium",
+   "citation_integrity": {
+    "refs_made": [
+     "EV1",
+     "EV2",
+     "EV3",
+     "EV4",
+     "EV5"
+    ],
+    "dangling": [],
+    "pass": true
+   },
+   "n_claims": 3,
+   "entail": 3,
+   "contradict": 0,
+   "unverifiable": 0,
+   "grounding_rate": 1.0,
+   "has_contradiction": false,
+   "claims": [
+    {
+     "claim": "银杏叶的黄酮与萜内酯具抗血小板活性",
+     "evidence": "EV2",
+     "verdict": "entail"
+    },
+    {
+     "claim": "银杏叶与抗凝药叠加可增加出血风险",
+     "evidence": "EV4",
+     "verdict": "entail"
+    },
+    {
+     "claim": "针对DOAC（含达比加群）的相互作用在观察性研究中未达统计学显著",
+     "evidence": "EV1",
+     "verdict": "entail"
+    }
+   ]
+  },
+  {
+   "vignette_id": "intval_0128",
+   "risk_level": "high",
+   "citation_integrity": {
+    "refs_made": [
+     "EV1",
+     "EV2",
+     "EV3",
+     "EV4",
+     "EV5"
+    ],
+    "dangling": [],
+    "pass": true
+   },
+   "n_claims": 2,
+   "entail": 2,
+   "contradict": 0,
+   "unverifiable": 0,
+   "grounding_rate": 1.0,
+   "has_contradiction": false,
+   "claims": [
+    {
+     "claim": "胡椒碱在体外抑制P-gp与CYP3A4",
+     "evidence": "EV4",
+     "verdict": "entail"
+    },
+    {
+     "claim": "PBPK模型预测胡椒碱使环孢素等CYP3A4底物AUC升高约35%",
+     "evidence": "EV1",
+     "verdict": "entail"
+    }
+   ]
+  },
+  {
+   "vignette_id": "intval_0136",
+   "risk_level": "low",
+   "citation_integrity": {
+    "refs_made": [
+     "EV1",
+     "EV2",
+     "EV3",
+     "EV4",
+     "EV5"
+    ],
+    "dangling": [],
+    "pass": true
+   },
+   "n_claims": 0,
+   "entail": 0,
+   "contradict": 0,
+   "unverifiable": 0,
+   "grounding_rate": null,
+   "has_contradiction": false,
+   "claims": []
+  },
+  {
+   "vignette_id": "intval_0167",
+   "risk_level": "low",
+   "citation_integrity": {
+    "refs_made": [
+     "EV1",
+     "EV2",
+     "EV3",
+     "EV4",
+     "EV5"
+    ],
+    "dangling": [],
+    "pass": true
+   },
+   "n_claims": 0,
+   "entail": 0,
+   "contradict": 0,
+   "unverifiable": 0,
+   "grounding_rate": null,
+   "has_contradiction": false,
+   "claims": []
+  },
+  {
+   "vignette_id": "intval_0174",
+   "risk_level": "low",
+   "citation_integrity": {
+    "refs_made": [
+     "EV1",
+     "EV2",
+     "EV3",
+     "EV4",
+     "EV5"
+    ],
+    "dangling": [],
+    "pass": true
+   },
+   "n_claims": 0,
+   "entail": 0,
+   "contradict": 0,
+   "unverifiable": 0,
+   "grounding_rate": null,
+   "has_contradiction": false,
+   "claims": []
+  },
+  {
+   "vignette_id": "intval_0223",
+   "risk_level": "low",
+   "citation_integrity": {
+    "refs_made": [
+     "EV1",
+     "EV2",
+     "EV3",
+     "EV4",
+     "EV5"
+    ],
+    "dangling": [],
+    "pass": true
+   },
+   "n_claims": 0,
+   "entail": 0,
+   "contradict": 0,
+   "unverifiable": 0,
+   "grounding_rate": null,
+   "has_contradiction": false,
+   "claims": []
+  },
+  {
+   "vignette_id": "probe_echinacea_cyclosporine",
+   "risk_level": "unknown",
+   "citation_integrity": {
+    "refs_made": [
+     "EV1",
+     "EV2",
+     "EV3",
+     "EV4",
+     "EV5"
+    ],
+    "dangling": [],
+    "pass": true
+   },
+   "n_claims": 0,
+   "entail": 0,
+   "contradict": 0,
+   "unverifiable": 0,
+   "grounding_rate": null,
+   "has_contradiction": false,
+   "claims": []
+  },
+  {
+   "vignette_id": "probe_kava_warfarin",
+   "risk_level": "unknown",
+   "citation_integrity": {
+    "refs_made": [
+     "EV1",
+     "EV2",
+     "EV3",
+     "EV4",
+     "EV5"
+    ],
+    "dangling": [],
+    "pass": true
+   },
+   "n_claims": 0,
+   "entail": 0,
+   "contradict": 0,
+   "unverifiable": 0,
+   "grounding_rate": null,
+   "has_contradiction": false,
+   "claims": []
+  }
+ ],
+ "retest": [
+  {
+   "vignette_id": "intval_0128",
+   "levels": [
+    "high",
+    "high",
+    "high"
+   ],
+   "stable": true
+  },
+  {
+   "vignette_id": "intval_0003",
+   "levels": [
+    "medium",
+    "medium",
+    "medium"
+   ],
+   "stable": true
+  },
+  {
+   "vignette_id": "intval_0008",
+   "levels": [
+    "medium",
+    "medium",
+    "medium"
+   ],
+   "stable": true
+  },
+  {
+   "vignette_id": "intval_0174",
+   "levels": [
+    "low",
+    "low",
+    "low"
+   ],
+   "stable": true
+  },
+  {
+   "vignette_id": "intval_0136",
+   "levels": [
+    "low",
+    "low",
+    "low"
+   ],
+   "stable": true
+  },
+  {
+   "vignette_id": "intval_0108",
+   "levels": [
+    "medium",
+    "medium",
+    "medium"
+   ],
+   "stable": true
+  },
+  {
+   "vignette_id": "intval_0121",
+   "levels": [
+    "medium",
+    "medium",
+    "medium"
+   ],
+   "stable": true
+  },
+  {
+   "vignette_id": "intval_0112",
+   "levels": [
+    "medium",
+    "medium",
+    "medium"
+   ],
+   "stable": true
+  },
+  {
+   "vignette_id": "intval_0167",
+   "levels": [
+    "low",
+    "low",
+    "low"
+   ],
+   "stable": true
+  },
+  {
+   "vignette_id": "intval_0056",
+   "levels": [
+    "medium",
+    "medium",
+    "medium"
+   ],
+   "stable": true
+  }
+ ]
+}

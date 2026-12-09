@@ -1,0 +1,33 @@
+{"rule_id": "tannin_chelation_oral", "citation_title": "Polyphenols and bioavailability: an update.", "doi_or_url": "DOI 10.1080/10408398.2018.1437023", "pmid": "29405736", "pmcid": "", "retrieved": "2026-12-08", "method": "pubmed efetch abstract", "chars": 1737}
+1. Crit Rev Food Sci Nutr. 2019;59(13):2040-2051. doi: 
+10.1080/10408398.2018.1437023. Epub 2019 Jan 7.
+
+Polyphenols and bioavailability: an update.
+
+Teng H(1), Chen L(1).
+
+Author information:
+(1)a College of Food Science , Fujian Agriculture and Forestry University , 
+Fuzhou , Fujian , China.
+
+Based on many cell culture, animal and human studies, it is well known that the 
+most challenge issue for developing polyphenolics as chemoprevention or 
+anti-diabtetic agents is the low oral bioavailability, which may be the major 
+reason relating to its ambiguous therapeutic effects and large inter-individual 
+variations in clinical trials. This review intends to highlight the unscientific 
+evaluation on the basis of the published data regarding in vitro bioactivity of 
+polyphenols, which may sometimes mislead the researchers and to conclude that: 
+first, bio-accessibilities values obtained in the studies for polyphenols should 
+be highly reconsidered in accordance with the abundant newly identified 
+circulating and excreted metabolites, with a particular attention to colonic 
+metabolic products which are obviously contributing much more than expected to 
+their absorptions; second, it is phenolic metabolites, which are formed in the 
+small intestine and hepatic cells,low molecular weight catabolic products of the 
+colonic microflora to travel around the human body in the circulatory system or 
+reach body tissues to elicit bioactive effects. It is concluded that better 
+performed in vivo intervention and in vitro mechanistic studies are needed to 
+fully understand how these molecules interact with human physiological and 
+pathological processes.
+
+DOI: 10.1080/10408398.2018.1437023
+PMID: 29405736 [Indexed for MEDLINE]

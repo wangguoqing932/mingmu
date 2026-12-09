@@ -1,0 +1,287 @@
+{
+  "schema_version": "v1.5",
+  "project": {
+    "code_name": "mingmu",
+    "chinese_name": "明目",
+    "description_one_line": "青光眼药食同源食物×药物相互作用可解释筛查 agent（规则引擎+知识图谱+LLM 仲裁），三层外部验证：范围外拒识安全行为 + label-absence 阴性特异度 + 域内病例系列；powered 灵敏度由内部题库承担（自编性质披露）",
+    "target_journal_primary": "Journal of Medical Internet Research (IF 3-5 档候选, Phase 3 后可调)",
+    "target_journal_backup": [
+      "Frontiers in Pharmacology",
+      "Pharmaceuticals",
+      "International Journal of Medical Informatics"
+    ],
+    "timeline_weeks": 16
+  },
+  "domain": {
+    "disease_or_topic": "青光眼 (glaucoma)",
+    "research_direction": "食物-药物相互作用 (FDI) 可解释筛查：药食同源食物及常见风险食物 × 眼科降眼压药物",
+    "research_question": "在青光眼药物治疗背景下，药食同源食物/常见食物与降眼压药物（局部及全身）之间是否存在有临床意义的相互作用？这些相互作用能否被规则引擎+知识图谱+LLM 仲裁的混合系统以可解释、可溯源的方式筛查并分级报告？"
+  },
+  "entities": {
+    "a": {
+      "name": "food",
+      "chinese_name": "药食同源食物及常见风险食物",
+      "target_count": 133,
+      "registry_source": "国家卫健委《按照传统既是食品又是中药材的物质目录》四批合计 106 种 (2002/2019/2020/2024-08 批次) + 常见风险食物扩展集 (西柚/酒精/咖啡因/富维K/富钾/酪胺等 ~20 种)；+经典补充剂扩展集6种（圣约翰草/银杏叶/丹参/人参/红曲/鱼油，F5-B 2026-10-08）",
+      "example_flags": [
+        "caffeine_xanthine",
+        "glycyrrhizin_licorice",
+        "flavonoid_cyp3a4_inhibitor_grapefruit",
+        "high_vitamin_k",
+        "high_potassium",
+        "tyramine_rich",
+        "alcohol",
+        "hyperosmotic_sugar",
+        "coumarin_derivative",
+        "anticholinergic_herb"
+      ]
+    },
+    "b": {
+      "name": "drug",
+      "chinese_name": "眼科降眼压及相关专科药物",
+      "target_count": 62,
+      "registry_source": "FDA DailyMed 青光眼药物说明书 + NMPA 说明书 + AAO PPP 青光眼指南用药章节（前列腺素类/β阻滞剂/α2激动剂/碳酸酐酶抑制剂/缩瞳剂/Rho激酶抑制剂/NO供体 + 全身用药乙酰唑胺/甘露醇/高渗剂）；+共病免疫抑制核心2种（环孢素/他克莫司，激活R11/R15）",
+      "example_flags": [
+        "prostaglandin_analog",
+        "beta_blocker_topical_systemic_absorption",
+        "alpha2_agonist",
+        "carbonic_anhydrase_inhibitor",
+        "cholinergic_agonist",
+        "rho_kinase_inhibitor",
+        "nitric_oxide_donor",
+        "osmotic_agent",
+        "topical_corticosteroid",
+        "hypokalemia_relevance",
+        "qt_prolongation_relevance"
+      ]
+    }
+  },
+  "interaction_mechanisms": [
+    "pharmacokinetic",
+    "pharmacodynamic",
+    "physicochemical",
+    "physiological_iop_electrolyte"
+  ],
+  "population": {
+    "primary": "elderly",
+    "subgroups": [
+      "renal_impairment",
+      "anticoagulated",
+      "diabetic"
+    ],
+    "patient_factors": [
+      "renal_impairment",
+      "long_term_anticoagulation",
+      "diabetes",
+      "polypharmacy"
+    ]
+  },
+  "data_sources": [
+    {
+      "name": "卫健委药食同源目录 (4批106种) [confirmed_public]",
+      "entity": "a",
+      "access": "download",
+      "url": "http://www.nhc.gov.cn 公告及汇编"
+    },
+    {
+      "name": "FDA DailyMed 说明书 [confirmed_public]",
+      "entity": "b",
+      "access": "api",
+      "url": "https://dailymed.nlm.nih.gov"
+    },
+    {
+      "name": "DrugBank 开放数据 [confirmed_public]",
+      "entity": "both",
+      "access": "download",
+      "url": "https://go.drugbank.com"
+    },
+    {
+      "name": "PubMed E-utilities (含 NCBI_API_KEY) [confirmed_public_key_available]",
+      "entity": "both",
+      "access": "api",
+      "url": "https://eutils.ncbi.nlm.nih.gov"
+    },
+    {
+      "name": "AAO PPP 青光眼指南免费全文 PDF (代理通道 2026-09-27 已验证) [confirmed_public_proxy_path]",
+      "entity": "b",
+      "access": "download",
+      "url": "aaojournal.org PPP 专区"
+    },
+    {
+      "name": "执业药师考试历年真题 (饮食指导/特殊人群章节) [feasible_pending_license_check]",
+      "entity": "both",
+      "access": "manual",
+      "url": "公开真题汇编"
+    },
+    {
+      "name": "机制文献池 (咖啡因-眼压 34篇/5y, 甘草-低钾 177篇, 黄酮-OCT1/MATE1 系列) [confirmed_public]",
+      "entity": "both",
+      "access": "api",
+      "url": "PubMed"
+    },
+    {
+      "name": "CNKI 知网（机构 WebVPN 手动导出题录，14 批次矩阵见 docs/cnki_batch_matrix.md）[manual_export_confirmed]",
+      "entity": "both",
+      "access": "manual",
+      "url": "https://www.cnki.net 机构态入口"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "dev-guideline-label",
+      "role": "development",
+      "source_type": "guideline",
+      "source_ref": "FDA DailyMed 青光眼药物说明书 food/dietary 章节 + AAO PPP Primary Open-Angle Glaucoma (最新版) + 中国青光眼指南 + 机制文献池 (咖啡因×眼压/甘草×低钾/黄酮×CYP/OCT) — 与规则库同步构建",
+      "expected_size": 400,
+      "ground_truth_method": "label_guideline",
+      "independence_axis": "source",
+      "enabled": true
+    },
+    {
+      "id": "intval-exam-bank",
+      "role": "internal_consistency_test",
+      "source_type": "exam_bank",
+      "source_ref": "执业药师资格考试历年真题 (饮食指导/用药教育章节) + USMLE-style 青光眼药理 MCQ，自带标准答案",
+      "expected_size": 200,
+      "ground_truth_method": "exam_answer_key",
+      "independence_axis": "source",
+      "enabled": true
+    },
+    {
+      "id": "extval-literature-cases",
+      "role": "external_validation",
+      "source_type": "literature",
+      "source_ref": "PubMed case reports 2016-2026 三池合并去重（食物/饮食×药物 case reports 32 + 草药×西药 85 + 补充剂×抗凝 105 ≈ 200 候选，Phase 2 计量已验证），目标筛入 100+ 例；非青光眼病例用于验证系统通用 FDI 识别泛化能力（论文核心卖点），青光眼专域性能由题库+专家盲评承担",
+      "expected_size": 100,
+      "ground_truth_method": "expert_adjudication",
+      "independence_axis": "source",
+      "enabled": true
+    }
+  ],
+  "clinical": {
+    "collaborator_available": false,
+    "irb_possible": true,
+    "expert_panel_size": 3,
+    "case_count_estimate": 100
+  },
+  "ethics": {
+    "irb_needed": true,
+    "irb_pathway": "exemption",
+    "human_subjects_involvement": "none",
+    "informed_consent_required": false,
+    "informed_consent_type": "waived",
+    "vulnerable_populations": [],
+    "pi": {
+      "name": "[TODO: pi_name]",
+      "title": "[TODO: pi_title]",
+      "email": "[TODO: pi_email]",
+      "phone": "[TODO: pi_phone]",
+      "department": "[TODO: pi_department]",
+      "orcid": "[TODO: orcid]"
+    },
+    "hospital_name": "[TODO: hospital_name]",
+    "hospital_collab_status": "none",
+    "irb_committee_name": "[TODO: irb_committee_name]",
+    "irb_committee_id": "[TODO: irb_committee_id]",
+    "irb_contact_name": "[TODO: irb_contact_name]",
+    "irb_contact_email": "[TODO: irb_contact_email]",
+    "irb_contact_phone": "[TODO: irb_contact_phone]",
+    "funding_source": "[TODO: funding_source]",
+    "funding_id": "[TODO: funding_id]",
+    "coi_disclosure": "无",
+    "data_storage_location": "本地工作站 (D:\\Desktop\\medical agent搭建, 仅公开数据无敏感信息)",
+    "notes": "作者初始意向为院内回顾性病历；访谈确认无临床合作者，病例改用公开文献 case report + 题库，故按纯公开数据豁免审查规划。专家盲评 (2-3名) 不构成人类受试者研究。若后续接入院内真实病历，升级为 expedited 快速审查并补充伦理文档。"
+  },
+  "resources": {
+    "compute": "cloud_api",
+    "llm_provider": "deepseek",
+    "team_python_level": "none",
+    "team_domain_expertise": [
+      "ophthalmologist",
+      "clinical_pharmacist"
+    ]
+  },
+  "llm_api": {
+    "deepseek": {
+      "api_key": "",
+      "base_url": "https://api.commandcode.ai/provider/v1",
+      "chat_model": "deepseek/deepseek-v4.1-flash"
+    },
+    "volcengine_ark": {
+      "api_key": "",
+      "base_url": "https://ark.cn-beijing.volces.com/api/v3",
+      "chat_model": "doubao-pro-32k",
+      "embed_model": "doubao-embedding-vision-251215",
+      "embed_dim": 2048,
+      "endpoint_id": "ep-20260726101613-6hll6"
+    },
+    "custom_chat": {
+      "enabled": true,
+      "base_url": "https://api.commandcode.ai/provider/v1",
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "model": "deepseek/deepseek-v4.1-flash"
+    },
+    "custom_embed": {
+      "enabled": false,
+      "base_url": "",
+      "api_key_env": "",
+      "model": "",
+      "dim": 0
+    },
+    "budget_estimate_calls": 5000
+  },
+  "differentiation": {
+    "avoid_duplicate_of": "TongYuan 通用FDI筛查系统 (非眼科) + KG-DFI 计算预测模型 (PMID 42614428, 黑盒KG嵌入, 无规则可解释性/无病例验证) + DrugAgent (arXiv 2025, DDI非FDI) + 课题组前作睛明 jingming (E:\\medical agent, 围手术期禁忌, 实体对为疾病×操作/药物)",
+    "key_selling_point": "首创性：首个眼科/青光眼垂直域食物-药物相互作用可解释筛查系统（PubMed 全时段 FDI×眼科系统=0 竞品已验证）；两层验证设计（100+ 文献病例通用泛化 + 题库/专家盲评专域）；每条结论规则+KG+文献三重溯源"
+  },
+  "constraints": {
+    "must_use_chinese_ui": true,
+    "data_must_stay_local": false,
+    "no_foreign_api": false
+  },
+  "online_validation": {
+    "research_prospect_verdict": "strong",
+    "data_availability_verdict": "strong",
+    "prior_art_summary": "近5年 FDI 筛查系统/决策支持文献 41 篇但无眼科垂直域系统（FDI×眼科/青光眼全时段=1 且为关键词撞车的药学服务论文，PMID 29638078，非系统）。最近方法学近邻：KG-DFI (2026, Comput Struct Biotechnol J, KG嵌入预测无解释) 与 DrugAgent (2025 arXiv, DDI multi-agent)。青光眼领域药理文献 4994 篇/5年，FDI 直接文献仅 13 篇/5年 = 空白机会。",
+    "exemplar_papers": [
+      {
+        "title": "KG-DFI: A Prediction of Drug-Food Interactions Based on Knowledge Graph Embedding",
+        "doi": "10.34133/csbj.0205",
+        "year": 2026,
+        "relation": "差异化对象: 计算预测黑盒 vs 本项目可解释筛查系统"
+      },
+      {
+        "title": "DrugAgent: multi-agent LLM for drug interaction reasoning",
+        "doi": "arXiv 2025",
+        "year": 2025,
+        "relation": "方法学近邻: DDI 非 FDI, 无临床验证"
+      },
+      {
+        "title": "Establishment and application of China's first pediatric rational medication intelligent decision system database",
+        "doi": "Front Pediatr 2026",
+        "year": 2026,
+        "relation": "系统形态同构范例(儿科域)"
+      }
+    ],
+    "journal_fit_exemplars": [
+      {
+        "title": "KG-DFI (KG嵌入 DFI 预测)",
+        "journal": "Computational and Structural Biotechnology Journal",
+        "year": 2026,
+        "doi": "10.34133/csbj.0205"
+      },
+      {
+        "title": "LLM+KG clinical decision support explorations (SAGE/medRxiv 2025-2026)",
+        "journal": "multiple",
+        "year": 2025,
+        "doi": "multiple"
+      },
+      {
+        "title": "Pediatric rational medication intelligent decision system",
+        "journal": "Frontiers in Pediatrics",
+        "year": 2026,
+        "doi": "10.3389/fped.2026.1736268"
+      }
+    ]
+  }
+}

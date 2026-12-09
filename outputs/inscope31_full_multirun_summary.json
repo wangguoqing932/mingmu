@@ -1,0 +1,32 @@
+{
+  "protocol": "full_system 5 independent runs (seeds 42/123/456/789/1024) on inscope-31; majority-per-case headline + per-run spread + pooled n=155 (与基线池化对齐)",
+  "rules_sha256_16": "9ea0bd41e94b",
+  "system_version": "mingmu-screening v2.4 (KG-integrated retrieval + arbiter escalation floor)",
+  "kg_integration": "v2.4 quota merge (kg_evidence_quota=2); index 7d4e9406 (stale, disclosed)",
+  "per_run_accuracy": {
+    "42": 0.9355,
+    "123": 0.8387,
+    "456": 0.8065,
+    "789": 0.9355,
+    "1024": 0.9032
+  },
+  "accuracy_spread": [
+    0.8065,
+    0.9355
+  ],
+  "majority_accuracy": 0.9677,
+  "majority_correct": "30/31",
+  "majority_errors": [
+    {
+      "case_id": "inscope_ext_yangcong_clonidine-eye",
+      "gold": "medium",
+      "pred": "low",
+      "match": false
+    }
+  ],
+  "pooled_n": 155,
+  "pooled_accuracy": 0.8839,
+  "pooled_high_sensitivity": 0.9067,
+  "pooled_under_warning_any_level": 0.1161,
+  "arbiter_instability_note": "错例集中在仲裁降级（medium→low），升级底线仅保护患者因素支撑的 HIGH"
+}

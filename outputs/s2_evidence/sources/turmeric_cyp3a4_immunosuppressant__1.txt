@@ -1,0 +1,48 @@
+{"rule_id": "turmeric_cyp3a4_immunosuppressant", "citation_title": "Pharmacokinetic interactions of curcuminoids with conventional drugs: A review", "doi_or_url": "DOI 10.1016/j.jep.2017.07.022", "pmid": "28734960", "pmcid": "", "retrieved": "2026-12-08", "method": "pubmed efetch abstract", "chars": 2680}
+1. J Ethnopharmacol. 2017 Sep 14;209:1-12. doi: 10.1016/j.jep.2017.07.022. Epub 
+2017 Jul 19.
+
+Pharmacokinetic interactions of curcuminoids with conventional drugs: A review.
+
+Bahramsoltani R(1), Rahimi R(2), Farzaei MH(3).
+
+Author information:
+(1)Department of Traditional Pharmacy, School of Traditional Medicine, Tehran 
+University of Medical Sciences, Tehran 1417614411, Iran; PhytoPharmacology 
+Interest Group (PPIG), Universal Scientific Education and Research Network 
+(USERN), Tehran, Iran. Electronic address: Roodabeh.b.s.88@hotmail.co.uk.
+(2)Department of Traditional Pharmacy, School of Traditional Medicine, Tehran 
+University of Medical Sciences, Tehran 1417614411, Iran; PhytoPharmacology 
+Interest Group (PPIG), Universal Scientific Education and Research Network 
+(USERN), Tehran, Iran. Electronic address: rojarahimi@gmail.com.
+(3)Pharmaceutical Sciences Research Center, Kermanshah University of Medical 
+Sciences, Kermanshah 6734667149, Iran; Medical Biology Research Center, 
+Kermanshah University of Medical Sciences, Kermanshah 6734667149, Iran. 
+Electronic address: mh.farzaei@gmail.com.
+
+ETHNOPHARMACOLOGICAL RELEVANCE: Herb-drug interactions are of great concern in 
+health practices. Curcumin is a natural polyphenol extracted from turmeric, a 
+spice widely used all over the world. Curcumin is clinically used due to its 
+acceptable safety profile and therapeutic efficacy.
+AIM OF THE STUDY: Current paper aims to highlight the effect of curcumin on 
+concomitantly used drugs.
+METHODS: Electronic databases including PubMed, Scopus and Science Direct were 
+searched with the keywords "curcumin" in the title/abstract and "drug 
+interaction," "drug metabolism," "cytochrome," "P-glycoprotein" and "P450" in 
+the whole text.
+RESULTS: Curcumin can induce pharmacokinetic alterations such as changes in Cmax 
+and AUC when concomitantly used with pharmacological agents like cardiovascular 
+drugs, antidepressants, anticoagulants, antibiotics, chemotherapeutic agents, 
+and antihistamines. The underlying mechanisms of these interactions include 
+inhibition of cytochrome (CYP) isoenzymes and P-glycoprotein. There is only one 
+clinical trial which proved a significant alteration of conventional drugs in 
+concomitant use with curcumin indicating the need for further human studies.
+CONCLUSIONS: Although in vitro and in vivo studies do not provide enough 
+evidence to judge the clinical drug interactions of curcumin, physicians must 
+remain cautious and avoid drug combinations which may lead to curcumin-drug 
+interactions.
+
+Copyright © 2017 Elsevier Ireland Ltd. All rights reserved.
+
+DOI: 10.1016/j.jep.2017.07.022
+PMID: 28734960 [Indexed for MEDLINE]

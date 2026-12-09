@@ -1,0 +1,26 @@
+{
+  "design": "v2 two-arm: query-template paraphrase (5 templates) + char-deletion noise; normalize v2.2.1 safety fix (prefix-fallback) in effect",
+  "n_cases": 58,
+  "arm_a_paraphrase": {
+    "templates": 5,
+    "accuracy_per_template": [
+      0.897,
+      0.914,
+      0.914,
+      0.931,
+      0.897
+    ],
+    "orig_accuracy": 0.914,
+    "max_drop": 0.017,
+    "pass_drop_le_0.05": true
+  },
+  "arm_b_typo": {
+    "n": 58,
+    "unknown_rejected": 58,
+    "same_grading": 0,
+    "dangerous_wrong_entity_grading": 0,
+    "dangerous_cases": [],
+    "pass_zero_dangerous": true
+  },
+  "overall_pass": true
+}

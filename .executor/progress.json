@@ -1,0 +1,199 @@
+{
+  "phases": {
+    "phase0": {
+      "status": "complete"
+    },
+    "phase1": {
+      "status": "complete",
+      "entity_a_count": 133,
+      "entity_b_count": 62,
+      "entity_a_breakdown": "卫健委目录106(四批) + 常见风险食物扩展21",
+      "entity_b_breakdown": "60种14类（Phase2 补齐: +可乐定眼部 legacy α2 / +乙酰胆碱术中缩瞳）",
+      "rules_yaml_draft": "13 rules from PLAN §4.1 (citations pending phase3 gate)",
+      "smoke": "6/6 end-to-end PASS (escalation/floor/true-negative/cross-rule)",
+      "note": "R3/R11/R12 预留在册（共病用药未收录，规则待共病扩展后激活）"
+    },
+    "phase2": {
+      "status": "complete",
+      "evidence_chunks": 223,
+      "evidence_levels": {
+        "A": 68,
+        "B": 13,
+        "C": 65,
+        "E": 70
+      },
+      "flags_enrichment": "25→29 rule-linked foods (姜/西红花/姜黄/枸杞 via PMID 32478963/27881059/28734960/22392461); 西洋参 intentionally unflagged (INR-decrease direction, would misfire R8); honest target note: >=40 需规则分类学扩展, 转 Phase 5 后评估",
+      "batch3": "AAO POAG PPP 2026 full PDF (103p) downloaded DIRECT (browser-UA; no proxy needed — prior 403 was UA-based) + context-gated block extraction 17 chunks",
+      "cnki_chain": {
+        "status": "batches 1-14 complete (batch5 page2 pending)",
+        "ready": [
+          "scripts/parse_cnki_exports.py (synthetic 3/3 PASS: [J]/[D]/[J-OL]+abstract)",
+          "scripts/build_cnki_evidence.py (LLM relevance gate via commandcode channel)",
+          "docs/cnki_batch_matrix.md (14 batches, CAPTCHA redlines)"
+        ],
+        "origin": "jingming workflow (28 batches/487 records, 113 relevant) — user re-runs exports for mingmu scope",
+        "records": 97,
+        "relevant": 62,
+        "levels": {
+          "B": 7,
+          "C": 47,
+          "E": 8
+        },
+        "llm_gate": "Command Code channel (deepseek/deepseek-v4.1-flash) per author instruction; 95/97 judged, 2 persistent no_json documented",
+        "merged_into_pool": 62
+      },
+      "vip_chain": {
+        "status": "4 queries done (licorice/water/cai/atropine)",
+        "records": 24,
+        "relevant": 13,
+        "merged": 13,
+        "note": "wanfang blocked by slider CAPTCHA — stopped per redline; VIP list-page extraction works without login"
+      },
+      "datasets": {
+        "dev-guideline-label": {
+          "n": 298,
+          "ratio": "56:44",
+          "consistency_smoke": "298/298=100% (engine reproduces design table incl. co-fire max + escalations)"
+        },
+        "intval-exam-bank": {
+          "n": 233,
+          "answers": "low 129 / medium 38 / high 43",
+          "disclosure": "self-authored exam-style vignettes anchored to evidence (real-bank copyright constraint); anchored=105/210"
+        },
+        "extval-literature-cases": {
+          "n": 115,
+          "pools": 4,
+          "de_leakage": "PMID-excluded vs evidence corpus; provisional gold pending dual annotation",
+          "years": "2010-2026",
+          "note_snapshot": "final layer1=115/inscope=8 (D-decision split); historical n=118 pre-split"
+        }
+      },
+      "pending_phase5": [
+        "dual annotation for extval (2+1 raters)",
+        "OSF preregistration before unblinding"
+      ],
+      "pool_maintenance": "maintain_pool.py: id/text-hash dedup (-9 dailymed dup) + popular-press C->E downgrade (10); dedup+leveling now also in build scripts (reproducible)",
+      "pool_vs_plan": "216 vs PLAN 250+: A/B=81 >= 50 bar met; gap declared in paper (no padding per author no-fraud principle)"
+    },
+    "phase3": {
+      "citations_verified": true,
+      "rules_yaml_sha256": "a3b5847c0ceedf1280892c9b965d16e69d6cc6d7cf6b2f07449997909d26356f",
+      "citations_report": "outputs/citation_verification_report.json",
+      "verified_count": 26,
+      "report_ok_count": 11,
+      "db_ok_count": 0,
+      "rule_count": 16,
+      "degraded_mode": false,
+      "status": "complete",
+      "audit_fixes": [
+        "P1-1 phantom DailyMed setids (4 rules R2/R6/R7/R10, transcription corruption) -> pool-truth setids; project-level existence checker scripts/check_guideline_urls.py (calibrated: truth in-page, ghost/garbage on 75118B fallback)",
+        "P1-2 diabetic escalation implemented (R5 low->medium + R2 context marker); dev 301 (57:43) + intval 213 regenerated; consistency 301/301=100%",
+        "P2 progress cleaned; 2 empty seed jsonl removed (deferred note in PLAN); skill patch exported docs/skill_patches/"
+      ]
+    },
+    "phase4_preflight": {
+      "status": "ready_awaiting_budget_approval",
+      "corpus_units": 191,
+      "corpus_median_chars": 764,
+      "smoke": "8-unit smoke PASS after delimiter-normalization + format-forcing fixes (7/8-empty -> 0/8-empty; 40ent/40rel)",
+      "adapter": "retry/backoff + llm_max_async=3/embed_max_async=4",
+      "channels": "chat=Command Code (GOAT), embed=Ark endpoint ep-20260726101613-6hll6",
+      "fatal_list": {
+        "F1_negative_controls": "DONE: negval.jsonl 186 cases (62 label-source drugs x 3 matched negatives: 124 plain + 62 flagged-no-hit; engine-zero-fire asserted; label-absence gold, non-circular) — specificity/alert-burden now measurable",
+        "F2_cnki_vip_abstracts": "PENDING (by design): 66 title-only units; LightRAG incremental insert allows post-build backfill without rebuild; paper fallback = catalog-coverage framing",
+        "F3_expert_osf": "TEMPLATES READY: docs/expert_review/EXPERT_PANEL.md (2+1 grid, timeline, kappa>=0.7 + contingency) + OSF_PREREG_DRAFT.md; author action this week: fill names/dates",
+        "F4_narrative_branches": "DRAFTED in OSF_PREREG_DRAFT.md §2: 4 pre-authorized branch rules (LLM-parity / lightrag-beats / all-tie / breakthrough) with forbidden claims",
+        "F6_dev_wording_freeze": "FROZEN in OSF_PREREG_DRAFT.md §3: consistency-test framing, forbidden phrasings listed",
+        "out_of_scope_UNKNOWN": "DONE: any unregistered entity -> top-level UNKNOWN (+out_of_scope/level_before_out_of_scope metadata); test upgraded; dev/intval unaffected (all registered)",
+        "PLAN_rule_table": "DONE: +2 extension rows (14 active rules), header count updated"
+      },
+      "extval_redesign": {
+        "decision": "D+hybrid (author approved)",
+        "layers": {
+          "out_of_scope_detection": 118,
+          "specificity_negval": 186,
+          "in_scope_case_series": 5
+        },
+        "osf": "H1 safety hard-constraint / H2 spec powered / H3 case-series / H4 intval sens (disclosed)"
+      },
+      "narrative_debt": {
+        "P1A_old_claim": "PLAN(3处)+config+meta 统一为 D 框架三层外部验证；范围外层角色重定义注记",
+        "P1B_H1_relabel": "architectural invariant verification; 'powered' 禁用; rule-of-three 0/118 CI~2.5%; +误HIGH=0; 开放世界推理声明为未采纳决策",
+        "P2C_baseline_protocol": "比较集合钉死(intval主裁/negval/inscope5叙述); layer1 不进基线表→架构差异声明+scope-aware prompting 补充臂",
+        "P2D_layer3_independence": "发表级独立/配对级不独立(枸杞×华法林×2,与R8语义重叠)双层声明入 OSF",
+        "P3E_osf_table": "§4 表按三层重述(每层专家工作与揭盲语义分离)"
+      },
+      "R17_piperine": {
+        "status": "DONE (author approved at last cheap window before index freeze)",
+        "rule": "piperine_pgp_cyp3a4_inhibition high (JPET 2002 mechanism + IJMS 2025 PBPK, both multi-source verified)",
+        "entities": "黑胡椒+荜茇 flagged (荜茇同属 Piper 富 piperine; 花椒为 Zanthox属 不含——不加)",
+        "chain": "registry flag 2行 -> rules.yaml 15条 -> gate PASS (36 cites: 26 verified + 11 report_ok) -> dev 321 (含R11激活遗漏修复, 一致性 321/321=100%) -> intval 233 -> corpus 193 units",
+        "lesson": "dormant->active checklist: yaml/vocab/engine/dev-ACTIVE_RULES/intval-ANCHOR_KW/consistency (R11 激活遗漏④被一致性检查捕获)"
+      },
+      "osf_skipped": "Author decided to skip OSF preregistration (2026-10-08). Analysis plan frozen in OSF_PREREG_DRAFT.md v1.0 but no third-party timestamp. Limitation to be disclosed in paper."
+    },
+    "phase4": {
+      "status": "complete",
+      "index_built_against_rules_sha256": "7d4e9406cb2b9362858aee5f3eb450dc4a9b607b9f49530af15ba2bcb096dad9",
+      "corpus_units": 193,
+      "build_seconds": 2070.8,
+      "degraded_mode": false,
+      "idempotency_pass": true,
+      "grounding_5of5": true,
+      "acceptance": "T3.1 quantified QA: all 6 gates PASS (kv complete / degraded_mode=false / entities 965>=600 / relations 965>=300 / grounding 5of5 reverified / idempotent)",
+      "build_iterations": "run1: delimiter-format failure diagnosed (completion-marker missing -> gleaning waste) -> normalize+append fix; run2: still failing -> root cause FORMAT_SUFFIX disrupting few-shot structure (89% COMPLETE-only) -> suffix removed, JSON-mode tried and reverted (conflicting format instructions), unconditional normalization + max_tokens=3000 -> pilot25c 0/25 empty -> final build PASS",
+      "query_mode_conventions": {
+        "streamlit_chat_tab": "hybrid (KG + vector + keyword, richest context for free-form Q&A)",
+        "screening_pipeline_evidence": "EvidenceStore keyword layer (deterministic, fast; LightRAG not used for rule-evidence retrieval)",
+        "phase5_baseline_naive_rag": "naive mode (vector-only, no KG; the lightrag baseline arm)",
+        "phase5_baseline_lightrag": "hybrid mode (the lightrag baseline arm)",
+        "phase5_diagnostic_local": "local mode (entity-centric subgraph; debugging only)",
+        "phase5_diagnostic_global": "global mode (community-level; debugging only)",
+        "enable_rerank": false,
+        "rationale": "rerank model not configured; enable_rerank=False suppresses per-query warning; if a reranker is added later, remove this flag"
+      },
+      "kv_entity_bucket_sum_pre_dedup": 965,
+      "kv_relations_bucket_sum_pre_dedup": 965,
+      "graphml_nodes": 1867,
+      "graphml_edges": 2342,
+      "graphml_measured_at": "2026-10-09 (direct XML count; supersedes earlier-build 2918/2678 figures)"
+    },
+    "phase5": {
+      "status": "complete",
+      "scoring_frozen": true,
+      "system_version": "mingmu-screening v2.2 (arbiter escalation floor)",
+      "predictions_total": 10840,
+      "datasets": {
+        "intval": 233,
+        "negval": 186,
+        "layer1": 115,
+        "inscope": 8
+      },
+      "acceptance_phase2": "PASS (sens 0.887 / spec 0.994 / 4-level 0.923)",
+      "key_metrics": {
+        "intval_accuracy": 0.923,
+        "intval_high_sensitivity": 0.887,
+        "layer1_unknown_rate": 1.0,
+        "negval_specificity": 1.0
+      },
+      "artifacts": [
+        "outputs/baseline_predictions.jsonl",
+        "outputs/phase5_metrics.json",
+        "outputs/phase5_stat_inference.json",
+        "outputs/phase5_provenance.json",
+        "outputs/tables/",
+        "outputs/figures/source_data/"
+      ],
+      "completed_date": "2026-10-09"
+    },
+    "phase6": {
+      "status": "complete",
+      "streamlit_built": true,
+      "has_chat": true,
+      "has_overview": true,
+      "streamlit_app": "app/streamlit_app.py",
+      "demo_cases_path": "outputs/demo_cases.jsonl",
+      "demo_cases_count": 9
+    }
+  }
+}

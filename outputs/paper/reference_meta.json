@@ -1,0 +1,2130 @@
+{
+ "POOL-fdi-mech": {
+  "doi": "10.1016/j.pharmthera.2012.08.001",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Won",
+    "given": "Christina S."
+   },
+   {
+    "family": "Oberlies",
+    "given": "Nicholas H."
+   },
+   {
+    "family": "Paine",
+    "given": "Mary F."
+   }
+  ],
+  "year": 2012,
+  "title": "Mechanisms underlying food–drug interactions: Inhibition of intestinal metabolism and transport",
+  "container": "Pharmacology &amp; Therapeutics",
+  "short_container": "Pharmacology &amp; Therapeutics",
+  "volume": "136",
+  "issue": "2",
+  "page": "186-201",
+  "article_number": "",
+  "event": "",
+  "publisher": "Elsevier BV"
+ },
+ "POOL-grapefruit-cmaj": {
+  "doi": "10.1503/cmaj.120951",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Bailey",
+    "given": "David G."
+   },
+   {
+    "family": "Dresser",
+    "given": "George"
+   },
+   {
+    "family": "Arnold",
+    "given": "J. Malcolm O."
+   }
+  ],
+  "year": 2012,
+  "title": "Grapefruit–medication interactions: Forbidden fruit or avoidable consequences?",
+  "container": "Canadian Medical Association Journal",
+  "short_container": "CMAJ",
+  "volume": "185",
+  "issue": "4",
+  "page": "309-316",
+  "article_number": "",
+  "event": "",
+  "publisher": "CMA Impact Inc."
+ },
+ "POOL-hdi-overview": {
+  "doi": "10.2165/11317010-000000000-00000",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Izzo",
+    "given": "Angelo A."
+   },
+   {
+    "family": "Ernst",
+    "given": "Edzard"
+   }
+  ],
+  "year": 2009,
+  "title": "Interactions Between Herbal Medicines and Prescribed Drugs",
+  "container": "Drugs",
+  "short_container": "Drugs",
+  "volume": "69",
+  "issue": "13",
+  "page": "1777-1798",
+  "article_number": "",
+  "event": "",
+  "publisher": "Springer Science and Business Media LLC"
+ },
+ "POOL-hdi-sr": {
+  "doi": "10.1111/j.1365-2125.2012.04350.x",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Posadzki",
+    "given": "Paul"
+   },
+   {
+    "family": "Watson",
+    "given": "Leala"
+   },
+   {
+    "family": "Ernst",
+    "given": "Edzard"
+   }
+  ],
+  "year": 2013,
+  "title": "Herb–drug interactions: an overview of systematic reviews",
+  "container": "British Journal of Clinical Pharmacology",
+  "short_container": "Brit J Clinical Pharma",
+  "volume": "75",
+  "issue": "3",
+  "page": "603-618",
+  "article_number": "",
+  "event": "",
+  "publisher": "Wiley"
+ },
+ "POOL-hdi-cds-pharmacy": {
+  "doi": "10.2196/preprints.47649",
+  "type": "posted-content",
+  "authors": [
+   {
+    "family": "Martins",
+    "given": "Andreia"
+   },
+   {
+    "family": "Costa",
+    "given": "Flávio"
+   },
+   {
+    "family": "Maia",
+    "given": "Eva"
+   },
+   {
+    "family": "Praça",
+    "given": "Isabel"
+   },
+   {
+    "family": "Lages",
+    "given": "Marlene"
+   },
+   {
+    "family": "Pontes",
+    "given": "Cátia"
+   },
+   {
+    "family": "Guarino",
+    "given": "Maria"
+   }
+  ],
+  "year": 2023,
+  "title": "Reducing Herb-Drug Interaction Risks: A Clinical Decision Support System for Community Pharmacy (Preprint)",
+  "container": "",
+  "short_container": "",
+  "volume": "",
+  "issue": "",
+  "page": "",
+  "article_number": "",
+  "event": "",
+  "publisher": "JMIR Publications Inc."
+ },
+ "POOL-hdi-cds-holistic": {
+  "doi": "10.1109/healthcom54947.2022.9982729",
+  "type": "proceedings-article",
+  "authors": [
+   {
+    "family": "Martins",
+    "given": "Andreia"
+   },
+   {
+    "family": "Maia",
+    "given": "Eva"
+   },
+   {
+    "family": "Praca",
+    "given": "Isabel"
+   }
+  ],
+  "year": 2022,
+  "title": "Herb–Drug Interactions: A Holistic Decision Support System in Healthcare",
+  "container": "2022 IEEE International Conference on E-health Networking, Application &amp; Services (HealthCom)",
+  "short_container": "",
+  "volume": "",
+  "issue": "",
+  "page": "1-6",
+  "article_number": "",
+  "event": "2022 IEEE International Conference on E-health Networking, Application & Services (HealthCom)",
+  "publisher": "IEEE"
+ },
+ "POOL-hdi-monographs": {
+  "doi": "10.26599/ecmta.2026.9570040",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Azhar",
+    "given": "Faiza"
+   },
+   {
+    "family": "Huor",
+    "given": "Belinda"
+   },
+   {
+    "family": "Yan",
+    "given": "Bo-hua"
+   },
+   {
+    "family": "Li",
+    "given": "Chun Guang"
+   },
+   {
+    "family": "Münch",
+    "given": "Gerald"
+   },
+   {
+    "family": "Zhou",
+    "given": "Xian"
+   }
+  ],
+  "year": 2026,
+  "title": "Systematic developments of evidence-based Chinese herb-drug interaction monographs for a clinical decision-support database",
+  "container": "Evidence-Based Chinese Medicine and Technology Assessment",
+  "short_container": "",
+  "volume": "2",
+  "issue": "3",
+  "page": "9570040",
+  "article_number": "",
+  "event": "",
+  "publisher": "Tsinghua University Press"
+ },
+ "POOL-ddi-cds": {
+  "doi": "10.1016/j.ijmedinf.2021.104393",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Muylle",
+    "given": "Katoo M."
+   },
+   {
+    "family": "Gentens",
+    "given": "Kristof"
+   },
+   {
+    "family": "Dupont",
+    "given": "Alain G."
+   },
+   {
+    "family": "Cornu",
+    "given": "Pieter"
+   }
+  ],
+  "year": 2021,
+  "title": "Evaluation of an optimized context-aware clinical decision support system for drug-drug interaction screening",
+  "container": "International Journal of Medical Informatics",
+  "short_container": "International Journal of Medical Informatics",
+  "volume": "148",
+  "issue": "",
+  "page": "104393",
+  "article_number": "104393",
+  "event": "",
+  "publisher": "Elsevier BV"
+ },
+ "POOL-alert-override": {
+  "doi": "10.1197/jamia.M1809",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "van der Sijs",
+    "given": "H."
+   },
+   {
+    "family": "Aarts",
+    "given": "J."
+   },
+   {
+    "family": "Vulto",
+    "given": "A."
+   },
+   {
+    "family": "Berg",
+    "given": "M."
+   }
+  ],
+  "year": 2006,
+  "title": "Overriding of Drug Safety Alerts in Computerized Physician Order Entry",
+  "container": "Journal of the American Medical Informatics Association",
+  "short_container": "Journal of the American Medical Informatics Association",
+  "volume": "13",
+  "issue": "2",
+  "page": "138-147",
+  "article_number": "",
+  "event": "",
+  "publisher": "Oxford University Press (OUP)"
+ },
+ "POOL-cds-ten": {
+  "doi": "10.1197/jamia.M1370",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Bates",
+    "given": "David W."
+   },
+   {
+    "family": "Kuperman",
+    "given": "Gilad J."
+   },
+   {
+    "family": "Wang",
+    "given": "Samuel"
+   },
+   {
+    "family": "Gandhi",
+    "given": "Tejal"
+   },
+   {
+    "family": "Kittler",
+    "given": "Anne"
+   },
+   {
+    "family": "Volk",
+    "given": "Lynn"
+   },
+   {
+    "family": "Spurr",
+    "given": "Cynthia"
+   },
+   {
+    "family": "Khorasani",
+    "given": "Ramin"
+   },
+   {
+    "family": "Tanasijevic",
+    "given": "Milenko"
+   },
+   {
+    "family": "Middleton",
+    "given": "Blackford"
+   }
+  ],
+  "year": 2003,
+  "title": "Ten Commandments for Effective Clinical Decision Support: Making the Practice of Evidence-based Medicine a Reality",
+  "container": "Journal of the American Medical Informatics Association",
+  "short_container": "J Am Med Inform Assoc",
+  "volume": "10",
+  "issue": "6",
+  "page": "523-530",
+  "article_number": "",
+  "event": "",
+  "publisher": "Oxford University Press (OUP)"
+ },
+ "POOL-cds-bmj": {
+  "doi": "10.1136/bmj.38398.500764.8F",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Kawamoto",
+    "given": "Kensaku"
+   },
+   {
+    "family": "Houlihan",
+    "given": "Caitlin A"
+   },
+   {
+    "family": "Balas",
+    "given": "E Andrew"
+   },
+   {
+    "family": "Lobach",
+    "given": "David F"
+   }
+  ],
+  "year": 2005,
+  "title": "Improving clinical practice using clinical decision support systems: a systematic review of trials to identify features critical to success",
+  "container": "BMJ",
+  "short_container": "BMJ",
+  "volume": "330",
+  "issue": "7494",
+  "page": "765",
+  "article_number": "",
+  "event": "",
+  "publisher": "BMJ"
+ },
+ "POOL-cds-npj": {
+  "doi": "10.1038/s41746-020-0221-y",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Sutton",
+    "given": "Reed T."
+   },
+   {
+    "family": "Pincock",
+    "given": "David"
+   },
+   {
+    "family": "Baumgart",
+    "given": "Daniel C."
+   },
+   {
+    "family": "Sadowski",
+    "given": "Daniel C."
+   },
+   {
+    "family": "Fedorak",
+    "given": "Richard N."
+   },
+   {
+    "family": "Kroeker",
+    "given": "Karen I."
+   }
+  ],
+  "year": 2020,
+  "title": "An overview of clinical decision support systems: benefits, risks, and strategies for success",
+  "container": "npj Digital Medicine",
+  "short_container": "npj Digit. Med.",
+  "volume": "3",
+  "issue": "1",
+  "page": "",
+  "article_number": "17",
+  "event": "",
+  "publisher": "Springer Science and Business Media LLC"
+ },
+ "POOL-lightrag": {
+  "doi": "10.48550/arXiv.2410.05779",
+  "type": "arxiv",
+  "authors": [
+   {
+    "family": "Zirui Guo",
+    "given": ""
+   },
+   {
+    "family": "Lianghao Xia",
+    "given": ""
+   },
+   {
+    "family": "Yanhua Yu",
+    "given": ""
+   },
+   {
+    "family": "Tu Ao",
+    "given": ""
+   },
+   {
+    "family": "Chao Huang",
+    "given": ""
+   }
+  ],
+  "year": "2024",
+  "title": "LightRAG: Simple and Fast Retrieval-Augmented Generation",
+  "container": "",
+  "short_container": "",
+  "volume": "",
+  "issue": "",
+  "page": "",
+  "article_number": "",
+  "event": "",
+  "publisher": ""
+ },
+ "POOL-deepseek": {
+  "doi": "10.48550/arXiv.2412.19437",
+  "type": "arxiv",
+  "authors": [
+   {
+    "family": "DeepSeek-AI",
+    "given": ""
+   },
+   {
+    "family": "Aixin Liu",
+    "given": ""
+   },
+   {
+    "family": "Bei Feng",
+    "given": ""
+   },
+   {
+    "family": "Bing Xue",
+    "given": ""
+   },
+   {
+    "family": "Bingxuan Wang",
+    "given": ""
+   },
+   {
+    "family": "Bochao Wu",
+    "given": ""
+   },
+   {
+    "family": "Chengda Lu",
+    "given": ""
+   },
+   {
+    "family": "Chenggang Zhao",
+    "given": ""
+   },
+   {
+    "family": "Chengqi Deng",
+    "given": ""
+   },
+   {
+    "family": "Chenyu Zhang",
+    "given": ""
+   },
+   {
+    "family": "Chong Ruan",
+    "given": ""
+   },
+   {
+    "family": "Damai Dai",
+    "given": ""
+   },
+   {
+    "family": "Daya Guo",
+    "given": ""
+   },
+   {
+    "family": "Dejian Yang",
+    "given": ""
+   },
+   {
+    "family": "Deli Chen",
+    "given": ""
+   },
+   {
+    "family": "Dongjie Ji",
+    "given": ""
+   },
+   {
+    "family": "Erhang Li",
+    "given": ""
+   },
+   {
+    "family": "Fangyun Lin",
+    "given": ""
+   },
+   {
+    "family": "Fucong Dai",
+    "given": ""
+   },
+   {
+    "family": "Fuli Luo",
+    "given": ""
+   },
+   {
+    "family": "Guangbo Hao",
+    "given": ""
+   },
+   {
+    "family": "Guanting Chen",
+    "given": ""
+   },
+   {
+    "family": "Guowei Li",
+    "given": ""
+   },
+   {
+    "family": "H. Zhang",
+    "given": ""
+   },
+   {
+    "family": "Han Bao",
+    "given": ""
+   },
+   {
+    "family": "Hanwei Xu",
+    "given": ""
+   },
+   {
+    "family": "Haocheng Wang",
+    "given": ""
+   },
+   {
+    "family": "Haowei Zhang",
+    "given": ""
+   },
+   {
+    "family": "Honghui Ding",
+    "given": ""
+   },
+   {
+    "family": "Huajian Xin",
+    "given": ""
+   },
+   {
+    "family": "Huazuo Gao",
+    "given": ""
+   },
+   {
+    "family": "Hui Li",
+    "given": ""
+   },
+   {
+    "family": "Hui Qu",
+    "given": ""
+   },
+   {
+    "family": "J. L. Cai",
+    "given": ""
+   },
+   {
+    "family": "Jian Liang",
+    "given": ""
+   },
+   {
+    "family": "Jianzhong Guo",
+    "given": ""
+   },
+   {
+    "family": "Jiaqi Ni",
+    "given": ""
+   },
+   {
+    "family": "Jiashi Li",
+    "given": ""
+   },
+   {
+    "family": "Jiawei Wang",
+    "given": ""
+   },
+   {
+    "family": "Jin Chen",
+    "given": ""
+   },
+   {
+    "family": "Jingchang Chen",
+    "given": ""
+   },
+   {
+    "family": "Jingyang Yuan",
+    "given": ""
+   },
+   {
+    "family": "Junjie Qiu",
+    "given": ""
+   },
+   {
+    "family": "Junlong Li",
+    "given": ""
+   },
+   {
+    "family": "Junxiao Song",
+    "given": ""
+   },
+   {
+    "family": "Kai Dong",
+    "given": ""
+   },
+   {
+    "family": "Kai Hu",
+    "given": ""
+   },
+   {
+    "family": "Kaige Gao",
+    "given": ""
+   },
+   {
+    "family": "Kang Guan",
+    "given": ""
+   },
+   {
+    "family": "Kexin Huang",
+    "given": ""
+   },
+   {
+    "family": "Kuai Yu",
+    "given": ""
+   },
+   {
+    "family": "Lean Wang",
+    "given": ""
+   },
+   {
+    "family": "Lecong Zhang",
+    "given": ""
+   },
+   {
+    "family": "Lei Xu",
+    "given": ""
+   },
+   {
+    "family": "Leyi Xia",
+    "given": ""
+   },
+   {
+    "family": "Liang Zhao",
+    "given": ""
+   },
+   {
+    "family": "Litong Wang",
+    "given": ""
+   },
+   {
+    "family": "Liyue Zhang",
+    "given": ""
+   },
+   {
+    "family": "Meng Li",
+    "given": ""
+   },
+   {
+    "family": "Miaojun Wang",
+    "given": ""
+   },
+   {
+    "family": "Mingchuan Zhang",
+    "given": ""
+   },
+   {
+    "family": "Minghua Zhang",
+    "given": ""
+   },
+   {
+    "family": "Minghui Tang",
+    "given": ""
+   },
+   {
+    "family": "Mingming Li",
+    "given": ""
+   },
+   {
+    "family": "Ning Tian",
+    "given": ""
+   },
+   {
+    "family": "Panpan Huang",
+    "given": ""
+   },
+   {
+    "family": "Peiyi Wang",
+    "given": ""
+   },
+   {
+    "family": "Peng Zhang",
+    "given": ""
+   },
+   {
+    "family": "Qiancheng Wang",
+    "given": ""
+   },
+   {
+    "family": "Qihao Zhu",
+    "given": ""
+   },
+   {
+    "family": "Qinyu Chen",
+    "given": ""
+   },
+   {
+    "family": "Qiushi Du",
+    "given": ""
+   },
+   {
+    "family": "R. J. Chen",
+    "given": ""
+   },
+   {
+    "family": "R. L. Jin",
+    "given": ""
+   },
+   {
+    "family": "Ruiqi Ge",
+    "given": ""
+   },
+   {
+    "family": "Ruisong Zhang",
+    "given": ""
+   },
+   {
+    "family": "Ruizhe Pan",
+    "given": ""
+   },
+   {
+    "family": "Runji Wang",
+    "given": ""
+   },
+   {
+    "family": "Runxin Xu",
+    "given": ""
+   },
+   {
+    "family": "Ruoyu Zhang",
+    "given": ""
+   },
+   {
+    "family": "Ruyi Chen",
+    "given": ""
+   },
+   {
+    "family": "S. S. Li",
+    "given": ""
+   },
+   {
+    "family": "Shanghao Lu",
+    "given": ""
+   },
+   {
+    "family": "Shangyan Zhou",
+    "given": ""
+   },
+   {
+    "family": "Shanhuang Chen",
+    "given": ""
+   },
+   {
+    "family": "Shaoqing Wu",
+    "given": ""
+   },
+   {
+    "family": "Shengfeng Ye",
+    "given": ""
+   },
+   {
+    "family": "Shengfeng Ye",
+    "given": ""
+   },
+   {
+    "family": "Shirong Ma",
+    "given": ""
+   },
+   {
+    "family": "Shiyu Wang",
+    "given": ""
+   },
+   {
+    "family": "Shuang Zhou",
+    "given": ""
+   },
+   {
+    "family": "Shuiping Yu",
+    "given": ""
+   },
+   {
+    "family": "Shunfeng Zhou",
+    "given": ""
+   },
+   {
+    "family": "Shuting Pan",
+    "given": ""
+   },
+   {
+    "family": "T. Wang",
+    "given": ""
+   },
+   {
+    "family": "Tao Yun",
+    "given": ""
+   },
+   {
+    "family": "Tian Pei",
+    "given": ""
+   },
+   {
+    "family": "Tianyu Sun",
+    "given": ""
+   },
+   {
+    "family": "W. L. Xiao",
+    "given": ""
+   },
+   {
+    "family": "Wangding Zeng",
+    "given": ""
+   },
+   {
+    "family": "Wanjia Zhao",
+    "given": ""
+   },
+   {
+    "family": "Wei An",
+    "given": ""
+   },
+   {
+    "family": "Wen Liu",
+    "given": ""
+   },
+   {
+    "family": "Wenfeng Liang",
+    "given": ""
+   },
+   {
+    "family": "Wenjun Gao",
+    "given": ""
+   },
+   {
+    "family": "Wenqin Yu",
+    "given": ""
+   },
+   {
+    "family": "Wentao Zhang",
+    "given": ""
+   },
+   {
+    "family": "X. Q. Li",
+    "given": ""
+   },
+   {
+    "family": "Xiangyue Jin",
+    "given": ""
+   },
+   {
+    "family": "Xianzu Wang",
+    "given": ""
+   },
+   {
+    "family": "Xiao Bi",
+    "given": ""
+   },
+   {
+    "family": "Xiaodong Liu",
+    "given": ""
+   },
+   {
+    "family": "Xiaohan Wang",
+    "given": ""
+   },
+   {
+    "family": "Xiaojin Shen",
+    "given": ""
+   },
+   {
+    "family": "Xiaokang Chen",
+    "given": ""
+   },
+   {
+    "family": "Xiaokang Zhang",
+    "given": ""
+   },
+   {
+    "family": "Xiaosha Chen",
+    "given": ""
+   },
+   {
+    "family": "Xiaotao Nie",
+    "given": ""
+   },
+   {
+    "family": "Xiaowen Sun",
+    "given": ""
+   },
+   {
+    "family": "Xiaoxiang Wang",
+    "given": ""
+   },
+   {
+    "family": "Xin Cheng",
+    "given": ""
+   },
+   {
+    "family": "Xin Liu",
+    "given": ""
+   },
+   {
+    "family": "Xin Xie",
+    "given": ""
+   },
+   {
+    "family": "Xingchao Liu",
+    "given": ""
+   },
+   {
+    "family": "Xingkai Yu",
+    "given": ""
+   },
+   {
+    "family": "Xinnan Song",
+    "given": ""
+   },
+   {
+    "family": "Xinxia Shan",
+    "given": ""
+   },
+   {
+    "family": "Xinyi Zhou",
+    "given": ""
+   },
+   {
+    "family": "Xinyu Yang",
+    "given": ""
+   },
+   {
+    "family": "Xinyuan Li",
+    "given": ""
+   },
+   {
+    "family": "Xuecheng Su",
+    "given": ""
+   },
+   {
+    "family": "Xuheng Lin",
+    "given": ""
+   },
+   {
+    "family": "Y. K. Li",
+    "given": ""
+   },
+   {
+    "family": "Y. Q. Wang",
+    "given": ""
+   },
+   {
+    "family": "Y. X. Wei",
+    "given": ""
+   },
+   {
+    "family": "Y. X. Zhu",
+    "given": ""
+   },
+   {
+    "family": "Yang Zhang",
+    "given": ""
+   },
+   {
+    "family": "Yanhong Xu",
+    "given": ""
+   },
+   {
+    "family": "Yanhong Xu",
+    "given": ""
+   },
+   {
+    "family": "Yanping Huang",
+    "given": ""
+   },
+   {
+    "family": "Yao Li",
+    "given": ""
+   },
+   {
+    "family": "Yao Zhao",
+    "given": ""
+   },
+   {
+    "family": "Yaofeng Sun",
+    "given": ""
+   },
+   {
+    "family": "Yaohui Li",
+    "given": ""
+   },
+   {
+    "family": "Yaohui Wang",
+    "given": ""
+   },
+   {
+    "family": "Yi Yu",
+    "given": ""
+   },
+   {
+    "family": "Yi Zheng",
+    "given": ""
+   },
+   {
+    "family": "Yichao Zhang",
+    "given": ""
+   },
+   {
+    "family": "Yifan Shi",
+    "given": ""
+   },
+   {
+    "family": "Yiliang Xiong",
+    "given": ""
+   },
+   {
+    "family": "Ying He",
+    "given": ""
+   },
+   {
+    "family": "Ying Tang",
+    "given": ""
+   },
+   {
+    "family": "Yishi Piao",
+    "given": ""
+   },
+   {
+    "family": "Yisong Wang",
+    "given": ""
+   },
+   {
+    "family": "Yixuan Tan",
+    "given": ""
+   },
+   {
+    "family": "Yiyang Ma",
+    "given": ""
+   },
+   {
+    "family": "Yiyuan Liu",
+    "given": ""
+   },
+   {
+    "family": "Yongqiang Guo",
+    "given": ""
+   },
+   {
+    "family": "Yu Wu",
+    "given": ""
+   },
+   {
+    "family": "Yuan Ou",
+    "given": ""
+   },
+   {
+    "family": "Yuchen Zhu",
+    "given": ""
+   },
+   {
+    "family": "Yuduan Wang",
+    "given": ""
+   },
+   {
+    "family": "Yue Gong",
+    "given": ""
+   },
+   {
+    "family": "Yuheng Zou",
+    "given": ""
+   },
+   {
+    "family": "Yujia He",
+    "given": ""
+   },
+   {
+    "family": "Yukun Zha",
+    "given": ""
+   },
+   {
+    "family": "Yunfan Xiong",
+    "given": ""
+   },
+   {
+    "family": "Yunxian Ma",
+    "given": ""
+   },
+   {
+    "family": "Yuting Yan",
+    "given": ""
+   },
+   {
+    "family": "Yuxiang Luo",
+    "given": ""
+   },
+   {
+    "family": "Yuxiang You",
+    "given": ""
+   },
+   {
+    "family": "Yuxuan Liu",
+    "given": ""
+   },
+   {
+    "family": "Yuyang Zhou",
+    "given": ""
+   },
+   {
+    "family": "Z. F. Wu",
+    "given": ""
+   },
+   {
+    "family": "Z. Z. Ren",
+    "given": ""
+   },
+   {
+    "family": "Zehui Ren",
+    "given": ""
+   },
+   {
+    "family": "Zhangli Sha",
+    "given": ""
+   },
+   {
+    "family": "Zhe Fu",
+    "given": ""
+   },
+   {
+    "family": "Zhean Xu",
+    "given": ""
+   },
+   {
+    "family": "Zhen Huang",
+    "given": ""
+   },
+   {
+    "family": "Zhen Zhang",
+    "given": ""
+   },
+   {
+    "family": "Zhenda Xie",
+    "given": ""
+   },
+   {
+    "family": "Zhengyan Zhang",
+    "given": ""
+   },
+   {
+    "family": "Zhewen Hao",
+    "given": ""
+   },
+   {
+    "family": "Zhibin Gou",
+    "given": ""
+   },
+   {
+    "family": "Zhicheng Ma",
+    "given": ""
+   },
+   {
+    "family": "Zhigang Yan",
+    "given": ""
+   },
+   {
+    "family": "Zhihong Shao",
+    "given": ""
+   },
+   {
+    "family": "Zhipeng Xu",
+    "given": ""
+   },
+   {
+    "family": "Zhiyu Wu",
+    "given": ""
+   },
+   {
+    "family": "Zhongyu Zhang",
+    "given": ""
+   },
+   {
+    "family": "Zhuoshu Li",
+    "given": ""
+   },
+   {
+    "family": "Zihui Gu",
+    "given": ""
+   },
+   {
+    "family": "Zijia Zhu",
+    "given": ""
+   },
+   {
+    "family": "Zijun Liu",
+    "given": ""
+   },
+   {
+    "family": "Zilin Li",
+    "given": ""
+   },
+   {
+    "family": "Ziwei Xie",
+    "given": ""
+   },
+   {
+    "family": "Ziyang Song",
+    "given": ""
+   },
+   {
+    "family": "Ziyi Gao",
+    "given": ""
+   },
+   {
+    "family": "Zizheng Pan",
+    "given": ""
+   }
+  ],
+  "year": "2024",
+  "title": "DeepSeek-V3 Technical Report",
+  "container": "",
+  "short_container": "",
+  "volume": "",
+  "issue": "",
+  "page": "",
+  "article_number": "",
+  "event": "",
+  "publisher": ""
+ },
+ "POOL-mcnemar": {
+  "doi": "10.1007/bf02295996",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "McNemar",
+    "given": "Quinn"
+   }
+  ],
+  "year": 1947,
+  "title": "Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages",
+  "container": "Psychometrika",
+  "short_container": "Psychometrika",
+  "volume": "12",
+  "issue": "2",
+  "page": "153-157",
+  "article_number": "",
+  "event": "",
+  "publisher": "Cambridge University Press (CUP)"
+ },
+ "POOL-tripod-ai": {
+  "doi": "10.1136/bmj-2023-078378",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Collins",
+    "given": "Gary S"
+   },
+   {
+    "family": "Moons",
+    "given": "Karel G M"
+   },
+   {
+    "family": "Dhiman",
+    "given": "Paula"
+   },
+   {
+    "family": "Riley",
+    "given": "Richard D"
+   },
+   {
+    "family": "Beam",
+    "given": "Andrew L"
+   },
+   {
+    "family": "Van Calster",
+    "given": "Ben"
+   },
+   {
+    "family": "Ghassemi",
+    "given": "Marzyeh"
+   },
+   {
+    "family": "Liu",
+    "given": "Xiaoxuan"
+   },
+   {
+    "family": "Reitsma",
+    "given": "Johannes B"
+   },
+   {
+    "family": "van Smeden",
+    "given": "Maarten"
+   },
+   {
+    "family": "Boulesteix",
+    "given": "Anne-Laure"
+   },
+   {
+    "family": "Camaradou",
+    "given": "Jennifer Catherine"
+   },
+   {
+    "family": "Celi",
+    "given": "Leo Anthony"
+   },
+   {
+    "family": "Denaxas",
+    "given": "Spiros"
+   },
+   {
+    "family": "Denniston",
+    "given": "Alastair K"
+   },
+   {
+    "family": "Glocker",
+    "given": "Ben"
+   },
+   {
+    "family": "Golub",
+    "given": "Robert M"
+   },
+   {
+    "family": "Harvey",
+    "given": "Hugh"
+   },
+   {
+    "family": "Heinze",
+    "given": "Georg"
+   },
+   {
+    "family": "Hoffman",
+    "given": "Michael M"
+   },
+   {
+    "family": "Kengne",
+    "given": "André Pascal"
+   },
+   {
+    "family": "Lam",
+    "given": "Emily"
+   },
+   {
+    "family": "Lee",
+    "given": "Naomi"
+   },
+   {
+    "family": "Loder",
+    "given": "Elizabeth W"
+   },
+   {
+    "family": "Maier-Hein",
+    "given": "Lena"
+   },
+   {
+    "family": "Mateen",
+    "given": "Bilal A"
+   },
+   {
+    "family": "McCradden",
+    "given": "Melissa D"
+   },
+   {
+    "family": "Oakden-Rayner",
+    "given": "Lauren"
+   },
+   {
+    "family": "Ordish",
+    "given": "Johan"
+   },
+   {
+    "family": "Parnell",
+    "given": "Richard"
+   },
+   {
+    "family": "Rose",
+    "given": "Sherri"
+   },
+   {
+    "family": "Singh",
+    "given": "Karandeep"
+   },
+   {
+    "family": "Wynants",
+    "given": "Laure"
+   },
+   {
+    "family": "Logullo",
+    "given": "Patricia"
+   }
+  ],
+  "year": 2024,
+  "title": "TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods",
+  "container": "BMJ",
+  "short_container": "BMJ",
+  "volume": "385",
+  "issue": "",
+  "page": "e078378",
+  "article_number": "",
+  "event": "",
+  "publisher": "BMJ"
+ },
+ "POOL-decide-ai": {
+  "doi": "10.1038/s41591-022-01772-9",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Vasey",
+    "given": "Baptiste"
+   },
+   {
+    "family": "Nagendran",
+    "given": "Myura"
+   },
+   {
+    "family": "Campbell",
+    "given": "Bruce"
+   },
+   {
+    "family": "Clifton",
+    "given": "David A."
+   },
+   {
+    "family": "Collins",
+    "given": "Gary S."
+   },
+   {
+    "family": "Denaxas",
+    "given": "Spiros"
+   },
+   {
+    "family": "Denniston",
+    "given": "Alastair K."
+   },
+   {
+    "family": "Faes",
+    "given": "Livia"
+   },
+   {
+    "family": "Geerts",
+    "given": "Bart"
+   },
+   {
+    "family": "Ibrahim",
+    "given": "Mudathir"
+   },
+   {
+    "family": "Liu",
+    "given": "Xiaoxuan"
+   },
+   {
+    "family": "Mateen",
+    "given": "Bilal A."
+   },
+   {
+    "family": "Mathur",
+    "given": "Piyush"
+   },
+   {
+    "family": "McCradden",
+    "given": "Melissa D."
+   },
+   {
+    "family": "Morgan",
+    "given": "Lauren"
+   },
+   {
+    "family": "Ordish",
+    "given": "Johan"
+   },
+   {
+    "family": "Rogers",
+    "given": "Campbell"
+   },
+   {
+    "family": "Saria",
+    "given": "Suchi"
+   },
+   {
+    "family": "Ting",
+    "given": "Daniel S. W."
+   },
+   {
+    "family": "Watkinson",
+    "given": "Peter"
+   },
+   {
+    "family": "Weber",
+    "given": "Wim"
+   },
+   {
+    "family": "Wheatstone",
+    "given": "Peter"
+   },
+   {
+    "family": "McCulloch",
+    "given": "Peter"
+   },
+   {
+    "family": "",
+    "given": ""
+   },
+   {
+    "family": "Lee",
+    "given": "Aaron Y."
+   },
+   {
+    "family": "Fraser",
+    "given": "Alan G."
+   },
+   {
+    "family": "Connell",
+    "given": "Ali"
+   },
+   {
+    "family": "Vira",
+    "given": "Alykhan"
+   },
+   {
+    "family": "Esteva",
+    "given": "Andre"
+   },
+   {
+    "family": "Althouse",
+    "given": "Andrew D."
+   },
+   {
+    "family": "Beam",
+    "given": "Andrew L."
+   },
+   {
+    "family": "de Hond",
+    "given": "Anne"
+   },
+   {
+    "family": "Boulesteix",
+    "given": "Anne-Laure"
+   },
+   {
+    "family": "Bradlow",
+    "given": "Anthony"
+   },
+   {
+    "family": "Ercole",
+    "given": "Ari"
+   },
+   {
+    "family": "Paez",
+    "given": "Arsenio"
+   },
+   {
+    "family": "Tsanas",
+    "given": "Athanasios"
+   },
+   {
+    "family": "Kirby",
+    "given": "Barry"
+   },
+   {
+    "family": "Glocker",
+    "given": "Ben"
+   },
+   {
+    "family": "Velardo",
+    "given": "Carmelo"
+   },
+   {
+    "family": "Park",
+    "given": "Chang Min"
+   },
+   {
+    "family": "Hehakaya",
+    "given": "Charisma"
+   },
+   {
+    "family": "Baber",
+    "given": "Chris"
+   },
+   {
+    "family": "Paton",
+    "given": "Chris"
+   },
+   {
+    "family": "Johner",
+    "given": "Christian"
+   },
+   {
+    "family": "Kelly",
+    "given": "Christopher J."
+   },
+   {
+    "family": "Vincent",
+    "given": "Christopher J."
+   },
+   {
+    "family": "Yau",
+    "given": "Christopher"
+   },
+   {
+    "family": "McGenity",
+    "given": "Clare"
+   },
+   {
+    "family": "Gatsonis",
+    "given": "Constantine"
+   },
+   {
+    "family": "Faivre-Finn",
+    "given": "Corinne"
+   },
+   {
+    "family": "Simon",
+    "given": "Crispin"
+   },
+   {
+    "family": "Sent",
+    "given": "Danielle"
+   },
+   {
+    "family": "Bzdok",
+    "given": "Danilo"
+   },
+   {
+    "family": "Treanor",
+    "given": "Darren"
+   },
+   {
+    "family": "Wong",
+    "given": "David C."
+   },
+   {
+    "family": "Steiner",
+    "given": "David F."
+   },
+   {
+    "family": "Higgins",
+    "given": "David"
+   },
+   {
+    "family": "Benson",
+    "given": "Dawn"
+   },
+   {
+    "family": "O’Regan",
+    "given": "Declan P."
+   },
+   {
+    "family": "Gunasekaran",
+    "given": "Dinesh V."
+   },
+   {
+    "family": "Danks",
+    "given": "Dominic"
+   },
+   {
+    "family": "Neri",
+    "given": "Emanuele"
+   },
+   {
+    "family": "Kyrimi",
+    "given": "Evangelia"
+   },
+   {
+    "family": "Schwendicke",
+    "given": "Falk"
+   },
+   {
+    "family": "Magrabi",
+    "given": "Farah"
+   },
+   {
+    "family": "Ives",
+    "given": "Frances"
+   },
+   {
+    "family": "Rademakers",
+    "given": "Frank E."
+   },
+   {
+    "family": "Fowler",
+    "given": "George E."
+   },
+   {
+    "family": "Frau",
+    "given": "Giuseppe"
+   },
+   {
+    "family": "Hogg",
+    "given": "H. D. Jeffry"
+   },
+   {
+    "family": "Marcus",
+    "given": "Hani J."
+   },
+   {
+    "family": "Chan",
+    "given": "Heang-Ping"
+   },
+   {
+    "family": "Xiang",
+    "given": "Henry"
+   },
+   {
+    "family": "McIntyre",
+    "given": "Hugh F."
+   },
+   {
+    "family": "Harvey",
+    "given": "Hugh"
+   },
+   {
+    "family": "Kim",
+    "given": "Hyungjin"
+   },
+   {
+    "family": "Habli",
+    "given": "Ibrahim"
+   },
+   {
+    "family": "Fackler",
+    "given": "James C."
+   },
+   {
+    "family": "Shaw",
+    "given": "James"
+   },
+   {
+    "family": "Higham",
+    "given": "Janet"
+   },
+   {
+    "family": "Wohlgemut",
+    "given": "Jared M."
+   },
+   {
+    "family": "Chong",
+    "given": "Jaron"
+   },
+   {
+    "family": "Bibault",
+    "given": "Jean-Emmanuel"
+   },
+   {
+    "family": "Cohen",
+    "given": "Jérémie F."
+   },
+   {
+    "family": "Kers",
+    "given": "Jesper"
+   },
+   {
+    "family": "Morley",
+    "given": "Jessica"
+   },
+   {
+    "family": "Krois",
+    "given": "Joachim"
+   },
+   {
+    "family": "Monteiro",
+    "given": "Joao"
+   },
+   {
+    "family": "Horovitz",
+    "given": "Joel"
+   },
+   {
+    "family": "Fletcher",
+    "given": "John"
+   },
+   {
+    "family": "Taylor",
+    "given": "Jonathan"
+   },
+   {
+    "family": "Yoon",
+    "given": "Jung Hyun"
+   },
+   {
+    "family": "Singh",
+    "given": "Karandeep"
+   },
+   {
+    "family": "Moons",
+    "given": "Karel G. M."
+   },
+   {
+    "family": "Karpathakis",
+    "given": "Kassandra"
+   },
+   {
+    "family": "Catchpole",
+    "given": "Ken"
+   },
+   {
+    "family": "Hood",
+    "given": "Kerenza"
+   },
+   {
+    "family": "Balaskas",
+    "given": "Konstantinos"
+   },
+   {
+    "family": "Kamnitsas",
+    "given": "Konstantinos"
+   },
+   {
+    "family": "Militello",
+    "given": "Laura"
+   },
+   {
+    "family": "Wynants",
+    "given": "Laure"
+   },
+   {
+    "family": "Oakden-Rayner",
+    "given": "Lauren"
+   },
+   {
+    "family": "Lovat",
+    "given": "Laurence B."
+   },
+   {
+    "family": "Smits",
+    "given": "Luc J. M."
+   },
+   {
+    "family": "Hinske",
+    "given": "Ludwig C."
+   },
+   {
+    "family": "ElZarrad",
+    "given": "M. Khair"
+   },
+   {
+    "family": "van Smeden",
+    "given": "Maarten"
+   },
+   {
+    "family": "Giavina-Bianchi",
+    "given": "Mara"
+   },
+   {
+    "family": "Daley",
+    "given": "Mark"
+   },
+   {
+    "family": "Sendak",
+    "given": "Mark P."
+   },
+   {
+    "family": "Sujan",
+    "given": "Mark"
+   },
+   {
+    "family": "Rovers",
+    "given": "Maroeska"
+   },
+   {
+    "family": "DeCamp",
+    "given": "Matthew"
+   },
+   {
+    "family": "Woodward",
+    "given": "Matthew"
+   },
+   {
+    "family": "Komorowski",
+    "given": "Matthieu"
+   },
+   {
+    "family": "Marsden",
+    "given": "Max"
+   },
+   {
+    "family": "Mackintosh",
+    "given": "Maxine"
+   },
+   {
+    "family": "Abramoff",
+    "given": "Michael D."
+   },
+   {
+    "family": "de la Hoz",
+    "given": "Miguel Ángel Armengol"
+   },
+   {
+    "family": "Hambidge",
+    "given": "Neale"
+   },
+   {
+    "family": "Daly",
+    "given": "Neil"
+   },
+   {
+    "family": "Peek",
+    "given": "Niels"
+   },
+   {
+    "family": "Redfern",
+    "given": "Oliver"
+   },
+   {
+    "family": "Ahmad",
+    "given": "Omer F."
+   },
+   {
+    "family": "Bossuyt",
+    "given": "Patrick M."
+   },
+   {
+    "family": "Keane",
+    "given": "Pearse A."
+   },
+   {
+    "family": "Ferreira",
+    "given": "Pedro N. P."
+   },
+   {
+    "family": "Schnell-Inderst",
+    "given": "Petra"
+   },
+   {
+    "family": "Mascagni",
+    "given": "Pietro"
+   },
+   {
+    "family": "Dasgupta",
+    "given": "Prokar"
+   },
+   {
+    "family": "Guan",
+    "given": "Pujun"
+   },
+   {
+    "family": "Barnett",
+    "given": "Rachel"
+   },
+   {
+    "family": "Kader",
+    "given": "Rawen"
+   },
+   {
+    "family": "Chopra",
+    "given": "Reena"
+   },
+   {
+    "family": "Mann",
+    "given": "Ritse M."
+   },
+   {
+    "family": "Sarkar",
+    "given": "Rupa"
+   },
+   {
+    "family": "Mäenpää",
+    "given": "Saana M."
+   },
+   {
+    "family": "Finlayson",
+    "given": "Samuel G."
+   },
+   {
+    "family": "Vollam",
+    "given": "Sarah"
+   },
+   {
+    "family": "Vollmer",
+    "given": "Sebastian J."
+   },
+   {
+    "family": "Park",
+    "given": "Seong Ho"
+   },
+   {
+    "family": "Laher",
+    "given": "Shakir"
+   },
+   {
+    "family": "Joshi",
+    "given": "Shalmali"
+   },
+   {
+    "family": "van der Meijden",
+    "given": "Siri L."
+   },
+   {
+    "family": "Shelmerdine",
+    "given": "Susan C."
+   },
+   {
+    "family": "Tan",
+    "given": "Tien-En"
+   },
+   {
+    "family": "Stocker",
+    "given": "Tom J. W."
+   },
+   {
+    "family": "Giannini",
+    "given": "Valentina"
+   },
+   {
+    "family": "Madai",
+    "given": "Vince I."
+   },
+   {
+    "family": "Newcombe",
+    "given": "Virginia"
+   },
+   {
+    "family": "Ng",
+    "given": "Wei Yan"
+   },
+   {
+    "family": "Rogers",
+    "given": "Wendy A."
+   },
+   {
+    "family": "Ogallo",
+    "given": "William"
+   },
+   {
+    "family": "Park",
+    "given": "Yoonyoung"
+   },
+   {
+    "family": "Perkins",
+    "given": "Zane B."
+   }
+  ],
+  "year": 2022,
+  "title": "Reporting guideline for the early-stage clinical evaluation of decision support systems driven by artificial intelligence: DECIDE-AI",
+  "container": "Nature Medicine",
+  "short_container": "Nat Med",
+  "volume": "28",
+  "issue": "5",
+  "page": "924-933",
+  "article_number": "",
+  "event": "",
+  "publisher": "Springer Science and Business Media LLC"
+ },
+ "POOL-calibration": {
+  "doi": "10.48550/arXiv.1706.04599",
+  "type": "arxiv",
+  "authors": [
+   {
+    "family": "Chuan Guo",
+    "given": ""
+   },
+   {
+    "family": "Geoff Pleiss",
+    "given": ""
+   },
+   {
+    "family": "Yu Sun",
+    "given": ""
+   },
+   {
+    "family": "Kilian Q. Weinberger",
+    "given": ""
+   }
+  ],
+  "year": "2017",
+  "title": "On Calibration of Modern Neural Networks",
+  "container": "",
+  "short_container": "",
+  "volume": "",
+  "issue": "",
+  "page": "",
+  "article_number": "",
+  "event": "",
+  "publisher": ""
+ },
+ "POOL-kappa": {
+  "doi": "10.1177/001316446002000104",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Cohen",
+    "given": "Jacob"
+   }
+  ],
+  "year": 1960,
+  "title": "A Coefficient of Agreement for Nominal Scales",
+  "container": "Educational and Psychological Measurement",
+  "short_container": "Educational and Psychological Measurement",
+  "volume": "20",
+  "issue": "1",
+  "page": "37-46",
+  "article_number": "",
+  "event": "",
+  "publisher": "SAGE Publications"
+ }
+}

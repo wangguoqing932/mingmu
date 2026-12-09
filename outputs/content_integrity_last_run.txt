@@ -1,0 +1,13 @@
+  [PASS] C1 figure3 有数据或显式 pending — rows=0, pending_marked=True
+  [PASS] C1b 旧 pending 文件已改名 — README_figure3_pending.md 不应存在
+  [PASS] C2a performance_by_dataset 关键行 gap 无空值 — empty=[]
+  [PASS] C2b gap 源 CSV ≥3 行且 gap 列齐全 — rows=3
+  [PASS] C3 ground_truth_method 摘要与 meta 一致
+  [PASS] C4 撤回指标已标注且披露含撤回声明 — retracted=True, D4_note=True
+  [PASS] C4b 披露中 0.027 仅出现于撤回语境 — bad_paragraphs=0
+  [PASS] C5 layer1 无 gold_risk_level 字段 — bad=0
+  [PASS] C6 扰动 v2 overall_pass 为明确布尔 — value=True
+  [PASS] C7 meta n 值与实际行数一致
+  [PASS] C8 措辞面无 'internal validation' 残留 — hits=0
+
+[content-integrity] 11/11 PASS

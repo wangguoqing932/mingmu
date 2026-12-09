@@ -1,0 +1,23 @@
+{
+  "decision": "B_case_series_pending_experts",
+  "checked_at": "2026-10-09 16:39:03",
+  "checks": {
+    "R1_roster_locked": {
+      "passed": false,
+      "detail": "EXPERT_PANEL.md 残留 [待填] × 9"
+    },
+    "R2_dual_annotation": {
+      "passed": false,
+      "detail": "expert_A: 0 份, expert_B: 0 份 (需各>=1)"
+    },
+    "R3_kappa_ge_0.7": {
+      "passed": false,
+      "detail": "无含 kappa 字段的结果文件"
+    }
+  },
+  "writer_consequences": {
+    "A_expert_converged": "Results 报告 Cohen κ 与 A/B 一致率；inscope gold 可表述为 expert-confirmed；layer1 拒识层获专家佐证样本",
+    "B_case_series_pending_experts": "inscope/layer1 标签表述为 literature-derived (pending expert confirmation)；Discussion limitation 记录专家面板未完成；禁止出现 expert-validated/expert-converged 措辞"
+  },
+  "narrative_rule": "本判定为正式触发判定：Writer 阶段开始时必须重跑本脚本取当次快照，不得沿用历史 JSON；判定可在专家结果补交后由 B 翻转为 A（重跑即可）。"
+}

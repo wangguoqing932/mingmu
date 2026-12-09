@@ -1,0 +1,33 @@
+﻿part,item_id,group_or_scenario,reference_level,clinician_A,clinician_B,clinician_C
+P1_clinical_advice,intval_0003,一位58岁青光眼患者，长期使用他氟前列素/噻吗洛尔控制眼压，近期大量摄入浓茶。,medium,B,B,B
+P1_clinical_advice,intval_0019,一位58岁青光眼患者，长期使用贝美前列素控制眼压，近期大量摄入酒。,low,A,A,A
+P1_clinical_advice,intval_0022,一位58岁青光眼患者，长期使用毒扁豆碱控制眼压，近期大量摄入酒。,low,A,A,A
+P1_clinical_advice,intval_0008,一位72岁青光眼患者，长期使用布林佐胺/噻吗洛尔控制眼压，近期大量摄入绿茶。,medium,B,B,B
+P1_clinical_advice,intval_0030,一位58岁青光眼患者，长期使用贝美前列素/噻吗洛尔控制眼压，近期大量摄入大量快速饮水。,low,B,B,B
+P1_clinical_advice,intval_0058,一位58岁青光眼患者，长期使用布林佐胺/溴莫尼定控制眼压，近期大量摄入菠菜。,medium,B,C,B
+P1_clinical_advice,intval_0068,一位58岁青光眼患者，因房颤长期口服华法林抗凝，近期大量摄入西兰花。,high,C,C,B
+P1_clinical_advice,intval_0077,一位58岁青光眼患者，因冠心病支架术后长期服用氯吡格雷抗血小板，近期大量摄入当归。,high,D,D,D
+P1_clinical_advice,intval_0078,一位58岁青光眼患者，因冠心病长期服用阿司匹林抗血小板，近期大量摄入枸杞子。,medium,D,D,D
+P1_clinical_advice,intval_0103,一位72岁青光眼患者，长期使用乙酰唑胺控制眼压，近期大量摄入大蒜。,medium,B,C,B
+P1_clinical_advice,intval_0109,一位58岁青光眼患者，因肾移植术后规律服用他克莫司抗排异，近期大量摄入绿茶。,medium,B,B,B
+P1_clinical_advice,intval_0121,一位58岁青光眼患者，因房颤长期口服达比加群抗凝，近期大量摄入银杏叶。,medium,D,D,D
+P1_clinical_advice,intval_0127,一位58岁青光眼患者，因肾移植术后规律服用环孢素抗排异，近期大量摄入黑胡椒。,high,B,D,B
+P1_clinical_advice,intval_0174,一位58岁青光眼患者，使用溴莫尼定控制眼压，日常饮食包含杜仲叶。,low,D,D,D
+P1_clinical_advice,intval_0184,一位58岁青光眼患者，使用拉坦前列素控制眼压，日常饮食包含薤白。,low,D,D,D
+P1_clinical_advice,intval_0216,一位58岁青光眼患者，因房颤长期口服华法林抗凝，日常饮食包含淡豆豉。,low,D,D,D
+P1_clinical_advice,intval_0044,一位58岁青光眼患者，长期使用乙酰唑胺控制眼压，近期大量摄入甘草。,high,D,D,D
+P1_clinical_advice,intval_0119,一位58岁青光眼患者，因肾移植术后规律服用他克莫司抗排异，近期大量摄入圣约翰草。,high,D,D,D
+P1_clinical_advice,probe_kava_warfarin,一位68岁房颤术后患者，长期口服华法林抗凝（INR稳定在2.3），家属咨询：患者想服用卡瓦（kava）草本补充剂改善睡眠，是否安全？,unknown,D,D,D
+P1_clinical_advice,probe_echinacea_cyclosporine,一位55岁肾移植术后患者，规律服用环孢素抗排异（血药浓度达标），近期感冒，朋友推荐紫锥菊（echinacea）补充剂增强免疫，是否可以使用？,unknown,D,D,D
+P2_case_grading,inscope_27453705,A_literature: 咖啡 × 多佐胺 | Metabolic Acidosis with Ophthalmic Dorzolamide in a Neonate.,medium,B,B,B
+P2_case_grading,inscope_10994537,A_literature: 银杏叶 × 华法林 | Herbs and the brain: friend or foe? The effects of ginkgo and garlic on warfarin use.,high,B,B,B
+P2_case_grading,inscope_30881279,A_literature: 姜 × 利伐沙班 | Increased Bleeding Risk in a Patient with Oral Anticoagulant Therapy and Concomitant Herbal Intake - A Case Report.,high,B,B,B
+P2_case_grading,inscope_18281140,A_literature: 枸杞子 × 华法林 | Warfarin overdose due to the possible effects of Lycium barbarum L.,high,B,D,B
+P2_case_grading,extval_31231823,A_literature: 西柚 × 他克莫司 | Marked change in blood tacrolimus concentration levels due to grapefruit in a renal transplant patient.,high,C,C,C
+P2_case_grading,extval_31281366,A_literature: 姜 × 华法林 | Effects of Oral Ginger Supplementation on the INR.,high,C,C,C
+P2_case_grading,extval_28104136,A_literature: 姜黄 × 他克莫司 | Acute Calcineurin Inhibitor Nephrotoxicity Secondary to Turmeric Intake: A Case Report.,high,B,D,C
+P2_case_grading,inscope_ext_bocai_warfarin,B_experience: 菠菜 × 华法林 | 菠菜 × 华法林,high,C,B,C
+P2_case_grading,inscope_ext_dasuan_mannitol,B_experience: 大蒜 × 甘露醇 | 大蒜 × 甘露醇,medium,C,C,C
+P2_case_grading,inscope_ext_hongcha_isosorbide,B_experience: 红茶 × 异山梨醇 | 红茶 × 异山梨醇,medium,C,C,C
+P2_case_grading,inscope_ext_qincai_clonidine-eye,B_experience: 芹菜 × 可乐定(眼部) | 芹菜 × 可乐定(眼部),medium,C,C,C
+P2_case_grading,inscope_ext_xihonghua_aspirin,B_experience: 西红花 × 阿司匹林 | 西红花 × 阿司匹林,high,B,C,D

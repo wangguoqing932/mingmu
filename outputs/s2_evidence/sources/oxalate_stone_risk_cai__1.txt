@@ -1,0 +1,49 @@
+{"rule_id": "oxalate_stone_risk_cai", "citation_title": "Acetazolamide-Induced Nephrolithiasis in Idiopathic Intracranial Hypertension Patients.", "doi_or_url": "DOI 10.1097/WNO.0000000000000330", "pmid": "26606175", "pmcid": "", "retrieved": "2026-12-08", "method": "pubmed efetch abstract", "chars": 3034}
+1. J Neuroophthalmol. 2016 Jun;36(2):126-30. doi: 10.1097/WNO.0000000000000330.
+
+Acetazolamide-Induced Nephrolithiasis in Idiopathic Intracranial Hypertension 
+Patients.
+
+Au JN(1), Waslo CS, McGwin G Jr, Huisingh C, Tanne E.
+
+Author information:
+(1)Casey Eye Institute (JNA, CSW, ET), Oregon Health & Science University, 
+Portland, Oregon; Chicago Medical School (JNA), Rosalind Franklin University of 
+Medicine and Science, Chicago, Illinois; Department of Ophthalmology (CH, GM), 
+School of Medicine, University of Alabama at Birmingham, Birmingham, Alabama; 
+and Intracranial Hypertension Research Foundation (ET), Vancouver, Washington.
+
+BACKGROUND: Idiopathic intracranial hypertension (IIH) is a neurological 
+disorder characterized by elevated intracranial pressure of unknown cause. 
+Acetazolamide is widely used as the initial treatment option; however, 
+previously published evidence suggests that this drug may also increase the risk 
+of nephrolithiasis. The purpose of this study was to examine daily acetazolamide 
+use and its relationship to nephrolithiasis and compare clinical presentation of 
+IIH between those with and without nephrolithiasis.
+METHODS: We conducted a case-control study using patient data collected by the 
+Intracranial Hypertension Registry. A total of 670 patients were identified as 
+potential study participants, 19 meeting the case definition of developing a 
+stone during acetazolamide treatment for IIH. From the remaining pool of 
+eligible participants, 40 controls were randomly selected. Two-sampled t tests, 
+Fisher exact testing, and exact logistic regression were used to examine 
+differences between cases and controls and to ascertain associations with IIH 
+clinical features and mean daily acetazolamide dosage.
+RESULTS: Among all eligible patients, 19 (2.8%) developed a stone during 
+acetazolamide treatment for IIH. Among these patients, 17 (89.5%) developed a 
+stone within 1.5 years of initial acetazolamide treatment. Daily acetazolamide 
+use was not significantly related to stone development (odds ratio = 0.95; 95% 
+confidence intervals: 0.86-1.05). Additionally, the relationship between the 
+clinical presentation of IIH at the time of diagnosis (signs and symptoms) and 
+stone development did not reach statistical significance (P > 0.05).
+CONCLUSIONS: Our results demonstrate that: 1) stone formation during 
+acetazolamide treatment is a relatively infrequent occurrence within the IIH 
+population; 2) among patients who develop a stone, formation is likely to occur 
+within the first year and half; 3) there is no evidence to support the 
+association between acetazolamide daily dosage and stone development; and 4) no 
+unique IIH disease features at the time of diagnosis are associated with stone 
+development. Treatment with acetazolamide should be administered to IIH patients 
+with caution and closely monitored for stone development especially within the 
+first year and a half of treatment.
+
+DOI: 10.1097/WNO.0000000000000330
+PMID: 26606175 [Indexed for MEDLINE]

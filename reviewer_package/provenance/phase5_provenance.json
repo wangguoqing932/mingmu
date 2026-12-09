@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-10-08 17:42:13",
+  "system_version": "mingmu-screening v2.2 (arbiter escalation floor)",
+  "rules_sha256_16": "7d4e9406cb2b9362",
+  "predictions_sha256_16": "ff047123e317a555",
+  "predictions_total": 10840,
+  "provenance": {
+    "baselines (pure_llm/naive_rag/lightrag, 8130 rows)": "v2.1 run (baseline code paths identical across v2.1/v2.2 — arbiter change affects full_system only); naive_rag uses entity-term retrieval queries",
+    "full_system (2710 rows)": "v2.2 fresh run (arbiter escalation floor: patient-factor-backed rule HIGH cannot be downgraded)",
+    "backups": [
+      "baseline_predictions_run1_backup.jsonl (v2.1 pre naive_rag-fix)",
+      "baseline_predictions_v21_backup.jsonl (v2.1 final)"
+    ]
+  },
+  "incident": "see DATA_INCIDENT_2026-10-09.md (zombie process from prior session overwrote predictions; recovered from backup, no data loss)",
+  "idempotency_proof": {
+    "tables_source_data_double_run_sha256": "ad85be58d6b1a2385124a8ffbf3c9dd48acc12391a03e2f7bd06ed9330c6a870",
+    "result": "IDENTICAL"
+  },
+  "acceptance_phase2": {
+    "criteria": "sens>=0.70, spec>=0.60, 4-level>=0.50",
+    "high_sensitivity": 0.887,
+    "specificity_high": 0.994,
+    "exact_4_level_accuracy": 0.923,
+    "sens_pass": true,
+    "spec_pass": true,
+    "acc_pass": true,
+    "overall": "PASS"
+  }
+}

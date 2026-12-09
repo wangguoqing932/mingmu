@@ -1,0 +1,46 @@
+{
+  "scope": "v2.4 / v2.5 (replaces the v2.2 file of the same name; every value recomputed from frozen predictions)",
+  "calibration_ece_intval_record_level": 0.68,
+  "calibration_ece_calibrated_logistic": 0.082,
+  "calibration_scope": "intval record-level, 10 bins; isotonic attempt withdrawn",
+  "intval_case_level_misses": {
+    "total": 29,
+    "direction": {
+      "under": 15,
+      "over": 14
+    }
+  },
+  "subgroup_fairness_case_level": {
+    "elderly_65_plus": {
+      "n_cases": 18,
+      "accuracy": 1.0
+    },
+    "general": {
+      "n_cases": 215,
+      "accuracy": 0.8651
+    }
+  },
+  "alert_burden_full_system": {
+    "intval": {
+      "n": 1165,
+      "alerts": 562,
+      "per_100": 48.2
+    },
+    "negval": {
+      "n": 930,
+      "alerts": 0,
+      "per_100": 0.0
+    },
+    "layer1": {
+      "n": 575,
+      "alerts": 0,
+      "per_100": 0.0
+    }
+  },
+  "external_series": {
+    "n_items": 31,
+    "n_literature": 7,
+    "n_registry_scope": 24,
+    "source": "outputs/inscope_split_metrics.json"
+  }
+}

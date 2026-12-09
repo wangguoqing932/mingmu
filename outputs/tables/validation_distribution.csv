@@ -1,0 +1,11 @@
+dataset_id,role,label_semantics,level_or_status,count
+dev,dev_tuning,gold_risk_level,high,61
+dev,dev_tuning,gold_risk_level,low,174
+dev,dev_tuning,gold_risk_level,medium,86
+intval,internal,gold_risk_level,high,53
+intval,internal,gold_risk_level,low,127
+intval,internal,gold_risk_level,medium,53
+negval,in_scope_negative,expected(negative_control),low,186
+layer1,out_of_scope_detection,expected_behavior,UNKNOWN,115
+inscope,in_scope_positive,gold_risk_level,high,15
+inscope,in_scope_positive,gold_risk_level,medium,16

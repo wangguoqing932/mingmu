@@ -1,0 +1,17 @@
+case_id,layer,proportion,count
+full_system,high,0.4387,68
+full_system,medium,0.4903,76
+full_system,low,0.071,11
+full_system,unknown,0.0,0
+lightrag,high,0.4065,63
+lightrag,medium,0.0774,12
+lightrag,low,0.0903,14
+lightrag,unknown,0.4258,66
+naive_rag,high,0.0645,10
+naive_rag,medium,0.1097,17
+naive_rag,low,0.0387,6
+naive_rag,unknown,0.7871,122
+pure_llm,high,0.2258,35
+pure_llm,medium,0.2452,38
+pure_llm,low,0.529,82
+pure_llm,unknown,0.0,0

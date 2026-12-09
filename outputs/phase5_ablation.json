@@ -1,0 +1,155 @@
+{
+  "config": {
+    "seeds": [
+      42,
+      123,
+      456,
+      789,
+      1024
+    ],
+    "datasets": [
+      "intval",
+      "inscope"
+    ],
+    "rules_sha256_16": "9ea0bd41e94bfe49",
+    "reuse": "kg_only=lightrag, llm_only=pure_llm, full=full_system (from baseline_predictions.jsonl v2.2)"
+  },
+  "by_config": {
+    "rule_only": {
+      "intval": {
+        "n": 1165,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 235,
+          "medium": 300,
+          "low": 630,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.927,
+        "high_sensitivity": 0.887,
+        "under_warning_rate": 0.047
+      },
+      "inscope": {
+        "n": 155,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 65,
+          "medium": 90,
+          "low": 0,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.935,
+        "high_sensitivity": 0.867,
+        "under_warning_rate": 0.065
+      }
+    },
+    "rule_kg": {
+      "intval": {
+        "n": 1165,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 235,
+          "medium": 300,
+          "low": 630,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.927,
+        "high_sensitivity": 0.887,
+        "under_warning_rate": 0.047
+      },
+      "inscope": {
+        "n": 155,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 65,
+          "medium": 90,
+          "low": 0,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.935,
+        "high_sensitivity": 0.867,
+        "under_warning_rate": 0.065
+      }
+    },
+    "kg_only": {
+      "intval": {
+        "n": 1165,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 140,
+          "medium": 71,
+          "low": 64,
+          "unknown": 890,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.127,
+        "high_sensitivity": 0.377,
+        "under_warning_rate": 0.833
+      },
+      "inscope": {
+        "n": 0
+      }
+    },
+    "llm_only": {
+      "intval": {
+        "n": 1165,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 83,
+          "medium": 182,
+          "low": 867,
+          "unknown": 33,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.518,
+        "high_sensitivity": 0.136,
+        "under_warning_rate": 0.397
+      },
+      "inscope": {
+        "n": 0
+      }
+    },
+    "full": {
+      "intval": {
+        "n": 1165,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 228,
+          "medium": 334,
+          "low": 603,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.862,
+        "high_sensitivity": 0.811,
+        "under_warning_rate": 0.071
+      },
+      "inscope": {
+        "n": 155,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 68,
+          "medium": 76,
+          "low": 11,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.884,
+        "high_sensitivity": 0.907,
+        "under_warning_rate": 0.116
+      }
+    }
+  }
+}

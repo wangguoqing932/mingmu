@@ -1,0 +1,183 @@
+{
+  "design": "independent LLM annotator (abstract-only, blinded to registry/pipeline); dual independent extraction for literature-derived reference standard",
+  "arms": {
+    "inscope_dual_extraction": {
+      "n": 31,
+      "exact_agreement": 0.129,
+      "adjacent_grade": 3,
+      "kappa": 0.02,
+      "per_item": [
+        {
+          "case_id": "inscope_27453705",
+          "lit": "medium",
+          "annotator": "high"
+        },
+        {
+          "case_id": "inscope_10994537",
+          "lit": "high",
+          "annotator": "medium"
+        },
+        {
+          "case_id": "inscope_30881279",
+          "lit": "high",
+          "annotator": "high"
+        },
+        {
+          "case_id": "inscope_18281140",
+          "lit": "high",
+          "annotator": "high"
+        },
+        {
+          "case_id": "extval_31231823",
+          "lit": "high",
+          "annotator": "high"
+        },
+        {
+          "case_id": "extval_31281366",
+          "lit": "high",
+          "annotator": "medium"
+        },
+        {
+          "case_id": "extval_28104136",
+          "lit": "high",
+          "annotator": "high"
+        },
+        {
+          "case_id": "inscope_ext_bocai_warfarin",
+          "lit": "high",
+          "annotator": "unknown"
+        },
+        {
+          "case_id": "inscope_ext_danggui_aspirin",
+          "lit": "high",
+          "annotator": "unknown"
+        },
+        {
+          "case_id": "inscope_ext_danshen_aspirin",
+          "lit": "high",
+          "annotator": "unknown"
+        },
+        {
+          "case_id": "inscope_ext_dasuan_clonidine-eye",
+          "lit": "medium",
+          "annotator": "unknown"
+        },
+        {
+          "case_id": "inscope_ext_dasuan_mannitol",
+          "lit": "medium",
+          "annotator": "unknown"
+        },
+        {
+          "case_id": "inscope_ext_gouqizi_aspirin",
+          "lit": "high",
+          "annotator": "unknown"
+        },
+        {
+          "case_id": "inscope_ext_hongcha_clonidine-eye",
+          "lit": "medium",
+          "annotator": "unknown"
+        },
+        {
+          "case_id": "inscope_ext_hongcha_isosorbide",
+          "lit": "medium",
+          "annotator": "unknown"
+        },
+        {
+          "case_id": "inscope_ext_hongcha_mannitol",
+          "lit": "medium",
+          "annotator": "unknown"
+        },
+        {
+          "case_id": "inscope_ext_jiang_aspirin",
+          "lit": "high",
+          "annotator": "unknown"
+        },
+        {
+          "case_id": "inscope_ext_jiang_warfarin",
+          "lit": "high",
+          "annotator": "unknown"
+        },
+        {
+          "case_id": "inscope_ext_jianghuang_aspirin",
+          "lit": "high",
+          "annotator": "unknown"
+        },
+        {
+          "case_id": "inscope_ext_kafei_clonidine-eye",
+          "lit": "medium",
+          "annotator": "unknown"
+        },
+        {
+          "case_id": "inscope_ext_kafei_isosorbide",
+          "lit": "medium",
+          "annotator": "unknown"
+        },
+        {
+          "case_id": "inscope_ext_kafei_mannitol",
+          "lit": "medium",
+          "annotator": "unknown"
+        },
+        {
+          "case_id": "inscope_ext_lvcha_clonidine-eye",
+          "lit": "medium",
+          "annotator": "unknown"
+        },
+        {
+          "case_id": "inscope_ext_lvcha_isosorbide",
+          "lit": "medium",
+          "annotator": "unknown"
+        },
+        {
+          "case_id": "inscope_ext_lvcha_mannitol",
+          "lit": "medium",
+          "annotator": "unknown"
+        },
+        {
+          "case_id": "inscope_ext_qincai_clonidine-eye",
+          "lit": "medium",
+          "annotator": "unknown"
+        },
+        {
+          "case_id": "inscope_ext_qincai_mannitol",
+          "lit": "medium",
+          "annotator": "unknown"
+        },
+        {
+          "case_id": "inscope_ext_xihonghua_aspirin",
+          "lit": "high",
+          "annotator": "unknown"
+        },
+        {
+          "case_id": "inscope_ext_yangcong_clonidine-eye",
+          "lit": "medium",
+          "annotator": "unknown"
+        },
+        {
+          "case_id": "inscope_ext_yangcong_mannitol",
+          "lit": "medium",
+          "annotator": "unknown"
+        },
+        {
+          "case_id": "inscope_ext_yuyigalan_warfarin",
+          "lit": "high",
+          "annotator": "unknown"
+        }
+      ],
+      "direction": {
+        "graded": 7,
+        "exact": 4,
+        "one_grade_lower": 2,
+        "one_grade_higher": 1,
+        "note": "one item (inscope_27453705, lit=medium) was graded HIGH by the annotator; the earlier 'never higher' wording was wrong"
+      }
+    },
+    "layer1_content_validity": {
+      "n": 61,
+      "annotator_identified_interaction": 53,
+      "rate": 0.869,
+      "interpretation": "abstracts DO document real interactions; the system's UNKNOWN is a registry-scope decision, not a trivial pass on content-free cases",
+      "note": "matches outputs/writer/annotator_run.log (53/61); the 2026-10-09 JSON had 55/61 by a counting slip"
+    }
+  },
+  "honest_labels": "LLM-LLM agreement is NOT expert validation; same underlying model family (independent protocol). Purpose: strengthen the literature-derived reference standard via dual independent extraction."
+}

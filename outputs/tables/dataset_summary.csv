@@ -1,0 +1,4 @@
+dataset_id,role,source_type,ground_truth_method,n_cases,expected_n,note
+dev-guideline-label,development,guideline,label_guideline,321,320,development set; engine reproduces the design table (321/321)
+intval-exam-bank,internal_consistency,exam_bank,rule_engine_design_intent conformance (design-table gold; 216/233 rule-reproduction verified),233,233,A1: consistency test (216/233 rule-reproduction); 128 anchored for sensitivity analysis
+extval-literature-cases,external_validation,literature,expert_adjudication_pending,115,100,layer1 rejection (115) + inscope graded series (31) + negval (186 pairs)

@@ -1,0 +1,117 @@
+# Figure contract: Figure 3 — Arbiter behaviour on the external series (v3.0)
+# Data figure; rendered by scripts/figures_v2.py.
+# Project: mingmu (明目)
+
+figure_id: figure3_arbiter_behaviour
+title: "What the arbiter actually changes: rule level versus final level on the external series"
+figure_number: 3
+manuscript_section: Results → 3.8 External case series
+
+core_conclusion: >-
+  The LLM arbiter is a bounded reviewer, not a decision maker: across 155 predictions
+  (31 cases x 5 runs) it changes the rule-engine level in 17 (11%), never promotes a
+  case above HIGH, and leaves 60 of 65 HIGH verdicts untouched. Run to run, 3-4 of the
+  31 cases change level, which is the mechanistic source of the reported 0.839-0.903
+  per-run accuracy spread.
+
+archetype: quantitative_grid
+
+panels:
+  - id: panel_a_transition
+    role: primary
+    layout: left
+    title: "Rule level → final level (155 predictions)"
+    content: >-
+      Rows are the level produced by the rule engine before arbitration, columns the
+      final level after arbitration. Cell labels give the count and the share of that
+      row. Diagonal cells are unchanged; 5 HIGH verdicts are downgraded to MEDIUM and
+      9 MEDIUM verdicts to LOW, while 3 MEDIUM verdicts are upgraded to HIGH.
+    plot_type: heatmap
+    csv_path: outputs/figures/source_data/figure3_arbiter_transitions.csv
+    rows: before
+    cols: after
+    cells: count
+
+  - id: panel_b_changes_per_run
+    role: supporting
+    layout: right
+    title: "Level changes per run"
+    content: >-
+      Number of the 31 cases whose final level differs from the rule level, for each of
+      the five independent runs (3, 3, 4, 3, 4). The instability is not concentrated in
+      one run.
+    plot_type: bar
+    csv_path: outputs/figures/source_data/figure3_changes_per_run.csv
+    x_axis: seed
+    y_axis: changed
+
+backend:
+  value: python
+  lock: true
+  fallback_policy: stop_and_report
+
+export:
+  dimensions_mm: [180, 78]
+  dpi: 600
+  formats: [svg, pdf, tiff, png]
+  editable_text: true
+  svg_fonttype: none
+  pdf_fonttype: 42
+  font_type: arial
+  font_size_range_pt: [5, 11]
+  line_width_range_pt: [0.4, 1.0]
+
+style:
+  theme: nmi_pastel
+  font_family: Arial
+  font_size_pt: 6.5
+  axes_linewidth: 0.6
+
+color_palette:
+  name: mingmu-3
+  methods:
+    pure_llm: "#DBDAD3"       # palette grey — ungrounded baseline
+    naive_rag: "#ADE7A8"      # palette green — weaker baseline
+    lightrag: "#98CFE6"       # palette blue — strongest baseline
+    full_system: "#F39F4E"    # palette orange — proposed system
+  severity:
+    high: "#F39F4E"
+    medium: "#FFDF97"
+    low: "#ADE7A8"
+    unknown: "#DBDAD3"
+  heatmap_colormap: mingmu_blues   # single-hue sequential, colorblind-safe
+  note: >-
+    Six-colour project palette supplied by the author (2026-10-22), applied through
+    scripts/figstyle_mm.py (mingmu-3). Schematic blocks use the same six hues as fills;
+    data figures keep dark ink on light fills for legibility.
+
+source_data:
+  csv_path: outputs/figures/source_data/figure3_arbiter_transitions.csv
+  schema:
+    - column: before
+      values: [high, medium]
+    - column: after
+      values: [high, medium, low]
+    - column: count
+
+legend:
+  position: below
+  font_size_pt: 7
+  items:
+    - "n = 31 cases x 5 runs = 155 predictions"
+    - "Diagonal = arbiter kept the rule level; off-diagonal = arbiter changed it"
+    - "No prediction was raised above HIGH; none was left ungraded"
+
+accessibility:
+  alt_text: >-
+    A transition table of rule level to final level with counts, plus a bar chart of
+    the number of level changes in each of five runs.
+  color_blind_safe: true
+
+review_risks:
+  - id: floor_misread
+    risk: "A reader may think the 5 HIGH->MEDIUM downgrades violate the escalation floor"
+    mitigation: "The floor protects only HIGH verdicts reached through patient-factor escalation; §2.4 states this"
+  - id: small_n
+    risk: "17 changes out of 155 is a small absolute number"
+    mitigation: "Reported per run; the spread is disclosed in §3.8 and mirrored in Figure 2d"

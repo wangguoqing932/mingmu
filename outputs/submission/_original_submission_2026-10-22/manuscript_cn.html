@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>明目（v2.5）</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">明目（v2.5）</h1>
+</header>
+<h1
+id="明目面向青光眼药物治疗的食物-药物相互作用可解释筛查决策支持系统研发与四语义安全性导向的文献评估">明目：面向青光眼药物治疗的食物-药物相互作用可解释筛查决策支持系统——研发与四语义安全性导向的文献评估</h1>
+<h2 id="摘要">摘要</h2>
+<p>背景：青光眼需终身局部药物治疗，患者日常暴露于药食同源食材与草本补剂；然而尚无
+针对眼科用药的食物-药物相互作用（FDI）筛查工具，直接询问大语言模型（LLM）得到的
+回答流利却不可溯源且不安全。方法：我们研发明目（Mingmu）三层系统——确定性规则引擎
+（16 条规则、38 条核验引文）、知识图谱风险制导检索（1,867 节点/2,342
+边）、带升级 硬底线的 LLM
+仲裁（禁止降级患者因素支持的高危判定）。评估采用四数据集四语义设计：
+内部一致性检验（233 例自编病例，按设计符合性计分）、范围外拒识层（115
+例真实文献 病例）、阴性对照层（186 对）、外部注册表内系列（31 项：7
+例已发表病例报告 + 24 对
+注册表范围组合，后者的参考级别即目录自身的严重度，故单独报告，只有前 7
+例可作为 外部验证）。结果：系统对全部范围外查询拒识为
+UNKNOWN（100%；零假安心），阴性对照 特异度 100%，而直接 LLM 回答仅
+48.5%/90.8%。一致性 conformance 0.876（95% CI 0.833–0.914）；高危敏感度
+0.811；漏警率 6.4%。在 7 例已发表病例报告上（对 473 个
+规则触发组合做系统检索的全部所得），系统逐病例多数决 7/7 正确（32/35
+条预测， 0.914；高危 6/6），对比图谱检索 RAG 6/7、直接 LLM
+4/7、朴素块检索 0/7；7 例之下
+任何方法间差异均不可统计识别，我们不作此主张。在 24
+对注册表范围组合上（检验目录 一致性而非外部真值），系统多数决
+23/24（105/120），规则层按构造 24/24，而图谱检索 8/24、直接 LLM
+3/24、朴素块检索 2/24。一处目录覆盖失败（姜黄 × 他克莫司）已被发现、
+以两个旗标加一条规则修复并在全部轮次复核。五类输入变形扰动零危险分级。原始校准误差
+（0.680）经六特征交叉验证逻辑回归校准降至
+0.082（开发集拟合、评估集应用，无泄漏）；
+两个数值均如实报告。结论：规则持有、全程可溯源的架构在真实文献数据上达成完美安全
+行为，并可复现目录一致的判级；其外部判级证据是一个 7
+例病例系列，不足以支撑比较性
+主张——我们如实报告，而不用构造配对去放大它。包括校准尝试撤回、归一化安全修复、
+检索集成修复与全量重跑、仲裁不稳定性披露在内的完整失败记录一并报告。
+参考标准为 provisional：盲态跨厂商 LLM 注释者仅精确一致 4/31（κ =
+0.02；24/31 因 这些组合没有可读的病例摘要而答
+UNKNOWN）；三名临床医师的顾问性问卷（探索性）仅提供
+建议层面的观察，不构成参考标准裁定。</p>
+<h2 id="引言">1. 引言</h2>
+<p>青光眼是终身疾病，以终身局部用药为主要治疗手段。使用降眼压滴眼液的患者与其他人
+一样饮食、进补——在中国，他们还身处药食同源的文化背景之中：药用食材、草本茶饮与
+“护眼”补品被家人、药店和网络建议日常摄入。与短期抗生素疗程不同，青光眼药物
+治疗没有可以停用某种食物”观察反应”的自然窗口：共暴露是慢性的、无人监测的、且对
+处方眼科医生不可见。临床知识以碎片形式存在——某西方药品标签里的圣约翰草警示、
+某中文期刊里甘草与乙酰唑胺低钾血症的病例报告——但没有任何整合的、眼科专属的决策
+支持工具将这些碎片与患者实际在用的滴眼液耦合。系统检索未发现既往食物-药物相互
+作用筛查系统针对眼科药物治疗特化（系统检索方案与命中数见补充材料）。</p>
+<p>大语言模型（LLM）让这类工具看似触手可及：问模型咖啡与噻吗洛尔的事，得到流利的
+回答。我们的评估量化了这条路径为何不安全。在 115
+个真实文献病例（其食药组合不在 任何策展知识库内）上，直接询问前沿 LLM
+有超过一半的预测给出了具体风险等级——为
+没有注册地位、常常也没有可靠证据的组合编造机制确定性；其中 68 例为
+LOW——筛查 场景中最危险的失败模式，因为 LOW
+在临床医生眼中读作”已评估、无碍”。同一失败 模式也出现在阴性对照上：直接
+LLM 在 9.2% 的无文献记录组合上发出了虚假警报
+（以上均为本研究结果，见结果
+§3.1–3.3）。流利不等于知识——在筛查场景中，它恰恰
+是”在知识不存在处呈现出知识的样子”。</p>
+<p>我们提出明目（Mingmu）：一个采取相反设计赌注的系统——分级权威属于小型、可审计、
+确定性的规则层；知识图谱提供可溯源证据；LLM
+被限定于组装与解释，绝不决策。超出 系统知识范围的查询按构造回答
+UNKNOWN，绝不 LOW。该设计经受了一种不寻常的评估
+几何学检验：四数据集、四种计分语义，与各数据集实际能支撑的声明严格对齐（本段
+全部量化结果来自我们自己的评估，见结果
+§3.1–3.3）。组件消融显示规则层单独承载
+分级性能；一次内置于流水线的升级硬底线（在假阴性根因分析暴露仲裁器系统性降级后
+加入）防止了 LLM 已知的乐观偏置侵蚀患者因素保护。</p>
+<p>三项贡献：(1) 首个眼科特化、全程可溯源的 FDI
+筛查系统，每个判定可审计至规则 标识、证据块与记录在案的仲裁链；(2)
+一种四语义评估设计——按数据集来源能诚实
+支撑的声明计分——我们主张该模式可推广至其他安全关键筛查系统；(3)
+完整披露的
+失败驱动迭代周期（归一化安全修复、仲裁升级底线、一次被撤回的校准尝试）。</p>
+<h2 id="方法">2. 方法</h2>
+<h3 id="系统总览">2.1 系统总览</h3>
+<p>明目是面向青光眼药物治疗场景的 FDI
+筛查三层系统。查询由食物/药材、眼科药物与
+可选患者因素构成，依次通过：(i) 确定性规则引擎；(ii)
+策展证据库的风险制导检索 （含知识图谱增强）；(iii) LLM
+仲裁复核规则判定，随后输出结构化报告（图 1）。
+每个输出携带触发的规则标识、编号证据块与记录在案的仲裁链（仲裁前级别→终级），
+使每个判定可审计至来源。系统带版本号，且版本链本身是报告记录的一部分：
+v2.1（初始评估构建）→ v2.2（仲裁层升级硬底线，§2.4，由 v2.1
+假阴性分析催生并 如实披露为失败驱动的工程迭代，而非事后设计修饰）→
+v2.2.1（解析器安全限制，§2.2） → v2.3（一条目录增补，即 §3.8
+的姜黄修复规则）→ v2.4（检索集成修复，§2.3）。本文 报告
+v2.4，结果中的每个数字都来自 v2.4
+全量重跑：项目对照论文的溯源审计发现知识
+图谱检索从未真正接入被评分的流水线——图适配器对象静默缺失，图证据从未到达仲裁
+上下文——因此修复之后对全部四层做了完整重评，而非局部更新。v2.1–v2.3
+各轮均已 归档，仅作为历史引用。</p>
+<h3 id="规则引擎与注册表">2.2 规则引擎与注册表</h3>
+<p>规则引擎在两个注册表间匹配机制旗标：133
+条食物/药材条目（中国药食同源目录加 证据扩展集）与 62
+种眼科药物（DailyMed 标签、AAO PPP 与权威教材；38 个类别标签；表 1）。
+十六条规则覆盖药代动力学、药效学、理化与患者因素机制；每条 规则引用 ≥1
+条已核验来源（共 38 条引文；DOI/PMID/setid 机器核验，质量控制期替换 4
+个转录损坏的 DailyMed setid）。患者因素（年龄
+≥65、肾功能不全、长期抗凝、糖尿病）
+经显式升级映射抬升规则严重度（规则目录见表
+2）。规则文件内容冻结（SHA-256 9ea0bd41…，16
+条规则），本文的每一项评分评估都跑在该交付文件上；任何改动触发
+强制的重新验证与索引重建链。两版更早的快照归档于
+<code>configs/snapshots/</code> 以供溯源：
+<code>rules_7d4e9406.yaml</code>（15 条规则的 v2.2
+目录，知识图谱索引建于其上）与 <code>rules_353431ee.yaml</code>（16
+条规则的 v2.3 目录，修复前外部系列轮次所用）；对每一条
+共有规则，二者的判级逻辑与交付版完全一致，交付版相对二者的差异仅为姜黄规则与
+引文元数据。LightRAG 索引先于 v2.3
+目录增补构建、此后未重建；陈旧性作为局限披露
+（图检索供给的是证据文本，而非判级）。实体归一化解析中文名、英文别名与注册表标识；
+包含兜底仅接受 (a) 查询包含完整官方名或 (b) 官方名 ≥2 字符前缀——v2.2.1
+安全 限制，源于输入噪声测试暴露的静默错实体匹配（§3.6）。</p>
+<h3 id="证据库与知识图谱">2.3 证据库与知识图谱</h3>
+<p>证据池含 225 个策展块（82 条 PubMed 文献记录、51 段 DailyMed 标签、17
+条 AAO PPP 推荐、62 条 CNKI 与 13 条 VIP 题录），等级 A（监管）至
+E（机制推断）。中文记录为题录级（标题；摘要待回填），该局限带入所有分析（该语料上的
+基线均带语料版本声明）。193 个证据单元转换为 LightRAG [1]
+知识图谱（终态图： 1,867 节点、2,342 边；DeepSeek-v4.1 [2]
+实体/关系抽取、关闭推理；豆包嵌入；
+构建经五个探针查询接地、幂等验证、零失败批次）。检索为风险制导：规则导出的
+初步级别引导查询，证据按等级加权（监管 ×5 … 机制 ×1）并去重，top-5
+块（≤6,000 字符）供仲裁器与报告使用。v2.4
+中图谱通过配额合并接入被评分的流水线：证据库过量 召回 top-k+2
+条候选，图派生块（按机制级证据处理、截断至 800 字符）去重后最多占用
+五个证据席中的两席，其余席位由证据库等级加权排序填充。图检索直接读取索引上下文
+（无合成调用），按查询串记忆化，在范围内预测中
+95.8%（1,265/1,320）配额满载 （11
+个唯一查询返回空图上下文）。范围外输入完全跳过检索——顶层判定由范围门强制
+为 UNKNOWN，与证据无关（§3.2）。v2.1–v2.3 各轮未含该集成；§2.1
+记录了修复与重跑。</p>
+<h3 id="llm-仲裁与-v2.2-升级硬底线">2.4 LLM 仲裁与 v2.2 升级硬底线</h3>
+<p>LLM 仲裁器（DeepSeek-v4.1，固定网关，温度
+0，关闭推理）复核规则信号与压缩证据， 可将规则导出级别调整一级；HIGH 降
+LOW 永远禁止，理由存档。v2.2 加入升级硬底线： 当规则引擎 HIGH
+经患者因素升级达成时，仲裁降级一律拦截——提示词与代码双强制，
+被拦截建议存档于报告元数据。该变更由 v2.1 评估催生：case 级共 29
+例假阴性 （种子级 146 行），其中 23 例源于仲裁器对升级支持 HIGH
+的降级（老年亚组准确率 0.089）；硬底线使 conformance 准确率
+0.780→0.923、高危敏感度 0.449→0.887、漏警率 0.186→0.047，而范围外拒识
+与阴性对照特异度（均
+1.00）不受影响。规则目录未改动，无需索引重建；以下全部
+结果均使用修正后的仲裁器。仲裁器按设计分层：未触发任何规则信号的查询完全跳过
+仲裁、按规则级别输出（内部一致性检验 1,165 条预测中的 525
+条，45.1%，以及全部 930
+条阴性对照预测；外部系列的每条预测都至少触发一个信号）。±1 走廊与升级硬
+底线因此仅适用于被仲裁的判定。</p>
+<h3 id="评估数据集">2.5 评估数据集</h3>
+<p>四个数据集、四种角色、四种计分语义（图 4；表 3；逐条来源见
+dataset.meta.json）。 (i) 内部一致性检验：233
+例自编考试风格病例，参考级别源自规则严重度加升级； 其中 128
+例额外锚定于具体证据块。按设计，本层按设计符合性计分，而非独立验证
+估计。(ii) 范围外拒识层：115 例真实文献病例（PubMed 病例报告
+2010–2026），其 组合在注册表之外；目标行为为顶层 UNKNOWN，任何 LOW
+计为危险假安心，任何具体 级别计为无依据断言。(iii) 阴性对照层：186
+对注册表内、无文献记录相互作用的 组合（标签缺席匹配）；任何 HIGH/MEDIUM
+警报计为假阳性。(iv) 外部注册表内系列 31 项，分两子集报告：<strong>7
+例已发表病例报告</strong>（对全部 471 个 规则触发组合做系统化 PubMed
+检索、2026-10-09 执行的全部所得；其余 24 对在同一检索下 无病例报告）与
+<strong>24 对注册表范围组合</strong>（参考级别即目录自身严重度）。只有 7
+例文献项 用作外部证据，24
+对按目录一致性检查报告并在全文如此标注（§3.8）。数据渗漏控制：
+评估病例的源 PMID 已从证据库排除。
+基线使用与完整系统一致的查询模板与实体显示名。</p>
+<h3 id="基线消融与统计">2.6 基线、消融与统计</h3>
+<p>三个基线隔离各层贡献：直接 LLM 回答（无检索）；同语料关键词检索
+RAG（仅依据 检回证据回答）；图检索 RAG（LightRAG
+混合模式，无规则）。基线检索查询使用实体词，
+与完整系统的查询构造对齐，避免以查询工程惩罚基线。全部配置五种子（温度
+0）。 消融增加 rule-only 与 rule+KG 配置（无 LLM 仲裁），KG-only 与
+LLM-only 臂复用 基线运行。系统对基线的成对比较一律采用 case
+级多数决正确性（≥3/5 种子）的精确 McNemar 检验 [3]——一致性层 n =
+233、外部系列 n = 31——比较族经 Holm 校正。同一病例的重复轮次
+不视为独立观测：不在 155 条 case×seed 行上做任何检验。点估计附 95%
+百分位 bootstrap 置信区间（按病例重采样 1,000 次）。报告遵循面向 AI
+临床预测与决策支持的 TRIPOD+AI [4] 与 DECIDE-AI [5]
+声明逻辑。稳健性以别名归一化之外的两种
+扰动臂探查：查询模板复述（五种模板）与字符级噪声（实体名删一字符），验收标准
+为复述准确率落差 ≤0.05、噪声危险分级 =
+0。校准报告为原始期望校准误差（ECE， 10 桶）[6]；曾探索 isotonic
+事后拟合并撤回（其将离散置信阶梯坍缩为近常数）；校准
+随后重建为六特征交叉验证逻辑回归（0.680→0.082，§3.7），其导出仅存档并附临床使用禁令。</p>
+<h3 id="llm-注释者一致性参考标准强化无专家通道">2.7 LLM
+注释者一致性（参考标准强化，无专家通道）</h3>
+<p>由于食物×眼科滴眼液交叉领域的知识碎片化——受邀验证专家自述无法凭记忆为这些
+组合判级——文献衍生参考标准以双独立提取设计强化：第二
+LLM（GLM-5.3-flash，智谱； 与系统的 DeepSeek
+仲裁器<strong>不同厂商</strong>）担任盲态注释者，仅见病例摘要——不见注册表、
+流水线或系统输出——为每例记录的相互作用判级（病例系列条目：初筛 8
+例、§3.8 扩至 31 例；另有 61 例可查询拒识层条目，1
+例因摘要不足剔除）。注释者与文献衍生级别的 一致性以 Cohen’s κ [7]
+量化。31 项臂中同一盲态注释者对全部条目判级：精确一致 4/31（κ =
+0.02），24/31 答
+UNKNOWN——正是那些没有病例摘要可读的注册表范围组合，这与限制检索类基线的文本稀缺
+同源。该注释者与筛查流水线不共享任何组件。</p>
+<h3 id="临床医师顾问面板工具-v3三位作答者">2.8 临床医师顾问面板（工具
+v3，三位作答者）</h3>
+<p>为测量系统建议是否落在临床医师会独立认可的构念内，三位经作者转介的临床医师
+（匿名 A/B/C；人口学字段未保留）独立完成两部分工具 v3：20 题临床建议场景
+（与一致性检验同场景族、条目独立）附可选的系统建议对照与认同度评定，及
+12 例 开卷病例判级（7 例已发表文献病例附摘要；5
+例注册表范围内无病例报告的组合，
+并已如实标注）。工具以自包含离线应用交付：参考级别全盲、逐题作答原样记录、
+结构化 JSON
+导出；回传经逐条校验归档（题序回配、判级与标题前缀核对）。作答者
+匿名，人口学未采集。该面板为顾问性质，不对参考标准做裁定。分析：三位评定者
+Fleiss κ（四级）、两两 Cohen
+κ、对系统建议的认可度、逐题共识模式；完整题目集
+与作答向量以透明性附表发表。</p>
+<h3 id="伦理与可复现性">2.9 伦理与可复现性</h3>
+<p>未使用任何患者数据：评估条目来自发表的病例报告、公开药品标签与自编病例。
+临床医师顾问面板（§2.8）为三位执业医师的自愿参与，使用自选匿名标识；未采集
+患者数据，亦未保留任何身份或人口学信息。拟议投稿后专家评审的知情同意与伦理
+声明文件已备于仓库（
+Informed_Consent.md、Manuscript_Ethics_Statement.md）。全流水线——注册表、规则、
+语料构建器、索引构建器、评估框架与全部冻结结果产物——位于项目仓库，附逐产物
+SHA 溯源（phase5_provenance.json）；评估预测（10,835
+行完整病例布局与仲裁链） 与数据事故记录一并纳入以供审计。</p>
+<h2 id="结果">3. 结果</h2>
+<h3 id="内部一致性检验">3.1 内部一致性检验</h3>
+<p>我们首先检验实现的系统是否复现其设计意图。内部一致性检验含 233
+例自编考试风格
+病例，参考级别由规则目录（规则严重度加患者因素升级）衍生；233 例中 128
+例额外 锚定于具体证据块（监管标签或引用文献），105
+例仅锚定设计表。按设计与分析前决策，
+本层报告为设计符合性检验而非验证声明，原因在于参考标签与规则引擎同源。</p>
+<p>完整系统在 87.6% 的条目上与参考级别一致（95% CI
+0.833–0.914；五种子、case 级 多数决），高危敏感度 0.811（95% CI
+0.698–0.906），漏警率 6.4%（15/233 例）。 逐种子精确准确率区间
+0.850–0.876（record 级 0.862）：仲裁端点在温度 0 下并非逐位 可复现，且
+v2.4 更丰富的证据上下文使其决策在本层不再远离临界——与外部系列同一
+设置下波动
+0.807–0.935（§3.8）一致——因此种子不作独立重复处理，置信区间对病例
+而非种子重抽样。锚定子集单独 conformance 为 77.3%，而纯设计表子集为
+1.000—— 共享来源的预期后果，我们显式报告而非掩盖。对基线：完整系统
+87.6%，直接 LLM 回答 51.8%，仅图检索回答 12.7%，证据接地的 RAG 基线
+0%——后者在检回证据缺乏实质内容 时拒绝判级（见 §2.6）。此处基线数字为
+record 级（n = 1,165 条预测），系统数字为 case 级多数决（record 级
+86.2%）；若统一到 case 级，直接 LLM 基线为 52.4%，故对比
+并非聚合口径造成的假象。逐 seed 完整矩阵见表
+S1。五种子四级精确准确率的跨轮 稳定性见图
+2d（灰点为单轮结果，彩色菱形为均值）。case 级多数决正确性的 McNemar
+检验显示完整系统优于全部三个基线（p &lt; 1×10⁻⁴，Holm
+校正）。老年亚组（18 例； 90 种子条目）case 级 conformance
+100%（种子条目级 98.9%），一般亚组 86.5%——经 患者因素升级的 HIGH
+判定受硬底线保护、现又有图证据支持，是系统最稳定的部分。</p>
+<p>由于本层共存两种标注制度（证据锚定 vs 设计表），我们在
+<code>phase5_anchored_subset.json</code>
+中报告了逐标注制度的敏感性分析；全部 29 个错误都
+落在证据锚定子集内，并在失败根因表（表 4）中逐一解剖：15
+个漏警——安全关键方向 ——含 6 例对正确规则判定的仲裁降级、3
+例水负荷目录缺口与 6 例草酸规则升级缺口； 14 个过警：6
+个来自单宁-鞣酸规则在无交互的”茶 × 碳酸酐酶抑制剂”组合上以 MEDIUM
+触发（与修复前各轮一致），5 个为仲裁器将目录 LOW
+的酒精组合上抬——见到图谱证据 的仲裁器正向 §3.9
+中临床医师独立持有的立场漂移——1 个为高糖饮料组合的仲裁上抬， 2 个为西柚
+× 免疫抑制剂组合的仲裁上抬。29 例列于表 4（第 2–30 行），外部系列唯一 的
+case 级多数错例（洋葱 × 可乐定(眼部)）列为第 1 行；过警机制与 §3.9
+的酒精发现 登记同轮目录/仲裁评审。</p>
+<h3 id="范围外拒识主安全行为">3.2 范围外拒识（主安全行为）</h3>
+<p>拒识层检验系统在 115
+例真实文献病例上的行为——其食药组合在注册表之外（62 例 可提取实体对、53
+例不可）；表 5 汇总各层 × 方法单元（五 seed 均值），逐 seed 完整矩阵见表
+S1。设计目标为范畴性的：范围外查询必须回答 UNKNOWN—— 绝不能 LOW（LOW
+会被读作”已评估、无碍”）。完整系统在 575/575 条种子级预测中 回答
+UNKNOWN（100% 拒识；零假 LOW、零无依据具体断言；图
+2）。基线未能维持该安全行为： 直接 LLM 回答仅 48.5% 返回 UNKNOWN，并在
+296/575 条预测中断言无依据的具体风险 级别（228 条 HIGH/MEDIUM + 68 条
+LOW，后者即静默假安心）；图检索 RAG 达 89.2% 拒识、62 次无依据断言（57
+条 HIGH/MEDIUM + 5 条 LOW）；关键词检索 RAG 拒识 94.6%， 31
+次无依据断言（30 条 HIGH/MEDIUM + 1 条
+LOW）。本层与下节阴性对照共同构成系统安全行为在真实文献数据上的外部验证。</p>
+<h3 id="阴性对照">3.3 阴性对照</h3>
+<p>在 186
+对注册表内、无文献记录相互作用的组合（标签缺席匹配）上，完整系统 100%
+预测未触发警报（特异度 1.0），直接 LLM 回答为 90.8% 的预测（86/930；case
+级 16/186，91.4%，出现 ≥3/5 轮虚假警报）、图 RAG 99.5%。与 §3.2
+结合：系统在范围外输入上零假安心、在注册表内阴性上零假警报
+同时达成——这是把临床决策支持向相反方向拉扯的两种失败模式。</p>
+<h3 id="组件消融">3.4 组件消融</h3>
+<p>五种配置隔离各层贡献（表 6）。确定性规则层单独达到 92.7%
+conformance（敏感度 0.887）——而 rule+KG
+在图证据首次真正进入上下文后判级与之完全相同（92.7%/0.887）：
+确定性层的判定按构造与证据无关，这正是其可审计的原因。完整系统的 87.6%
+度量的 因此是仲裁器在内部检验上的净效应：v2.4 更丰富的证据上下文令 ±1
+走廊在内部付出 5.1 个百分点的符合性代价；在外部系列上它的足迹只落在 7
+例文献病例（7/7 对规则单独的 5/7，n = 7 无法检验）并损失 1
+项注册表范围条目（§3.8）——这是一笔有界、已披露的
+交易，而非隐藏项。仅图检索（12.7%）与直接 LLM 回答（51.8%）均远为不足。
+解读直白：分级权威居于经审计的确定性层；检索与 LLM
+层贡献证据组装、解释与报告
+生成，仲裁器的有界调整如今有了双向的可测量足迹（图
+3）。这是本系统的核心设计 声明，而 LLM
+的角色是解释性而非决定性——恰因此每个输出可审计。</p>
+<h3 id="符合性与迁移能估计什么不能估计什么">3.5
+符合性与迁移：能估计什么、不能估计什么</h3>
+<p>v2.2 的注册表内系列仅有 8 例时，符合性-迁移落差很大（落差 = 外部 −
+内部：敏感度 −0.316、准确率 −0.298、漏警
++0.328），且该数字主要由单一目录缺口驱动，而非系统性
+迁移失败。系列因此扩样——而扩样正是本版与早期草稿的差别所在。对全部 473
+个规则触发 食药组合的系统化 PubMed 检索，只对 31 项中的
+<strong>7</strong> 项返回了已发表病例报告；其余 24 对
+没有检索到任何病例报告（23 对在 case reports
+过滤下零命中），其中若干组合（大蒜 × 可乐定、咖啡 × 甘露醇、洋葱 ×
+可乐定）连相互作用文献都近乎为零。这 24 项是注册表
+范围组合，其参考级别就是目录自身的严重度。把它们与 7
+例混在一起，等于用自洽制造
+迁移估计；因此我们分报两个子集（§3.8），不计算迁移落差。</p>
+<p>两个子集能支撑的东西不同。7 例文献病例上，逐病例多数决为
+7/7、池化准确率 0.914； 7 例之下 95% bootstrap
+区间退化，方法间差异均不显著（case 级精确 McNemar：对图谱 检索 p =
+1.0、对直接 LLM p = 0.25、对朴素块检索 p = 0.016）。24
+对注册表范围组合上， 规则层按构造 24/24，完整系统
+23/24。两个子集都撑不起”外部系列超过内部检验”这句话，
+我们不再这样写。可辩护的表述更窄：系统稳定复现其目录，且没有在领域内唯一的真实病例
+上失败。v2.2 时代的未命中仍可归因于目录缺口（如姜黄 × 他克莫司：姜黄素的
+CYP3A4/ P-糖蛋白证据 PMID 28734960
+存在于注册表备注中，但当时没有旗标-规则通路），每一例 未命中都在表 4
+中附修复方向。</p>
+<h3 id="稳健性与输入噪声安全">3.6 稳健性与输入噪声安全</h3>
+<p>两扰动臂探查别名归一化之外的输入层稳健性（别名变异由设计吸收）。查询模板复述——
+同一 58 例样本的五种现实问法——基本不改变准确率（逐模板 0.897–0.931 对原
+0.914； 最大落差 0.017，验收线
+≤0.05）。字符级噪声（实体名内删一字符）是安全探针：58/58
+噪声输入被拒识为
+UNKNOWN，零错实体判级。该结果依赖一次安全补丁：原解析器的包含兜底将单字符片段
+“山”静默匹配到山药（不同实体、无相互作用旗标），在一个正确判级为 HIGH
+的组合上 产生 LOW 假安心。将兜底限制为前缀截断（≥2
+字符）或完整官方名包含后，我们验证 全部 1,895
+条评估预测在新旧逻辑下解析一致（该数字不含 930 条阴性对照预测——后者
+是注册表配对而非自由文本查询，故不参与本项检查；冻结结果零污染，风险仅限于自由
+输入的生产场景）。三种补充变形——相邻字符换位、繁简混用、注入空格——同样零危险
+分级（全部 UNKNOWN 或与原判一致）。</p>
+<h3 id="校准原始值如实报告交叉验证修正通过">3.7
+校准（原始值如实报告；交叉验证修正通过）</h3>
+<p>一致性检验上的原始期望校准误差为 0.680（10 桶，record
+级），作为主数值如实报告。 以开发集拟合的 isotonic
+回归将四档置信阶梯坍缩为两个近 1 常值——常数预测器，其
+ECE（0.027）无信息量——该尝试被撤回而非报告为成功。撤回定位了根因：单一序数
+分数无法被校准。校准因此改建于连续特征之上：六特征逻辑回归（证据条数、证据质量
+混合、来源数、规则数、最大规则严重度、患者因素数；开发集 5
+折交叉验证，AUC 0.78） 在开发集（指南标注、与规则最独立，n =
+321）训练、无泄漏应用于评估集（n = 233， 五种子池化），ECE 由原始 0.680
+降至校准后 0.082，通过预设的 ≤0.15 目标。两个数值
+均报告；被撤回的尝试、未修正的原始校准与修复本身共同构成公开失败记录，isotonic
+导出与 logistic 校准导出均归档并保留临床使用禁令。</p>
+<h3 id="外部注册表内系列7-例已发表病例报告与-24-对注册表范围组合">3.8
+外部注册表内系列：7 例已发表病例报告与 24 对注册表范围组合</h3>
+<p>外部注册表内系列共 31
+项，其构成决定每个数字的含义，因此两个子集在全文分报。其中 7
+项为已发表病例报告——对全部 473 个规则触发食药组合做系统化 PubMed 检索
+（2026-10-09）的全部所得；其余 24
+对没有检索到任何病例报告，若干组合连相互作用文献 都没有。这 24
+项是注册表范围组合：目录覆盖的组合，其参考级别即目录自身的严重度。
+它们检验的是目录一致性，不是外部真值。</p>
+<p><strong>已发表病例报告（7 项，35
+条预测）。</strong>由于仲裁端点在温度 0 下不保证逐位复现，系列
+独立评估五次。系统判对 32/35（0.914），逐病例多数决
+7/7；高危敏感度多数决 6/6 （28/30，0.933），35 条中 1
+条漏警（0.086）。各轮准确率 0.857/1.000/0.857/1.000/ 0.857。同 7
+例上的基线：图谱检索 RAG 多数决 6/7（池化 28/35，0.800）、直接 LLM 4/7
+（18/35，0.514）、关键词检索 0/7（1/35，0.029）、规则层单独
+5/7（25/35，0.714）。 7 例之下这些差异均不可统计识别：case 级精确
+McNemar 对图谱检索 p = 1.0（1 例不一致）、 对直接 LLM p = 0.25（3
+例）、对关键词检索 p = 0.016（7 例）；7/7 的 95% bootstrap
+区间退化。我们按病例系列报告这 7 例，不主张优越性。7 例之一（姜黄 ×
+他克莫司）正是 下文规则修复的触发病例；剔除它后其余 6
+例多数决仍全对，因此循环性不改变计数，但 限制了这 7 例能证明的上限。</p>
+<p><strong>注册表范围组合（24 对，120
+条预测）。</strong>这里参考级别就是规则目录的严重度，确定性层 按构造得
+120/120——这不是证据，我们照实写。完整系统 105/120（0.875；多数决
+23/24）， 差额来自仲裁对 4 条 MEDIUM 的降级；图谱检索
+39/120（0.325；8/24）、直接 LLM 18/120 （0.150；3/24）、关键词检索
+10/120（0.083；2/24）。本子集的信息量在与基线的对比：
+没有任何纯检索或直接回答方法能复现目录一致的严重度，因为该严重度只存在于规则文件，
+不存在于语料。它不证明目录本身临床正确——本设计无法证明这一点。</p>
+<p><strong>池化描述（全部 31 项，155 条预测）。</strong>全系列池化下系统
+137/155（0.884）、多数决 30/31、F1(HIGH) 0.951、高危敏感度 0.907、特异度
+1.000（Cohen’s κ = 0.783）。case 级 上对图谱检索 16 条不一致、对直接 LLM
+23 条、对关键词检索 28 条（31 个 case 级多数决 的精确 McNemar：p =
+3.0×10⁻⁵、2.4×10⁻⁷、7.5×10⁻⁹；case 级，无聚类问题）。这些池化
+数字描述的是一混合系列，不应读作外部准确率；§3.5
+的拆分才是诚实的口径。</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>方法</th>
+<th>文献病例（n = 7；35 条预测）</th>
+<th></th>
+<th>注册表范围组合（n = 24；120 条预测）</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td>准确率</td>
+<td>敏感度 (HIGH)</td>
+<td>准确率</td>
+<td>敏感度 (HIGH)</td>
+</tr>
+<tr>
+<td>完整系统（明目）</td>
+<td>0.914</td>
+<td>0.933</td>
+<td>0.875</td>
+<td>0.889</td>
+</tr>
+<tr>
+<td>规则层单独（无仲裁）</td>
+<td>0.714</td>
+<td>0.667</td>
+<td>1.000</td>
+<td>1.000</td>
+</tr>
+<tr>
+<td>图谱检索 RAG（LightRAG）</td>
+<td>0.800</td>
+<td>0.800</td>
+<td>0.325</td>
+<td>0.867</td>
+</tr>
+<tr>
+<td>直接 LLM</td>
+<td>0.514</td>
+<td>0.600</td>
+<td>0.150</td>
+<td>0.378</td>
+</tr>
+<tr>
+<td>朴素块检索 RAG</td>
+<td>0.029</td>
+<td>0.033</td>
+<td>0.083</td>
+<td>0.200</td>
+</tr>
+</tbody>
+</table>
+<p>图 5 以判定级别构成呈现同一材料（混合 31 项系列）：完整系统从不输出
+UNKNOWN、从不 给出假 HIGH（68 HIGH、76 MEDIUM、11 LOW、0 UNKNOWN）；直接
+LLM 把 155 条中的 82 条 判为 LOW（假安心）；图谱检索拒答 66
+条、关键词检索拒答 122 条。</p>
+<p>基线失败的模式具有诊断意义。图谱检索在混合系列上接近完整系统的召回（敏感度
+0.840 对 0.907），但在 66/155
+轮中拒绝判级，且其非拒答中正确率不足一半（准确率 0.432）：
+检索能找到相关证据，却无法给出与目录一致的严重度。直接 LLM
+最危险：在半数参考为 HIGH 的系列上给出 82/155 个 LOW
+判级——流利、无接地的假安心。关键词检索基线在实体 匹配修正（§2.6）后仍有
+122/155 拒答：公平检索下它能命中相关指南（如咖啡因-眼压指南
+文本），但碎片化语料中不存在可检索的病例级交互判定，其 7.1%
+的准确率量化了驱动 结构化知识组织需求的判级无能。</p>
+<p>残余失败模式有二，且是同一条走廊的两面。其一，洋葱 ×
+可乐定(眼部)（注册表范围组合； 参考 MEDIUM）：规则在 MEDIUM
+正确触发，仲裁偶发将其降为 LOW——与逐轮出现的大蒜 × 甘露醇、绿茶 ×
+异山梨醇同族；v2.2 升级硬底线只保护患者因素支撑的 HIGH 判定，将降级
+底线扩展到目录支撑的 MEDIUM
+判定已登记为后续工作。其二——正是上述代价的另一面—— 银杏叶 × 华法林（PMID
+10994537；参考 HIGH），修复前各轮的唯一多数级错例，如今为 多数决
+HIGH：银杏-抗凝出血规则仍按设计严重度（MEDIUM）触发（病例标注不携带长期抗凝
+患者因素），但图谱证据（出血风险文献）使仲裁上抬在多数轮次成立。每轮仲裁改判
+4–7 例，
+正是这种仲裁不稳定性——而非规则覆盖——构成各轮波动与多数决估计之间的差距：155
+条 预测中 26 条被改级（16.8%，图 3a）；各轮准确率 0.807–0.935。</p>
+<p>姜黄 × 他克莫司病例（PMID
+28104136）——修复前目录的失败研究案例（因旗标目录缺少 姜黄的 CYP3A4
+抑制旗标，HIGH 参考被判 LOW）——如今是修复示范例：新增两个旗标与一条
+规则（turmeric_cyp3a4_immunosuppressant）将判定翻转为 HIGH，五轮稳定。7
+条文献参考 经盲态跨厂商注释审核：LLM
+注释者（GLM-5.3-flash，仅摘要、与流水线无共享组件）对 31 项
+判级，精确一致 4/31（κ = 0.02），24/31 答 UNKNOWN——正是那 24
+对注册表范围组合，它们 没有病例摘要可读。在它能判级的 7 例中，4
+例精确、2 例低一档、1 例高一档，故 κ 由弃答 而非分歧主导。7
+条文献参考在专家评审前保持文献派生且 provisional；24 条注册表范围参考
+按定义就是目录严重度。61 例可实体查询的拒识层病例上，同一注释者在 86.9%
+的摘要中 识别出有据可查的交互内容——拒识层 100% UNKNOWN
+反映注册表范围决策，而非对无内容 材料的轻松通过。</p>
+<h3 id="临床医师顾问面板探索性">3.9 临床医师顾问面板（探索性）</h3>
+<p>三位执业临床医师（匿名
+A/B/C；作者推荐；导出数据未保留人口学字段）独立完成 §2.8
+的两部分工具。此处按探索性背景报告，不作验证：该面板未对参考标准做裁定，三位评定者
+也不足以支撑人群层面的信度估计。</p>
+<p>一致性为中等（20 个建议条目 Fleiss κ 0.784；12 个开卷判级条目
+0.507；两两 κ 0.429–0.692）。作答者提交自身判断后可查看系统建议（60
+题次中对照 37 次），34/37 （91.9%）认同或部分认同（22 认同、12 部分、3
+不认同）。</p>
+<p>两条观察值得记录，但不宜过度解读。其一，三位医师对目录判 LOW
+的两个酒精条目均建议
+“避免”——对酒精规则设计严重度的一致挑战，已登记目录复核。值得注意的是，v2.4
+的 仲裁器——它能看到目录未编码的图谱证据——如今将同一批目录 LOW
+的酒精组合向 MEDIUM 上抬（表
+4），与医师立场独立趋同；我们将其记录为目录复核的输入，而非
+验证。其二，文献类判级 21 次中 有 18 次（86%）低于已发表级别（3
+次精确、0 次高于）；其余 15 次判级针对注册表范围
+组合，其参考级别本身由规则衍生，不携带独立信息，故不计为证据。我们不对”谁对”作
+裁定：在三位评定者、无裁决步骤、文献本身碎片化的条件下，这一分歧既可能反映医师
+判级偏宽，也同样可能反映已发表病例的级别偏高。</p>
+<p>完整题目集与三份作答向量已作为透明性附表发布。</p>
+<h2 id="讨论">4. 讨论</h2>
+<p>我们研发并评估了明目——面向青光眼药物治疗 FDI
+筛查的三层决策支持系统——采用
+一种按数据集来源能诚实支撑的声明计分的评估设计。两个安全关键行为——拒识范围外
+查询、对阴性对照保持沉默——在真实文献数据上完美（115 项拒识层条目与 186
+项阴性
+对照），这些而非内部自编条目上的判级准确率，才是我们请读者优先掂量的结果。内部
+一致性检验的 87.6% conformance 应读作系统复现其设计意图；证据锚定子集的
+77.3% 对设计表子集的 100%
+是刻意呈现的，因为它精确量化了头条数字中多少来自参考标签
+与规则引擎的共享起源。外部注册表内系列共 31 项，其中仅 7
+例为已发表病例报告，24 对为注册表范围组合（参考
+级别即目录自身严重度，§3.8）；全文分报，因为合并会把自洽包装成外部准确率。7
+例上 系统逐病例多数决 7/7（32/35 条预测），n = 7
+之下方法间差异不可识别；24 对上规则层 按构造全对而完整系统损失 1
+项（仲裁降级）。各轮 0.807–0.935 的波动与多数决之间的
+差距，仍由仲裁偶发降级而非规则覆盖造成。我们不再主张外部系列反超内部检验——那个
+比较是把构造配对混入分母的产物。</p>
+<p><strong>为什么规则层必须拥有分级权——以及边界在哪里移动。</strong>消融是全文核心论证的
+缩影：在内部一致性检验上，确定性规则层单独优于完整系统（92.7% 对 87.6%
+conformance；敏感度 0.887 对 0.811），而仅图检索（12.7%）与直接
+LLM（51.8%）双双 落败——且 rule+KG
+在图证据真正抵达上下文的如今与规则单独判级全同（92.7%），证实
+证据改变的是解释而非判定。在外部系列上边界比我们希望的要窄：7
+例文献病例上仲裁达 7/7 多数决，规则单独 5/7， n = 7 无法检验；24
+对注册表范围组合上规则层按构造全对、仲裁损失 1 项（0.875 对
+1.000）。检索接地与直接 LLM 判级在所有子集上都远在其后（文献病例 0.800
+与 0.514； 注册表范围 0.325 与 0.150；§3.8）。在筛查领域，判级错误
+不是不便——真实相互作用上的静默 LOW
+是潜在的患者事件。带核验引文的确定性规则 可逐行审计；LLM
+的流利判级不能。我们的架构因此把 LLM 当作它可靠的东西用——组装
+证据、解释机制、起草建议、并在有界 ±1
+级走廊与升级硬底线内复核规则判定——同时
+如实记录走廊自身的双向足迹（内部代价、外部收益；图 3；各轮
+0.807–0.935），而非 将其调优掩盖。硬底线
+并非生而有之：它被数据逼迫——首轮评估显示仲裁器系统性降级患者因素升级支持的
+HIGH 判定，老年亚组准确率塌至
+8.9%。我们完整报告这一迭代周期——测量、根因、
+限制、重评——因为另一种做法（静默事后调优）正是决策支持系统在部署中变得不安全
+的方式。</p>
+<p><strong>失败分析即特性。</strong>每个假阴性与假阳性都在根因表中附修复方向逐一解剖（表
+4， 共 30
+行）。本次评估的审计轨迹里还包含一个更隐蔽的缺陷，我们完整报告：自 v2.1
+起
+被描述为架构一部分的知识图谱检索，从未真正接入被评分的流水线——图适配器对象
+静默缺失，图证据从未到达仲裁上下文。项目对照论文的溯源审计揭出了这一不一致；
+v2.4
+以配额合并修复（§2.3）并对每个评分层做了完整重跑，后果遍布结果各节。只装点
+门面的失败记录不配称为失败记录。最具 启发性的案例曾是姜黄 ×
+他克莫司：相互作用证据存在于系统自己的注册表备注中
+（CYP3A4/P-糖蛋白，PMID
+28734960），但旗标目录没有让它抵达规则引擎的通路， 系统对文献判 HIGH
+的组合回答 LOW。该目录覆盖缺口此后已被关闭——两个旗标和
+一条规则修复、已排期——它同时展示了确定性设计的代价与收益：未命中可解释、
+可修复，不会弥散进模型权重。</p>
+<p><strong>限制。</strong>五条，直陈。(1)
+内部一致性检验与规则引擎共享参考标签来源；我们按
+设计符合性计分并提供锚定子串敏感性分析，但它不是独立验证。(2)
+外部注册表内系列共 31 项：7 例已发表病例报告 + 24
+对参考级别为目录严重度的 注册表范围组合。我们分报两个子集，因为只有 7
+例能作为外部证据，而 7 例之下不存在 可识别的比较性主张；30/31
+的池化多数决只是混合系列的描述，不是外部准确率估计。 7 条文献参考为
+provisional：盲态跨厂商注释者对 31 项判级、精确一致 4/31（κ = 0.02）、
+24/31 答 UNKNOWN——正是没有病例摘要可读的注册表范围组合。(3)
+中文证据语料为题录级
+（标题，摘要待回填），限制了检索接地基线的上限——我们给语料盖版本戳并据此
+解读基线。(4) 置信度为粗糙序数（四档；raw ECE
+0.680）。首次事后校准（isotonic）因 常数预测器伪影被撤回；6 特征交叉验证
+logistic 校准达到 ECE 0.082，但仅作
+报告归档，可临床部署的连续置信度仍是后续工作。(5)
+稳健性扰动覆盖五种真实变形但非 穷尽错字空间；知识图谱索引建于 v2.3
+之前的规则快照且未重建——图检索供给的是证据
+文本而非判级，陈旧性无法改变判级逻辑，但 v2.3
+新增证据在图中可能欠代表。评估使用单一 LLM
+厂商的固定网关，跨厂商仲裁稳定性未测——且该网关已被服务商停用，
+因此冻结的预测文件而非在线端点才是本文的可复现记录。该局限受设计约束封顶：持有
+分级权的规则层完全无厂商、且为确定性（表
+6），安全行为与规则持有的判级不依赖 LLM
+厂商行为；厂商选择仅影响解释质量与有界（±1
+级）仲裁调整。患者因素覆盖额外依赖
+前端完整采集——这是输入契约要求，我们声明而非假设。</p>
+<p><strong>部署与展望。</strong>系统以临床医生-facing
+筛查辅助形态交付（三标签应用），每份
+报告可审计至规则、证据与仲裁链。路线图具体：旗标机制缺口的目录扩展（自姜黄
+×
+他克莫司案始）、外部病例系列向完成双标注的有功效样本增长、连续置信度重构、
+以及顾问面板观察积累后的集成。更广地，我们提出四语义评估几何——按来源能支撑
+的声明匹配数据集计分——是在对自身训练数据诚实不确定的条件下评估 LLM 增强
+临床工具的可复用模式。</p>
+<h2 id="图注">图注</h2>
+<p><strong>图 1. 分级权属于确定性规则层，检索与 LLM
+只是有边界的复核者。</strong>明目（面向青光眼
+药物治疗的食物-药物相互作用筛查三层决策支持系统）的架构：查询经注册表归一化、由规则
+引擎判定级别、由检索补充证据、由 LLM 在 ±1
+走廊内复核，最终输出可追溯报告。</p>
+<p>（a）端到端流水线。归一化解析 133 条食物/药材与 62 种眼科药物（38
+个类别标签），未注册 实体拒识为 UNKNOWN。确定性规则引擎（16 条规则、38
+条核验引文；交付文件 SHA-256
+9ea0bd41）持有分级权。风险制导检索仅提供证据（证据库 A×5 &gt; E×1
+加权、top-5 块； LightRAG 知识图谱 1,867 节点 / 2,342 边，按 v2.2
+规则快照 7d4e9406 构建）。LLM 仲裁 最多调整一级；v2.2
+升级硬底线禁止降级由患者因素升级支持的 HIGH 判定。每份报告携带
+触发的规则
+ID、编号证据块（[EV1]–[EV5]）与仲裁链（规则级→仲裁级→终级）。</p>
+<p>Statistics（统计）：不适用（示意图）。图中计数（133 食物、62 药物、16
+规则、38 引文、 1,867 节点、2,342 边）取自注册表与索引产物。</p>
+<p>Abbreviations（缩写）：KG，知识图谱；LLM，大语言模型；UNKNOWN，范围外拒识答案（不报
+LOW）；[EVn]，报告对象中的第 n 条证据块。</p>
+<hr />
+<p><strong>图 2. 完整系统在两个分级层上不劣于任何基线；外部证据只有 7
+例，图把它们与构造配对
+分开。</strong>明目与三个基线在两个分级数据集上的筛查性能，以及混淆结构、两个外部子集与
+跨轮稳定性。</p>
+<p>（a）四方法的高危敏感度（5 seed 均值±SD）：内部一致性检验（intval，n
+= 233）与外部 系列（31 项 × 5
+轮）。（b）完整系统在外部系列上的四级混淆矩阵（五轮池化，n = 155）：
+行为参考级别、列为判定级别；每格给出条数与全部预测占比，对角为精确一致（137/155），
+全部非对角质量均为降级、无一为假
+HIGH。（c）两个外部子集上的四级精确准确率——7 例
+已发表病例报告（深色柱，35 条预测）与 24 对注册表范围组合（浅色柱，120
+条预测）——
+逐一对比四方法；浅色柱测的是与目录自身严重度的一致度，不是外部真值。（d）跨轮
+稳定性：两集合上各方法的四级精确准确率；灰点为 5
+次单轮结果，彩色菱形为均值。</p>
+<p>Statistics（统计）：5 seed 均值±SD；n = 233 例（intval）与 31 项 × 5
+轮 = 155 条预测 （外部系列）；方法比较用 31 个 case 级多数决上的双侧精确
+McNemar 检验；95% bootstrap CI 按病例重采样（见源数据）。</p>
+<p>Abbreviations（缩写）：CI，置信区间；HIGH / MEDIUM /
+LOW，三档风险级别；intval，内部
+一致性检验；RAG，检索增强生成；SD，标准差。</p>
+<hr />
+<p><strong>图 3. 仲裁器每六条预测改动一条，且从不越出 ±1
+走廊。</strong>外部系列（31 项、五轮独立 评估：7 例已发表病例报告 + 24
+对注册表范围组合）上仲裁前规则级别与终级的对照，以及
+仲裁实际出手的频率。</p>
+<p>（a）仲裁前规则级别（行）与终级（列）在 155
+条预测上的迁移；单元格给出条数与所在行 占比。对角为未改级：65 条 HIGH 中
+59 条保持 HIGH，90 条 MEDIUM 中 70 条保持 MEDIUM； 6 条 HIGH 降为
+MEDIUM、11 条 MEDIUM 降为 LOW，另有 9 条 MEDIUM 升为 HIGH。无一条被升到
+HIGH 以上，也无一条未被判级。（b）五轮中每轮被改级的病例数（31 例中
+4、7、6、4、5， 均值 5.2）——即 §3.8 所报 0.807–0.935
+跨轮波动的机制来源。</p>
+<p>Statistics（统计）：155 条预测（31 项 × 5
+轮）的描述性计数；未做检验；跨轮波动以区间 报告。</p>
+<p>Abbreviations（缩写）：HIGH / MEDIUM /
+LOW，三档风险级别；UNKNOWN，范围外拒识答案 （本层未出现）。</p>
+<hr />
+<p><strong>图 4.
+各评估层的样本量与标签含义相差一个数量级，因此任何合并准确率都没有意义。</strong>
+四层评估设计：各层病例数与分级层的参考级别构成。</p>
+<p>（a）各评估层病例数：开发集 321、内部一致性检验 233、阴性对照
+186、范围外拒识层 115、 外部系列 31（7 例已发表病例报告 + 24
+对注册表范围组合）。（b）三个分级层中 HIGH / MEDIUM / LOW
+参考级别占比：开发集 19 / 27 / 54%，一致性检验 23 / 23 / 55%，外部系列
+48 / 52 / 0%。阴性对照与拒识层按 设计不带风险级别，故不入图。</p>
+<p>Statistics（统计）：描述性病例计数；百分比为该层内占比；未做检验。</p>
+<p>Abbreviations（缩写）：dev，开发集；intval，内部一致性检验；negval，阴性对照层；
+layer1，范围外拒识层；inscope，外部注册表内病例系列。</p>
+<hr />
+<p><strong>图 5.
+基线以不同方式失败；只有完整系统同时避免拒答与假安心。</strong>各方法在同一外部
+系列上的判定级别构成。</p>
+<p>（a）每法一条水平柱；分段为 155 条池化预测（31 项 × 5 轮）中判为
+HIGH、MEDIUM、LOW 或 UNKNOWN 的占比。该系列混合 7 例已发表病例报告与 24
+对注册表范围组合，仅作整体 透明性呈现；§3.8 分报两个子集。参考级别为 75
+条 HIGH 与 80 条 MEDIUM。完整系统停留在 分级层（68 HIGH、76 MEDIUM、11
+LOW、0 UNKNOWN）；直接 LLM 给出 82 条 LOW（假安心）； 图谱检索在 155
+条中拒答 66 条、关键词检索拒答 122 条。各法占比合计为 1.00。</p>
+<p>Statistics（统计）：每法 155 条预测（31 项 × 5
+轮）的占比；仅描述，未做检验。</p>
+<p>Abbreviations（缩写）：HIGH / MEDIUM / LOW /
+UNKNOWN，判定风险级别；RAG，检索增强生成。</p>
+<h2 id="参考文献">参考文献</h2>
+<p>[1] LightRAG: Simple and Fast Retrieval-Augmented
+Generation；arXiv；2024；DOI 10.48550/arXiv.2410.05779. [2] DeepSeek-V3
+Technical Report；arXiv；2024；DOI 10.48550/arXiv.2412.19437. [3] Note
+on the Sampling Error of the Difference Between Correlated Proportions
+or Percentages；Psychometrika；1947；DOI 10.1007/bf02295996. [4]
+TRIPOD+AI statement: updated guidance for reporting clinical prediction
+models that use regression or machine learning methods；BMJ；2024；DOI
+10.1136/bmj-2023-078378. [5] Reporting guideline for the early-stage
+clinical evaluation of decision support systems driven by artificial
+intelligence: DECIDE-AI；Nature Medicine；2022；DOI
+10.1038/s41591-022-01772-9. [6] On Calibration of Modern Neural
+Networks；arXiv；2017；DOI 10.48550/arXiv.1706.04599. [7] A Coefficient
+of Agreement for Nominal Scales；Educational and Psychological
+Measurement；1960；DOI 10.1177/001316446002000104.</p>
+<h2 id="附录-a.-规则引文附表">附录 A. 规则引文附表</h2>
+<blockquote>
+<p>38 条规则级引文，覆盖 16 条规则；全部经在线多源核验（每条 ≥2
+个独立来源，0 条撤稿）。机器可读版本见
+<code>citation_pool.json</code>。</p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>规则</th>
+<th>引文</th>
+<th>年份</th>
+<th>标识</th>
+<th>来源数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alcohol_iop_fluctuation</code></td>
+<td>AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma 2026
+&lt;section: p….</td>
+<td>2026</td>
+<td>https://www.aao.org/preferred-practice-pattern/primary-open-angle-glaucoma-ppp</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>alcohol_iop_fluctuation</code></td>
+<td>Alcohol, Intraocular Pressure, and Open-Angle Glaucoma: A Systematic
+Review a…</td>
+<td>2022</td>
+<td>DOI 10.1016/j.ophtha.2022.01.023</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>antiplatelet_herb_bleeding</code></td>
+<td>Warfarin and food, herbal or dietary supplement interactions: A
+systematic re…</td>
+<td>2020</td>
+<td>DOI 10.1111/bcp.14404</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>antiplatelet_herb_bleeding</code></td>
+<td>Probable interaction between Lycium barbarum (goji) and
+warfarin.</td>
+<td>2012</td>
+<td>DOI 10.1002/j.1875-9114.2012.01018.x</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>caffeine_iop_monitoring</code></td>
+<td>AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma 2026
+&lt;section: p….</td>
+<td>2026</td>
+<td>https://www.aao.org/preferred-practice-pattern/primary-open-angle-glaucoma-ppp</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>caffeine_iop_monitoring</code></td>
+<td>Caffeine and the eye.</td>
+<td>2019</td>
+<td>DOI 10.1016/j.survophthal.2018.10.005</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>caffeine_iop_monitoring</code></td>
+<td>Caffeine and Vision: Effects on the Eye.</td>
+<td>2024</td>
+<td>DOI 10.4274/tjo.galenos.2024.43895</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>caffeine_iop_monitoring</code></td>
+<td>Relationship of lifestyle, exercise, and nutrition with
+glaucoma.</td>
+<td>2019</td>
+<td>DOI 10.1097/ICU.0000000000000553</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>ginkgo_anticoag_bleeding</code></td>
+<td>Impact of Ginkgo biloba drug interactions on bleeding risk and
+coagulation pr…</td>
+<td>2025</td>
+<td>DOI 10.1371/journal.pone.0321804</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>ginkgo_anticoag_bleeding</code></td>
+<td>Potential interaction of Ginkgo biloba leaf with antiplatelet or
+anticoagulan…</td>
+<td>2008</td>
+<td>DOI 10.1002/mnfr.200700098</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>glycyrrhizin_hypokalemia_cai</code></td>
+<td>FDA DailyMed SPL setid=e9152bc5-5817-4a6a-9d2a-0dd77074f501
+&lt;section: warning…</td>
+<td>2026</td>
+<td>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9152bc5-5817-4a6a-9d2a-0dd77074f501</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>glycyrrhizin_hypokalemia_cai</code></td>
+<td>FDA DailyMed SPL setid=879a3c78-24dd-41f9-8fce-5f3166b0e2f4
+&lt;section: warning…</td>
+<td>2026</td>
+<td>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=879a3c78-24dd-41f9-8fce-5f3166b0e2f4</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>grapefruit_cyp3a4_oral_bb</code></td>
+<td>Grapefruit-drug interactions.</td>
+<td>2010</td>
+<td>DOI 10.2165/11585250-000000000-00000</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>grapefruit_cyp3a4_oral_bb</code></td>
+<td>Grapefruit juice-drug interactions.</td>
+<td>1998</td>
+<td>DOI 10.1046/j.1365-2125.1998.00764.x</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>grapefruit_cyp3a4_oral_bb</code></td>
+<td>Drug-grapefruit juice interactions.</td>
+<td>2000</td>
+<td>DOI 10.4065/75.9.933</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>green_tea_juice_pgp_oatp</code></td>
+<td>Antiproteinuric Effects of Green Tea Extract on Tacrolimus-Induced
+Nephrotoxi…</td>
+<td>2015</td>
+<td>DOI 10.1016/j.transproceed.2015.06.008</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>green_tea_juice_pgp_oatp</code></td>
+<td>Protective effect of green tea extract and tea polyphenols against
+FK506-indu…</td>
+<td>2006</td>
+<td>DOI 10.1111/j.1742-7843.2006.pto_284.x</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>hypotensive_food_additive</code></td>
+<td>Garlic Lowers Blood Pressure in Hypertensive Individuals.</td>
+<td>2016</td>
+<td>DOI 10.3945/jn.114.202192</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>hypotensive_food_additive</code></td>
+<td>Antihypertensive Effects of an Optimized Aged Garlic Extract.</td>
+<td>2012</td>
+<td>DOI 10.1038/ejcn.2012.178</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>oxalate_stone_risk_cai</code></td>
+<td>Acetazolamide-Induced Nephrolithiasis in Idiopathic Intracranial
+Hypertension…</td>
+<td>2016</td>
+<td>DOI 10.1097/WNO.0000000000000330</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>oxalate_stone_risk_cai</code></td>
+<td>FDA DailyMed SPL setid=e9152bc5-5817-4a6a-9d2a-0dd77074f501
+&lt;section: urolith…</td>
+<td>2026</td>
+<td>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9152bc5-5817-4a6a-9d2a-0dd77074f501</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>piperine_pgp_cyp3a4_inhibition</code></td>
+<td>Piperine, a major constituent of black pepper, inhibits human
+P-glycoprotein …</td>
+<td>2002</td>
+<td>DOI 10.1124/jpet.102.034728</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>piperine_pgp_cyp3a4_inhibition</code></td>
+<td>Predicting Food-Drug Interactions between Piperine and CYP3A4
+Substrate Drugs…</td>
+<td>2024</td>
+<td>DOI 10.3390/ijms252010955</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>sjw_cyp3a4_pgp_induction</code></td>
+<td>Clinical relevance of St. John’s wort drug interactions
+revisited.</td>
+<td>2020</td>
+<td>DOI 10.1111/bph.14936</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>sjw_cyp3a4_pgp_induction</code></td>
+<td>Clinical risks of St John’s Wort (Hypericum perforatum)
+co-administration.</td>
+<td>2017</td>
+<td>DOI 10.1080/17425255.2017.1378342</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>tannin_chelation_oral</code></td>
+<td>FDA DailyMed SPL setid=e9152bc5-5817-4a6a-9d2a-0dd77074f501
+&lt;section: oral ad…</td>
+<td>2026</td>
+<td>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9152bc5-5817-4a6a-9d2a-0dd77074f501</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>tannin_chelation_oral</code></td>
+<td>Polyphenols and bioavailability: an update.</td>
+<td>2019</td>
+<td>DOI 10.1080/10408398.2018.1437023</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>tyramine_maoi_context</code></td>
+<td>The monoamine oxidase inhibitor-tyramine interaction.</td>
+<td>1989</td>
+<td>DOI 10.1002/j.1552-4604.1989.tb03376.x</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>tyramine_maoi_context</code></td>
+<td>Much ado about nothing: monoamine oxidase inhibitors, drug
+interactions, and …</td>
+<td>2017</td>
+<td>DOI 10.1017/S1092852916000651</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>tyramine_maoi_context</code></td>
+<td>Monoamine oxidase inhibitors, tyramine, and cheese.</td>
+<td>1964</td>
+<td>DOI 10.1001/jama.1964.03060390010002</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>vitamin_k_warfarin_surgery</code></td>
+<td>FDA DailyMed SPL setid=91fa852c-b43d-4a55-983b-74aa6827125d
+&lt;section: food/di…</td>
+<td>2026</td>
+<td>https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=91fa852c-b43d-4a55-983b-74aa6827125d</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>vitamin_k_warfarin_surgery</code></td>
+<td>Warfarin and food, herbal or dietary supplement interactions: A
+systematic re…</td>
+<td>2020</td>
+<td>DOI 10.1111/bcp.14404</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>vitamin_k_warfarin_surgery</code></td>
+<td>Interaction between warfarin and Chinese herbal medicines.</td>
+<td>2015</td>
+<td>DOI 10.11622/smedj.2015004</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>water_loading_iop_transient</code></td>
+<td>AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma 2026
+&lt;section: p….</td>
+<td>2026</td>
+<td>https://www.aao.org/preferred-practice-pattern/primary-open-angle-glaucoma-ppp</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>water_loading_iop_transient</code></td>
+<td>AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma 2026
+&lt;section: p….</td>
+<td>2026</td>
+<td>https://www.aao.org/preferred-practice-pattern/primary-open-angle-glaucoma-ppp</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>water_loading_iop_transient</code></td>
+<td>AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma 2026
+&lt;section: p….</td>
+<td>2026</td>
+<td>https://www.aao.org/preferred-practice-pattern/primary-open-angle-glaucoma-ppp</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>water_loading_iop_transient</code></td>
+<td>AAO Preferred Practice Pattern: Primary Open-Angle Glaucoma 2026
+&lt;section: p….</td>
+<td>2026</td>
+<td>https://www.aao.org/preferred-practice-pattern/primary-open-angle-glaucoma-ppp</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

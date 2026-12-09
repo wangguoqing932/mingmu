@@ -1,0 +1,426 @@
+{
+ "queried": "2026-12-08T15:14:55Z",
+ "source": "https://api.fda.gov/drug/event.json",
+ "total_reports": 21054159,
+ "field": "patient.drug.medicinalproduct",
+ "pairs": {
+  "inscope_27453705": {
+   "food_term": "CAFFEINE",
+   "drug_term": "DORZOLAMIDE",
+   "both": 114,
+   "food_only": 24821,
+   "drug_only": 14586,
+   "neither": 21014638,
+   "n_food": 24935,
+   "n_drug": 14700,
+   "prr": 6.57,
+   "ror": 6.62,
+   "ror_95ci": [
+    5.5,
+    7.96
+   ]
+  },
+  "inscope_10994537": {
+   "food_term": "GINKGO",
+   "drug_term": "WARFARIN",
+   "both": 82,
+   "food_only": 4234,
+   "drug_only": 134949,
+   "neither": 20914894,
+   "n_food": 4316,
+   "n_drug": 135031,
+   "prr": 3.0,
+   "ror": 3.0,
+   "ror_95ci": [
+    2.41,
+    3.73
+   ]
+  },
+  "inscope_30881279": {
+   "food_term": "GINGER",
+   "drug_term": "RIVAROXABAN",
+   "both": 5,
+   "food_only": 2650,
+   "drug_only": 29171,
+   "neither": 21022333,
+   "n_food": 2655,
+   "n_drug": 29176,
+   "prr": 1.36,
+   "ror": 1.36,
+   "ror_95ci": [
+    0.57,
+    3.27
+   ]
+  },
+  "inscope_18281140": {
+   "food_term": "GOJI",
+   "drug_term": "WARFARIN",
+   "both": 0,
+   "food_only": 22,
+   "drug_only": 135031,
+   "neither": 20919106,
+   "n_food": 22,
+   "n_drug": 135031
+  },
+  "extval_31231823": {
+   "food_term": "GRAPEFRUIT",
+   "drug_term": "TACROLIMUS",
+   "both": 2,
+   "food_only": 330,
+   "drug_only": 134407,
+   "neither": 20919420,
+   "n_food": 332,
+   "n_drug": 134409
+  },
+  "extval_31281366": {
+   "food_term": "GINGER",
+   "drug_term": "WARFARIN",
+   "both": 45,
+   "food_only": 2610,
+   "drug_only": 134986,
+   "neither": 20916518,
+   "n_food": 2655,
+   "n_drug": 135031,
+   "prr": 2.67,
+   "ror": 2.67,
+   "ror_95ci": [
+    1.99,
+    3.59
+   ]
+  },
+  "extval_28104136": {
+   "food_term": "TURMERIC",
+   "drug_term": "TACROLIMUS",
+   "both": 95,
+   "food_only": 16917,
+   "drug_only": 134314,
+   "neither": 20902833,
+   "n_food": 17012,
+   "n_drug": 134409,
+   "prr": 0.87,
+   "ror": 0.87,
+   "ror_95ci": [
+    0.71,
+    1.07
+   ]
+  },
+  "inscope_ext_bocai_warfarin": {
+   "food_term": "SPINACH",
+   "drug_term": "WARFARIN",
+   "both": 0,
+   "food_only": 2,
+   "drug_only": 135031,
+   "neither": 20919126,
+   "n_food": 2,
+   "n_drug": 135031
+  },
+  "inscope_ext_danggui_aspirin": {
+   "food_term": "DONG QUAI",
+   "drug_term": "ASPIRIN",
+   "both": 2,
+   "food_only": 35,
+   "drug_only": 626258,
+   "neither": 20427864,
+   "n_food": 37,
+   "n_drug": 626260
+  },
+  "inscope_ext_danshen_aspirin": {
+   "food_term": "DANSHEN",
+   "drug_term": "ASPIRIN",
+   "both": 5,
+   "food_only": 42,
+   "drug_only": 626255,
+   "neither": 20427857,
+   "n_food": 47,
+   "n_drug": 626260,
+   "prr": 3.88,
+   "ror": 3.88,
+   "ror_95ci": [
+    1.54,
+    9.82
+   ]
+  },
+  "inscope_ext_dasuan_clonidine-eye": {
+   "food_term": "GARLIC",
+   "drug_term": "CLONIDINE",
+   "both": 98,
+   "food_only": 6046,
+   "drug_only": 63235,
+   "neither": 20984780,
+   "n_food": 6144,
+   "n_drug": 63333,
+   "prr": 5.37,
+   "ror": 5.38,
+   "ror_95ci": [
+    4.41,
+    6.57
+   ]
+  },
+  "inscope_ext_dasuan_mannitol": {
+   "food_term": "GARLIC",
+   "drug_term": "MANNITOL",
+   "both": 3,
+   "food_only": 6141,
+   "drug_only": 6361,
+   "neither": 21041654,
+   "n_food": 6144,
+   "n_drug": 6364,
+   "prr": 1.62,
+   "ror": 1.62,
+   "ror_95ci": [
+    0.52,
+    5.01
+   ]
+  },
+  "inscope_ext_gouqizi_aspirin": {
+   "food_term": "GOJI",
+   "drug_term": "ASPIRIN",
+   "both": 6,
+   "food_only": 16,
+   "drug_only": 626254,
+   "neither": 20427883,
+   "n_food": 22,
+   "n_drug": 626260,
+   "prr": 12.23,
+   "ror": 12.23,
+   "ror_95ci": [
+    4.79,
+    31.26
+   ]
+  },
+  "inscope_ext_hongcha_clonidine-eye": {
+   "food_term": "BLACK TEA",
+   "drug_term": "CLONIDINE",
+   "both": 0,
+   "food_only": 6,
+   "drug_only": 63333,
+   "neither": 20990820,
+   "n_food": 6,
+   "n_drug": 63333
+  },
+  "inscope_ext_hongcha_isosorbide": {
+   "food_term": "BLACK TEA",
+   "drug_term": "ISOSORBIDE",
+   "both": 0,
+   "food_only": 6,
+   "drug_only": 43800,
+   "neither": 21010353,
+   "n_food": 6,
+   "n_drug": 43800
+  },
+  "inscope_ext_hongcha_mannitol": {
+   "food_term": "BLACK TEA",
+   "drug_term": "MANNITOL",
+   "both": 0,
+   "food_only": 6,
+   "drug_only": 6364,
+   "neither": 21047789,
+   "n_food": 6,
+   "n_drug": 6364
+  },
+  "inscope_ext_jiang_aspirin": {
+   "food_term": "GINGER",
+   "drug_term": "ASPIRIN",
+   "both": 514,
+   "food_only": 2141,
+   "drug_only": 625746,
+   "neither": 20425758,
+   "n_food": 2655,
+   "n_drug": 626260,
+   "prr": 7.83,
+   "ror": 7.84,
+   "ror_95ci": [
+    7.12,
+    8.63
+   ]
+  },
+  "inscope_ext_jiang_warfarin": {
+   "food_term": "GINGER",
+   "drug_term": "WARFARIN",
+   "both": 45,
+   "food_only": 2610,
+   "drug_only": 134986,
+   "neither": 20916518,
+   "n_food": 2655,
+   "n_drug": 135031,
+   "prr": 2.67,
+   "ror": 2.67,
+   "ror_95ci": [
+    1.99,
+    3.59
+   ]
+  },
+  "inscope_ext_jianghuang_aspirin": {
+   "food_term": "TURMERIC",
+   "drug_term": "ASPIRIN",
+   "both": 3774,
+   "food_only": 13238,
+   "drug_only": 622486,
+   "neither": 20414661,
+   "n_food": 17012,
+   "n_drug": 626260,
+   "prr": 9.3,
+   "ror": 9.35,
+   "ror_95ci": [
+    9.02,
+    9.69
+   ]
+  },
+  "inscope_ext_kafei_clonidine-eye": {
+   "food_term": "CAFFEINE",
+   "drug_term": "CLONIDINE",
+   "both": 445,
+   "food_only": 24490,
+   "drug_only": 62888,
+   "neither": 20966336,
+   "n_food": 24935,
+   "n_drug": 63333,
+   "prr": 6.02,
+   "ror": 6.06,
+   "ror_95ci": [
+    5.51,
+    6.66
+   ]
+  },
+  "inscope_ext_kafei_isosorbide": {
+   "food_term": "CAFFEINE",
+   "drug_term": "ISOSORBIDE",
+   "both": 102,
+   "food_only": 24833,
+   "drug_only": 43698,
+   "neither": 20985526,
+   "n_food": 24935,
+   "n_drug": 43800,
+   "prr": 1.97,
+   "ror": 1.97,
+   "ror_95ci": [
+    1.62,
+    2.4
+   ]
+  },
+  "inscope_ext_kafei_mannitol": {
+   "food_term": "CAFFEINE",
+   "drug_term": "MANNITOL",
+   "both": 16,
+   "food_only": 24919,
+   "drug_only": 6348,
+   "neither": 21022876,
+   "n_food": 24935,
+   "n_drug": 6364,
+   "prr": 2.12,
+   "ror": 2.13,
+   "ror_95ci": [
+    1.3,
+    3.47
+   ]
+  },
+  "inscope_ext_lvcha_clonidine-eye": {
+   "food_term": "GREEN TEA",
+   "drug_term": "CLONIDINE",
+   "both": 16,
+   "food_only": 66172,
+   "drug_only": 63317,
+   "neither": 20924654,
+   "n_food": 66188,
+   "n_drug": 63333,
+   "prr": 0.08,
+   "ror": 0.08,
+   "ror_95ci": [
+    0.05,
+    0.13
+   ]
+  },
+  "inscope_ext_lvcha_isosorbide": {
+   "food_term": "GREEN TEA",
+   "drug_term": "ISOSORBIDE",
+   "both": 6,
+   "food_only": 66182,
+   "drug_only": 43794,
+   "neither": 20944177,
+   "n_food": 66188,
+   "n_drug": 43800,
+   "prr": 0.04,
+   "ror": 0.04,
+   "ror_95ci": [
+    0.02,
+    0.1
+   ]
+  },
+  "inscope_ext_lvcha_mannitol": {
+   "food_term": "GREEN TEA",
+   "drug_term": "MANNITOL",
+   "both": 0,
+   "food_only": 66188,
+   "drug_only": 6364,
+   "neither": 20981607,
+   "n_food": 66188,
+   "n_drug": 6364
+  },
+  "inscope_ext_qincai_clonidine-eye": {
+   "food_term": "CELERY",
+   "drug_term": "CLONIDINE",
+   "both": 0,
+   "food_only": 54,
+   "drug_only": 63333,
+   "neither": 20990772,
+   "n_food": 54,
+   "n_drug": 63333
+  },
+  "inscope_ext_qincai_mannitol": {
+   "food_term": "CELERY",
+   "drug_term": "MANNITOL",
+   "both": 0,
+   "food_only": 54,
+   "drug_only": 6364,
+   "neither": 21047741,
+   "n_food": 54,
+   "n_drug": 6364
+  },
+  "inscope_ext_xihonghua_aspirin": {
+   "food_term": "SAFFRON",
+   "drug_term": "ASPIRIN",
+   "both": 5,
+   "food_only": 73,
+   "drug_only": 626255,
+   "neither": 20427826,
+   "n_food": 78,
+   "n_drug": 626260,
+   "prr": 2.23,
+   "ror": 2.23,
+   "ror_95ci": [
+    0.9,
+    5.53
+   ]
+  },
+  "inscope_ext_yangcong_clonidine-eye": {
+   "food_term": "ONION",
+   "drug_term": "CLONIDINE",
+   "both": 0,
+   "food_only": 11,
+   "drug_only": 63333,
+   "neither": 20990815,
+   "n_food": 11,
+   "n_drug": 63333
+  },
+  "inscope_ext_yangcong_mannitol": {
+   "food_term": "ONION",
+   "drug_term": "MANNITOL",
+   "both": 0,
+   "food_only": 11,
+   "drug_only": 6364,
+   "neither": 21047784,
+   "n_food": 11,
+   "n_drug": 6364
+  },
+  "inscope_ext_yuyigalan_warfarin": {
+   "food_term": "KALE",
+   "drug_term": "WARFARIN",
+   "both": 0,
+   "food_only": 14,
+   "drug_only": 135031,
+   "neither": 20919114,
+   "n_food": 14,
+   "n_drug": 135031
+  }
+ }
+}

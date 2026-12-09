@@ -1,0 +1,17 @@
+{
+  "design": "v2.4 six-feature cross-validated logistic calibration (dev 321 fitted, intval applied, no leakage)",
+  "system_version": "mingmu-screening v2.4 (KG-integrated retrieval + arbiter escalation floor)",
+  "dev_n": 321,
+  "dev_ece_raw": 0.697,
+  "cv": {
+    "folds": 5,
+    "logloss": 0.334,
+    "auc": 0.7803
+  },
+  "intval_n": 1165,
+  "intval_ece_raw": 0.68,
+  "intval_ece_calibrated": 0.082,
+  "target": "<= 0.15",
+  "pass": true,
+  "note": "isotonic 前作已撤回（常数预测器伪影）；logistic 特征为连续证据/规则量，绕开 4 档离散阶梯。模型仅存档报告用，临床禁用。"
+}

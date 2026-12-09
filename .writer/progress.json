@@ -1,0 +1,178 @@
+{
+  "schema_version": "v3.0",
+  "phases": {
+    "7_1": {
+      "status": "awaiting_author_confirmation",
+      "begun_at": "2026-10-09",
+      "submitted_at": "2026-10-22",
+      "artifacts": [
+        "outputs/writer/fig_table_qc.md",
+        "outputs/paper/figure_table_qc_report.md"
+      ],
+      "confirmed_at": "2026-10-22",
+      "note": "作者确认（v2.4 全量重跑后 2026-10-22）",
+      "change_requests": [
+        {
+          "date": "2026-10-21",
+          "note": "QC 在规格路径为 FAIL（figure2 占位面板/figure5 无源数据/T3 cases 名不符），证据重做后重提"
+        },
+        {
+          "date": "2026-10-22",
+          "note": "2026-10-22 配色统一轮（mingmu-2，NEJM/Lancet 锚定）：5 图全部以真入口 figures_v2.py 重渲，契约色板块同步；visual-judge 5/5 PASS"
+        }
+      ]
+    },
+    "7_2": {
+      "status": "awaiting_author_confirmation",
+      "begun_at": "2026-10-09",
+      "submitted_at": "2026-10-22",
+      "artifacts": [
+        "outputs/paper/figures_legends.md",
+        "outputs/paper/figure_legends.md"
+      ],
+      "confirmed_at": "2026-10-22",
+      "note": "作者确认（v2.4 全量重跑后 2026-10-22）",
+      "change_requests": [
+        {
+          "date": "2026-10-21",
+          "note": "重做后重提：图注改为五图终稿：补图 5 图注，修图 1 规则/引文数与 SHA，图 2 四面板描述对齐"
+        },
+        {
+          "date": "2026-10-22",
+          "note": "2026-10-22 配色统一轮（mingmu-2，NEJM/Lancet 锚定）：5 图全部以真入口 figures_v2.py 重渲，契约色板块同步；visual-judge 5/5 PASS"
+        }
+      ]
+    },
+    "7_3": {
+      "status": "confirmed",
+      "submitted_at": "2026-10-09",
+      "artifacts": [
+        "outputs/paper/figure_prompts.md"
+      ],
+      "confirmed_at": "2026-10-09",
+      "note": "作者预授权写作会话（prompt 含 v2.2 硬底线标注）"
+    },
+    "7_4": {
+      "status": "awaiting_author_confirmation",
+      "begun_at": "2026-10-09",
+      "submitted_at": "2026-10-22",
+      "artifacts": [
+        "outputs/paper/results.md",
+        "outputs/paper/sections/results.md"
+      ],
+      "confirmed_at": "2026-10-22",
+      "note": "作者确认（v2.4 全量重跑后 2026-10-22）",
+      "change_requests": [
+        {
+          "date": "2026-10-21",
+          "note": "重做后重提：§3.5 落差改为 v2.4（31 例池化）并保留 v2.2 历史值；§3.8 增加图 5 引用"
+        },
+        {
+          "date": "2026-10-22",
+          "note": "2026-10-22 重审修复轮：§3.2 表5 引用改为表5汇总+表S1逐seed矩阵（表序重排残留）"
+        }
+      ]
+    },
+    "7_5": {
+      "status": "awaiting_author_confirmation",
+      "begun_at": "2026-10-09",
+      "submitted_at": "2026-10-22",
+      "artifacts": [
+        "outputs/paper/methods.md",
+        "outputs/paper/sections/methods.md"
+      ],
+      "confirmed_at": "2026-10-22",
+      "note": "作者确认（v2.4 全量重跑后 2026-10-22）",
+      "change_requests": [
+        {
+          "date": "2026-10-09",
+          "note": "审计五轮：引用缺失，回退补 citation_pool 引用后重交"
+        },
+        {
+          "date": "2026-10-21",
+          "note": "重做后重提：规则 16 条/37 引文；SHA 改为交付版 a3b5847c 并披露索引按 v2.2 快照构建"
+        },
+        {
+          "date": "2026-10-22",
+          "note": "2026-10-22 重审修复轮：§2.5 评估数据集段补图 4 正文引用"
+        }
+      ]
+    },
+    "7_6": {
+      "status": "confirmed",
+      "begun_at": "2026-10-09",
+      "submitted_at": "2026-10-22",
+      "artifacts": [
+        "outputs/paper/introduction.md",
+        "outputs/paper/sections/introduction.md"
+      ],
+      "confirmed_at": "2026-10-22",
+      "note": "作者确认（v2.4 全量重跑后 2026-10-22）",
+      "change_requests": [
+        {
+          "date": "2026-10-09",
+          "note": "审计五轮：[REF] 占位符，回退补池引用后重交"
+        },
+        {
+          "date": "2026-10-21",
+          "note": "重做后重提：引言未改数字，随引用池一致性复核后重提"
+        }
+      ]
+    },
+    "7_7": {
+      "status": "confirmed",
+      "submitted_at": "2026-10-22",
+      "artifacts": [
+        "outputs/paper/discussion.md",
+        "outputs/paper/sections/discussion.md"
+      ],
+      "confirmed_at": "2026-10-22",
+      "note": "作者确认（v2.4 全量重跑后 2026-10-22）",
+      "change_requests": [
+        {
+          "date": "2026-10-21",
+          "note": "重做后重提：讨论与重做后的结果/图注对齐后重提"
+        }
+      ]
+    },
+    "7_8": {
+      "status": "awaiting_author_confirmation",
+      "begun_at": "2026-10-09",
+      "submitted_at": "2026-10-22",
+      "artifacts": [
+        "outputs/paper/manuscript.md"
+      ],
+      "change_requests": [
+        {
+          "date": "2026-10-21",
+          "note": "重做后重提：双语整稿重装：中文引用编号修正（[1]-[7]）、重复图注重删、附录 A 37 条引文表、表 5 补齐"
+        },
+        {
+          "date": "2026-10-22",
+          "note": "2026-10-22 重审修复轮：中文稿同步 §3.2 表 S1 引用与 §2.5 图 4 引用（与英文稿同源修复）"
+        }
+      ],
+      "confirmed_at": "2026-10-22",
+      "note": "作者确认（v2.4 全量重跑后 2026-10-22）"
+    },
+    "7_9": {
+      "status": "awaiting_author_confirmation",
+      "submitted_at": "2026-10-22",
+      "artifacts": [
+        "outputs/submission/submission_pkg.zip"
+      ],
+      "confirmed_at": "2026-10-22",
+      "note": "作者确认（投稿包 v2.4，2026-10-22）；期刊实际投稿动作另待作者明确指令",
+      "change_requests": [
+        {
+          "date": "2026-10-22",
+          "note": "2026-10-22 重审修复轮：cover letter/highlights 旧数字根修（38 引文、per-run 0.807-0.935、ECE 0.680/0.082）、checklist 表数与导出状态更新、docx 重导出、zip 重建"
+        },
+        {
+          "date": "2026-10-22",
+          "note": "2026-10-22 配色统一轮：投稿包 5 图与 zip 随 mingmu-2 重渲刷新（visual-judge 5/5 PASS）"
+        }
+      ]
+    }
+  }
+}

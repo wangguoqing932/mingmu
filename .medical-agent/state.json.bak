@@ -1,0 +1,294 @@
+{
+  "schema_version": "v3.0",
+  "project": {
+    "code_name": "mingmu",
+    "chinese_name": "明目",
+    "created_date": "2026-10-06"
+  },
+  "lifecycle_stage": "writer",
+  "completed": [
+    "planner.phase4",
+    "planner.phase0",
+    "planner.phase1",
+    "planner.phase2",
+    "planner.phase3",
+    "executor.phase0",
+    "executor.phase1",
+    "executor.phase2",
+    "executor.phase3",
+    "executor.phase4",
+    "executor.phase5",
+    "executor.phase6",
+    "writer.t7_1",
+    "writer.t7_2",
+    "writer.t7_3",
+    "writer.t7_4",
+    "writer.t7_5",
+    "writer.t7_6",
+    "writer.t7_7",
+    "writer.t7_8",
+    "writer.t7_9"
+  ],
+  "in_progress": null,
+  "blocked": [
+    {
+      "phase": "writer.t7_9_submission",
+      "reason": "2026-10-22 re-audit fix round touched confirmed sections (7_4/7_5/7_8) and the package (7_9); those phases are re-submitted and await author re-confirmation, and the actual journal submission additionally awaits the author's explicit go plus journal choice"
+    }
+  ],
+  "artifacts": {
+    "config": ".planner.config.json",
+    "plan_md": "PLAN.md",
+    "executor_progress": ".executor/progress.json",
+    "writer_progress": ".writer/progress.json",
+    "latest_validation": "outputs/baseline_predictions.jsonl",
+    "latest_manuscript": "outputs/paper/manuscript.en.md"
+  },
+  "history": [
+    {
+      "date": "2026-10-06",
+      "event": "project initialized",
+      "skill": "medical-agent"
+    },
+    {
+      "date": "2026-10-06",
+      "event": "planner all phases complete: fit-check PERFECT_FIT; Phase1 config validated (v1.5); Phase2 direction scan locked glaucoma (0 competitors FDI-x-ophthalmology, 3 datasets feasible); Phase3 methodology approved (13 rules, 2-layer validation); Phase4 scaffold+venv+keys done",
+      "skill": "medical-agent-planner"
+    },
+    {
+      "date": "2026-10-06",
+      "event": "Phase0 fit-check PERFECT_FIT (Q1=yes,Q2=yes,Q3=yes)",
+      "skill": "medical-agent-planner"
+    },
+    {
+      "date": "2026-10-06",
+      "event": "Phase1 interview complete: config v1.5 written, schema PASS",
+      "skill": "medical-agent-planner"
+    },
+    {
+      "date": "2026-10-06",
+      "event": "Phase2 online validation complete: direction scan locked glaucoma (4994 pharm/5y, 0 FDI-x-ophtho competitors, case pools ~200), 5 checks PASS, DOIs Crossref-verified",
+      "skill": "medical-agent-planner"
+    },
+    {
+      "date": "2026-10-06",
+      "event": "Phase3 methodology: 13 glaucoma FDI rules + 4 escalation factors + 2-layer validation + 4 baselines + 5 risks, PLAN.md sections X/4 finalized",
+      "skill": "medical-agent-planner"
+    },
+    {
+      "date": "2026-10-06",
+      "event": "作者指示设计对齐顶刊: PLAN.md 全面升级 (强LLM双基线+5消融+McNemar/bootstrap; 外部验证去渗漏协议+双标注κ>=0.7+样本量精度声明; 专家盲评8->30例x3专家+决策影响子研究+Gwet AC1; 新增Phase5横切分析=校准ECE/FN根因/报警负担/亚组公平/扰动稳健; TRIPOD-AI+DECIDE-AI+OSF预注册+Zenodo; 任务清单T2.1-T8同步; 期刊策略改条件分支上探npjDM)",
+      "skill": "medical-agent-planner"
+    },
+    {
+      "date": "2026-10-06",
+      "event": "git baseline commit 0fb5584 created (71 files; .env/.venv excluded via .gitignore) — rollback/snapshot prerequisite satisfied before executor start",
+      "skill": "medical-agent"
+    },
+    {
+      "date": "2026-10-06",
+      "event": "executor.phase0 completed",
+      "skill": "medical-agent-executor"
+    },
+    {
+      "date": "2026-10-06",
+      "event": "T0.3 settled by full rewrite (author choice, zero jingming content): 6 stub modules + llm_client contract + schemas confidence float; 19 real tests green (domain zero-residue gate + streamlit symbol contract); DualLLMClient real-path smoke PASS",
+      "skill": "medical-agent-executor"
+    },
+    {
+      "date": "2026-10-06",
+      "event": "Phase1 complete: entities_a=127 (NHC catalog 106 in 4 batches + 21 extended risk foods), entities_b=58 (14 classes incl 9 fixed combos + anti-VEGF + antithrombotic core); reproducible builder scripts/build_seed_registries.py; rules.yaml 13-rule draft populated from PLAN §4.1 (citations pending phase3 gate); real-data smoke 6/6 (escalation/floor/true-negative/cross-rule discrimination)",
+      "skill": "medical-agent-executor"
+    },
+    {
+      "date": "2026-10-07",
+      "event": "Phase2 complete: evidence pool 225 (A77/B13/C75/E60) from PubMed+DailyMed+AAO-PPP-2026+CNKI(62 LLM-gated)+VIP(13); flags 25->29 rule-linked; datasets built: dev 298 (56:44, engine-consistency smoke 298/298=100%), intval 210 (self-authored vignettes disclosed), extval 118 (4 pools 2010-2026, de-leaked, provisional gold pending dual annotation)",
+      "skill": "medical-agent-executor"
+    },
+    {
+      "date": "2026-10-07",
+      "event": "executor.phase3 completed (citations verified)",
+      "skill": "medical-agent-executor"
+    },
+    {
+      "date": "2026-10-07",
+      "event": "Phase3 complete: citation hard gate PASSED strict (31 cites: 20 verified multi-source + 11 report_ok; 0 retracted/0 single_source/0 off-target after iterations); rules sha256 23e250d5 frozen; rule_rationale.md authored; mingmu vocab extension merged into verify gate; phase4 unblocked",
+      "skill": "medical-agent-executor"
+    },
+    {
+      "date": "2026-10-07",
+      "event": "Phase3 audit-fix (author findings): 4 phantom DailyMed setids -> pool truth (gate re-PASS sha 6f42b0c2) + guideline URL existence checker; diabetic escalation implemented (R5 bump + R2 marker) with dev/intval regen, consistency 301/301; skill patch exported; empty seed files cleaned",
+      "skill": "medical-agent-executor"
+    },
+    {
+      "date": "2026-10-07",
+      "event": "Phase4 complete: LightRAG index built on 193 units (965 entities/965 relations, degraded_mode=false, idempotency pass, grounding 5of5 reverified); T3.1 quantified QA all 6 gates PASS; freshness green on rules sha 7d4e9406; three build iterations root-caused (completion-marker append fix / FORMAT_SUFFIX removal / query resilience + max_tokens headroom)",
+      "skill": "medical-agent-executor"
+    },
+    {
+      "date": "2026-10-08",
+      "event": "executor.phase5 completed (scoring frozen at system v2.2 arbiter escalation floor: 10840 predictions zero-error, Phase2 acceptance PASS sens 0.887/spec 0.994/acc 0.923, McNemar vs 3 baselines p<1e-4 Holm-adj; commits 0878046..2385022)",
+      "skill": "medical-agent-executor"
+    },
+    {
+      "date": "2026-10-08",
+      "event": "executor.phase6 completed (streamlit verified)",
+      "skill": "medical-agent-executor"
+    },
+    {
+      "date": "2026-10-09",
+      "event": "executor→writer transition (handoff gate OK 02f8c41); Writer gate condition: A1 intval framing decision pending",
+      "skill": "medical-agent-executor"
+    },
+    {
+      "date": "2026-10-09",
+      "event": "writer.T7.1 precondition check: figure3 pending C4 (expert panel, Branch B wording rules D9 apply until f4_decision flips); inscope n=8 pending dual annotation (ledger C2); in_progress set writer.t7.1_outline — outline may start, expert-dependent sections (figure3/F4 narrative) blocked on author action",
+      "skill": "medical-agent-executor"
+    },
+    {
+      "date": "2026-10-09",
+      "event": "in_progress reverted to null (was writer.t7.1_outline running ahead of any Writer ledger — .writer/ appears at author_gate begin, not status); lifecycle_stage=writer retained (executor→writer gate passed). T7.1 begins with author_gate begin --phase 7_1.",
+      "skill": "medical-agent-executor"
+    },
+    {
+      "date": "2026-10-09",
+      "event": "Writer started: author_gate begin 7_1 (ledger established); F4 snapshot re-taken = Branch B (wording rules D9 bind expert-dependent sections); outline T7.1 starts now",
+      "skill": "medical-agent-writer"
+    },
+    {
+      "date": "2026-10-09",
+      "event": "审计五轮整改：7_5/7_6 rejected→reworked→resubmitted（citation_pool.json 建立，8 条三源cross_verified 引用入 Methods×14/Intro×2；[REF] 清零；§3.8 知情同意表述对齐仓库事实）；批量预授权违规确认并停止——7_5/7_6/7_7 全部停在 awaiting_author_confirmation 等真人逐节确认；QC 产物补规格路径 figure_table_qc_report.md",
+      "skill": "medical-agent-writer"
+    },
+    {
+      "date": "2026-10-21",
+      "event": "executor.phase3 BLOCKED: rule citations failed verification (run verify_rule_citations.py --report outputs/citation_verification_report.json to see failures)",
+      "skill": "medical-agent-executor"
+    },
+    {
+      "date": "2026-10-21",
+      "event": "executor.phase3 completed (citations verified)",
+      "skill": "medical-agent-executor"
+    },
+    {
+      "date": "2026-10-21",
+      "event": "phase3 re-gate PASSED after citation repair (turmeric DOI enriched 10.1016/j.jep.2017.07.022; SJW Soleymani curated out — Nicolussi BJP 2020 retained); rules sha a3b5847c re-frozen; LightRAG rebuild deferred per C11",
+      "skill": "medical-agent-executor"
+    },
+    {
+      "date": "2026-10-21",
+      "skill": "medical-agent-writer",
+      "event": "投稿前合规审计：master state 曾掉回 executor（writer 阶段全部缺失）——已改回 writer 并补齐 artifacts 指针"
+    },
+    {
+      "date": "2026-10-21",
+      "skill": "medical-agent-writer",
+      "event": "7_1 证据重做：figure2 四面板改为真实冻结数据（混淆矩阵/落差/跨轮稳定性），新增 figure5 失败形态图，删除专家一致性空挂与重复 figure5；7_1 QC 在规格路径 PASS"
+    },
+    {
+      "date": "2026-10-21",
+      "skill": "medical-agent-writer",
+      "event": "7_2 图注重写为五图终稿；7_4/7_5/7_6/7_7 分节重提（§3.5 落差改 v2.4、16 规则/37 引文、SHA a3b5847c）；7_8 双语稿重装（中文引用编号修正、重复图注重删、附录 A 37 条、表 5 补齐）"
+    },
+    {
+      "date": "2026-10-21",
+      "skill": "medical-agent-writer",
+      "event": "7_9 预生成投稿包（JMIR 指南联网抓取失败：404/Cloudflare 403/JS-only；按 skill 回退清单出快照并标注 UNVERIFIED），待作者确认 7_1-7_8 后正式开 7_9 门"
+    },
+    {
+      "date": "2026-10-21",
+      "skill": "medical-agent-writer",
+      "event": "图件内容整改（第三轮）：figure1/3/4 原为占位壳（图上印着 not auto-rendered），现 F1/F3 由 draw_schematics.py 重画、F4 改为评估设计双面板；投稿包改为期刊中立（未锁定期刊，候选 4 个），并修正打包残留旧图"
+    },
+    {
+      "date": "2026-10-22",
+      "skill": "medical-agent-writer",
+      "event": "投稿前可复现性审计与整改：重算全部头条数字（脚本 audit_claims_vs_artifacts.py）；修 R2-R8（31 例注释 κ=0.02 披露、表 5 重建 19 行英文、91.5→92.6、228/68→296、43/32→29/23、证据池 225/82·51、McNemar 口径、§3.9 拆 18/21+15/15）；按要求弱化临床医师面板（摘要删数字、3.9 改探索性）；R1 规则快照归档与表 3 精简仍待作者定"
+    },
+    {
+      "date": "2026-10-22",
+      "skill": "medical-agent-writer",
+      "event": "表 3 精简：正文表 3 由 80 行逐 seed 矩阵改为 16 行分层×方法汇总，完整矩阵移为 Table S1（docs/manuscript_supplementary/table_S1_per_seed_performance.md，随包提交）；§3.1 中英增加聚合口径注记（基线 record 级 n=1,165 / 系统 case 级 n=233，case 级直接 LLM 52.4%）；投稿包补充材料改为白名单，内部审计文档不再随包"
+    },
+    {
+      "date": "2026-10-22",
+      "skill": "medical-agent-writer",
+      "event": "逐图逐表对照 skill 规范：5 契约通过 JSON Schema（删除自定义 renderer 键）；图注补齐 Statistics/Abbreviations/面板描述（中英）；表重排为 1 注册表/2 规则/3 标签分布/4 根因/5 性能/6 消融并补 T6，引用顺序 1→6；修正 14 类→38 标签、106+21→106+27、落差符号约定；QC PASS"
+    },
+    {
+      "date": "2026-10-22",
+      "skill": "medical-agent-writer",
+      "event": "内部矛盾第三轮修复：§3.7 补 logistic 0.036（与摘要/中文稿一致）、§1 8→31、§2.7 补 31 例注释臂（4/31、24/31 UNKNOWN）、§2.2 版本对应改写、§3.6 1780→1895、附录按交付规则重建（16 规则/37 行、删除 sjw 2017、补姜黄）、H1 变量遮蔽修复、§3.3 口径、交叉引用、§2.5 n=61 移位、§3.8 增加规则单独 vs 全系统的透明框定；QC PASS"
+    },
+    {
+      "date": "2026-10-22",
+      "skill": "medical-agent-writer",
+      "event": "定稿两项：删除不可复现的 6/8 与 κ=0.385，只保留 31 例臂 4/31（κ=0.02，24/31 UNKNOWN）；恢复 SJW 2017 引文（双源核验），rules.yaml 回到 16 规则/38 引文，SHA 9ea0bd41，附录 38 行；摘要/§2.2/§3.8/§4/图 1 图注与契约中英同步"
+    },
+    {
+      "date": "2026-10-22",
+      "skill": "medical-agent-writer",
+      "event": "v2.4 KG 接入修复 + 全量重跑：7_1/7_2/7_4-7_8 按 author_gate 流程重新 submit（图 5 张/表 6 张/QC PASS、双语检查 OK、sections 反向抽取+组装器往返零差异）；待作者重新确认后 7_9 开闸"
+    },
+    {
+      "date": "2026-10-22",
+      "skill": "medical-agent",
+      "event": "state.json artifacts 修剪至 schema 允许键集（移除 ['figure_qc_report', 'submission_pkg']；信息保留于 history 与 methodology_version_table），修复 update_state.py 的 jsonschema 校验失败"
+    },
+    {
+      "date": "2026-10-22",
+      "event": "writer.t7_1 作者确认（v2.4，2026-10-22）",
+      "skill": "medical-agent-writer"
+    },
+    {
+      "date": "2026-10-22",
+      "event": "writer.t7_2 作者确认（v2.4，2026-10-22）",
+      "skill": "medical-agent-writer"
+    },
+    {
+      "date": "2026-10-22",
+      "event": "writer.t7_3 作者确认（v2.4，2026-10-22）",
+      "skill": "medical-agent-writer"
+    },
+    {
+      "date": "2026-10-22",
+      "event": "writer.t7_4 作者确认（v2.4，2026-10-22）",
+      "skill": "medical-agent-writer"
+    },
+    {
+      "date": "2026-10-22",
+      "event": "writer.t7_5 作者确认（v2.4，2026-10-22）",
+      "skill": "medical-agent-writer"
+    },
+    {
+      "date": "2026-10-22",
+      "event": "writer.t7_6 作者确认（v2.4，2026-10-22）",
+      "skill": "medical-agent-writer"
+    },
+    {
+      "date": "2026-10-22",
+      "event": "writer.t7_7 作者确认（v2.4，2026-10-22）",
+      "skill": "medical-agent-writer"
+    },
+    {
+      "date": "2026-10-22",
+      "event": "writer.t7_8 作者确认（v2.4，2026-10-22）",
+      "skill": "medical-agent-writer"
+    },
+    {
+      "date": "2026-10-22",
+      "event": "writer.t7_9 作者确认（v2.4，2026-10-22）",
+      "skill": "medical-agent-writer"
+    },
+    {
+      "date": "2026-10-22",
+      "event": "重审修复轮（作者授权）：cover letter/highlights 旧数字根修（37→38 引文；per-run 0.839-0.903→0.807-0.935；ECE 0.521/0.036→0.680/0.082 口径）、中英稿 §3.2 表5→表S1 引用、§2.5 补图4 正文引用、打包脚本 9 处硬编码修正、docx 重导出；7_4/7_5/7_8/7_9 按 author_gate 回炉待重确认",
+      "skill": "medical-agent"
+    },
+    {
+      "date": "2026-10-22",
+      "event": "配色统一轮（mingmu-2，NEJM/Lancet 锚定：主蓝 00468B/青 0099B4/砖红 BC3C29/橙 E18727/绿 20854E）：figstyle_mm 色板升级+渲染脚本灰阶收口+3 契约色板块同步；发现并以真入口 figures_v2.py 重渲 5 图（build_figures_local 为已废弃入口，误跑曾致 F1/F2/F3 占位壳回潮，已恢复）；F1 图内 37→38 citations；F2 面板 c xlim 1.06→1.30 修注释碰撞；visual-judge 三轮 5/5 PASS；投稿包与 zip 刷新；7_1/7_2/7_9 回炉待确认",
+      "skill": "medical-agent"
+    }
+  ]
+}

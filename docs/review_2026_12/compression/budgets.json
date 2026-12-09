@@ -1,0 +1,25 @@
+{
+ "budgets": {
+  "outputs/paper/sections/introduction.md": {
+   "now": 771,
+   "target": 520
+  },
+  "outputs/paper/sections/methods.md": {
+   "now": 2663,
+   "target": 1900
+  },
+  "outputs/paper/sections/results.md": {
+   "now": 3012,
+   "target": 2060
+  },
+  "outputs/paper/sections/discussion.md": {
+   "now": 1547,
+   "target": 1015
+  },
+  "outputs/paper/figure_legends.md": {
+   "now": 1319,
+   "target": 900
+  }
+ },
+ "note": "Per-file targets are allocations of the 6370-word total, not independent limits. results +10 and discussion +15 absorb words restored during the repair pass; the total (6358) remains under 6370."
+}

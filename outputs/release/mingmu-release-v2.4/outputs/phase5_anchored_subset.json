@@ -1,0 +1,25 @@
+{
+  "design": "A1 sensitivity analysis, v2.4 (record-level pooled over 5 seeds; case-level majority shown alongside)",
+  "anchored_n_items": 128,
+  "by_subset": {
+    "anchored": {
+      "n": 640,
+      "accuracy": 0.7484,
+      "high_sensitivity": 0.8113,
+      "under_warning_rate": 0.1297,
+      "case_n": 128,
+      "case_correct": 99,
+      "case_majority_accuracy": 0.7734
+    },
+    "design_table_only": {
+      "n": 525,
+      "accuracy": 1.0,
+      "high_sensitivity": null,
+      "under_warning_rate": 0.0,
+      "case_n": 105,
+      "case_correct": 105,
+      "case_majority_accuracy": 1.0
+    }
+  },
+  "note": "the manuscript quotes the case-level majority (77.3% anchored / 100% design-only); record-level pooled values are 0.84x for comparison"
+}

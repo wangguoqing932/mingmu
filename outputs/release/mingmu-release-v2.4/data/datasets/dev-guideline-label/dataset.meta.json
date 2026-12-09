@@ -1,0 +1,16 @@
+{
+  "id": "dev-guideline-label",
+  "role": "development",
+  "source_type": "guideline",
+  "source_ref": "FDA DailyMed 青光眼药物说明书 food/dietary 章节 + AAO PPP Primary Open-Angle Glaucoma (最新版) + 中国青光眼指南 + 机制文献池 (咖啡因×眼压/甘草×低钾/黄酮×CYP/OCT) — 与规则库同步构建",
+  "expected_size": 400,
+  "ground_truth_method": "label_guideline",
+  "independence_axis": "source",
+  "enabled": true,
+  "created_date": "2026-10-06",
+  "built_date": "2026-10-07",
+  "built_by": "scripts/build_dataset_dev.py (seed=20261007, reproducible)",
+  "n_cases": 321,
+  "pos_neg_ratio": "191:130",
+  "design_note": "gold=design-table max over co-firing rules (incl. escalation); engine must reproduce. n adjusted from template 400 to preserve pinned ~58:42 ratio under honest flag inventory (no synthetic flags); dormant rules R3/R11/R12 negative-covered only"
+}

@@ -1,0 +1,105 @@
+# Figure contract: Figure 4 — Evaluation design (v3.0)
+# Consumed by scripts/build_figures_local.py (panel-level csv_path).
+# Project: mingmu (明目)
+
+figure_id: figure4_evaluation_design
+title: "Evaluation design: what each dataset can and cannot support"
+figure_number: 4
+manuscript_section: Methods → 2.5 Evaluation datasets
+
+core_conclusion: >-
+  The four evaluation layers are deliberately unequal in size and in what their
+  labels mean: a large development set and a large consistency test carry
+  rule-derived grades, a label-absence negative-control layer carries no grade at
+  all, an out-of-scope layer is scored by rejection, and only a 31-case external
+  series carries literature-derived grades. Reporting a single pooled accuracy
+  over these layers would be meaningless, which is why every headline number is
+  reported per dataset.
+
+archetype: quantitative_grid
+
+panels:
+  - id: panel_a_cases_per_layer
+    role: primary
+    layout_template: horizontal_bar
+    layout: top
+    title: "Cases per evaluation layer"
+    content: >-
+      Number of cases in each layer: development 321, internal consistency test
+      233, negative-control pairs 186, out-of-scope rejection layer 115, external
+      in-scope case series 31.
+    plot_type: horizontal_bar
+    csv_path: outputs/figures/source_data/figure4_cases_per_layer.csv
+    y_axis: dataset
+    x_axis: n
+
+  - id: panel_b_grade_composition
+    role: primary
+    layout_template: stacked_bar
+    layout: bottom
+    title: "Reference-grade composition of the graded layers"
+    content: >-
+      Share of HIGH / MEDIUM / LOW reference grades in the three graded layers.
+      dev and intval grades are rule-derived (design labels); the inscope series
+      is literature-derived and currently provisional. The negative-control and
+      rejection layers are absent by design because they carry no risk grade.
+    plot_type: stacked_bar
+    csv_path: outputs/figures/source_data/figure4_grade_composition.csv
+    x_axis: proportion
+    stacks: [high, medium, low]
+    colors:
+      high: "#A23B33"
+      medium: "#D9A441"
+      low: "#6F9E8E"
+
+backend:
+  value: python
+  lock: true
+  fallback_policy: stop_and_report
+
+export:
+  dimensions_mm: [180, 120]
+  dpi: 600
+  formats: [svg, pdf, tiff, png]
+  editable_text: true
+  svg_fonttype: none
+  pdf_fonttype: 42
+  font_type: arial
+  font_size_range_pt: [6, 11]
+  line_width_range_pt: [0.5, 1.2]
+  color_mode: cmyk_friendly
+
+style:
+  theme: nmi_pastel
+  font_family: Arial
+  font_size_pt: 7
+  axes_linewidth: 0.8
+
+source_data:
+  csv_path: outputs/figures/source_data/figure4_cases_per_layer.csv
+  schema:
+    - column: dataset
+      values: [dev, intval, negval, layer1, inscope]
+    - column: n
+      note: "case counts; sum per layer, not per prediction"
+
+legend:
+  position: below
+  font_size_pt: 7
+  items:
+    - "Case counts, not prediction counts (predictions are 5 seeds x cases)"
+    - "Only the inscope series carries literature-derived grades (provisional)"
+
+accessibility:
+  alt_text: >-
+    Two panels: a bar chart of case counts for five evaluation layers, and a
+    stacked bar of reference-grade composition for the three graded layers.
+  color_blind_safe: true
+
+review_risks:
+  - id: unequal_layers
+    risk: "A reader may pool the five layers into one accuracy"
+    mitigation: "All headline metrics are reported per dataset; pooling is never done"
+  - id: design_labels
+    risk: "dev and intval grades come from the rule catalogue"
+    mitigation: "Scored as design conformance; anchored-subset sensitivity analysis disclosed"

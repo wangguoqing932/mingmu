@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>明目 · 专家评审系统</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #f5f7fa; color: #1a1a2e; }
+.header { background: #1a1a2e; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+.header h1 { font-size: 1.15rem; }
+.badge { background: #4ade80; color: #1a1a2e; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; }
+.container { max-width: 920px; margin: 2rem auto; padding: 0 1rem; }
+.card { background: white; border-radius: 8px; padding: 1.5rem; margin-bottom: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.card h2 { font-size: 1rem; color: #4338ca; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid #e5e7eb; }
+label { display: block; font-weight: 600; margin: 0.75rem 0 0.25rem; font-size: 0.875rem; }
+input[type=text], input[type=email], select, textarea { width: 100%; padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.875rem; }
+textarea { min-height: 70px; resize: vertical; }
+.btn { display: inline-block; padding: 10px 24px; border-radius: 6px; border: none; cursor: pointer; font-size: 0.875rem; font-weight: 600; margin: 0.5rem 0.25rem; }
+.btn-primary { background: #4338ca; color: white; }
+.btn-success { background: #16a34a; color: white; }
+.btn-outline { background: white; color: #4338ca; border: 1px solid #4338ca; }
+.case-box { border: 1px solid #e5e7eb; border-radius: 6px; padding: 1rem; margin: 0.75rem 0; background: #fafafa; }
+.case-box .meta { font-size: 0.75rem; color: #6b7280; margin-bottom: 0.5rem; }
+.scenario { font-size: 0.9rem; line-height: 1.7; padding: 0.6rem 0.8rem; background: #eef2ff; border-radius: 6px; margin: 0.6rem 0; }
+.report { font-size: 0.82rem; line-height: 1.65; white-space: pre-wrap; padding: 0.8rem; background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; max-height: 320px; overflow-y: auto; }
+.evid { font-size: 0.75rem; color: #374151; background: #f9fafb; border-left: 3px solid #6366f1; padding: 6px 10px; margin: 4px 0; border-radius: 0 4px 4px 0; }
+.radio-group { display: flex; gap: 1.2rem; margin: 0.4rem 0 0.6rem; flex-wrap: wrap; }
+.radio-group label { font-weight: 400; display: flex; align-items: center; gap: 4px; cursor: pointer; margin: 0; }
+.progress-bar { height: 6px; background: #e5e7eb; border-radius: 3px; overflow: hidden; margin: 0.4rem 0; }
+.progress-bar .fill { height: 100%; background: #4338ca; transition: width 0.3s; }
+.nav { display: flex; justify-content: space-between; align-items: center; margin: 1rem 0; }
+.hidden { display: none; }
+.stat { display: inline-block; text-align: center; padding: 1rem 1.5rem; background: #f0fdf4; border-radius: 8px; margin: 0.5rem; }
+.stat .num { font-size: 1.8rem; font-weight: 700; color: #16a34a; }
+.stat .label { font-size: 0.75rem; color: #6b7280; }
+.section-tab { display: inline-block; padding: 6px 14px; border-radius: 6px; font-size: 0.8rem; margin-right: 8px; background: #e5e7eb; color: #374151; }
+.section-tab.active { background: #4338ca; color: white; font-weight: 600; }
+.secbar { margin-bottom: 1rem; text-align: center; }
+.guide { font-size: 0.8rem; color: #374151; background: #f0f9ff; border-radius: 4px; padding: 6px 10px; margin: 6px 0; }
+</style>
+</head>
+<body>
+<div class="header"><h1>🧬 明目 · 专家评审系统</h1><span class="badge">v3.0 · 报告评审 + 病例判级</span></div>
+<div class="container">
+
+<div class="card" id="step-info">
+<h2>① 专家信息</h2>
+<label>姓名 *</label><input type="text" id="exp-name" placeholder="您的姓名">
+<label>职称 / 机构（选填）</label><input type="text" id="exp-title" placeholder="如：主任医师 / XX医院眼科">
+<label>专业方向（选填）</label>
+<select id="exp-field"><option>眼科/青光眼</option><option>临床药学</option><option>眼科药学</option><option>其他</option></select>
+<label>邮箱（选填）</label><input type="email" id="exp-email" placeholder="用于结果回传确认">
+<label>知情说明</label>
+<p style="font-size:0.8rem;color:#4b5563;line-height:1.6;background:#fffbeb;border-radius:6px;padding:8px 10px;">
+本评审包含两部分：<b>第一部分（30 份）</b>：阅读筛查系统给出的风险评估报告样例，评价其临床可接受性、解释合理性与对决策的影响——报告质量本身即评审对象，无需判断客观真值；<b>第二部分（20 例）</b>：独立判断食物-药物组合的风险等级（附材料）。所有内容保密，标注以独立判断为准，无需猜测出题意图。</p>
+<button class="btn btn-primary" onclick="startSession()">开始评审 →</button>
+</div>
+
+<div id="step-work" class="hidden">
+<div class="secbar"><span class="section-tab" id="tabA">第一部分 · 报告评审</span><span class="section-tab" id="tabB">第二部分 · 病例判级</span></div>
+<div class="progress-bar"><div class="fill" id="progress-fill" style="width:0%"></div></div>
+<div style="text-align:center; font-size:0.8rem; color:#6b7280; margin-bottom:1rem;">已完成 <span id="done-count">0</span> / <span id="total-count">0</span> 条（两部分合计）</div>
+<div class="card" id="case-card">
+<div id="case-content"></div>
+<div class="nav">
+<button class="btn btn-outline" onclick="nav(-1)">← 上一条</button>
+<span id="case-counter" style="font-size:0.8rem;color:#6b7280;"></span>
+<button class="btn btn-primary" onclick="nav(1)">下一条 →</button>
+</div>
+</div>
+<button class="btn btn-success" onclick="exportResults()" id="export-btn" style="width:100%; margin-top:0.5rem;">📥 导出评审结果 (JSON)</button>
+<p style="font-size:0.75rem;color:#9ca3af;text-align:center;margin-top:0.5rem;">中途可关闭页面稍后继续（请勿清除浏览器数据）；完成后务必导出并回传。</p>
+</div>
+
+<div id="step-done" class="hidden">
+<div class="card" style="text-align:center; padding:3rem;">
+<h2>✅ 评审完成</h2>
+<div id="done-stats"></div>
+<p style="margin:1.5rem 0; color:#6b7280;">结果文件已下载。请将 JSON 文件发送回项目组。</p>
+<button class="btn btn-primary" onclick="location.reload()">重新开始</button>
+</div>
+</div>
+</div>
+<script>
+const DATA = __DATA__;
+const A = DATA.vignettes || [];        // 30 report reviews
+const B = DATA.pairs || [];            // 20 pair judgments
+const LS_KEY = 'mingmu_ann_v3', LS_EXP = 'mingmu_expert_v3';
+let annotations = {};
+try { annotations = JSON.parse(localStorage.getItem(LS_KEY) || '{}') || {}; } catch (e) { annotations = {}; }
+let expertInfo = {};
+function persist() { try { localStorage.setItem(LS_KEY, JSON.stringify(annotations)); } catch (e) {} }
+let list = [];                         // combined worklist
+let idx = 0;
+function startSession() {
+  const name = document.getElementById('exp-name').value.trim();
+  if (!name) { alert('请填写姓名后开始'); return; }
+  expertInfo = { name, title: document.getElementById('exp-title').value.trim(), field: document.getElementById('exp-field').value, email: document.getElementById('exp-email').value.trim() };
+  try { localStorage.setItem(LS_EXP, JSON.stringify(expertInfo)); } catch (e) {}
+  list = A.map(function(v){ return { kind: 'report', d: v, id: v.vignette_id }; })
+       .concat(B.map(function(p){ return { kind: 'pair', d: p, id: p.case_id }; }));
+  document.getElementById('step-info').classList.add('hidden');
+  document.getElementById('step-work').classList.remove('hidden');
+  document.getElementById('total-count').textContent = list.length;
+  // 恢复进度：跳到最后一条未完成处
+  var done = Object.keys(annotations).length;
+  var firstUnfinished = list.findIndex(function(x){ return !annotations[x.id]; });
+  render(done > 0 ? (firstUnfinished < 0 ? 0 : firstUnfinished) : 0);
+}
+function render(i) {
+  saveCurrent();
+  idx = Math.max(0, Math.min(i, list.length - 1));
+  const item = list[idx], c = item.d;
+  const prev = annotations[item.id] || {};
+  let html = '';
+  if (item.kind === 'report') {
+    const sr = c.system_report;
+    html += '<div class="meta">报告编号 ' + c.vignette_id + '</div>';
+    html += '<div class="guide">第一部分 · 报告评审：请阅读下方系统报告，评价其质量。报告质量本身即评审对象。</div>';
+    html += '<div class="scenario"><b>临床情景：</b>' + c.scenario + '</div>';
+    html += '<div class="report">' + (sr.report_text || ('风险等级：' + sr.risk_level)) + '</div>';
+    if (sr.evidence && sr.evidence.length) {
+      html += '<details style="margin:0.5rem 0;"><summary style="font-size:0.78rem;color:#6b7280;cursor:pointer;">引用证据条目（' + sr.evidence.length + ' 条）</summary>';
+      sr.evidence.forEach(function(e){ html += '<div class="evid"><b>[' + e.ev_id + ']</b> (' + (e.level||'-') + ', ' + (e.source||'') + ') ' + (e.title||'') + '<br>' + (e.text||'') + '</div>'; });
+      html += '</details>';
+    }
+    html += '<label>1. 该报告的建议临床上是否可接受？ *</label><div class="radio-group">'
+         +  ['可接受','需修改后可接受','不可接受'].map(function(o,rk){ return '<label><input type="radio" name="accept" value="' + o + '"' + (prev.accept===o?' checked':'') + '> ' + o + '</label>'; }).join('') + '</div>';
+    html += '<label>2. 机制解释的合理性（1=不合理，5=合理） *</label><div class="radio-group">'
+         +  [1,2,3,4,5].map(function(n){ return '<label><input type="radio" name="rationale_score" value="' + n + '"' + (prev.rationale_score==n?' checked':'') + '> ' + n + '</label>'; }).join('') + '</div>';
+    html += '<label>3. 该报告是否会改变您对患者的管理建议？ *</label><div class="radio-group">'
+         +  ['会改变我的建议','不会改变','不确定'].map(function(o){ return '<label><input type="radio" name="impact" value="' + o + '"' + (prev.impact===o?' checked':'') + '> ' + o + '</label>'; }).join('') + '</div>';
+    html += '<label>4. 具体意见（可选，若选"不可接受/会改变"请简述）</label><textarea id="case-notes" placeholder="如：建议的监测频率应更具体……">' + (prev.notes||'') + '</textarea>';
+  } else {
+    html += '<div class="meta">' + c.case_id + (c.pmid ? ' | PMID: ' + c.pmid : '') + (c.year ? ' | ' + c.year : '') + '</div>';
+    html += '<div class="guide">第二部分 · 病例判级：请阅读材料，独立判断该食物-药物组合的相互作用风险等级。题目类型多样，无需猜测出题意图。</div>';
+    if (c.food) html += '<p style="margin:0.4rem 0;"><b>食物/草药:</b> ' + c.food + (c.food_en ? ' <span style="color:#6b7280;">(' + c.food_en + ')</span>' : '') + ' ｜ <b>药物:</b> ' + c.drug + (c.drug_en ? ' <span style="color:#6b7280;">(' + c.drug_en + ')</span>' : '') + '</p>';
+    if (c.title) html += '<p style="margin:0.4rem 0;"><b>标题:</b> ' + c.title + '</p>';
+    if (c.abstract_zh) {
+      html += '<div class="report" style="max-height:200px;"><b>中文译文（机翻辅助，以原文为准）:</b><br>' + c.abstract_zh + '</div>';
+      html += '<details style="margin:6px 0;"><summary style="font-size:0.75rem;color:#6b7280;cursor:pointer;">查看英文原文</summary><div class="report">' + (c.abstract||'') + '</div></details>';
+    } else if (c.abstract) {
+      html += '<div class="report"><b>摘要:</b> ' + c.abstract + '</div>';
+    }
+    html += '<label>您的判定：该组合的相互作用风险等级是？ *</label><div class="radio-group">'
+         +  ['high','medium','low','unknown'].map(function(l){ return '<label><input type="radio" name="level" value="' + l + '"' + (prev.level===l?' checked':'') + '> ' + l.toUpperCase() + '</label>'; }).join('') + '</div>';
+    html += '<label>备注（可选）</label><textarea id="case-notes" placeholder="如有补充意见…">' + (prev.notes||'') + '</textarea>';
+  }
+  document.getElementById('case-content').innerHTML = html;
+  document.getElementById('case-counter').textContent = (idx+1) + '/' + list.length;
+  document.getElementById('tabA').className = 'section-tab' + (item.kind==='report' ? ' active' : '');
+  document.getElementById('tabB').className = 'section-tab' + (item.kind==='pair' ? ' active' : '');
+  updateProgress();
+}
+function saveCurrent() {
+  if (!list.length) return;
+  const item = list[idx]; if (!item) return;
+  const c = item.d, el = id => document.getElementById(id);
+  const notes = el('case-notes') ? el('case-notes').value : '';
+  let rec = annotations[item.id] || { id: item.id, kind: item.kind, notes: '' };
+  rec.notes = notes;
+  if (item.kind === 'report') {
+    const g = n => { let v=''; document.querySelectorAll('input[name="'+n+'"]').forEach(function(r){ if (r.checked) v = r.value; }); return v; };
+    rec.accept = g('accept'); rec.rationale_score = g('rationale_score'); rec.impact = g('impact');
+    if (rec.accept && rec.rationale_score && rec.impact) annotations[item.id] = rec;
+  } else {
+    const g = n => { let v=''; document.querySelectorAll('input[name="'+n+'"]').forEach(function(r){ if (r.checked) v = r.value; }); return v; };
+    rec.level = g('level');
+    if (rec.level) annotations[item.id] = rec;
+  }
+  persist();
+  updateProgress();
+}
+function nav(step) { saveCurrent(); render(idx + step); }
+function updateProgress() {
+  const done = Object.keys(annotations).length;
+  document.getElementById('done-count').textContent = done;
+  document.getElementById('progress-fill').style.width = (done / list.length * 100) + '%';
+}
+function exportResults() {
+  saveCurrent();
+  const done = Object.keys(annotations).length;
+  if (done < list.length * 0.8 && !confirm('还有 ' + (list.length - done) + ' 条未完成，确认导出？')) return;
+  const reviews = [], judgments = [];
+  Object.values(annotations).forEach(function(a){ (a.kind === 'report' ? reviews : judgments).push(a); });
+  const result = { expert: expertInfo, timestamp: new Date().toISOString(),
+                   report_reviews: reviews, pair_judgments: judgments };
+  const blob = new Blob([JSON.stringify(result, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'mingmu_expert_v3_' + expertInfo.name + '_' + Date.now() + '.json';
+  a.click();
+  document.getElementById('step-work').classList.add('hidden');
+  document.getElementById('step-done').classList.remove('hidden');
+  document.getElementById('done-stats').innerHTML =
+    '<div class="stat"><div class="num">' + reviews.length + '</div><div class="label">报告评审</div></div>'
+    + '<div class="stat"><div class="num">' + judgments.length + '</div><div class="label">病例判级</div></div>'
+    + '<div class="stat"><div class="num">' + list.length + '</div><div class="label">总条数</div></div>';
+}
+// 页面加载：回填专家信息 + 提示已恢复的进度
+(function initRestore() {
+  try {
+    const ex = JSON.parse(localStorage.getItem(LS_EXP) || 'null');
+    if (ex) {
+      document.getElementById('exp-name').value = ex.name || '';
+      document.getElementById('exp-title').value = ex.title || '';
+      document.getElementById('exp-email').value = ex.email || '';
+    }
+  } catch (e) {}
+  const done = Object.keys(annotations).length;
+  if (done > 0) {
+    const hint = document.createElement('p');
+    hint.style.cssText = 'font-size:0.8rem;color:#16a34a;background:#f0fdf4;border-radius:6px;padding:8px 10px;';
+    hint.textContent = '已检测到本机上次进度：' + done + ' / ' + (A.length + B.length) + ' 条已完成。填写姓名后将从上次位置继续（请勿清除浏览器数据）。';
+    const btn = document.querySelector('#step-info button');
+    document.getElementById('step-info').insertBefore(hint, btn);
+  }
+})();
+</script>
+</body>
+</html>
