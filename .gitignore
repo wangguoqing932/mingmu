@@ -51,3 +51,8 @@ mingmu_build/
 
 # 一次性诊断脚本（下划线开头，非流水线代码）
 scripts/_*.py
+
+# 保密材料：三位审稿人的意见原文与修回工作底稿（稿件 10922879 评审期内不得公开）
+docs/review_2026_12/*
+!docs/review_2026_12/CANONICAL_NUMBERS.md
+!docs/review_2026_12/CANONICAL_NUMBERS.json

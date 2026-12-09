@@ -44,6 +44,11 @@ request.
   participants' names. The redacted, code-level responses are in
   `docs/manuscript_supplementary/questionnaire_items_responses.csv`, which is the version
   reported in the manuscript.
+- **The peer-review correspondence is not included.** While the manuscript is under review,
+  the reviewers' reports and our point-by-point response are confidential to the authors and
+  the editorial office. `docs/review_2026_12/` therefore holds no reviewer text on this
+  branch; the one file kept from that directory is `CANONICAL_NUMBERS.md` (with its `.json`),
+  the table of numbers the audit script checks against, which quotes no review material.
 - Local build caches, LibreOffice profiles and one-off diagnostic scripts are excluded; see
   `.gitignore`.
 
