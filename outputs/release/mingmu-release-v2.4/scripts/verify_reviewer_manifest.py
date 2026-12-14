@@ -108,12 +108,21 @@ def main() -> int:
             print(f"  MISSING {rel}")
             missing += 1
             continue
-        got = hashlib.sha256(f.read_bytes()).hexdigest()
+        raw = f.read_bytes()
+        got = hashlib.sha256(raw).hexdigest()
         if got == digest:
             ok += 1
         else:
-            print(f"  MISMATCH {rel}\n    manifest {digest}\n    actual   {got}")
-            bad += 1
+            # Git line-ending conversion (core.autocrlf) can change CRLF/LF bytes on
+            # checkout; accept the same content in either line-ending convention.
+            lf = raw.replace(bytes([13, 10]), bytes([10]))
+            crlf = lf.replace(bytes([10]), bytes([13, 10]))
+            if (hashlib.sha256(lf).hexdigest() == digest
+                    or hashlib.sha256(crlf).hexdigest() == digest):
+                ok += 1
+            else:
+                print(f"  MISMATCH {rel}  manifest {digest}  actual {got}")
+                bad += 1
     actual = {p.relative_to(PKG).as_posix() for p in PKG.rglob("*")
               if p.is_file() and p.relative_to(PKG).as_posix() != "MANIFEST.md"}
     unlisted = sorted(actual - listed)
