@@ -54,11 +54,40 @@ def strip_draft_notes(text: str) -> str:
     return t.strip()
 
 
+def strip_production_notes(text: str) -> str:
+    """Remove build-time figure production metadata from the manuscript (BUILD-04).
+
+    The legend source keeps the figure-number -> file-stem mapping for the repository
+    (gate R2-8 reads it there), but the submitted manuscript and its PDF/DOCX must not
+    carry it: figure numbers are conveyed by the legends themselves and the mapping is
+    internal production information.
+    """
+    text = re.sub(r"\nFigure files:[\s\S]*?(?=\n---|\n## |\Z)", "", text)
+    text = re.sub(r"\n## Figure number to file mapping[\s\S]*\Z", "", text)
+    return text.strip()
+
+
 def main() -> int:
     pool = json.loads((P / "citation_pool.json").read_text(encoding="utf-8"))
     pool_by = {e["pool_id"]: e for e in pool["entries"]}
     # 参考文献元数据：只认实查结果，缺一条就中止，绝不退回"题名+期刊"的残缺格式
     meta = json.loads((P / "reference_meta.json").read_text(encoding="utf-8"))
+    # Crossref records that are incomplete or carry the wrong author order; corrected
+    # against the PubMed record named in the comment (the DOIs resolve to the same paper).
+    _META_FIX = {
+        "POOL-glaucoma-quigley": {  # PMID 16488940: Quigley HA, Broman AT
+            "authors": [{"family": "Quigley", "given": "H A"},
+                        {"family": "Broman", "given": "A T"}]},
+        "POOL-glaucoma-adherence": {"volume": "15"},  # PMID 34239297 (Crossref: "Volume 15")
+        "POOL-caffeine-iop": {  # PMID 22140308: Chandra P, Gaur A, Varma S; vol 5
+            "authors": [{"family": "Chandra", "given": "P"},
+                        {"family": "Gaur", "given": "A"},
+                        {"family": "Varma", "given": "S"}],
+            "volume": "5", "page": "1623-1629"},
+    }
+    for _pid, _fix in _META_FIX.items():
+        if _pid in meta:
+            meta[_pid].update(_fix)
     style = json.loads((P / "reference_style.json").read_text(encoding="utf-8"))
 
     def _split(name: dict) -> tuple[str, str]:
@@ -81,38 +110,68 @@ def main() -> int:
             return style[pid]["group_author"]
         return _split(meta[pid]["authors"][0])[0]
 
-    def intext(pid: str) -> str:
-        if style[pid].get("group_author"):
-            return f"{style[pid]['group_author']}, {_year(pid)}"
-        fams = [_split(a)[0] for a in meta[pid]["authors"]]
-        if len(fams) == 1:
-            return f"{fams[0]}, {_year(pid)}"
-        if len(fams) == 2:
-            return f"{fams[0]} and {fams[1]}, {_year(pid)}"
-        return f"{fams[0]} et al., {_year(pid)}"
+    def _initials_compact(given: str) -> str:
+        """Lancet/Vancouver initials: 'Christina S.' -> 'CS', 'J. Malcolm O.' -> 'JMO'."""
+        out = []
+        for part in [p for p in re.split(r"\s+", given.strip()) if p]:
+            out.append("".join(s[0].upper() for s in part.split("-") if s))
+        return "".join(out)
+
+    def _pages(page: str) -> str:
+        """Abbreviate the end page: 1777-1798 -> 1777-98, 523-530 -> 523-30."""
+        p = (page or "").strip().replace("–", "-")
+        m = re.match(r"^([A-Za-z]*)(\d+)-([A-Za-z]*)(\d+)$", p)
+        if not m:
+            return p.replace("-", "–")
+        pre1, a, pre2, b = m.group(1), m.group(2), m.group(3), m.group(4)
+        prefix = pre1 if pre1 == pre2 else pre1
+        if len(a) != len(b):
+            return f"{prefix}{a}–{pre2}{b}"
+        keep = 0
+        while keep < len(b) and a[keep] == b[keep]:
+            keep += 1
+        return f"{prefix}{a}–{b[keep:] if keep else b}"
 
     def ref_entry(pid: str) -> str:
+        """Lancet/Vancouver numbered entry: authors. title. Journal year; volume: pages. doi."""
         st, m = style[pid], meta[pid]
         if st.get("group_author"):
             names = st["group_author"]
         else:
-            nm = [_split(a) for a in m["authors"]]
-            listed = [f"{st.get('family_fix', {}).get(fam, fam)}, {_initials(giv)}" for fam, giv in nm]
-            if len(nm) > 6:  # Frontiers: more than six authors -> first six, then et al.
-                names = ", ".join(listed[:6]) + ", et al."
-            elif len(nm) > 1:
-                names = ", ".join(listed[:-1]) + ", and " + listed[-1]
-            else:
-                names = listed[0]
+            listed = []
+            for a in meta[pid]["authors"]:
+                fam, giv = _split(a)
+                _name = f"{st.get('family_fix', {}).get(fam, fam)} {_initials_compact(giv)}".strip()
+                listed.append(_name)
+            names = ", ".join(listed[:6]) + (", et al" if len(listed) > 6 else "")
         # 题名以 ? 或 ! 结尾时不再补句点（避免 "consequences?."）
         end = "" if st["title"].endswith(("?", "!")) else "."
-        return f"{names} ({_year(pid)}). {st['title']}{end} {st['container']}{st['locator']} doi: {m['doi']}"
+        journal = re.sub(r"\s+", " ", re.sub(r"\.", "", st["container"])).strip()
+        year = _year(pid)
+        vol = re.sub(r"^Volume\s+", "", (m.get("volume") or "").strip())
+        art = (m.get("article_number") or "").strip()
+        page = (st.get("page_fix") or m.get("page") or "").strip()
+        if m.get("type") == "proceedings-article":
+            return (f"{names}. {st['title']}{end} In: {journal}; {year}. "
+                    f"p. {_pages(page)}. doi: {m['doi']}")
+        if art:
+            loc = f"{year}; {vol}: {art}."
+        elif page and vol:
+            loc = f"{year}; {vol}: {_pages(page)}."
+        elif page:
+            loc = f"{year}: {_pages(page)}."
+        elif vol:
+            loc = f"{year}; {vol}."
+        else:
+            loc = f"{year}."
+        return f"{names}. {st['title']}{end} {journal} {loc} doi: {m['doi']}"
 
     intro = strip_draft_notes(read("introduction.md"))
     methods = strip_draft_notes(read("methods.md"))
     results = strip_draft_notes(read("results.md"))
     disc = strip_draft_notes(read("discussion.md"))
     legends_raw = strip_draft_notes(read("figure_legends.md"))
+    legends_raw = strip_production_notes(legends_raw)
     # EN 主稿只留英文半段（中文半段归 manuscript.md 图注节，保证双语计数一致）
     legends_raw = re.sub(
         r"\*\*图 [0-9][^\n]*(?:\n(?!\*\*Figure|\*\*图)[^\n]*)*",
@@ -124,36 +183,50 @@ def main() -> int:
     seen: list[str] = []
     pat = re.compile(r"(?P<pre>\)\s*)?\[POOL-([a-z0-9-]+(?:\s*,\s*POOL-[a-z0-9-]+)*)\]")
 
+    nums: dict[str, int] = {}
+
     def _repl(m: re.Match) -> str:
-        cites = []
+        keys = []
         for pid in m.group(2).split(","):
             key = "POOL-" + pid.strip().removeprefix("POOL-")
             if key not in pool_by:
                 raise SystemExit(f"[assemble] 池中无 {key}")
             if key not in seen:
                 seen.append(key)
-            cites.append(intext(key))
-        inner = "; ".join(cites)
+            if key not in nums:
+                nums[key] = len(nums) + 1
+            keys.append(key)
+        inner = ",".join(str(nums[k]) for k in keys)
         pre = m.group("pre")
         if pre is not None and m.string[m.start("pre") - 1:m.start("pre")] != "(":
-            return f"; {inner})"  # "(… ) [POOL-x]" → "(…; 作者, 年份)"
-        return f"({inner})"
+            return f")^[{inner}]"  # "(… ) [POOL-x]" → "(…)^[n]"
+        return f"^[{inner}]"
+
+    def _tidy_sup(text: str) -> str:
+        """Join adjacent markers (^[3]^[4] -> ^[3,4]) and drop the space before them."""
+        text = re.sub(r"[ 	]+\^\[", "^[", text)
+        prev = None
+        while prev != text:
+            prev = text
+            text = re.sub(r"\^\[([0-9,]+)\]\^\[([0-9,]+)\]", lambda mm: "^[" + mm.group(1) + "," + mm.group(2) + "]", text)
+        return text
 
     intro = pat.sub(_repl, intro)
     methods = pat.sub(_repl, methods)
     results = pat.sub(_repl, results)
     disc = pat.sub(_repl, disc)
     legends_raw = pat.sub(_repl, legends_raw)
+    intro, methods, results, disc, legends_raw = map(_tidy_sup, (intro, methods, results, disc, legends_raw))
 
     missing_meta = [p for p in set(seen) if p not in meta or p not in style]
     assert not missing_meta, f"[assemble] 缺实查元数据/样式，先跑 fetch_reference_meta.py：{missing_meta}"
 
-    # References 节（Harvard：第一作者姓氏字母序，同年再按题名）
-    ordered = sorted(set(seen), key=lambda p: (_first_surname(p).lower(), _year(p), style[p]["title"].lower()))
+    # References 节（Lancet 式：按正文首次引用顺序编号，正文用上标数字）
+    ordered = sorted(set(seen), key=lambda p: nums[p])
     refs = ["## References", ""]
-    for pid in ordered:
+    for i, pid in enumerate(ordered, 1):
         mark = "" if pool_by[pid].get("cross_verified") else " [UNVERIFIED — must not appear]"
-        refs.append(ref_entry(pid) + mark)
+        refs.append(f"{i} {ref_entry(pid)}{mark}")
     refs_block = "\n".join(refs)
 
     # 断言：无池标记残留（对实际组装的四节 + 图注计数）
@@ -173,72 +246,70 @@ def main() -> int:
     )
 
     abstract = (
-        "Background: Glaucoma patients on lifelong therapy routinely use medicinal foods and "
-        "herbs, yet we did not identify an ophthalmology-specialised food–drug interaction "
-        "(FDI) screening tool, and direct large language model (LLM) answering returns fluent, "
-        "untraceable advice. Methods: Mingmu is a three-layer research prototype: a "
-        "deterministic rule engine (16 rules, 38 verified citations) sets the risk grade; "
-        "risk-guided graph retrieval (1,867 nodes, 2,342 edges) supplies evidence; and an LLM "
-        "arbiter holds a bounded ±1 revision authority that does not recompute the rule-derived "
-        "grade and cannot downgrade a patient-factor-backed HIGH verdict. Four datasets were "
-        "scored separately: internal consistency (233 vignettes), rejection (115 literature "
-        "cases), negative controls (186 label-absence pairs) and 31 external items (7 case "
-        "reports, 24 registry-scope pairs). Results: Internal consistency, scored as design "
-        "conformance, gave 0.876 (95% CI 0.833–0.914), sensitivity 0.811 and under-warning "
-        "6.4%. In the catalogue conformance test, on 24 catalogue-consistency pairs "
-        "(catalogue-derived reference, not externally verified) the rule layer scored 24/24 by "
-        "construction and the full system 23/24. The "
-        "rejection layer returned UNKNOWN for all 115 out-of-scope cases, and negative controls "
-        "raised no alert in 930/930 predictions (specificity 1.00 by construction), versus "
-        "90.8% specificity and 48.5% rejection for direct LLM answering. The only external "
-        "evidence is a literature-derived case series (n = 7, provisional reference): 7/7 at "
-        "case-level majority (32/35 predictions) versus 6/7 for graph retrieval, 4/7 for "
-        "direct LLM answering and 0/7 for keyword retrieval; with seven cases no between-method "
-        "difference is resolvable. All 15 arbiter revisions on the catalogue pairs were "
-        "harmful, so rule-only is the deployable default and the arbiter optional, its net "
-        "benefit unestablished; a turmeric–tacrolimus gap was found and repaired. Raw "
-        "calibration error was 0.680; archived logistic recalibration (0.082) is for reporting "
-        "only, not deployed and not used in any clinical decision. Conclusions: Mingmu is a "
-        "research prototype: within the evaluated layers it produced no out-of-scope grading "
-        "and no alert on the 186 matched negative controls, but no safety claim extends beyond "
-        "these datasets. No comparative claim is supported; external grading evidence is a "
-        "seven-case literature-derived series and the reference standard remains provisional."
+        "Background: Glaucoma patients on lifelong therapy use medicinal foods and herbs. "
+        "No ophthalmology-specialised food–drug interaction screening tool was identified, "
+        "and direct large language model (LLM) answering is fluent but untraceable. "
+        "Methods: Mingmu is a three-layer research prototype. A deterministic rule engine (16 rules, "
+        "41 citations) sets the risk grade. Risk-guided graph retrieval (1,867 nodes, 2,342 edges) "
+        "supplies evidence. An LLM arbiter holds bounded ±1 revision authority and cannot downgrade "
+        "a patient-factor-backed HIGH verdict. Four datasets were scored separately: internal "
+        "consistency (233 vignettes), rejection (115 literature cases), negative controls (186 "
+        "label-absence pairs) and a 31-item external series (7 case reports, 24 registry "
+        "pairs). Results: The system reproduced its design reference on 87.6% of vignettes at "
+        "case-level majority over five seeds (95% CI 0.833–0.914), with high-risk sensitivity 0.811 "
+        "and under-warning 6.4%: design conformance. It declined to grade all 115 out-of-scope cases "
+        "and stayed silent on 930/930 negative-control predictions, guaranteed by construction, "
+        "whereas direct LLM answering asserted a grade on 51.5% of out-of-scope predictions and "
+        "raised false alerts on 9.2% of negative controls. On seven published case reports, the only "
+        "external evidence, it matched the provisional reference on 7/7 at case-level majority (32/35 "
+        "predictions), against 6/7 for graph retrieval, 4/7 for direct LLM answering and 0/7 for "
+        "keyword retrieval; with seven cases, no difference is resolvable. Excluding the remediation "
+        "case and two qualified references leaves four cases (4/4 at majority; 19/20 predictions). A "
+        "matched ablation placed grading in the rule layer: rules alone scored 24/24 on the "
+        "catalogue-consistency pairs against the full system's 23/24 and were more stable. The "
+        "arbiter's net benefit is not established, so rule-only underlies the deterministic results "
+        "reported here; the shipped configuration and demo now default to it (arbiter opt-in). "
+        "Confidence was poorly calibrated (expected calibration error 0.680); a logistic "
+        "recalibration (0.082) is archived for reporting only and was not deployed. Conclusions: A "
+        "small, cited rule layer can grade ophthalmic food–drug interactions so that every verdict "
+        "is traceable, and scope-gating is a designed behaviour rather than evidence of clinical "
+        "safety. The evaluation is preliminary: seven case reports carry the external claim, and the "
+        "reference standard is provisional."
     )
 
     DECLARATIONS = (
         "## Ethics statement\n\n"
-        "**Ethical approval was not required for the studies involving humans.** The study used "
-        "only publicly available secondary data — published case reports, public drug labels, "
-        "clinical practice guideline text and a publicly documented food–herb catalogue — and "
-        "involved no patients, no patient-level data, no human tissue and no clinical "
-        "intervention. Secondary analysis of published data does not constitute human-subjects "
-        "research under the Declaration of Helsinki or the Chinese Measures for Ethical Review "
-        "of Life Science and Medical Research Involving Humans, so ethical review was not "
-        "required. The only human involvement was an anonymous professional-opinion exercise: "
-        "three licensed clinicians rated 20 hypothetical, non-patient advice vignettes and 12 "
-        "open-book grading items (seven published cases and five catalogue-derived "
-        "combinations), all with no identifiable data, which also does not constitute "
-        "human-subjects research. All three were resident-level physicians with three years' "
-        "clinical experience, and no sub-specialty differentiation was recorded; these are "
-        "reported only in aggregate. The study was conducted in accordance with local "
-        "legislation and institutional requirements. Written informed consent for participation "
-        "was not required because no identifiable personal data were collected: the raters "
-        "returned their responses anonymously and are reported under the pseudonymous codes "
-        "A–C; no name, contact detail or other identifier is published.\n\n"
+        "Ethical approval was not required for the studies involving humans because the study used "
+        "only publicly available secondary data — published case reports, public drug labels, clinical "
+        "practice guideline text and a publicly documented food–herb catalogue — and involved no "
+        "patients, no patient-level data, no human tissue and no clinical intervention. Secondary "
+        "analysis of published data does not constitute human-subjects research under the Declaration "
+        "of Helsinki or the Chinese Measures for Ethical Review of Life Science and Medical Research "
+        "Involving Humans, so ethical review was not required. The only human involvement was a "
+        "professional-opinion exercise: three licensed clinicians recruited by author referral rated "
+        "20 hypothetical, non-patient advice vignettes and 12 open-book grading items (seven published "
+        "cases and five catalogue-derived combinations) without patient data; this also does not "
+        "constitute human-subjects research. The study was conducted in accordance with local "
+        "legislation and institutional requirements. Written informed consent for participation was "
+        "not required because no identifiable personal data were analysed or published: the "
+        "instrument's one identity field, a free-text name used only to distinguish and resume "
+        "responses, was not used in the analysis, responses are reported under the codes A–C, and no "
+        "name, contact detail or other identifier is published. All three were resident-level "
+        "physicians with three years' clinical experience (rank and years summarised and supplied by "
+        "the corresponding author after the study), and no sub-specialty differentiation was recorded; "
+        "these are reported only in aggregate.\n\n"
         "## Data availability statement\n\n"
-        "The frozen artefacts underlying every number in this article are supplied with the "
-        "submission as a reviewer package (`reviewer_package/`): the rule catalogue and its "
-        "citation mapping, the arbiter and annotator prompts, the prediction files, the "
-        "scoring and audit scripts, and the de-identified case lists with PMIDs. A manifest "
-        "gives the version table, SHA-256 hashes and reproduction commands, and per-artefact "
-        "provenance is recorded in `phase5_provenance.json`. The complete pipeline "
-        "(registries, corpus and index builders, evaluation harness, figure and table "
-        "generators) is provided with the manuscript. Third-party label and guideline text "
-        "remains under the terms of the original sources. The code, rule catalogue, frozen "
-        "predictions and evaluation harness are publicly available at "
-        "https://github.com/wangguoqing932/mingmu. A `PROVENANCE.md` in the repository maps the commit "
-        "identifiers cited in the supplementary version table to the deposited snapshot and "
-        "records what the deposit excludes.\n\n"
+        "The frozen artefacts underlying the headline numbers in this article are supplied with "
+        "the submission as a reviewer package: the rule catalogue and its citation mapping, the "
+        "arbiter prompt, the prediction files, the scoring and audit code, and the de-identified "
+        "case lists with PMIDs. A manifest gives the file inventory, a per-file digest and the "
+        "commands needed to recompute the headline numbers. The package is delivered "
+        "as a release archive that carries both the delivered rule file and the evaluated rule "
+        "file used for the reported runs. The development pipeline (registries, corpus and index "
+        "builders, evaluation harness, figure and table generators) is in the public repository at "
+        "https://github.com/wangguoqing932/mingmu; the release archive is the delivered record. "
+        "Third-party label and guideline text remains under the terms of the original sources. "
+        "Code is released under the MIT licence; data, frozen outputs and documentation under CC BY 4.0.\n\n"
         "## Author contributions\n\n"
         "GW: conceptualization, methodology, software, validation, formal analysis, "
         "investigation, data curation, writing (original draft), visualization. XY: "
@@ -260,23 +331,20 @@ def main() -> int:
     )
 
     CONCLUSIONS = (
-        "Mingmu is a research prototype, not a validated clinical tool. It shows that a "
-        "small, audited rule layer can carry grading authority while retrieval supplies "
-        "evidence and an LLM provides bounded review. Within the evaluated layers the system "
-        "produced no out-of-scope grading and no alerts on the 186 matched negative controls, "
-        "but that safety behaviour is limited to these datasets and does not extend beyond "
-        "them. Its external grading evidence is a literature-derived case series of seven "
-        "cases, which cannot support a comparative claim between methods or against any "
-        "existing resource. On the present evidence the rule-only configuration is the "
-        "deployable default and the arbiter an optional layer whose net benefit is not "
-        "established, since all 15 of its revisions on the 24 catalogue-consistency pairs "
-        "were harmful. Three requirements remain unmet: the reference standard has not been "
-        "adjudicated by an independent multidisciplinary panel; no independent external "
-        "cohort exists beyond the seven literature cases; and the comparison with "
-        "commercial interaction databases remains partial — Micromedex was queried for all "
-        "31 external-validation pairs, but only 9 were answerable by both systems and 3 of "
-        "those agreed, while Lexicomp and Natural Medicines remained unaccessed — so no "
-        "claim of superiority over any mature resource is made."
+        "Mingmu is a research prototype for ophthalmic food–drug interaction screening, built so "
+        "that every verdict can be traced: a small audited rule layer holds the grade, risk-guided "
+        "retrieval supplies citable evidence, and an LLM may revise the level only within a bounded "
+        "corridor. In the evaluated layers it declined every out-of-scope query, stayed silent on the "
+        "186 matched negative controls and reproduced its design reference on the internal "
+        "consistency test. The evaluation is preliminary: its external evidence is a seven-case "
+        "literature-derived series and the reference standard remains provisional, so this evidence "
+        "cannot support a comparative claim between methods or against existing resources. What the "
+        "work offers now is a traceable screening architecture and a reusable evaluation design for "
+        "clinical tools whose reference labels are provisional. Clinical deployment will require "
+        "prospective evaluation against an adjudicated reference standard, an independent external "
+        "cohort, and a complete comparison with established interaction databases. The rule "
+        "catalogue, frozen predictions and evaluation harness are released so that the work can be "
+        "reproduced and extended."
     )
 
     # Appendix A: every rule-level citation from the verified pool, grouped by rule.
@@ -286,13 +354,22 @@ def main() -> int:
     for e in role_entries:
         rule = str(e["section"]).split("/rules/", 1)[1]
         by_rule.setdefault(rule, []).append(e)
-    n_verified = sum(1 for e in role_entries if e.get("cross_verified"))
-    n_sources = sum(len(e.get("sources") or []) for e in role_entries)
+    def _n_external(e: dict) -> int:
+        return len([s for s in (e.get("sources") or []) if s != "phase3-citation-verification-report"])
+
+    n_multi = sum(1 for e in role_entries if _n_external(e) >= 2)
+    single_by_src: dict[str, int] = {}
+    for e in role_entries:
+        if _n_external(e) == 1:
+            src = [s for s in (e.get("sources") or []) if s != "phase3-citation-verification-report"][0]
+            single_by_src[src] = single_by_src.get(src, 0) + 1
+    single_detail = ", ".join(f"{v} {k}" for k, v in sorted(single_by_src.items()))
     APPENDIX_INTRO = (
-        f"> {len(role_entries)} rule-level citations across {len(by_rule)} rules "
-        f"({n_verified} cross-verified against >=2 independent sources, "
-        f"{n_sources} source resolutions in total, 0 retracted). Every row is citable "
-        "at the DOI/PMID shown; the machine-readable pool is `citation_pool.json`.")
+        f"> {len(role_entries)} rule-level citations across {len(by_rule)} rules: "
+        f"{n_multi} cross-verified against >=2 independent sources and "
+        f"{sum(single_by_src.values())} authoritative single-source reports or labels "
+        f"({single_detail}) checked against the issuing body only, 0 retracted. Every row "
+        "carries its DOI/PMID or URL; the machine-readable pool is deposited with the analysis code.")
     rows = ["| rule_id | citation | year | identifier | sources |", "|---|---|---|---|---|"]
     for rule in sorted(by_rule):
         for e in by_rule[rule]:
@@ -302,6 +379,11 @@ def main() -> int:
             elif e.get("pmid"):
                 ident = f"PMID {ident}"
             cite_title = (e.get("title") or "").replace("|", "/")
+            # Internal extraction annotations are evidence metadata, not citation titles.
+            cite_title = re.sub(r"\s*<section:\s*([^;<>]+)[^<>]*>?", lambda m: " (" + m.group(1) + ")", cite_title)
+            cite_title = re.sub(r"\s*<access date[^<>]*>?", "", cite_title)
+            cite_title = re.sub(r"[\s/,]*\.\.\.+\)", ")", cite_title)
+            cite_title = re.sub(r"\s+\)", ")", cite_title).strip()
             if len(cite_title) > 95:
                 cite_title = cite_title[:92] + "..."
             rows.append(f"| `{rule}` | {cite_title} | {e.get('year') or ''} | {ident} | "
@@ -322,9 +404,6 @@ def main() -> int:
         DECLARATIONS, "",
         "## Figure legends", "", legends_raw, "",
         refs_block, "",
-        "## Appendix A. Rule citation appendix", "",
-        APPENDIX_INTRO, "",
-        appendix_table, "",
     ]
     out = "\n".join(doc)
     (P / "manuscript.en.md").write_text(out, encoding="utf-8")
@@ -332,7 +411,7 @@ def main() -> int:
         json.dumps({pid: i + 1 for i, pid in enumerate(seen)}, ensure_ascii=False, indent=1),
         encoding="utf-8")
     print(f"[assemble] manuscript.en.md：{len(out.splitlines())} 行 / 约 {len(out.split())} 词；"
-          f"被引文献 {len(ordered)} 条（Harvard 作者-年份）；池标记残留 0")
+          f"被引文献 {len(ordered)} 条（Lancet 编号式，正文上标）；池标记残留 0")
     return 0
 
 

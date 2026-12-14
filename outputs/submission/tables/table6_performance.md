@@ -1,0 +1,26 @@
+# Table 6. Performance by evaluation layer and method (mean of five seeds; inscope pooled over five runs)
+
+| Layer | Method | Cases (per seed) | Accuracy | Sensitivity (HIGH) | Under-warning | Unknown rate | Specificity |
+|---|---|---|---|---|---|---|---|
+| intval § | Full system (Mingmu) | 233 | 0.862 | 0.811 | 0.071 | 0.000 |  |
+| intval § | Graph-retrieval RAG (LightRAG) | 233 | 0.127 | 0.377 | 0.833 | 0.764 |  |
+| intval § | Keyword (naive) RAG | 233 | 0.000 | 0.000 | 1.000 | 1.000 |  |
+| intval § | Direct LLM | 233 | 0.518 | 0.136 | 0.397 | 0.028 |  |
+| negval ‖ | Full system (Mingmu) | 186 |  |  |  |  | 1.000 |
+| negval ‖ | Graph-retrieval RAG (LightRAG) | 186 |  |  |  |  | 0.995 |
+| negval ‖ | Keyword (naive) RAG | 186 |  |  |  |  | 1.000 |
+| negval ‖ | Direct LLM | 186 |  |  |  |  | 0.908 |
+| layer1 ¶ | Full system (Mingmu) | 115 |  |  |  | 1.000 |  |
+| layer1 ¶ | Graph-retrieval RAG (LightRAG) | 115 |  |  |  | 0.892 |  |
+| layer1 ¶ | Keyword (naive) RAG | 115 |  |  |  | 0.946 |  |
+| layer1 ¶ | Direct LLM | 115 |  |  |  | 0.485 |  |
+| inscope †‡ | Full system (Mingmu) | 31 | 0.884 | 0.907 | 0.116 | 0.000 |  |
+| inscope †‡ | Graph-retrieval RAG (LightRAG) | 31 | 0.432 | 0.840 | 0.568 | 0.426 |  |
+| inscope †‡ | Keyword (naive) RAG | 31 | 0.071 | 0.133 | 0.929 | 0.787 |  |
+| inscope †‡ | Direct LLM | 31 | 0.232 | 0.467 | 0.768 | 0.000 |  |
+
+Provenance of the reference, marked on each row: § design label (rule severity plus escalation; scored as design conformance, not validation); † literature-derived, provisional (the 7 in-scope cases, author-assigned from the case report and abstract; one of the seven, turmeric × tacrolimus (PMID 28104136), is the remediation (development) case of Table 3, and §3.8 reports the sensitivity analysis that excludes it); ‡ catalogue-derived, not externally verified (the 24 in-scope registry pairs, whose reference is the rule catalogue's own severity); ¶ expected UNKNOWN (115 real literature cases selected for this evaluation — a system answering UNKNOWN unconditionally would score identically); ‖ label absence (186 negative controls; absence of a label statement is not evidence of absence). The in-scope rows carry †‡ because they pool the 7 literature-derived with the 24 catalogue-derived cases, so their accuracy mixes a provisional case series with a catalogue-consistency check and is not an external accuracy estimate.
+
+Means over five seeds (inscope: pooled over five runs, n = 155); blank (rendered as —) = omitted (not undefined): sensitivity is undefined on the rejection and negative-control layers and specificity on the graded layers, while under-warning is defined on every layer and is left out of the cells only for width (five-seed means: negval full system 0.000, Graph-retrieval RAG 0.982, Keyword (naive) RAG 0.997, Direct LLM 0.092; layer1 all four methods 0.000; per-seed values in Table S1). Under-warning counts every prediction ranked below the reference level (UNKNOWN < LOW < MEDIUM < HIGH), so abstentions enter it. No UNKNOWN for the full system on the graded layers means only that there were no abstentions: the full system's under-warning figures count both rule-level undergrades and arbiter downgrades. Of its 83 intval under-warnings (0.071 = 83/1,165), 46 were already below the reference level before arbitration (30 HIGH→MEDIUM, 16 MEDIUM→LOW) and 37 are arbiter downgrades; of its 18 in-scope under-warnings (0.116 = 18/155), 1 (`inscope_10994537`, ginkgo × warfarin, seed 456) was already below the reference before arbitration — the manuscript states that this case's HIGH cannot be verified from the material supplied, so it may be a reference-standard artefact. On the internal layer, keyword retrieval's 1.000 is entirely abstention (1,165/1,165 predictions), graph retrieval's 0.833 is 91.7% abstention (890 of 971) and direct LLM's 0.397 is 7.1% abstention (33 of 462); on the 105 no-rule items the full system's no-signal default LOW is credited correct (525/525) where keyword retrieval abstains (525/525). The full per-seed matrix is Table S1. In-scope case-level majority results (the headline convention) are in §3.8. Part of the Chinese-language evidence is bibliographic-level (titles only), which caps the retrieval-based rows, while the rule layer holds catalogue severity directly: the comparison is asymmetric (see §3.8).
+
+Run vintage and rule form: the full-system rows (intval, negval, layer1 and inscope) come from the 2026-10-22 four-layer rerun under the evaluated form `9ea0bd41` (16 rules / 38 citations). The three intval baseline rows (Graph-retrieval RAG, Keyword RAG, Direct LLM) and the same-named negval/layer1 baseline rows are the 2026-10-08/09 frozen baseline run, when the baseline form `7d4e9406` (15 rules / 37 citations, before the turmeric rule) was in force; the LightRAG index was built against that snapshot and was not rebuilt. The baseline rows and the full-system rows are therefore not contemporaneous runs under one rule form. This is stated as run vintage, not per-row rule dependence: Direct LLM and Keyword RAG do not read `rules.yaml`, so `7d4e9406` marks their run vintage only; for the Graph-retrieval RAG rows `7d4e9406` also fixes the rule snapshot behind the retrieval index. The inscope baseline arms are 2026-10-22 runs under the evaluated form (S7).

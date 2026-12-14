@@ -106,13 +106,19 @@ def main() -> int:
     split = json.loads((OUT / "inscope_split_metrics.json").read_text(encoding="utf-8"))
     lit7 = set(split["literature_case_ids"])
     TURMERIC = "extval_28104136"
+    # References the manuscript itself qualifies: 27453705 reports no
+    # caffeine-dorzolamide interaction; 10994537 has no verifiable case detail.
+    QUALIFIED = {"inscope_27453705", "inscope_10994537"}
 
     facts: dict = {"source": "frozen artefacts, derived 2026-12-06"}
 
-    # ---- external series, three views ------------------------------------
+    # ---- external series, four views -------------------------------------
     facts["literature7"] = subset_metrics([r for r in full if r["case_id"] in lit7])
     facts["literature6_excluding_remediation_case"] = subset_metrics(
         [r for r in full if r["case_id"] in lit7 and r["case_id"] != TURMERIC]
+    )
+    facts["literature4_strict_independent"] = subset_metrics(
+        [r for r in full if r["case_id"] in lit7 and r["case_id"] not in QUALIFIED and r["case_id"] != TURMERIC]
     )
     facts["registry24"] = subset_metrics([r for r in full if r["case_id"] not in lit7])
     facts["all31"] = subset_metrics(full)
@@ -222,6 +228,14 @@ def main() -> int:
 
     ece, rows_out = ece_midpoint(pairs)
     ece_nz, _ = ece_midpoint([(c, y) for c, y in pairs if c > 0])
+    # The 1,320 graded predictions are intval (1,165) + inscope (155), full system.
+    # 0.477 is only the observed maximum on the 1,165-row internal-consistency test;
+    # 0.496 is the observed maximum across all 1,320. Neither is a scale ceiling: the
+    # confidence formula caps at 0.525 = max severity strength 0.5 x the weighted sum
+    # (0.50 base + 0.20 saturation + 0.15 quality + 0.10 agreement + 0.05 diversity
+    #  + 0.05 normalisation; the patient-factor term is currently always 0).
+    graded = [r for r in preds
+              if r["baseline_method"] == "full_system" and r["dataset_id"] in ("intval", "inscope")]
     facts["calibration"] = {
         "n": len(pairs),
         "convention": "10 bins, |accuracy - bin midpoint| (standard ECE)",
@@ -232,6 +246,12 @@ def main() -> int:
         "largest_bin_share_of_ece": round(max(r["contribution"] for r in rows_out) / ece, 3),
         "confidence_min": min(c for c, _ in pairs),
         "confidence_max": max(c for c, _ in pairs),
+        "confidence_max_semantics": "observed maximum on the internal-consistency test "
+                                    "(intval full_system, n=1165); not a scale ceiling",
+        "confidence_max_across_graded_predictions": max(r["predicted_confidence"] for r in graded),
+        "confidence_max_across_graded_predictions_n": len(graded),
+        "confidence_construction_cap": round(
+            0.5 * (0.50 + 0.20 + 0.15 + 0.10 + 0.05 + 0.05), 3),
         "n_distinct_confidence_values": len({round(c, 3) for c, _ in pairs}),
         "zero_confidence_n": sum(1 for c, _ in pairs if c == 0.0),
         "zero_confidence_accuracy": round(
@@ -268,16 +288,28 @@ def main() -> int:
     ))
     p2 = [r for r in q if r["part"] == "P2_case_grading"]
     lit_items = [r for r in p2 if r["group_or_scenario"].startswith("A_literature")]
-    exact = below = above = 0
+    exact = below = above = insufficient = 0
     for r in lit_items:
         for k in ("clinician_A", "clinician_B", "clinician_C"):
             g = GRADE[r[k]]
-            if g == r["reference_level"]:
+            if g == "unknown":
+                # answer "D" (insufficient evidence) is an abstention, not a grade below the reference
+                insufficient += 1
+            elif g == r["reference_level"]:
                 exact += 1
             elif ORDER[g] < ORDER[r["reference_level"]]:
                 below += 1
             else:
                 above += 1
+    reg_items = [r for r in p2 if not r["group_or_scenario"].startswith("A_literature")]
+    reg_below = reg_insufficient = 0
+    for r in reg_items:
+        for k in ("clinician_A", "clinician_B", "clinician_C"):
+            g = GRADE[r[k]]
+            if g == "unknown":
+                reg_insufficient += 1
+            elif ORDER[g] < ORDER[r["reference_level"]]:
+                reg_below += 1
     sysmaj = {
         c: Counter(v).most_common(1)[0][0]
         for c, v in ((c, [r["predicted_level"] for r in full if r["case_id"] == c])
@@ -301,7 +333,11 @@ def main() -> int:
     facts["clinician_panel"] = {
         "n_literature_items": len(lit_items),
         "n_judgements": 3 * len(lit_items),
-        "exact": exact, "below": below, "above": above,
+        "exact": exact, "below": below, "above": above, "insufficient": insufficient,
+        "below_share_of_all": round(below / (3 * len(lit_items)), 3),
+        "below_share_of_decided": round(below / (below + exact + above), 3) if (below + exact + above) else None,
+        "registry_items": len(reg_items), "registry_judgements": 3 * len(reg_items),
+        "registry_below": reg_below, "registry_insufficient": reg_insufficient,
         "system_vs_clinician_plurality": f"{agree}/{len(lit_items)}",
         "ties": ties, "per_item": per_item,
         "raters": 3,
@@ -309,6 +345,12 @@ def main() -> int:
     }
 
     DEST.mkdir(parents=True, exist_ok=True)
+    mi_path = OUT / "matched_information_arms.json"
+    if mi_path.exists():
+        facts["matched_information_arms"] = json.loads(mi_path.read_text(encoding="utf-8"))
+    faers_path = ROOT / "docs/review_2026_12/data_collection/faers_scan_473_2026-12-11.json"
+    if faers_path.exists():
+        facts["faers_scan"] = json.loads(faers_path.read_text(encoding="utf-8")).get("summary", {})
     (DEST / "CANONICAL_NUMBERS.json").write_text(
         json.dumps(facts, ensure_ascii=False, indent=2), encoding="utf-8"
     )
@@ -319,17 +361,27 @@ def main() -> int:
     L.append("")
     L.append("## 外部系列（31 项，五轮）")
     L.append("")
-    L.append("| 子集 | 预测数 | 正确 | 准确率 | Wilson 95% CI | 高危 | 漏警 | 病例多数决 |")
-    L.append("|---|---|---|---|---|---|---|---|")
-    for key in ("literature7", "literature6_excluding_remediation_case", "registry24", "all31"):
+    # Two CI columns on different denominators: prediction-level accuracy vs case-level majority.
+    subsets = ("literature7", "literature6_excluding_remediation_case",
+               "literature4_strict_independent", "registry24", "all31")
+    L.append("| 子集 | 预测数 | 正确 | 准确率 | 准确率 Wilson 95% CI | 高危 | 漏警 | 病例多数决 | 病例多数决 Wilson 95% CI |")
+    L.append("|---|---|---|---|---|---|---|---|---|---|")
+    for key in subsets:
         d = facts[key]
-        ci = d["case_majority_wilson95"]
+        acc_ci = d["accuracy_wilson95"]
+        maj_ci = d["case_majority_wilson95"]
         L.append(
             f"| {key} | {d['n_predictions']} | {d['correct']} | {d['accuracy']:.3f} "
-            f"| {ci[0]:.3f}–{ci[1]:.3f} | {d['high_correct']}/{d['high_total']} "
+            f"| {acc_ci[0]:.3f}–{acc_ci[1]:.3f} | {d['high_correct']}/{d['high_total']} "
             f"| {d['under_warning']} ({d['under_warning_rate']:.3f}) "
-            f"| {d['case_majority_correct']}/{d['n_cases']} |"
+            f"| {d['case_majority_correct']}/{d['n_cases']} | {maj_ci[0]:.3f}–{maj_ci[1]:.3f} |"
         )
+    L.append("")
+    L.append("> 两列 CI 的基数不同，不可互换：**准确率 Wilson 95% CI** 以预测数为分母（"
+             + " / ".join(str(facts[k]["n_predictions"]) for k in subsets) + "，")
+    L.append("> 对应 `accuracy_wilson95`）；**病例多数决 Wilson 95% CI** 以病例数为分母（"
+             + " / ".join(str(facts[k]["n_cases"]) for k in subsets) + "，")
+    L.append("> 对应 `case_majority_wilson95`）。")
     L.append("")
     L.append("## 逐方法准确率（池化五轮）")
     L.append("")
@@ -354,6 +406,48 @@ def main() -> int:
             f"| {json.dumps(d['arbiter_transitions'], ensure_ascii=False)} "
             f"| {d['per_run_accuracy']} |"
         )
+    L.append("")
+    L.append("## 匹配信息臂（R2-6，rule_only / rule+LLM / full）")
+    L.append("")
+    mi = facts.get("matched_information_arms", {})
+    if mi:
+        L.append("| 臂 | 数据集 | n | 准确率 | 敏感度 | 漏警 |")
+        L.append("|---|---|---|---|---|---|")
+        for arm in mi.get("arms", []):
+            for ds in ("intval", "inscope"):
+                d = mi["by_dataset"].get(ds, {}).get(arm, {})
+                if not d:
+                    continue
+                L.append(
+                    f"| {arm} | {ds} | {d.get('n', '')} | {d.get('accuracy', 0):.4f} "
+                    f"| {d.get('high_sensitivity', 0):.4f} | {d.get('under_warning_rate', 0):.4f} |"
+                )
+        L.append("")
+        for ds, tests in mi.get("paired_tests", {}).items():
+            for name, t in tests.items():
+                L.append(f"- {ds} {name}: b={t['b']} c={t['c']}，McNemar p={t['p']:.3g}")
+        L.append("")
+        L.append("| 外部分子集 | 臂 | n | 准确率 |")
+        L.append("|---|---|---|---|")
+        for subset, arms in mi.get("by_subset", {}).items():
+            for arm, d in arms.items():
+                L.append(f"| {subset} | {arm} | {d.get('n', '')} | {d.get('accuracy', 0):.3f} |")
+        for subset, tests in mi.get("paired_tests_by_subset", {}).items():
+            for name, t in tests.items():
+                L.append(f"- {subset} {name}: b={t['b']} c={t['c']}，McNemar p={t['p']:.3f}")
+    L.append("")
+    L.append("## FAERS 信号扫描（S10，473 对）")
+    L.append("")
+    fs = facts.get("faers_scan", {})
+    if fs:
+        L.append(f"- 总报告数：{fs.get('reports_total')}；规则触发组合：{fs.get('pairs_total')}")
+        L.append(f"- 术语不可识别：{fs.get('not_identifiable')}；稀疏（共报告<3）：{fs.get('sparse')}；"
+                 f"可评估：{fs.get('evaluable')}；信号：{fs.get('signals')}")
+        sb = fs.get("signal_by_severity", {})
+        eb = fs.get("evaluable_by_severity", {})
+        L.append(f"- 高严重度：{sb.get('high')}/{eb.get('high')} 达信号；非高：{sb.get('non_high')}/{eb.get('non_high')}；"
+                 f"Fisher p={fs.get('fisher_high_vs_nonhigh'):.2f}")
+        L.append(f"- 信号定义：{fs.get('signal_definition')}")
     L.append("")
     L.append("## 分级与检索解耦")
     L.append("")
@@ -382,7 +476,11 @@ def main() -> int:
     L.append(f"- **稳健性检查**：剔除置信度恰为 0 的无规则信号预测后（n={cal['n_excluding_zero_confidence']}），"
              f"ECE = **{cal['raw_ece_excluding_zero_confidence']:.3f}**={cal['raw_ece_excluding_zero_confidence']:.4f}"
              f"——说明原始 ECE 主要由该子集驱动，而非概率尺度整体失真")
-    L.append(f"- 置信度取值范围 {cal['confidence_min']:.3f}–{cal['confidence_max']:.3f}，"
+    L.append(f"- 置信度取值范围 {cal['confidence_min']:.3f}–{cal['confidence_max']:.3f}"
+             f"（内部一致性测试 {cal['n']:,} 条上的观测最大值；"
+             f"{cal['confidence_max_across_graded_predictions_n']:,} 条评分预测中最高 "
+             f"{cal['confidence_max_across_graded_predictions']:.3f}；评分公式构造上限 "
+             f"{cal['confidence_construction_cap']:.3f}），"
              f"{cal['n_distinct_confidence_values']} 个不同取值（**连续量，非四档序数**）")
     L.append(f"- 置信度恰为 0 的 {cal['zero_confidence_n']} 条预测，准确率 {cal['zero_confidence_accuracy']:.3f}"
              f"；其自身对 ECE 的贡献占比 {cal['zero_confidence_share_of_ece']:.1%}"
@@ -401,7 +499,11 @@ def main() -> int:
     L.append("")
     cp = facts["clinician_panel"]
     L.append(f"- 7 条文献项 × 3 位医师 = {cp['n_judgements']} 次判断："
-             f"恰等 {cp['exact']}、低于文献级 {cp['below']}、高于 {cp['above']}")
+             f"低于文献级 {cp['below']}（占全部 {cp['below_share_of_all']:.1%}，占已表态 {cp['below_share_of_decided']:.1%}）、"
+             f"恰等 {cp['exact']}、高于 {cp['above']}、答「证据不足」{cp['insufficient']}"
+             f"（证据不足是弃答，不计入低于）")
+    L.append(f"- 注册表范围的 {cp['registry_items']} 项 × 3 位医师 = {cp['registry_judgements']} 次判断："
+             f"低于 {cp['registry_below']}、答「证据不足」{cp['registry_insufficient']}")
     L.append(f"- 若以医师多数判断为参考，系统在 7 条文献项上吻合 **{cp['system_vs_clinician_plurality']}**"
              f"（并列 {cp['ties']} 项）")
     L.append("")
@@ -415,10 +517,36 @@ def main() -> int:
             f"| {it['clinician_plurality'] or '并列'} | {it['system_majority']} |"
         )
     L.append("")
+    ext_path = OUT / "extension_analyses.json"
+    if ext_path.exists():
+        ext = json.loads(ext_path.read_text(encoding="utf-8"))
+        L.append("## 扩展敏感性分析（2026-12-14，extension_analyses.json）")
+        L.append("")
+        dov = ext["dev_overlap"]
+        L.append(f"- 开发集重叠：内部一致性 {dov['intval_overlap_cases']}/233 例（79 对）；外部 {dov['external_overlap_cases']}/31 项（含文献 5、目录 10）")
+        c = ext["calibration_overlap"]
+        L.append(f"- 校准 ECE 按重叠分层：重叠 {c['overlap_n']} 条（raw {c['overlap_raw_ece']:.3f} → cal {c['overlap_calibrated_ece']:.3f}）；非重叠 {c['nonoverlap_n']} 条（{c['nonoverlap_raw_ece']:.3f} → {c['nonoverlap_calibrated_ece']:.3f}）；全体 {c['all_raw_ece']:.4f} → {c['all_calibrated_ece']:.4f}")
+        up = ext["upgrade_only_policy"]
+        L.append(f"- 仅升不降反事实：外部记录级 {up['external']['upgrade_only']['record_correct']}/{up['external']['upgrade_only']['n_predictions']}（{up['external']['upgrade_only']['record_accuracy']:.3f}），病例多数决 {up['external']['upgrade_only']['case_majority_correct']}/{up['external']['upgrade_only']['n_cases']}；内部记录级 {up['internal']['upgrade_only']['record_correct']}/{up['internal']['upgrade_only']['n_predictions']}（{up['internal']['upgrade_only']['record_accuracy']:.3f}），病例多数决 {up['internal']['upgrade_only']['case_majority_correct']}/{up['internal']['upgrade_only']['n_cases']}，敏感度 {up['internal']['upgrade_only']['high_sensitivity']:.3f}，漏警率 {up['internal']['upgrade_only']['under_warning_rate']:.3f}")
+        ad = ext["arbiter_direction"]
+        L.append(f"- 仲裁方向：内部降级 {ad['internal']['downgrades']} 次（有益 {ad['internal']['downgrades_help']}），升级 {ad['internal']['upgrades']} 次（有益 {ad['internal']['upgrades_help']}）；外部降级 {ad['external']['downgrades']} 次（有益 {ad['external']['downgrades_help']}），升级 {ad['external']['upgrades']} 次（有益 {ad['external']['upgrades_help']}）")
+        rm = ext["route_mismatch"]
+        L.append(f"- 途径失配：内部局部 CAI 相关 {rm['internal_cai_route_cases']} 例，剔除后病例多数决 {rm['internal_excluding_cai_route']['case_majority_correct']}/{rm['internal_excluding_cai_route']['n_cases']}（{rm['internal_excluding_cai_route']['case_majority_accuracy']:.3f}），记录级 {rm['internal_excluding_cai_route']['record_accuracy']:.3f}；外部食物–疾病单项 {rm['external_food_disease_only_cases']} 例，剔除后 {rm['external_non_food_disease']['case_majority_correct']}/{rm['external_non_food_disease']['n_cases']}")
+        cv = ext["coverage"]
+        L.append(f"- 规则覆盖：外部触发 {cv['external_n_rules']}/{cv['n_rules']} 条规则；严格独立 4 例触发 {len(cv['strict4_rules_fired'])} 条；内部触发 {cv['internal_n_rules']} 条")
+        L.append(f"- 患者因素覆盖：内部仅 elderly_65_plus {cv['patient_factors']['intval'].get('elderly_65_plus', 0)} 例；外部/拒识/阴性层均无患者因素")
+        rr = ext["reference_reset"]
+        L.append(f"- 参考重置敏感性：{rr['n_cases_reference_departs_from_rule']} 条参考改为规则输出后，病例多数决 {rr['full_vs_reset']['case_majority_correct']}/{rr['full_vs_reset']['n_cases']}（{rr['full_vs_reset']['case_majority_accuracy']:.3f}），记录级 {rr['full_vs_reset']['record_accuracy']:.3f}")
+        ch = ext["clinician_high_items"]
+        L.append(f"- 医师 HIGH 参考项：{ch['n_high_items']} 例 / {ch['judgements']} 次判断，低于 HIGH {ch['below_high']}，精确 HIGH {ch['exact_high']}，证据不足 {ch['insufficient']}")
+        ag = ext["annotator_graded7"]
+        L.append(f"- 注释者在实际分级的 7 项上：精确 {ag['exact']}/{ag['n']}，κ = {ag['kappa']}")
+        L.append("")
     (DEST / "CANONICAL_NUMBERS.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("[canonical] wrote", DEST / "CANONICAL_NUMBERS.md")
     print("[canonical] ECE", cal["raw_ece_10bins"], "| lit7", facts["literature7"]["accuracy"],
           "| lit6", facts["literature6_excluding_remediation_case"]["accuracy"],
+          "| lit4", facts["literature4_strict_independent"]["accuracy"],
           "| reachable", rg["rule_reachable_pairs"], "/", rg["total_registry_pairs"])
     return 0
 

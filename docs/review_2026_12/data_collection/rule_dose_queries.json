@@ -1,0 +1,87 @@
+{
+  "search_date": "2026-12-11",
+  "database": "PubMed (NCBI E-utilities)",
+  "query_suffix": "AND (dose OR dosage OR dose-response OR pharmacokinetic* OR AUC OR Cmax OR concentration OR INR OR bleed* OR rejection OR toxicity OR adverse OR \"case report\")",
+  "rules": [
+    {
+      "rule_id": "caffeine_iop_monitoring",
+      "food_terms": "caffeine[tiab] OR coffee[tiab] OR tea[tiab]",
+      "context_terms": "\"intraocular pressure\"[tiab] OR glaucoma[tiab]"
+    },
+    {
+      "rule_id": "alcohol_iop_fluctuation",
+      "food_terms": "alcohol[tiab] OR ethanol[tiab]",
+      "context_terms": "\"intraocular pressure\"[tiab] OR glaucoma[tiab]"
+    },
+    {
+      "rule_id": "water_loading_iop_transient",
+      "food_terms": "\"water loading\"[tiab] OR \"water drinking\"[tiab] OR \"water intake\"[tiab]",
+      "context_terms": "\"intraocular pressure\"[tiab] OR glaucoma[tiab]"
+    },
+    {
+      "rule_id": "glycyrrhizin_hypokalemia_cai",
+      "food_terms": "licorice[tiab] OR liquorice[tiab] OR glycyrrhizin[tiab] OR glycyrrhiza[tiab]",
+      "context_terms": "acetazolamide[tiab] OR methazolamide[tiab] OR dorzolamide[tiab] OR brinzolamide[tiab]"
+    },
+    {
+      "rule_id": "oxalate_stone_risk_cai",
+      "food_terms": "oxalate[tiab] OR spinach[tiab] OR rhubarb[tiab]",
+      "context_terms": "acetazolamide[tiab] OR methazolamide[tiab]"
+    },
+    {
+      "rule_id": "vitamin_k_warfarin_surgery",
+      "food_terms": "\"vitamin K\"[tiab] OR phylloquinone[tiab] OR kale[tiab] OR spinach[tiab]",
+      "context_terms": "warfarin[tiab]"
+    },
+    {
+      "rule_id": "antiplatelet_herb_bleeding",
+      "food_terms": "ginkgo[tiab] OR garlic[tiab] OR ginger[tiab] OR turmeric[tiab] OR curcumin[tiab] OR ginseng[tiab] OR danshen[tiab] OR saffron[tiab] OR goji[tiab]",
+      "context_terms": "aspirin[tiab] OR clopidogrel[tiab] OR warfarin[tiab] OR anticoagulant[tiab] OR antiplatelet[tiab]"
+    },
+    {
+      "rule_id": "hypotensive_food_additive",
+      "food_terms": "garlic[tiab] OR celery[tiab] OR onion[tiab]",
+      "context_terms": "\"beta-blocker\"[tiab] OR \"beta blockers\"[tiab] OR timolol[tiab] OR metoprolol[tiab]"
+    },
+    {
+      "rule_id": "grapefruit_cyp3a4_oral_bb",
+      "food_terms": "grapefruit[tiab]",
+      "context_terms": "\"beta-blocker\"[tiab] OR \"beta blockers\"[tiab] OR metoprolol[tiab] OR propranolol[tiab] OR bisoprolol[tiab]"
+    },
+    {
+      "rule_id": "green_tea_juice_pgp_oatp",
+      "food_terms": "\"green tea\"[tiab] OR grapefruit[tiab] OR tea[tiab]",
+      "context_terms": "tacrolimus[tiab] OR cyclosporine[tiab] OR ciclosporin[tiab]"
+    },
+    {
+      "rule_id": "turmeric_cyp3a4_immunosuppressant",
+      "food_terms": "turmeric[tiab] OR curcumin[tiab]",
+      "context_terms": "tacrolimus[tiab] OR cyclosporine[tiab] OR ciclosporin[tiab]"
+    },
+    {
+      "rule_id": "tyramine_maoi_context",
+      "food_terms": "tyramine[tiab]",
+      "context_terms": "MAOI[tiab] OR \"monoamine oxidase inhibitor\"[tiab] OR \"monoamine oxidase inhibitors\"[tiab]"
+    },
+    {
+      "rule_id": "tannin_chelation_oral",
+      "food_terms": "tea[tiab] OR tannin[tiab] OR \"tannic acid\"[tiab]",
+      "context_terms": "acetazolamide[tiab]"
+    },
+    {
+      "rule_id": "sjw_cyp3a4_pgp_induction",
+      "food_terms": "\"St John's wort\"[tiab] OR \"Hypericum perforatum\"[tiab] OR hypericum[tiab]",
+      "context_terms": "tacrolimus[tiab] OR cyclosporine[tiab] OR ciclosporin[tiab]"
+    },
+    {
+      "rule_id": "ginkgo_anticoag_bleeding",
+      "food_terms": "ginkgo[tiab]",
+      "context_terms": "warfarin[tiab] OR aspirin[tiab] OR anticoagulant[tiab] OR antiplatelet[tiab]"
+    },
+    {
+      "rule_id": "piperine_pgp_cyp3a4_inhibition",
+      "food_terms": "piperine[tiab] OR \"black pepper\"[tiab]",
+      "context_terms": "tacrolimus[tiab] OR cyclosporine[tiab] OR ciclosporin[tiab]"
+    }
+  ]
+}

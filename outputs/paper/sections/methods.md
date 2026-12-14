@@ -1,198 +1,53 @@
-## 2.1 System overview
+### 2.1 System overview
 
-Mingmu (明目) is a three-layer decision support system for food–drug interaction (FDI) screening
-in glaucoma pharmacotherapy. A query (food or herb, ophthalmic drug, optional patient factors)
-passes through a deterministic rule engine, risk-guided retrieval over a curated corpus with
-knowledge-graph augmentation, and an LLM arbiter reviewing the rule-derived verdict (Figure 1).
-Each output carries fired rule identifiers, numbered evidence chunks and the arbitration chain
-(pre-arbiter → final level), so verdicts are auditable. v2.4 first wired knowledge-graph
-retrieval into the scored pipeline and re-evaluated all four layers.
+Mingmu is a three-layer decision support system for food–drug interaction (FDI) screening in glaucoma pharmacotherapy. A query (food or herb, ophthalmic or oral drug, optional patient factors) passes through a deterministic rule engine, risk-guided retrieval over a curated corpus with knowledge-graph augmentation, and an LLM arbiter reviewing the rule-derived verdict (Figure 1). Every output carries the fired rule identifiers, numbered evidence chunks and the arbitration chain; Figure 2 traces one case.
 
-## 2.2 Rule engine and registries
+### 2.2 Rule engine and registries
 
-The rule engine matches mechanism flags between 133 food/herb entries (Chinese pharmacopoeia
-diet–therapy catalogue plus an extended set) and 62 ophthalmic drugs (DailyMed labels, AAO PPP,
-textbooks; 38 class labels; Table 1). Sixteen rules cover pharmacokinetic, pharmacodynamic,
-physicochemical and patient-factor mechanisms, each citing ≥1 verified source (38 citations: 27
-formally verified, 11 authoritative; DOIs/PMIDs/setids machine-verified, four corrupted setids
-replaced). Four patient factors (age ≥65, renal impairment, long-term anticoagulation, diabetes)
-escalate severity through an explicit map (Table 2). Evaluations run on the content-frozen rule
-file (SHA-256 9ea0bd41…, 16 rules); two earlier snapshots differ only in the turmeric rule and
-citation metadata; the LightRAG index predating that rule was not rebuilt, a disclosed
-limitation.
+The rule engine matches mechanism flags between 133 food/herb entries (a Chinese pharmacopoeia diet–therapy catalogue plus extensions) and 62 drugs (55 ophthalmic, 7 oral comorbidity agents; DailyMed labels, AAO PPP, textbooks; Table 1). Sixteen rules cover pharmacokinetic, pharmacodynamic, physicochemical and patient-factor mechanisms, with 41 citations: 30 formally verified, 11 authoritative. Three patient factors (age ≥65, long-term anticoagulation, diabetes) raise severity by one level when a rule lists them in `patient_factors`, an explicit mapping; renal impairment acts only through the `escalation_map` floor (Table 2; Supplement S4). Reported results span three catalogue forms (15 rules/37 citations, 16/38 and the shipped 16/41) with identical flags, severities and matching logic; Supplement S7 maps them and records the one content change. The LightRAG index predates the turmeric rule and was not rebuilt.
 
-**Grading and provenance are separate layers.** `assess(signals, evidence)` derives `risk_level`
-from fired signals alone; evidence enters only `confidence`. Only **35 of 133** food/herb
-entries carry a mechanism flag, so the rules reach **473 of the 8,246** in-registry pairs
-(5.7%). Pairs outside that reach fire no rule, return LOW with confidence 0, and remain
-**unevaluated rather than evaluated as low risk**.
+Grading is independent of evidence: the risk level derives from fired signals alone, and evidence enters only confidence. Only 35 of 133 food/herb entries carry a mechanism flag, so the rules reach 473 of 8,246 in-registry pairs (5.7%); 322 (68%) are reached only by the three food–disease rules, and the 13 food–drug rules reach 151 (1.8%, 6 of them jointly). Unreached pairs fire no rule and return LOW with confidence 0 internally, but the report displays NOT EVALUATED: silence on an unreached pair carries no information about safety.
 
-**Route discipline: oral findings are not extrapolated to topical therapy.** Two rules are
-route-gated. `grapefruit_cyp3a4_oral_bb` requires an **oral** β-blocker because the mechanism is
-intestinal CYP3A4 inhibition; none is registered, so the rule is dormantly unreachable and no
-oral→topical extrapolation occurs. `tannin_chelation_oral` likewise needs an oral
-absorption-sensitive drug. Carbonic-anhydrase-inhibitor electrolyte and urolithiasis warnings
-attach to systemic exposure, a limitation rather than oral–topical equivalence.
+Route discipline. Absorption-dependent oral findings are not extrapolated to topical therapy. The grapefruit–β-blocker rule requires an oral β-blocker (the mechanism is intestinal CYP3A4 inhibition) and none is registered; the tannin–chelation rule likewise needs an oral absorption-sensitive drug. The two carbonic-anhydrase-inhibitor rules are not route-gated: they match the class flag, so warnings that attach to systemic exposure also fire on topical agents (20 of 32 reachable pairs), a stated limitation rather than oral–topical equivalence. Three rules describe dietary effects on intraocular pressure (IOP) itself — caffeine, alcohol and water loading — and are food–disease, not drug-interaction, rules (Table 2; measured in patients with primary open-angle glaucoma for caffeine [POOL-caffeine-iop]). Severity is a fixed rule attribute, not a function of evidence strength (Supplement S4).
 
-**Three rules describe dietary effects on the disease endpoint, not the drug.**
-`caffeine_iop_monitoring`, `alcohol_iop_fluctuation` and `water_loading_iop_transient` encode
-intake effects on intraocular pressure itself. Table 2's `interaction_class` column separates
-**food–drug** from **food–disease (IOP)**; these three are labelled food–disease, retained for
-screening but not counted as drug-interaction evidence. Severity is a fixed rule attribute, not
-a function of **evidence strength**; operational definitions and unmodelled elements
-(probability, dose, duration) are in Supplement S4.
+Evidence directness is graded per rule (A–D extrapolation grade; Supplement S2). Eight rules carry C or D (A 3, B 5, C 7, D 1). The grade D entry is the dormant tyramine rule, which has strong evidence but no registered MAOI, so its MEDIUM reflects applicability, not evidence quality. The turmeric rule (HIGH) rests on one case (tacrolimus 29.9 ng/mL after high-dose turmeric) and a review not naming immunosuppressants; the case is in the seven-case series and is excluded only in the sensitivity analysis (6/6; 30 predictions). The green-tea rule (MEDIUM) rests on a 30-patient prospective grapefruit–tacrolimus study and a green-tea–tacrolimus case; its murine and cell-culture records do not test P-gp/OATP and the strong-tea arm (6 pairs) has no direct evidence. It fired at MEDIUM on grapefruit–tacrolimus (PMID 31231823) in all five runs, and the arbiter raised it to HIGH. No dose is modelled (missing doses are recorded as "not reported", Supplement S2), so culinary and supplement exposures share a grade.
 
-**Evidence directness is graded per rule; two rules are grade D.** Supplement S2 records each
-rule's claimed mechanism, the species and route of supporting studies, the dose where reported,
-and an extrapolation grade from A (direct clinical evidence, same route) to D (mechanistic
-inference only); eight rules rest wholly or partly on indirect evidence (C–D).
+### 2.3 Evidence corpus and knowledge graph
 
-- `green_tea_juice_pgp_oatp` (MEDIUM) rests on a **murine** study of green-tea extract against
-  tacrolimus-induced nephrotoxicity and a **cell-culture** study of FK506 cytotoxicity, neither
-  establishing the claimed human mechanism nor reporting a human dose or route. Its severity
-  basis is therefore general P-gp/OATP modulation in a narrow-therapeutic-index immunosuppressant
-  context, not clinical evidence, and its grade records extrapolation to glaucoma as
-  unestablished. It reaches 6 in-registry pairs and fired on one of the 31 external items —
-  grapefruit–tacrolimus (PMID 31231823), in all five runs, at its design severity MEDIUM, which
-  the arbiter raised to HIGH.
-- `tyramine_maoi_context` (MEDIUM) has strong evidence in the abstract but **no reachable
-  partner in this registry** (no MAO inhibitor included); a dormant defensive rule whose grade
-  reflects applicability, not evidence quality.
+The pool holds 225 curated chunks (82 PubMed records, 51 DailyMed label sections, 17 AAO PPP recommendations, 62 CNKI and 13 VIP records), graded A (regulatory) to E (mechanistic); the Chinese-language records are bibliographic-level (titles only; abstract backfill pending). One hundred ninety-three evidence units became a LightRAG [POOL-lightrag] knowledge graph of 1,867 nodes and 2,342 edges (entity and relation extraction by DeepSeek-v4.1 [POOL-deepseek]; embeddings from Doubao). Retrieval is risk-guided: the rule level steers the query, evidence is grade-weighted (regulatory ×5 … mechanistic ×1) and deduplicated, and the top-5 chunks (≤6,000 characters) feed arbiter and report, with graph blocks (mechanistic grade, ≤800 characters) filling at most two slots. The delivered files record a graph block in 1,265 of the 1,320 graded in-scope predictions (95.8%), but a harness replay returned graph context for 264/264 cases, so the delivered count is not reproduced exactly and the component is reported as graph context only, not as a verified knowledge-graph fill rate; the 55 predictions with an empty graph quota carry evidence-store blocks only (§3.4). Out-of-scope inputs skip retrieval and return UNKNOWN (§3.2).
 
-Supplement S2 records "not reported" for missing doses rather than inferring one, and the catalogue models no dose at all, so culinary and supplement exposures
-share a grade.
+### 2.4 LLM arbitration and the escalation floor
 
-## 2.3 Evidence corpus and knowledge graph
+An LLM arbiter (temperature 0, reasoning disabled) reviews rule signals plus compressed evidence and holds a bounded ±1 revision authority: it never recomputes the grade but may revise the final level, which it did in 26 of 155 external predictions (§3.4). The prediction files record no model or endpoint, so we make no single-endpoint statement: they, not a live endpoint, are the reproducibility record, and cross-vendor stability is untested (§4).
 
-The pool holds 225 curated chunks (82 PubMed records, 51 DailyMed label sections, 17 AAO PPP
-recommendations, 62 CNKI and 13 VIP bibliographic records), graded A (regulatory) to E
-(mechanistic). Chinese-language records are bibliographic-level (titles; abstract backfill
-pending), a limitation throughout. One hundred ninety-three evidence units became a LightRAG
-[POOL-lightrag] knowledge graph of 1,867 nodes and 2,342 edges, with entity and relation
-extraction by DeepSeek-v4.1 [POOL-deepseek] and reasoning disabled; embeddings came from
-Doubao. The index was grounded on five probe queries and found idempotent, with zero failed
-batches. Retrieval is risk-guided: the rule level steers the
-query, evidence is grade-weighted (regulatory ×5 … mechanistic ×1) and deduplicated, and the
-top-5 chunks (≤6,000 characters) feed arbiter and report. In v2.4 a quota merge adds the graph:
-over-retrieval of top-k + 2, graph blocks (mechanistic-grade, ≤800 characters) filling at most
-two of five slots after deduplication, the rest from grade-weighted ranking. Graph retrieval
-reads the index context directly and filled its quota in 95.8% of in-scope predictions
-(1,265/1,320; eleven unique queries returned an empty context); out-of-scope inputs skip
-retrieval and return UNKNOWN (§3.2).
+A HIGH may never be downgraded to a LOW, and an escalation floor blocks any downgrade of a HIGH reached through patient-factor escalation, in prompt and in code, even when the rationale cites [EVn] counter-evidence. The floor followed a pilot in which arbitration systematically downgraded escalation-backed HIGH verdicts (record level, n = 1,165): conformance rose from 0.780 to 0.923, high-risk sensitivity from 0.449 to 0.887 and under-warning fell from 0.186 to 0.047, with rejection and specificity unchanged; the reported evaluation's case-level majority values are 0.876 (204/233), 0.811 and 6.4% (15/233). A query firing no rule signal skips arbitration and is emitted at the rule level (525 of 1,165 internal-test predictions, 45.1%; all 930 negative-control predictions).
 
-Entity normalization resolves Chinese names, English aliases and registry identifiers; its
-containment fallback accepts only the full official name or a ≥2-character prefix of it, a
-restriction from the §3.6 security audit.
+### 2.5 Evaluation datasets
 
-## 2.4 LLM arbitration and the v2.2 escalation floor
+Figure 3 and Table 3 show five evaluation layers, each scored for the claim its reference supports, plus a development set (n = 321; fixed seed, 2026-10-07) script-generated from the registries (167 rule-firing pairs, 24 escalation variants, 40 flagged and 90 unflagged pairs that no rule reaches) and used only to fit the archived calibration model (§3.7). The development set shares 79 in-registry pairs with the 233-vignette test (89 cases) and 15 of the 31 external items; overlap-stratified results are reported in §3.7 and §3.8. The four evaluation datasets are: (i) a 233-item internal consistency test of self-authored vignettes (licensure items are copyright-protected), referenced to rule severity plus escalation, with 128 items also anchored to an evidence chunk; in 17 of the 233 the reference departs from what the catalogue yields on the vignette as supplied (§3.4), so rule-layer discordance on this layer is a reference-construction artefact. Design-conformance scoring was adopted in a post-run audit (2026-10-09) after the metrics freeze (2026-10-08); the study was not preregistered. (ii) An out-of-scope rejection layer of 115 real literature cases (PubMed case reports, 2010–2026) outside the registry, where any LOW is dangerous false reassurance. (iii) A negative-control layer of 186 in-registry pairs built by label-absence matching, where any HIGH/MEDIUM alert is a false positive. (iv) A 31-item external in-registry series: seven published case reports with provisional, author-assigned references (three moved from the rejection layer) and 24 registry-scope pairs from a PubMed sweep of all rule-firing combinations (2026-10-09; 471 pairs under the 15 rules then in force, 473 after the turmeric rule was added for the remediation case), referenced to the catalogue's own severity; only the seven are external evidence (§3.8). Two of the seven references are qualified: PMID 27453705 (caffeine × dorzolamide) reports no caffeine–dorzolamide interaction, and PMID 10994537 (ginkgo × warfarin) has no case detail in its abstract or openly retrievable full text (§3.5, §3.8; Supplement S3). Excluding the remediation case and these two qualified references leaves four independent cases, reported as a sensitivity subset (§3.8). Ginger × warfarin is in both subsets (case report PMID 31281366), so the 31 items cover 30 distinct pairs. Source PMIDs were excluded to control leakage; baseline inputs use identical query templates.
 
-An LLM arbiter (DeepSeek-v4.1 behind a fixed gateway, temperature 0, reasoning disabled)
-reviews rule signals plus compressed evidence and **holds a bounded ±1 revision authority**. It
-never recomputes the grade but may revise the final level, changing it in 26 of 155 external
-predictions (§3.4). The closest citable description of this model family is the vendor's
-technical report for the preceding V3 generation [POOL-deepseek].
+### 2.5.1 Reference standard: construction and uncertainty
 
-A HIGH may never be downgraded to a LOW, and in v2.2 we added an escalation floor: when a HIGH
-was reached through patient-factor escalation, any downgrade is blocked in prompt and in code.
-The floor followed the v2.1 evaluation (29 case-level false negatives, 146 seed-level rows; 23
-arbiter downgrades of escalation-backed HIGH verdicts, elderly accuracy 0.089) and raised
-conformance from 0.780 to 0.923, high-risk sensitivity from 0.449 to 0.887 and lowered
-under-warning from 0.186 to 0.047, with rejection and specificity unchanged. A query firing no
-rule signal skips arbitration and is emitted at the rule level (525 of 1,165 internal-test
-predictions, 45.1%; all 930 negative-control predictions).
+Five reference kinds serve different claims (Table 3), and no adjudicated reference standard exists. A blinded second-LLM annotator and a three-clinician advisory panel both graded the seven literature items and disagree with each other and with the reference (§3.8, §3.9); neither has adjudicative authority. Case-level proportions carry Wilson score intervals [POOL-wilson-1927] (7/7 → 0.646–1.000; 6/6 without the remediation case → 0.610–1.000; 4/4 after also excluding the two qualified references → 0.510–1.000; 23/24 → 0.798–0.993); bootstrap resampling (1,000 resamples over cases) is used where the sample permits. DECIDE-AI items not met (no prospective data, no reader study, no adjudicated reference standard) are listed in Supplement S8.
 
-## 2.5 Evaluation datasets
+### 2.6 Baselines, ablation, and statistics
 
-Four datasets, four roles, four scoring semantics (Figure 4; Table 3). (i) A 233-item internal
-consistency test of self-authored, exam-style vignettes whose reference levels derive from rule
-severity plus escalation; 128 items are also anchored to an evidence chunk. Scoring is design
-conformance, not validation — adopted in a post-run audit (2026-10-09) after the metrics freeze
-(2026-10-08); preregistration was skipped. (ii) An out-of-scope rejection layer of 115 real
-literature cases (PubMed case reports, 2010–2026) outside the registry; the target is top-level
-UNKNOWN, any LOW counting as dangerous false reassurance. (iii) A negative-control layer of 186
-in-registry pairs built by label-absence matching, where any HIGH/MEDIUM alert is a false
-positive. (iv) A 31-item external in-registry series: 7 published case reports, the complete
-yield of a systematic PubMed search over all 473 rule-firing combinations (2026-10-09), plus 24
-registry-scope pairs referenced to the catalogue's own severity. Only the seven literature items
-serve as external evidence; the 24 are a catalogue-consistency check (§3.8). Source PMIDs were
-excluded to control leakage; baseline inputs use identical query templates.
+Three baselines isolate the layers: direct LLM answering (no retrieval), keyword-retrieval RAG over the same corpus and graph-retrieval RAG (LightRAG hybrid, no rules), with entity-matched terms. Configurations run five seeds at temperature 0; because arbitration is not bit-reproducible, external results are per-case majority over five evaluations and baselines pool the same runs (n = 155). The ablation adds rule-only, rule+KG (no arbiter) and rule+LLM (catalogue signal plus arbiter, no KG evidence) configurations; Table 4 gives every configuration by layer. Pairwise comparisons use exact McNemar tests on case-level majority correctness (n = 233 internal; n = 31 external and its 7-item subset) [POOL-mcnemar] with Holm correction over the three baseline comparisons per series; each case enters once. Point estimates carry 95% percentile bootstrap intervals where counts allow; Wilson score intervals cover the small external subsets (§2.5.1). Reporting follows TRIPOD [POOL-tripod-2015], TRIPOD+AI [POOL-tripod-ai] and DECIDE-AI [POOL-decide-ai].
 
-## 2.5.1 Reference standard: construction and uncertainty
+Robustness probes have separate acceptance criteria: arm A applies four paraphrases plus the original wording to a 58-item sample (accuracy drop ≤0.05); arm B applies character-level and script deformations and requires zero dangerous wrong-entity gradings (a non-UNKNOWN level differing from the unperturbed verdict). Calibration is raw expected calibration error (ECE, 10 bins) [POOL-calibration]; an isotonic fit was retracted, and a six-feature cross-validated logistic model (0.680 → 0.082, §3.7) is archived under a clinical-use prohibition.
 
-Four reference kinds serve different claims (Supplement S3 details construction).
+Commercial database comparison. Micromedex 2.0 (Merative) and Lexicomp Drug Interactions (Wolters Kluwer, through UpToDate) were queried in December 2026 for all 31 external items, each pair by both entities and, without a food lexicon entry, through the drug monograph's drug–food table, with per-pair comparability verdicts: class-level records do not count as a listed pair, and absence from a database is a coverage fact, never a missed interaction (Supplement S9, S9.7).
 
-| Reference kind | Where used | Construction | Supports | Does not support |
-|---|---|---|---|---|
-| Design label (rule-derived) | dev, internal consistency test | rule severity plus escalation | design conformance | validation of any kind |
-| Literature-derived, provisional | 7 of the external series | author-assigned from the case report and abstract | a descriptive case series | an external accuracy estimate |
-| Catalogue-derived, not externally verified | 24 of the external series | the catalogue's own severity where search found nothing | catalogue consistency | clinical correctness |
-| Label absence / expected UNKNOWN | 186 negative controls; 115 rejection cases | label-absence matching; pairs outside the registry | alert discipline; scope-gate conformance | pharmacological safety |
+### 2.7 LLM annotator agreement
 
-**No adjudicated reference standard exists.** A blinded cross-vendor LLM annotator graded all 31
-items from abstracts alone and agreed exactly on 4/31 (κ = 0.02), abstaining on the 24
-registry-scope items that have no abstract. A three-clinician advisory panel graded the 7
-literature items and fell below the literature-derived level in 18 of 21 instances. Neither has
-adjudicative authority, and they disagree; §3.9 reports the sensitivity analysis.
+No formal expert panel was available, so a second LLM (GLM-5.3-flash, Zhipu) acted as a blinded annotator seeing only case abstracts; because the endpoint of the 2026-10-22 arbitration and full-system runs is not recorded, model independence cannot be assumed (Supplement S7). It graded the 31 external items and 61 of 115 rejection-layer cases with an extractable entity and an abstract (54 not annotated). Agreement on the 31 items is Cohen's κ [POOL-kappa] over all 31 including abstentions (κ = 0.02; on the seven items with a non-UNKNOWN grade, 4/7 exact, κ = −0.24); the rejection-layer arm has no graded reference and is a content-validity check only.
 
-**Uncertainty.** Case-level proportions carry **Wilson score intervals**: 7/7 → 0.646–1.000; 6/6
-with the remediation case excluded → 0.610–1.000; 23/24 → 0.798–0.993. Bootstrap resampling
-(1,000 resamples over cases) is retained where the sample permits. Inter-annotator disagreement
-is reported as counts alongside κ. DECIDE-AI items not met (no prospective data, no reader
-study, no reference standard adjudication) are listed in the supplement.
+### 2.8 Clinician advisory panel
 
-## 2.6 Baselines, ablation, and statistics
+A two-part instrument — 20 clinical-advice vignettes with optional per-item reveal and an endorsement scale, then 12 open-book grading items (7 published cases with abstracts; 5 registry-scope combinations without case reports) — was administered offline to three licensed clinicians recruited by author referral, with references blinded and respondents coded (A/B/C). Analysis used Fleiss κ [POOL-fleiss-1971] over four grades, pairwise Cohen κ, endorsement of revealed advice and per-item consensus (Supplement S6).
 
-Three baselines isolate the layers: direct LLM answering (no retrieval), keyword-retrieval RAG
-over the same corpus, and graph-retrieval RAG (LightRAG hybrid, no rules), all with
-entity-matched terms. Configurations run five seeds at temperature 0. Because arbitration is not
-bit-reproducible, full-system external results are per-case majority over five independent
-evaluations (per-run spread in §3.8); baselines pool the same runs (n = 155). The ablation adds
-rule-only and rule+KG configurations (no arbiter), reusing baseline runs for KG-only and
-LLM-only arms. Pairwise comparisons use exact McNemar tests on case-level majority correctness
-(n = 233 consistency layer; n = 31 external series) [POOL-mcnemar] with Holm correction,
-repeated runs not counted as independent. Point estimates carry 95% percentile bootstrap
-intervals (1,000 resamples over cases) where counts support resampling; **Wilson score
-intervals** cover the small-sample external subsets (§2.5.1). Reporting follows TRIPOD+AI and
-DECIDE-AI [POOL-tripod-ai][POOL-decide-ai]. Robustness probes use five query-template
-paraphrases, character-level noise and three supplementary deformation types, accepting accuracy
-drops ≤0.05 and zero dangerous wrong-entity gradings. Calibration is raw expected calibration
-error (ECE, 10 bins) [POOL-calibration]; an isotonic fit was retracted, and calibration was
-rebuilt as a six-feature cross-validated logistic model (0.680 → 0.082, §3.7), archived under a
-clinical-use prohibition.
+Panel scope. No demographic data were retained and no seniority or specialty field was recorded; the raters' rank and years of experience (all three resident-level physicians with three years' clinical experience) were supplied in aggregate by the corresponding author after the study. The panel is therefore junior and a convenience sample of unknown selection bias, and three raters without an adjudicator cannot settle a grade: it has no adjudicative authority, its grades enter only agreement and sensitivity analyses (§3.9), and it tests whether advice falls inside a clinically endorseable range, not whether reference severity is correct.
 
-## 2.7 LLM annotator agreement
+### 2.9 Ethics and reproducibility
 
-No formal expert panel was available, so a second LLM (GLM-5.3-flash, Zhipu; a different vendor
-from the DeepSeek arbiter, though training-data independence between the two Chinese-web-corpus
-vendors is unverified) acted as a blinded annotator, seeing only case abstracts, and graded the
-31 case-series items and 61 rejection-layer items. Agreement is Cohen's κ [POOL-kappa]; §2.5.1 states how disagreement enters the uncertainty
-reporting.
-
-## 2.8 Clinician advisory panel
-
-A two-part instrument was administered to three licensed clinicians recruited by author
-referral: 20 clinical-advice vignettes with optional per-item reveal and an endorsement scale,
-then 12 open-book grading items (7 published cases with abstracts; 5 registry-scope combinations
-without case reports, labelled as such). It ran offline, blinding reference levels; respondents
-are reported under codes (A/B/C). Analysis used Fleiss κ (four grades), pairwise Cohen κ, endorsement of
-revealed advice and per-item consensus; the panel is exploratory.
-
-**What the panel can and cannot establish.** The three raters were all **resident-level
-physicians** (住院医师) with **three years' clinical experience**, and **no sub-specialty
-differentiation** was recorded; **no demographic or institutional data** were collected beyond
-rank and years of experience, and no identifier beyond the free-text name box was retained.
-The panel is therefore **junior**: resident-level judgement on specialist severity grading is a
-limitation in itself, and it is why the panel is used only for advice-level agreement (§3.9) and
-never as a reference standard. **Recruitment was by author referral**, a convenience sample of
-unknown selection bias; and **three raters without an adjudicator cannot settle a grade**. The
-panel tests whether advice falls inside a clinically endorseable range, not whether reference
-severity is correct.
-
-## 2.9 Ethics and reproducibility
-
-No patient data are used: evaluation items derive from published case
-reports, public drug labels and self-authored vignettes, and the three panel clinicians
-participated voluntarily and are reported under coded identifiers. The full pipeline (registries, rules,
-corpus, index builders, evaluation harness) and artifacts sit in the repository with
-per-artifact SHA provenance (`phase5_provenance.json`), plus 10,835 predictions and a
-data-incident record.
+No patient data are used: evaluation items derive from published case reports, public drug labels and self-authored vignettes, and the panel clinicians participated voluntarily under coded identifiers. The full pipeline and frozen artefacts, with a per-file manifest and the final predictions, are provided; the mapping between evaluated and shipped rule files is in Supplement S7.

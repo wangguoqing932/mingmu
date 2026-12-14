@@ -1,5 +1,7 @@
 {
   "design": "v2.5 split: external series = 7 literature cases + 24 registry-scope (rule-derived) pairs",
+  "under_definition": "Under-warning counts every prediction ranked below the reference on UNKNOWN < LOW < MEDIUM < HIGH; UNKNOWN abstentions enter the numerator and the denominator is n. `under_excluding_unknown` is retained for audit only.",
+  "ci95_method": "DEPRECATED percentile bootstrap (2000 resamples, seed 7; degenerate at saturated proportions), retained for audit only and superseded by case_majority_wilson95; this 2,000-resample audit pipeline is distinct from the 1,000-resample bootstrap over cases reported in §2.6 and its interval is not quoted in the manuscript",
   "n_literature": 7,
   "n_registry_scope": 24,
   "literature_case_ids": [
@@ -46,15 +48,22 @@
         "f1": 0.9655172413793104,
         "kappa": 0.704225352112676,
         "under": 0.08571428571428572,
+        "under_excluding_unknown": 0.08571428571428572,
+        "under_definition": "prediction ranked below the reference on UNKNOWN < LOW < MEDIUM < HIGH; UNKNOWN abstentions enter the numerator and the denominator is n",
         "majority": {
           "n_cases": 7,
           "correct": 7,
           "acc": 1.0,
           "sens": 1.0,
+          "case_majority_wilson95": [
+            0.646,
+            1.0
+          ],
           "ci95": [
             1.0,
             1.0
-          ]
+          ],
+          "ci95_method": "DEPRECATED percentile bootstrap (2000 resamples, seed 7; degenerate at saturated proportions), retained for audit only and superseded by case_majority_wilson95; this 2,000-resample audit pipeline is distinct from the 1,000-resample bootstrap over cases reported in §2.6 and its interval is not quoted in the manuscript"
         }
       },
       "lightrag": {
@@ -63,12 +72,18 @@
         "sens": 0.8,
         "f1": 0.888888888888889,
         "kappa": 0.4673913043478263,
-        "under": 0.17142857142857143,
+        "under": 0.2,
+        "under_excluding_unknown": 0.17142857142857143,
+        "under_definition": "prediction ranked below the reference on UNKNOWN < LOW < MEDIUM < HIGH; UNKNOWN abstentions enter the numerator and the denominator is n",
         "majority": {
           "n_cases": 7,
           "correct": 6,
           "acc": 0.8571428571428571,
-          "sens": 0.8333333333333334
+          "sens": 0.8333333333333334,
+          "case_majority_wilson95": [
+            0.487,
+            0.974
+          ]
         }
       },
       "pure_llm": {
@@ -78,11 +93,17 @@
         "f1": 0.7499999999999999,
         "kappa": 0.04800000000000002,
         "under": 0.4857142857142857,
+        "under_excluding_unknown": 0.4857142857142857,
+        "under_definition": "prediction ranked below the reference on UNKNOWN < LOW < MEDIUM < HIGH; UNKNOWN abstentions enter the numerator and the denominator is n",
         "majority": {
           "n_cases": 7,
           "correct": 4,
           "acc": 0.5714285714285714,
-          "sens": 0.6666666666666666
+          "sens": 0.6666666666666666,
+          "case_majority_wilson95": [
+            0.25,
+            0.842
+          ]
         }
       },
       "naive_rag": {
@@ -91,12 +112,18 @@
         "sens": 0.03333333333333333,
         "f1": 0.06451612903225806,
         "kappa": -0.03930131004366812,
-        "under": 0.3142857142857143,
+        "under": 0.9714285714285714,
+        "under_excluding_unknown": 0.3142857142857143,
+        "under_definition": "prediction ranked below the reference on UNKNOWN < LOW < MEDIUM < HIGH; UNKNOWN abstentions enter the numerator and the denominator is n",
         "majority": {
           "n_cases": 7,
           "correct": 0,
           "acc": 0.0,
-          "sens": 0.0
+          "sens": 0.0,
+          "case_majority_wilson95": [
+            0.0,
+            0.354
+          ]
         }
       },
       "rule_only": {
@@ -106,11 +133,17 @@
         "f1": 0.8,
         "kappa": 0.36363636363636376,
         "under": 0.2857142857142857,
+        "under_excluding_unknown": 0.2857142857142857,
+        "under_definition": "prediction ranked below the reference on UNKNOWN < LOW < MEDIUM < HIGH; UNKNOWN abstentions enter the numerator and the denominator is n",
         "majority": {
           "n_cases": 7,
           "correct": 5,
           "acc": 0.7142857142857143,
-          "sens": 0.6666666666666666
+          "sens": 0.6666666666666666,
+          "case_majority_wilson95": [
+            0.359,
+            0.918
+          ]
         }
       },
       "rule_kg": {
@@ -120,11 +153,17 @@
         "f1": 0.8,
         "kappa": 0.36363636363636376,
         "under": 0.2857142857142857,
+        "under_excluding_unknown": 0.2857142857142857,
+        "under_definition": "prediction ranked below the reference on UNKNOWN < LOW < MEDIUM < HIGH; UNKNOWN abstentions enter the numerator and the denominator is n",
         "majority": {
           "n_cases": 7,
           "correct": 5,
           "acc": 0.7142857142857143,
-          "sens": 0.6666666666666666
+          "sens": 0.6666666666666666,
+          "case_majority_wilson95": [
+            0.359,
+            0.918
+          ]
         }
       },
       "mcnemar_caselevel_vs_lightrag": {
@@ -151,15 +190,22 @@
         "f1": 0.9411764705882353,
         "kappa": 0.7551020408163265,
         "under": 0.125,
+        "under_excluding_unknown": 0.125,
+        "under_definition": "prediction ranked below the reference on UNKNOWN < LOW < MEDIUM < HIGH; UNKNOWN abstentions enter the numerator and the denominator is n",
         "majority": {
           "n_cases": 24,
           "correct": 23,
           "acc": 0.9583333333333334,
           "sens": 1.0,
+          "case_majority_wilson95": [
+            0.798,
+            0.993
+          ],
           "ci95": [
             0.875,
             1.0
-          ]
+          ],
+          "ci95_method": "DEPRECATED percentile bootstrap (2000 resamples, seed 7; degenerate at saturated proportions), retained for audit only and superseded by case_majority_wilson95; this 2,000-resample audit pipeline is distinct from the 1,000-resample bootstrap over cases reported in §2.6 and its interval is not quoted in the manuscript"
         }
       },
       "lightrag": {
@@ -168,12 +214,18 @@
         "sens": 0.8666666666666667,
         "f1": 0.9285714285714286,
         "kappa": 0.21739130434782608,
-        "under": 0.13333333333333333,
+        "under": 0.675,
+        "under_excluding_unknown": 0.13333333333333333,
+        "under_definition": "prediction ranked below the reference on UNKNOWN < LOW < MEDIUM < HIGH; UNKNOWN abstentions enter the numerator and the denominator is n",
         "majority": {
           "n_cases": 24,
           "correct": 8,
           "acc": 0.3333333333333333,
-          "sens": 0.8888888888888888
+          "sens": 0.8888888888888888,
+          "case_majority_wilson95": [
+            0.18,
+            0.533
+          ]
         }
       },
       "pure_llm": {
@@ -183,11 +235,17 @@
         "f1": 0.5483870967741935,
         "kappa": -0.0474967907573813,
         "under": 0.85,
+        "under_excluding_unknown": 0.85,
+        "under_definition": "prediction ranked below the reference on UNKNOWN < LOW < MEDIUM < HIGH; UNKNOWN abstentions enter the numerator and the denominator is n",
         "majority": {
           "n_cases": 24,
           "correct": 3,
           "acc": 0.125,
-          "sens": 0.3333333333333333
+          "sens": 0.3333333333333333,
+          "case_majority_wilson95": [
+            0.043,
+            0.31
+          ]
         }
       },
       "naive_rag": {
@@ -196,12 +254,18 @@
         "sens": 0.2,
         "f1": 0.33333333333333337,
         "kappa": 0.0200445434298441,
-        "under": 0.09166666666666666,
+        "under": 0.9166666666666666,
+        "under_excluding_unknown": 0.09166666666666666,
+        "under_definition": "prediction ranked below the reference on UNKNOWN < LOW < MEDIUM < HIGH; UNKNOWN abstentions enter the numerator and the denominator is n",
         "majority": {
           "n_cases": 24,
           "correct": 2,
           "acc": 0.08333333333333333,
-          "sens": 0.2222222222222222
+          "sens": 0.2222222222222222,
+          "case_majority_wilson95": [
+            0.023,
+            0.258
+          ]
         }
       },
       "rule_only": {
@@ -211,11 +275,17 @@
         "f1": 1.0,
         "kappa": 1.0,
         "under": 0.0,
+        "under_excluding_unknown": 0.0,
+        "under_definition": "prediction ranked below the reference on UNKNOWN < LOW < MEDIUM < HIGH; UNKNOWN abstentions enter the numerator and the denominator is n",
         "majority": {
           "n_cases": 24,
           "correct": 24,
           "acc": 1.0,
-          "sens": 1.0
+          "sens": 1.0,
+          "case_majority_wilson95": [
+            0.862,
+            1.0
+          ]
         }
       },
       "rule_kg": {
@@ -225,11 +295,17 @@
         "f1": 1.0,
         "kappa": 1.0,
         "under": 0.0,
+        "under_excluding_unknown": 0.0,
+        "under_definition": "prediction ranked below the reference on UNKNOWN < LOW < MEDIUM < HIGH; UNKNOWN abstentions enter the numerator and the denominator is n",
         "majority": {
           "n_cases": 24,
           "correct": 24,
           "acc": 1.0,
-          "sens": 1.0
+          "sens": 1.0,
+          "case_majority_wilson95": [
+            0.862,
+            1.0
+          ]
         }
       },
       "mcnemar_caselevel_vs_lightrag": {
@@ -256,15 +332,22 @@
         "f1": 0.9510489510489509,
         "kappa": 0.7827948618139354,
         "under": 0.11612903225806452,
+        "under_excluding_unknown": 0.11612903225806452,
+        "under_definition": "prediction ranked below the reference on UNKNOWN < LOW < MEDIUM < HIGH; UNKNOWN abstentions enter the numerator and the denominator is n",
         "majority": {
           "n_cases": 31,
           "correct": 30,
           "acc": 0.967741935483871,
           "sens": 1.0,
+          "case_majority_wilson95": [
+            0.838,
+            0.994
+          ],
           "ci95": [
             0.9032258064516129,
             1.0
-          ]
+          ],
+          "ci95_method": "DEPRECATED percentile bootstrap (2000 resamples, seed 7; degenerate at saturated proportions), retained for audit only and superseded by case_majority_wilson95; this 2,000-resample audit pipeline is distinct from the 1,000-resample bootstrap over cases reported in §2.6 and its interval is not quoted in the manuscript"
         }
       },
       "lightrag": {
@@ -273,12 +356,18 @@
         "sens": 0.84,
         "f1": 0.9130434782608696,
         "kappa": 0.25627044711014174,
-        "under": 0.14193548387096774,
+        "under": 0.567741935483871,
+        "under_excluding_unknown": 0.14193548387096774,
+        "under_definition": "prediction ranked below the reference on UNKNOWN < LOW < MEDIUM < HIGH; UNKNOWN abstentions enter the numerator and the denominator is n",
         "majority": {
           "n_cases": 31,
           "correct": 14,
           "acc": 0.45161290322580644,
-          "sens": 0.8666666666666667
+          "sens": 0.8666666666666667,
+          "case_majority_wilson95": [
+            0.292,
+            0.622
+          ]
         }
       },
       "pure_llm": {
@@ -288,11 +377,17 @@
         "f1": 0.6363636363636364,
         "kappa": -0.004629629629629608,
         "under": 0.7677419354838709,
+        "under_excluding_unknown": 0.7677419354838709,
+        "under_definition": "prediction ranked below the reference on UNKNOWN < LOW < MEDIUM < HIGH; UNKNOWN abstentions enter the numerator and the denominator is n",
         "majority": {
           "n_cases": 31,
           "correct": 7,
           "acc": 0.22580645161290322,
-          "sens": 0.4666666666666667
+          "sens": 0.4666666666666667,
+          "case_majority_wilson95": [
+            0.114,
+            0.398
+          ]
         }
       },
       "naive_rag": {
@@ -301,12 +396,18 @@
         "sens": 0.13333333333333333,
         "f1": 0.23529411764705882,
         "kappa": -0.018480492813141684,
-        "under": 0.14193548387096774,
+        "under": 0.9290322580645162,
+        "under_excluding_unknown": 0.14193548387096774,
+        "under_definition": "prediction ranked below the reference on UNKNOWN < LOW < MEDIUM < HIGH; UNKNOWN abstentions enter the numerator and the denominator is n",
         "majority": {
           "n_cases": 31,
           "correct": 2,
           "acc": 0.06451612903225806,
-          "sens": 0.13333333333333333
+          "sens": 0.13333333333333333,
+          "case_majority_wilson95": [
+            0.018,
+            0.207
+          ]
         }
       },
       "rule_only": {
@@ -316,11 +417,17 @@
         "f1": 0.9285714285714286,
         "kappa": 0.8702928870292886,
         "under": 0.06451612903225806,
+        "under_excluding_unknown": 0.06451612903225806,
+        "under_definition": "prediction ranked below the reference on UNKNOWN < LOW < MEDIUM < HIGH; UNKNOWN abstentions enter the numerator and the denominator is n",
         "majority": {
           "n_cases": 31,
           "correct": 29,
           "acc": 0.9354838709677419,
-          "sens": 0.8666666666666667
+          "sens": 0.8666666666666667,
+          "case_majority_wilson95": [
+            0.793,
+            0.982
+          ]
         }
       },
       "rule_kg": {
@@ -330,11 +437,17 @@
         "f1": 0.9285714285714286,
         "kappa": 0.8702928870292886,
         "under": 0.06451612903225806,
+        "under_excluding_unknown": 0.06451612903225806,
+        "under_definition": "prediction ranked below the reference on UNKNOWN < LOW < MEDIUM < HIGH; UNKNOWN abstentions enter the numerator and the denominator is n",
         "majority": {
           "n_cases": 31,
           "correct": 29,
           "acc": 0.9354838709677419,
-          "sens": 0.8666666666666667
+          "sens": 0.8666666666666667,
+          "case_majority_wilson95": [
+            0.793,
+            0.982
+          ]
         }
       },
       "mcnemar_caselevel_vs_lightrag": {

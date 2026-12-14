@@ -3,6 +3,10 @@
 registry-scope pairs (24), recompute every external-series number from the frozen
 predictions, and emit the figure source data + a machine-readable summary.
 
+Case-level majority blocks now carry `case_majority_wilson95`, the Wilson score
+interval reported in the paper; the legacy `ci95` bootstrap is kept but marked
+deprecated (see CI95_METHOD).
+
 No LLM calls. Inputs are the frozen prediction files only.
 """
 from __future__ import annotations
@@ -59,16 +63,35 @@ def metrics(rows: list[dict]) -> dict:
     sens = tp / (tp + fn) if tp + fn else float("nan")
     prec = tp / (tp + fp) if tp + fp else float("nan")
     f1 = 2 * prec * sens / (prec + sens) if prec + sens else 0.0
-    under = sum(1 for r in rows
-                if lvl(r) != "unknown" and r["gold_level"] != "unknown"
-                and ORDER.get(lvl(r), 9) > ORDER.get(r["gold_level"], 9))
+    # Under-warning follows the manuscript definition: every prediction ranked below
+    # the reference (UNKNOWN < LOW < MEDIUM < HIGH), so abstentions enter the
+    # numerator. The denominator is always n (abstentions are not dropped).
+    under = sum(1 for r in rows if ORDER.get(lvl(r), 9) > ORDER.get(r["gold_level"], 9))
+    under_excluding_unknown = sum(
+        1 for r in rows
+        if lvl(r) != "unknown" and r["gold_level"] != "unknown"
+        and ORDER.get(lvl(r), 9) > ORDER.get(r["gold_level"], 9))
     # cohen kappa over the observed label set
     labels = [l for l in LEVELS if any(r["gold_level"] == l for r in rows) or any(lvl(r) == l for r in rows)]
     obs = correct / n
     exp = sum((sum(1 for r in rows if r["gold_level"] == l) / n) * (sum(1 for r in rows if lvl(r) == l) / n)
               for l in labels)
     kappa = (obs - exp) / (1 - exp) if exp != 1 else float("nan")
-    return {"n": n, "acc": correct / n, "sens": sens, "f1": f1, "kappa": kappa, "under": under / n}
+    return {"n": n, "acc": correct / n, "sens": sens, "f1": f1, "kappa": kappa,
+            "under": under / n, "under_excluding_unknown": under_excluding_unknown / n,
+            "under_definition": "prediction ranked below the reference on UNKNOWN < LOW < MEDIUM < HIGH; "
+                                "UNKNOWN abstentions enter the numerator and the denominator is n"}
+
+
+def wilson(k: int, n: int, z: float = 1.959963984540054) -> tuple[float, float]:
+    """Wilson score interval, rounded as in §2.5.1 and derive_canonical_numbers.py."""
+    if n == 0:
+        return (0.0, 1.0)
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return (round(max(0.0, c - h), 3), round(min(1.0, c + h), 3))
 
 
 def majority(rows: list[dict]) -> dict:
@@ -84,6 +107,8 @@ def majority(rows: list[dict]) -> dict:
         "correct": correct,
         "acc": correct / n,
         "sens": (sum(1 for c in hi if maj[c] == "high") / len(hi)) if hi else float("nan"),
+        # The paper's small-proportion interval (§2.5.1): Wilson score over cases.
+        "case_majority_wilson95": list(wilson(correct, n)),
         "maj": maj,
     }
 
@@ -109,8 +134,23 @@ def mcnemar_exact(b: int, c: int) -> float:
 
 
 methods = ["lightrag", "pure_llm", "naive_rag"]
+# SPLIT-CI-MISMATCH: the case-level proportion in the paper is reported with a Wilson
+# score interval (case_majority_wilson95, §2.5).  The percentile bootstrap kept in
+# `ci95` is degenerate at saturated proportions (7/7 -> [1, 1]) and is retained for
+# audit only; it uses 2,000 resamples, a different pipeline from the 1,000-resample
+# bootstrap over cases quoted for the internal test in §2.6, and is not quoted anywhere.
+CI95_METHOD = (
+    "DEPRECATED percentile bootstrap (2000 resamples, seed 7; degenerate at saturated "
+    "proportions), retained for audit only and superseded by case_majority_wilson95; "
+    "this 2,000-resample audit pipeline is distinct from the 1,000-resample bootstrap "
+    "over cases reported in §2.6 and its interval is not quoted in the manuscript"
+)
 summary: dict = {
     "design": "v2.5 split: external series = 7 literature cases + 24 registry-scope (rule-derived) pairs",
+    "under_definition": "Under-warning counts every prediction ranked below the reference on "
+                        "UNKNOWN < LOW < MEDIUM < HIGH; UNKNOWN abstentions enter the numerator and "
+                        "the denominator is n. `under_excluding_unknown` is retained for audit only.",
+    "ci95_method": CI95_METHOD,
     "n_literature": len(lit_ids), "n_registry_scope": len(rule_ids),
     "literature_case_ids": sorted(lit_ids),
     "registry_scope_case_ids": sorted(rule_ids),
@@ -136,6 +176,7 @@ for name, ids in (("literature7", lit_ids), ("registry24", rule_ids), ("all31", 
     # bootstrap CI over cases for the full system
     flags = [1 if fs_maj[c] == gold[c] else 0 for c in ids]
     entry["full_system"]["majority"]["ci95"] = boot_ci(flags)
+    entry["full_system"]["majority"]["ci95_method"] = CI95_METHOD
     summary["subsets"][name] = entry
 
 # per-run accuracy per subset

@@ -46,20 +46,31 @@ def score_group(plist: list[dict], semantics: str) -> dict:
     else:  # graded
         correct = sum(1 for p in plist if p["predicted_level"] == p["gold_level"])
         out["accuracy"] = round(correct / n_eff, 3)
+        # Unknown rate is defined for every layer, not only the rejection layer:
+        # abstention on a graded item is the lowest possible under-warning and must
+        # be visible next to it (Table 6 / Table S1).  Same denominator as the
+        # other graded metrics.
+        out["unknown_rate"] = round(lv.get("unknown", 0) / n_eff, 3)
         high_gold = [p for p in plist if p["gold_level"] == "high"]
         if high_gold:
             out["high_sensitivity"] = round(
                 sum(1 for p in high_gold if p["predicted_level"] == "high") / len(high_gold), 3)
-        under = sum(1 for p in plist
-                    if p["predicted_level"] in RISK_RANK and p["gold_level"] in RISK_RANK
-                    and RISK_RANK[p["predicted_level"]] < RISK_RANK[p["gold_level"]])
-        out["under_warning_rate"] = round(under / n_eff, 3)
+    # Under-warning is defined on every layer (Table 6 / Table S1): on the
+    # rejection and negative-control layers the reference is the expected
+    # abstention / label-absence level, so an abstention is still a prediction
+    # ranked below the reference.  Computing it only in the graded branch hid
+    # the negval/layer1 cells and let rebuild_tables_v24b and this module
+    # report different denominators.
+    under = sum(1 for p in plist
+                if p["predicted_level"] in RISK_RANK and p.get("gold_level") in RISK_RANK
+                and RISK_RANK[p["predicted_level"]] < RISK_RANK[p["gold_level"]])
+    out["under_warning_rate"] = round(under / n_eff, 3)
     return out
 
 
 # 每种语义导出为 CSV 时的列顺序（generate_tables 使用）
 METRIC_COLUMNS = {
     "graded": ["accuracy", "high_sensitivity", "under_warning_rate"],
-    "rejection": ["unknown_rate", "false_low", "false_specific"],
-    "negative_control": ["specificity", "false_positive_rate"],
+    "rejection": ["unknown_rate", "false_low", "false_specific", "under_warning_rate"],
+    "negative_control": ["specificity", "false_positive_rate", "under_warning_rate"],
 }

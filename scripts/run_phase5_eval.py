@@ -3,9 +3,9 @@
 
 用法:
   python scripts/run_phase5_eval.py --dry-run              # 2 例冒烟
-  python scripts/run_phase5_eval.py --full                 # 正式计分（~10,840 次调用，多线程）
-  python scripts/run_phase5_eval.py --full --resume        # 断点续跑（崩溃后）
-  python scripts/run_phase5_eval.py --full --workers 6     # 并发度
+  python scripts/run_phase5_eval.py --full --out outputs/phase5_repro_predictions.jsonl  # 复现：独立输出
+  python scripts/run_phase5_eval.py --full --resume        # 断点续跑（崩溃后；追加到冻结文件）
+  python scripts/run_phase5_eval.py --full --workers 6     # 并发度（同样须带 --out 或 --resume）
 
 数据集与计分语义（审查员 D3 定稿）:
   intval  n=233  graded        —— 4 级准确率 + high 敏感度 + 漏警率（pred 低于 gold）
@@ -318,7 +318,18 @@ def compute_metrics(predictions: list[dict]) -> dict:
 
 
 def main(dry_run: bool, full: bool, smoke: bool, workers: int, resume: bool,
-         methods: list[str] | None = None, allow_stale_index: bool = False) -> int:
+         methods: list[str] | None = None, allow_stale_index: bool = False,
+         out: str | None = None) -> int:
+    # 复现运行绝不能截断冻结的基线文件：outputs/baseline_predictions.jsonl 是 10,835 行
+    # 的交付证据且被 gitignore（无版本可恢复）。默认路径只允许 --resume 追加；
+    # 全新运行必须用 --out 指向独立文件（verification D13）。
+    out_path = (ROOT / out).resolve() if out else OUTPUT
+    if out_path == OUTPUT and out_path.exists() and not resume:
+        print("[FATAL] refusing to truncate frozen outputs/baseline_predictions.jsonl "
+              "(10,835 delivered predictions, gitignored); pass --out <new-path> for a fresh run "
+              "or --resume to append")
+        return 2
+    print(f"[out] {out_path}")
     if not check_freshness(allow_stale_index=allow_stale_index):
         print("[FATAL] freshness check failed — rebuild index, revert rules.yaml, or pass --allow-stale-index")
         return 1
@@ -358,9 +369,9 @@ def main(dry_run: bool, full: bool, smoke: bool, workers: int, resume: bool,
 
     # 断点续跑
     done_keys: set[tuple] = set()
-    mode = "a" if resume and OUTPUT.exists() else "w"
-    if resume and OUTPUT.exists():
-        for l in OUTPUT.read_text(encoding="utf-8").splitlines():
+    mode = "a" if resume and out_path.exists() else "w"
+    if resume and out_path.exists():
+        for l in out_path.read_text(encoding="utf-8").splitlines():
             try:
                 p = json.loads(l)
                 done_keys.add((p["dataset_id"], p["case_id"], p["baseline_method"], p["seed"]))
@@ -378,7 +389,7 @@ def main(dry_run: bool, full: bool, smoke: bool, workers: int, resume: bool,
                         tasks.append((case, ds_id, method, seed))
     print(f"[run] {len(tasks)} tasks to execute")
 
-    fh = OUTPUT.open(mode, encoding="utf-8")
+    fh = out_path.open(mode, encoding="utf-8")
     lock = threading.Lock()
     n_done = 0
     t_start = time.time()
@@ -406,7 +417,7 @@ def main(dry_run: bool, full: bool, smoke: bool, workers: int, resume: bool,
     fh.close()
 
     # 重读 + 指标
-    preds = _read(OUTPUT)
+    preds = _read(out_path)
     metrics = compute_metrics(preds)
     metrics["config"] = {
         "seeds": SEEDS, "workers": workers, "methods": METHODS,
@@ -418,8 +429,10 @@ def main(dry_run: bool, full: bool, smoke: bool, workers: int, resume: bool,
         "kg_integration": "v2.4 quota merge (kg_evidence_quota=2, store over-fetch top_k+quota)",
         "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "osf_preregistration": "skipped_per_author_decision_2026-10-08",
+        "predictions_path": str(out_path),
     }
-    (ROOT / "outputs/phase5_metrics.json").write_text(
+    metrics_path = (ROOT / "outputs/phase5_metrics.json") if out_path == OUTPUT else out_path.with_name("phase5_metrics.json")
+    metrics_path.write_text(
         json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\n[metrics] by_dataset_method:")
     for ds, mm in metrics["by_dataset_method"].items():
@@ -442,7 +455,10 @@ if __name__ == "__main__":
     ap.add_argument("--methods", type=str, default="", help="逗号分隔，如 naive_rag；空=全部")
     ap.add_argument("--allow-stale-index", action="store_true",
                     help="显式允许在索引落后于 rules.yaml 时评估（论文 limitation 披露）")
+    ap.add_argument("--out", type=str, default="",
+                    help="独立输出路径；fresh run 必须指定（禁止覆盖冻结的 outputs/baseline_predictions.jsonl）")
     a = ap.parse_args()
     sys.exit(main(dry_run=a.dry_run, full=a.full, smoke=a.smoke, workers=a.workers, resume=a.resume,
                   methods=[m.strip() for m in a.methods.split(',') if m.strip()] or None,
-                  allow_stale_index=a.allow_stale_index))
+                  allow_stale_index=a.allow_stale_index,
+                  out=a.out or None))

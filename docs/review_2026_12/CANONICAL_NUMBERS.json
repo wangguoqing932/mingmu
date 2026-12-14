@@ -72,6 +72,41 @@
       0.833
     ]
   },
+  "literature4_strict_independent": {
+    "n_predictions": 20,
+    "n_cases": 4,
+    "correct": 19,
+    "accuracy": 0.95,
+    "accuracy_wilson95": [
+      0.764,
+      0.991
+    ],
+    "high_total": 20,
+    "high_correct": 19,
+    "sensitivity": 0.95,
+    "under_warning": 1,
+    "under_warning_rate": 0.05,
+    "case_majority_correct": 4,
+    "case_majority_accuracy": 1.0,
+    "case_majority_wilson95": [
+      0.51,
+      1.0
+    ],
+    "arbiter_changes": 6,
+    "arbiter_helps": 5,
+    "arbiter_harms": 1,
+    "arbiter_transitions": {
+      "high->medium": 1,
+      "medium->high": 5
+    },
+    "per_run_accuracy": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.75
+    ]
+  },
   "registry24": {
     "n_predictions": 120,
     "n_cases": 24,
@@ -343,6 +378,10 @@
     "largest_bin_share_of_ece": 0.692,
     "confidence_min": 0.0,
     "confidence_max": 0.477,
+    "confidence_max_semantics": "observed maximum on the internal-consistency test (intval full_system, n=1165); not a scale ceiling",
+    "confidence_max_across_graded_predictions": 0.496,
+    "confidence_max_across_graded_predictions_n": 1320,
+    "confidence_construction_cap": 0.525,
     "n_distinct_confidence_values": 19,
     "zero_confidence_n": 525,
     "zero_confidence_accuracy": 1.0,
@@ -363,8 +402,15 @@
     "n_literature_items": 7,
     "n_judgements": 21,
     "exact": 3,
-    "below": 18,
+    "below": 16,
     "above": 0,
+    "insufficient": 2,
+    "below_share_of_all": 0.762,
+    "below_share_of_decided": 0.842,
+    "registry_items": 5,
+    "registry_judgements": 15,
+    "registry_below": 14,
+    "registry_insufficient": 1,
     "system_vs_clinician_plurality": "1/7",
     "ties": 1,
     "per_item": [
@@ -448,5 +494,307 @@
     ],
     "raters": 3,
     "qualification_fields_retained": false
+  },
+  "matched_information_arms": {
+    "arms": [
+      "rule_only",
+      "rule_llm",
+      "full"
+    ],
+    "by_dataset": {
+      "intval": {
+        "rule_only": {
+          "n": 1165,
+          "semantics": "graded",
+          "level_distribution": {
+            "high": 235,
+            "medium": 300,
+            "low": 630,
+            "unknown": 0,
+            "error": 0
+          },
+          "error_rate": 0.0,
+          "accuracy": 0.927,
+          "high_sensitivity": 0.887,
+          "under_warning_rate": 0.047
+        },
+        "rule_llm": {
+          "n": 1165,
+          "semantics": "graded",
+          "level_distribution": {
+            "high": 232,
+            "medium": 311,
+            "low": 622,
+            "unknown": 0,
+            "error": 0
+          },
+          "error_rate": 0.0,
+          "accuracy": 0.904,
+          "high_sensitivity": 0.853,
+          "under_warning_rate": 0.057
+        },
+        "full": {
+          "n": 1165,
+          "semantics": "graded",
+          "level_distribution": {
+            "high": 228,
+            "medium": 334,
+            "low": 603,
+            "unknown": 0,
+            "error": 0
+          },
+          "error_rate": 0.0,
+          "accuracy": 0.862,
+          "high_sensitivity": 0.811,
+          "under_warning_rate": 0.071
+        }
+      },
+      "inscope": {
+        "rule_only": {
+          "n": 155,
+          "semantics": "graded",
+          "level_distribution": {
+            "high": 65,
+            "medium": 90,
+            "low": 0,
+            "unknown": 0,
+            "error": 0
+          },
+          "error_rate": 0.0,
+          "accuracy": 0.935,
+          "high_sensitivity": 0.867,
+          "under_warning_rate": 0.065
+        },
+        "rule_llm": {
+          "n": 155,
+          "semantics": "graded",
+          "level_distribution": {
+            "high": 62,
+            "medium": 84,
+            "low": 9,
+            "unknown": 0,
+            "error": 0
+          },
+          "error_rate": 0.0,
+          "accuracy": 0.858,
+          "high_sensitivity": 0.827,
+          "under_warning_rate": 0.142
+        },
+        "full": {
+          "n": 155,
+          "semantics": "graded",
+          "level_distribution": {
+            "high": 68,
+            "medium": 76,
+            "low": 11,
+            "unknown": 0,
+            "error": 0
+          },
+          "error_rate": 0.0,
+          "accuracy": 0.884,
+          "high_sensitivity": 0.907,
+          "under_warning_rate": 0.116
+        }
+      }
+    },
+    "paired_tests": {
+      "intval": {
+        "rule_only_vs_rule_llm": {
+          "n_pairs": 1165,
+          "b": 30,
+          "c": 3,
+          "p": 1.4011748135089874e-06
+        },
+        "rule_llm_vs_full": {
+          "n_pairs": 1165,
+          "b": 69,
+          "c": 20,
+          "p": 1.7769640600713887e-07
+        },
+        "rule_only_vs_full": {
+          "n_pairs": 1165,
+          "b": 85,
+          "c": 9,
+          "p": 1.1976554450525877e-16
+        }
+      },
+      "inscope": {
+        "rule_only_vs_rule_llm": {
+          "n_pairs": 155,
+          "b": 18,
+          "c": 6,
+          "p": 0.022655844688415527
+        },
+        "rule_llm_vs_full": {
+          "n_pairs": 155,
+          "b": 14,
+          "c": 18,
+          "p": 0.5966148958541453
+        },
+        "rule_only_vs_full": {
+          "n_pairs": 155,
+          "b": 17,
+          "c": 9,
+          "p": 0.16863754391670227
+        }
+      }
+    },
+    "by_subset": {
+      "literature7": {
+        "rule_only": {
+          "n": 35,
+          "semantics": "graded",
+          "level_distribution": {
+            "high": 20,
+            "medium": 15,
+            "low": 0,
+            "unknown": 0,
+            "error": 0
+          },
+          "error_rate": 0.0,
+          "accuracy": 0.714,
+          "high_sensitivity": 0.667,
+          "under_warning_rate": 0.286
+        },
+        "rule_llm": {
+          "n": 35,
+          "semantics": "graded",
+          "level_distribution": {
+            "high": 24,
+            "medium": 11,
+            "low": 0,
+            "unknown": 0,
+            "error": 0
+          },
+          "error_rate": 0.0,
+          "accuracy": 0.829,
+          "high_sensitivity": 0.8,
+          "under_warning_rate": 0.171
+        },
+        "full": {
+          "n": 35,
+          "semantics": "graded",
+          "level_distribution": {
+            "high": 28,
+            "medium": 6,
+            "low": 1,
+            "unknown": 0,
+            "error": 0
+          },
+          "error_rate": 0.0,
+          "accuracy": 0.914,
+          "high_sensitivity": 0.933,
+          "under_warning_rate": 0.086
+        }
+      },
+      "registry24": {
+        "rule_only": {
+          "n": 120,
+          "semantics": "graded",
+          "level_distribution": {
+            "high": 45,
+            "medium": 75,
+            "low": 0,
+            "unknown": 0,
+            "error": 0
+          },
+          "error_rate": 0.0,
+          "accuracy": 1.0,
+          "high_sensitivity": 1.0,
+          "under_warning_rate": 0.0
+        },
+        "rule_llm": {
+          "n": 120,
+          "semantics": "graded",
+          "level_distribution": {
+            "high": 38,
+            "medium": 73,
+            "low": 9,
+            "unknown": 0,
+            "error": 0
+          },
+          "error_rate": 0.0,
+          "accuracy": 0.867,
+          "high_sensitivity": 0.844,
+          "under_warning_rate": 0.133
+        },
+        "full": {
+          "n": 120,
+          "semantics": "graded",
+          "level_distribution": {
+            "high": 40,
+            "medium": 70,
+            "low": 10,
+            "unknown": 0,
+            "error": 0
+          },
+          "error_rate": 0.0,
+          "accuracy": 0.875,
+          "high_sensitivity": 0.889,
+          "under_warning_rate": 0.125
+        }
+      }
+    },
+    "paired_tests_by_subset": {
+      "literature7": {
+        "rule_only_vs_rule_llm": {
+          "n_pairs": 35,
+          "b": 2,
+          "c": 6,
+          "p": 0.2890625
+        },
+        "rule_llm_vs_full": {
+          "n_pairs": 35,
+          "b": 2,
+          "c": 5,
+          "p": 0.453125
+        },
+        "rule_only_vs_full": {
+          "n_pairs": 35,
+          "b": 2,
+          "c": 9,
+          "p": 0.0654296875
+        }
+      },
+      "registry24": {
+        "rule_only_vs_rule_llm": {
+          "n_pairs": 120,
+          "b": 16,
+          "c": 0,
+          "p": 3.0517578125e-05
+        },
+        "rule_llm_vs_full": {
+          "n_pairs": 120,
+          "b": 12,
+          "c": 13,
+          "p": 1.0
+        },
+        "rule_only_vs_full": {
+          "n_pairs": 120,
+          "b": 15,
+          "c": 0,
+          "p": 6.103515625e-05
+        }
+      }
+    }
+  },
+  "faers_scan": {
+    "source": "openFDA drug/event, 2026-12-11",
+    "reports_total": 21054159,
+    "pairs_total": 473,
+    "not_identifiable": 82,
+    "sparse": 304,
+    "evaluable": 87,
+    "signals": 41,
+    "signal_by_severity": {
+      "high": 8,
+      "non_high": 33
+    },
+    "evaluable_by_severity": {
+      "high": 14,
+      "non_high": 73
+    },
+    "fisher_high_vs_nonhigh": 0.5605985809363214,
+    "signal_definition": "a>=3, PRR>=2, chi2>=4, BH q<0.05"
   }
 }

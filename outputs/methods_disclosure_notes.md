@@ -56,8 +56,10 @@ provenance 见 `outputs/phase5_provenance.json`（基线 8,130 行沿用 v2.1—
 > the corresponding production requirement — complete capture of patient factors (age, renal function,
 > anticoagulation status, diabetes) at the front end — is part of the system's input contract.
 
-**数据支撑**：`outputs/tables/fn_root_cause.csv` root_cause_auto=escalation_gap 行
-（patient_factors 列均为 "(none)"）。
+**数据支撑**：`outputs/tables/fn_root_cause.csv` 中 15 行标记为
+`reference-level artefact`（3 例 diabetes、6 例 renal、6 例 tannin/caffeine），
+与 `outputs/tables/table4_failure_root_cause.md` 逐行一致；不再保留与 Table 4
+相反的 `rule-level under/over-grading` 分类。
 
 ---
 

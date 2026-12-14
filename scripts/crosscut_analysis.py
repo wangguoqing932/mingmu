@@ -4,8 +4,8 @@
 五项分析（PLAN §6 Phase 5）:
   1. 校准度: confidence_score vs 正确率 —— 仅 graded 数据集（intval+inscope），
      layer1/negval 无有意义"正确"概念（拒识/阴性语义），不混入
-  2. FN 根因: 逐例归因 → 详表由 generate_fn_analysis.py 产出（fn_root_cause.csv），
-     此处仅按语义给计数（seed 去重，多数决）
+  2. FN 根因: 逐例归因 → 详表由 rebuild_fn_root_cause.py 从 Table 7 重建
+     （fn_root_cause.csv），此处仅按语义给计数（seed 去重，多数决）
   3. 报警负担: 分数据集 + 池化两口径（池化=mixed 评估混合比，非临床真实先验）
   4. 亚组公平性: 按 patient_factors 字段分组（elderly_65_plus 等），
      仅 graded 数据集，报 accuracy + under_warning_rate

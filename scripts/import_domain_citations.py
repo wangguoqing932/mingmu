@@ -103,7 +103,7 @@ def main() -> int:
     pool["domain_import"] = {
         "imported": len(imported), "skipped_duplicates": len(skipped_dup),
         "skipped_retracted": len(skipped_status),
-        "provenance": "outputs/citation_verification_report.json (Phase 3 online verification, SHA 7d4e9406)",
+        "provenance": "outputs/citation_verification_report.json (Phase 3 online verification, SHA aea7e227)",
     }
     pool_path.write_text(json.dumps(pool, ensure_ascii=False, indent=2), encoding="utf-8")
 

@@ -1,6 +1,12 @@
 # SUBMISSION_STATUS.md — 明目 → Frontiers in Pharmacology
 
-**状态（2026-10-23 凌晨，真机 Edge 第二轮后）：草稿 10922879 已在 176 账号下绑定并打开，期刊/类型/Scope/主稿已核验正确；5 张图全部在服务器但 DisplaySequence 错位（显示序 1-5 = 图 2/3/5/1/4，应为 1/2/3/4/5）——需删 5 张按序重传（每次 fresh reload 一张，注入+Save 通路已验证）；之后 Running title/Methods 重填、Authors 卡 2、Editorial/Statements/Payment、Submit。未提交。**
+> **⚠️ 已过时，勿照做（2026-12-13 注）**：本文档是 **2026-10-23 的会话记录**，已被
+> `outputs/submission/UPLOAD_SET/` 取代。该草稿实际已于 2026-10-23 提交（Article ID **2038256**，
+> 见 `outputs/submission/SUBMISSION_STATUS.md`）；当前上传包为 **6 张图**
+> （`02_Figures/figure1_architecture.tiff` … `figure6_failure_modes.tiff`），按 **1→6** 上传。
+> 下文“5 张 / 按 1→5 / 未提交”的表述均为当时状态，不要再执行。
+
+**状态（2026-10-23 凌晨，真机 Edge 第二轮后）：草稿 10922879 已在 176 账号下绑定并打开，期刊/类型/Scope/主稿已核验正确；5 张图（2026-10-23 旧版；当前包为 6 图）全部在服务器但 DisplaySequence 错位（显示序 1-5 = 图 2/3/5/1/4，应为 1/2/3/4/5）——当时需删 5 张按序重传（每次 fresh reload 一张，注入+Save 通路已验证）；之后 Running title/Methods 重填、Authors 卡 2、Editorial/Statements/Payment、Submit。当时未提交（实际于 2026-10-23 当日提交，见顶部横幅）。**
 
 **投稿账号**：17690924120@163.com（Loop = Wang Guoqing，一作；卡 1 邮箱锁定）
 **通讯作者应设**：Xianglong Yi（yixianglong1010@163.com）
@@ -14,8 +20,8 @@
 - 真机 Edge 已登录 **17690924120@163.com（Wang Guoqing）**；旧账号 yixianglong1010 已登出
 - 续投 URL：`https://www.frontiersin.org/submission/submit?status=p&id=10922879` → 直接绑定（无弹窗时正常）
 - 服务端最新状态（getallfiles API 实测）：
-  - FIGUR 5 张全在，但 **DisplaySequenceNumber 错位**：显示序 1=Figure2_performance、2=Figure3_arbiter、3=Figure5_failure_modes、4=Figure1_architecture、5=Figure4_evaluation_design（应为 1=architecture、2=performance、3=arbiter、4=evaluation、5=failure）
-  - 修复法：在投稿页 Figures 区逐行点 🗑 删除 5 张（真机 UI 删除按钮可用），然后**按图 1→5 顺序重传**（服务端取最小空缺 seq，顺序即位次）；文件在 `outputs/submission/frontiers_upload/figure{1-5}_*.tiff`（600dpi LZW，isFileCorrupted 实测可通过）
+  - **当时（2026-10-23，旧 5 图版）**：FIGUR 5 张全在，但 **DisplaySequenceNumber 错位**：显示序 1=Figure2_performance、2=Figure3_arbiter、3=Figure5_failure_modes、4=Figure1_architecture、5=Figure4_evaluation_design（当时应为 1=architecture、2=performance、3=arbiter、4=evaluation、5=failure）。**当前上传包已改为 6 图，按 1→6，见顶部横幅。**
+  - **当前做法（UPLOAD_SET，勿按旧会话操作）**：用 `outputs/submission/UPLOAD_SET/02_Figures/` 的 **6 张** TIFF，按 **1→6** 顺序逐个上传：`figure1_architecture` → `figure2_worked_example` → `figure3_evaluation_design` → `figure4_arbiter_behaviour` → `figure5_performance` → `figure6_failure_modes`（600dpi LZW）。旧会话的“删除 5 张、按 1→5 重传”已作废。
   - MNSCR：Manuscript.DOCX + Manuscript.PDF ✅（切 section 后需复查是否仍在）
   - SUPPL：supplementary_materials.docx ✅（服务端名 Table 1.DOCX）⚠️ 多 2 条残留待删（Editorial 1.DOCX、Table 2.DOCX）
   - RELAT：空 ❌ cover_letter.docx 未传
@@ -24,8 +30,8 @@
 
 ## 〇乙、剩余人工/自动化步骤（按序）
 
-1. **删 5 张错序图**（Figures 区每行 🗑）→ 按 1→5 重传 → Save → getallfiles 验证 DisplaySequence 1-5 = architecture/performance/arbiter/evaluation/failure
-2. **Manuscript information** 节：Running title（"Mingmu rule-based FDI screening"）+ Methods（3800 字符纯文本，`_form_fields.json` 有现成内容）重填 → Save（换 section 后需复查是否丢失）
+1. **当前上传顺序（6 图）**：按 **1→6** 重传 `figure1_architecture` … `figure6_failure_modes` → Save → getallfiles 验证 DisplaySequence 1–6 = 上述顺序。旧会话的“删 5 张、按 1→5”记录见上，已作废，勿照做。
+2. **Manuscript information** 节：Running title（"Mingmu rule-based FDI screening"）+ Methods（纯文本；`_form_fields.json` 当前 methods 为 22,952 字符——旧记录写的"3800 字符"与实际不符，已作废。Frontiers 作者指南未公布该字段的字符上限，指南只写明 keyword 5–8 个，实际上限需在投稿系统内现场确认）重填 → Save（换 section 后需复查是否丢失）
 3. **Authors** 节：Add another author → yixianglong1010@163.com / Xianglong Yi → 单位同卡 1 → **通讯勾选移到卡 2** → 电话 China+86 → CRediT（GW=Conceptualization/Methodology/Software/Validation/Formal analysis/Investigation/Data curation/Writing–original draft/Visualization；XY=Conceptualization/Supervision/Writing–review & editing）→ Save
 4. **Editorial** → Save
 5. **Statements**：4 单选（无 COI/未一稿多投/无资助）+ AI 说明（LLM 用作系统组件与盲态注释者，见稿 §2.4/§2.7）+ 三份问卷（口径：无患者数据、匿名三医师调查非人体研究、无需伦理批准）→ Save

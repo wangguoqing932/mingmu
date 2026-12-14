@@ -28,33 +28,37 @@
 
 > **Declaration text (final; printed verbatim as the Ethics statement).**
 >
-> **Ethical approval was not required for the studies involving humans.** The study used only
-> publicly available secondary data — published case reports, public drug labels, clinical
+> **Ethical approval was not required for the studies involving humans because the study used
+> only publicly available secondary data — published case reports, public drug labels, clinical
 > practice guideline text and a publicly documented food–herb catalogue — and involved no
 > patients, no patient-level data, no human tissue and no clinical intervention. Secondary
 > analysis of published data does not constitute human-subjects research under the Declaration
 > of Helsinki or the Chinese Measures for Ethical Review of Life Science and Medical Research
-> Involving Humans, so ethical review was not required. The only human involvement was an
-> anonymous professional-opinion exercise: three licensed clinicians rated 20 hypothetical,
-> non-patient advice vignettes and 12 open-book grading items (seven published cases and five
-> catalogue-derived combinations), all with no identifiable data, which also does not
-> constitute human-subjects research. All three were resident-level physicians with three
-> years' clinical experience, and no sub-specialty differentiation was recorded; these are
-> reported only in aggregate. The study was conducted in accordance with local legislation and
-> institutional requirements. Written informed consent for participation was not required
-> because no identifiable personal data were collected: the raters returned their responses
-> anonymously and are reported under the pseudonymous codes A–C; no name, contact detail or
-> other identifier is published.
+> Involving Humans, so ethical review was not required. The only human involvement was a
+> professional-opinion exercise: three licensed clinicians recruited by author referral rated
+> 20 hypothetical, non-patient advice vignettes and 12 open-book grading items (seven published
+> cases and five catalogue-derived combinations) without patient data; this also does not
+> constitute human-subjects research. The study was conducted in accordance with local
+> legislation and institutional requirements. Written informed consent for participation was
+> not required because no identifiable personal data were analysed or published: the
+> instrument's one identity field, a free-text name used only to distinguish and resume
+> responses, was not used in the analysis, responses are reported under the codes A–C, and no
+> name, contact detail or other identifier is published. All three were resident-level
+> physicians with three years' clinical experience (rank and years summarised and supplied by
+> the corresponding author after the study), and no sub-specialty differentiation was recorded;
+> these are reported only in aggregate.**
 >
-> Consent for publication: not applicable.
+Consent for publication: not applicable.
 
-- **Provenance of this wording.** It adapts, one-to-one, the Ethics statement of the companion
+- **Provenance of this wording.** It adapts the Ethics statement of the companion
   report **OphDDI-CDS: An Absorption-First Deterministic Cascade for Ophthalmic Drug-Drug
   Interaction Screening** (Frontiers in Pharmacology, manuscript ID 2032864),
   **provisionally accepted on 23 November 2026** — same journal, same authors, same design
-  class (anonymous professional-opinion rating of hypothetical vignettes). The archived PDF is
-  at `E:/Microsoft Edge下载/NHANES数据库下载/2032864_Manuscript.PDF`. Only the study-specific
-  counts and the credential sentence were changed.
+  class. The declaration keeps its regulatory reasoning and sentence structure; the study-specific counts and the credential sentence differ,
+  and one factual adaptation is retained: our instrument carried a free-text name field (used only
+  to distinguish and resume responses), so the text says identifiers were not analysed or
+  published rather than that the exercise was anonymous. The archived PDF is
+  at `E:/Microsoft Edge下载/NHANES数据库下载/2032864_Manuscript.PDF`.
 - **Why this is the right basis.** It answers R3-Minor 13 in the terms the reviewer used —
   "the basis for ethical approval exemption" — by naming the two instruments that determine
   it (Declaration of Helsinki; the Chinese Measures) and arguing why secondary analysis of

@@ -1,122 +1,29 @@
-Mingmu screens glaucoma food–drug interactions through three layers, each dataset scored for the
-claim it can honestly support. Two behaviours matter for safety in principle, refusing out-of-scope queries and staying
-silent on negative controls, and neither failed within the evaluated datasets (115 rejection-layer
-items, 186 negative controls); both are conformance tests of designed behaviour (§3.2, §3.3),
-not evidence of safety in practice, and we do not ask them to carry more weight than that. The 87.6% consistency test is
-design conformance: 77.3% on the evidence-anchored subset against 100% on design-only items. Seven
-of the 31 external items are published case reports, correct 7/7 at case-level majority (32/35
-predictions) with no between-method difference identifiable at n = 7; on the 24 registry-scope
-pairs rules are exact by construction, the full system losing one item to an arbiter downgrade.
-The external series is no longer claimed to exceed the internal test; that comparison was an
-artefact of mixing constructed pairs into the denominator.
+What the study shows. The problem this paper set out to address is an LLM that answers fluently but cannot show its working. Mingmu's answer is architectural: a small rule layer with verified citations holds the grade, retrieval supplies citable evidence, and the LLM may revise only within a bounded corridor. The evaluation shows that the architecture does what it was designed to do. The system reproduced its design reference on 87.6% of vignettes, declined every out-of-scope query and stayed silent on 186 matched negative controls, where direct LLM answering asserted a grade on about half of out-of-scope predictions and raised false alerts on 9.2% of negative controls. Every one of its 30 case-level failures traces to a named cause (Table 5), which is the property a screening tool needs most: an error that can be explained is an error that can be fixed. These are results of design conformance and of seven published case reports, and they measure designed behaviour rather than clinical safety (§3.2, §3.3); the limits follow.
 
-**Why the rule layer must own the grading.** The ablation (§3.4): rules alone reach 92.7%
-(sensitivity 0.887) against 87.6% (0.811) for the full system, rule+KG is grading-identical
-(92.7%), and graph-only retrieval (12.7%) and direct LLM (51.8%) fail. Externally the
-arbiter reaches 7/7 against 5/7 on the seven literature cases, unresolvable at n = 7, but costs
-one item on the 24 registry-scope pairs (0.875 versus 1.000); retrieval-grounded and direct LLM
-grading trail everywhere (0.800 and 0.514; 0.325 and 0.150). A silent LOW on a real interaction is
-a potential patient event; only deterministic rules with verified citations are auditable line
-by line. The LLM drafts and explains but reviews verdicts only inside a bounded ±1 corridor with
-an escalation floor, recording the corridor's two-directional footprint, internal cost and external benefit — forced by data when downgrades of
-patient-factor-escalated HIGH verdicts collapsed elderly-subgroup accuracy to 8.9%.
+Why the rule layer owns grading. The ablation places grading authority in the rule layer on two grounds. Rules alone give the catalogue's answer on 233/233 replayed items and reach 216/233 at case level (record-level sensitivity 0.887), and they give the same answer every time, whereas the arbiter changes 4–7 of 31 verdicts between runs. Against catalogue-derived references the ±1 corridor costs 5.2 points at case level (6.5 at record level) and buys a gain measured on seven cases; because the reference is the rule file, the ablation cannot show that rules grade better than retrieval, only that the rule layer alone reproduces the catalogue deterministically, its output equalling the pre-arbiter level in 155/155 external predictions. A silent LOW on a real interaction is a potential patient event, and only deterministic rules with verified citations are auditable line by line. Externally, the full system reaches 7/7 against 5/7 rule-only on the seven literature cases (6/7 without graph evidence) but loses one registry-scope item (23/24 against 24/24; 105/120 against 120/120), neither difference resolvable at n = 7. The escalation floor was forced by data: without it, downgrading patient-factor-escalated HIGH verdicts had collapsed elderly-subgroup accuracy to 8.9%.
 
-**Failure analysis as a feature.** Table 4 dissects every false negative and false positive with
-remediation directions. Knowledge-graph retrieval, claimed since v2.1, was never wired into the
-scored pipeline, so no evidence reached the arbiter; v2.4 repaired it (§2.3). Turmeric ×
-tacrolimus exposed the class: the evidence sat in registry notes, but no flag-catalogue path
-reached the rule engine, so the system answered LOW where literature grades HIGH.
+Failure analysis as a feature. Table 5 dissects all 30 case-level false negatives and false positives with remediation directions. Graph retrieval is wired into the scored pipeline, so graph evidence can reach the arbiter. Turmeric × tacrolimus exposed the class: the evidence sat in registry notes, but no flag-catalogue path reached the rule engine, so the system answered LOW where the literature grades HIGH.
 
-**Limitations.** Eight follow.
+Limitations. Eight follow. We searched PubMed across the rule-firing combinations, CNKI, Wanfang, VIP and Embase, scanned 473 pairs in FAERS, re-read 35 of 41 citations, and mapped all 16 rules to dose–exposure–outcome chains; the residual gaps are properties of the published literature, not of the search.
 
-(1) *The internal consistency test is not validation*: its reference labels share the rule
-engine's origin.
+(1) The internal consistency test is not validation: its reference labels share the rule engine's origin.
 
-(2) *The external evidence is a seven-case series with a provisional reference.* Only the 7
-published case reports of the 31 in-registry items are external evidence, the other 24 being
-registry-scope pairs referenced to catalogue severity; at n = 7 no comparative claim is
-identifiable (Wilson interval on 7/7: 0.646–1.000). A blinded cross-vendor annotator agreed
-exactly on 4/31 and returned UNKNOWN on 24/31; one of the seven is a remediation case, excluded in
-sensitivity analysis. **No adjudicated reference standard exists**:
-the three-clinician panel gives advice-level agreement only (author-referred,
-resident-level raters with three years' clinical experience, no adjudicator), and by plurality the
-system would agree on only
-1 of the 7 literature items.
+(2) The external evidence is seven case reports with provisional references; the other 24 items are registry-scope pairs referenced to catalogue severity. The seven are a selection, not a census (limitation 3), and one HIGH (PMID 10994537) cannot be verified from the material supplied. A second reference (PMID 27453705) reports no caffeine–dorzolamide interaction, and the turmeric case is a remediation; excluding these three leaves four independent cases (4/4 at case-level majority; 19/20 predictions; Wilson 0.510–1.000). The 31 items exercise 7 of the 16 rules and the four strict-independent cases only two; 15 items also occur in the development set. No adjudicated standard exists: the blinded second LLM and the clinician panel both disagree with the reference and with each other, the panel has no authority to settle a grade, and its plurality grade would agree with the system on only 1 of the 7 literature items.
 
-(3) *No independent external cohort exists beyond those seven cases.* A search across all 473 rule-firing
-combinations found published case reports for seven — a domain-level sparsity; clinical
-reliability needs a larger, independently curated set. Feasible routes are prospective
-collection, pharmacovigilance disproportionality analyses and expansion into
-non-English-language literatures.
+(3) No independent external cohort exists beyond those seven cases. They came from earlier pools; the 2026-10-09 sweep added none. Three further reports exist: dong quai × warfarin (PMID 10417036), danshen × aspirin (PMID 43058486), and St John's wort × cyclosporine (PMID 11684566, post-freeze). None can be added without changing the denominator; the SJW case is a rule-layer post hoc check only. CNKI (46), Wanfang (37), VIP (1,357; 80 screened) and Embase (183; 57 screened) were searched; CINAHL was unavailable. FAERS (41 signals/87 evaluable; p = 0.56) is exploratory and not a cohort.
 
-(4) *Rule coverage is 5.7% of the registry.* Only 35 of 133 food/herb entries carry a mechanism
-flag, so the 16 rules reach 473 of the 8,246 in-registry pairs. Unreached pairs return LOW with
-confidence 0 and are **unevaluated, not low-risk**, so the evaluated layers understate the miss
-rate that would obtain in clinical use.
+(4) Rule coverage is 5.7%: 35 of 133 foods carry a mechanism flag, so 16 rules reach 473 of 8,246 pairs; unreached pairs display NOT EVALUATED, not low risk. Patient-factor escalation is exercised only for age ≥65 (18 vignettes); long-term anticoagulation, diabetes and renal impairment appear in no evaluation layer.
 
-(5) *The corpus caps what baselines can do.* The Chinese-language content is bibliographic level
-(75 of 225 chunks are title-only records), limiting retrieval-grounded baselines, so comparison
-with the rule layer is asymmetric, not superiority.
+(5) The corpus caps baselines: 75 of 225 chunks are bibliographic-level, title-only Chinese records, so the comparison is asymmetric.
 
-(6) *Confidence is ceiling-limited, and the recalibration is not deployed.* It spans only
-0.000–0.477; its raw ECE of 0.680 is driven by 525 no-signal predictions assigned confidence 0
-yet 100% correct (63.0% of the ECE; excluding them, 0.458). The isotonic
-fit, a constant-predictor artefact, was retracted; the six-feature logistic recalibration reaches
-0.082 but is **not deployed, not on the inference path, and not used in any clinical decision**.
+(6) Confidence is bounded: 0.000–0.477 (cap 0.525); ECE 0.680, of which 525 correct zero-confidence predictions contribute 63.0%; excluding them ECE is 0.458 on 640. Isotonic was retracted; logistic 0.082 is not deployed (development-set overlap: raw→calibrated ECE 0.453→0.129 on 445 overlapping predictions and 0.819→0.053 on 720 non-overlapping).
 
-(7) *The arbiter does not earn its place on present evidence.* Its revisions cost 5.1 points
-on the internal consistency test, and **all 15 revisions on the 24 catalogue-consistency
-pairs were harmful**; it helps on the seven literature cases only at an unresolvable n.
-Rule-only is therefore the deployable default, the arbiter optional.
+(7) The arbiter does not earn its place: revisions cost 5.2 points at case level (6.5 at record level); all 15 revisions on the 24 catalogue pairs were harmful by construction; its only gain is 5/7→6/7→7/7 on the seven literature cases, unresolvable at n = 7. It changes 4–7/31 between runs. In a post-hoc simulation reverting downgrades to the rule level, external agreement rose to 154/155 and internal to 210/233; this is not an evaluated configuration. Rule-only is the deployable default for determinism and vendor independence; the shipped configuration and demo now default to it, with the arbiter opt-in.
 
-(8) *Only a partial comparison with commercial resources was possible, and it is
-uninformative about comparative performance.* We queried Micromedex
-2.0 (Merative), *Drug Interactions* module, for all 31 external-validation pairs (accessed 2026-12-08/09).
-Nine pairs were answerable by both systems and 3 of those 9 agreed: two identical in
-direction and tier, one concordant but graded one tier lower by Micromedex. The remaining 22
-are not disagreements but coverage facts, and we report them as such. In fifteen pairs the
-drug has no food-interaction dimension at all in Micromedex — clonidine, mannitol and
-isosorbide each return zero food-interaction records — so those fifteen pairs are untestable
-there by construction. In five pairs the herb or food has no entry in
-the interaction lexicon (spinach, kale, danshen, angelica, saffron), and in two pairs no entry could be
-resolved at all. Micromedex indexes Western botanicals and not the Chinese diet–therapy
-catalogue, so the two systems barely overlap in food space. We quantified that overlap
-directly: auditing all 133 catalogue items against the same lexicon, only **7 (5.26%)** have a
-standalone entry naming the food itself, a further 26 appear only as a plant part, processed
-form or product ingredient, and the remaining 100 are not indexed at all. The 133 × 62 = 8,246 possible
-combinations are therefore representable in Micromedex in at most 7 × 62 = 434 cases
-(**5.26%**), against 473 reachable by our own rule layer — the two resources occupy largely
-different spaces rather than measuring the same one. One methodological point is worth
-recording: a two-drug lookup alone returns a false negative for grapefruit–tacrolimus because
-no plain grapefruit herb entry exists, whereas the tacrolimus monograph lists the pair as
-Major/Good under drug–food, so the drug-level food table must be read as well. A related trap
-is that literal string collisions (`kale` returns the antiretroviral Kaletra, `mint` returns
-the cough preparation Mintuss) must be excluded rather than counted as coverage. Absence from
-Micromedex is treated throughout as a coverage fact and never as a missed interaction.
-Lexicomp (Lexidrug) and Natural Medicines remained unaccessed. **This remains a material gap
-in establishing comparative clinical value, and we claim no superiority over any mature
-resource.**
+(8) The commercial comparison is partial: Micromedex 8 pairs (9 rows) answerable, 3 concordant, 6 rows no record, 22 unanswerable (15 route gaps, 5 lexicon gaps, 2 unresolved); Lexicomp 18/30 (12 pairs with no indexed food entry); only 6/133 foods have a whole-entity entry (372/8,246 narrowest; 2,046/8,246 with any entry). Absence is coverage, not a miss; no superiority claim. Natural Medicines was inaccessible.
 
-Four caveats. Robustness spans five deformation types, not exhaustive typo space. The
-graph index was built against the pre-v2.3 rule snapshot, not rebuilt; it supplies evidence
-text, not grades; the 155/155 identity between rule output and pre-arbiter level shows
-staleness cannot alter grading logic. The evaluation used a **single LLM vendor**; because
-that gateway was retired, the frozen prediction files, not a live endpoint, are the
-reproducibility record; the arbiter's stability across vendors is therefore untested, though
-the grading-determining rule layer is vendor-free and deterministic. Patient-factor coverage
-depends on complete front-end capture, stated not assumed.
+Four caveats. Robustness spans five deformation types, not all typo space. The graph index predates the final turmeric rule and was not rebuilt; it supplies evidence text, not grades, and the 155/155 identity shows staleness cannot alter grading logic. The baseline arms in the main evaluation file are an earlier frozen run on a retired gateway and the endpoint of the later runs is not recorded, so no single-endpoint statement is made: the frozen prediction files, not a live endpoint, are the reproducibility record, and cross-vendor stability is untested, although the grading rule layer is vendor-free and deterministic. Patient-factor coverage depends on complete front-end capture, stated not assumed.
 
-**Deployment and outlook.** The system is for research use only, not cleared for clinical
-deployment. Roadmap: catalogue extension for flagged mechanism gaps (starting with
-turmeric–tacrolimus), external-series growth toward a powered sample with dual annotation,
-confidence reformulation, and panel observations. The four-semantics evaluation geometry is
-reusable for LLM-augmented clinical tools.
+Deployment and outlook. Mingmu is for research use, and the path from prototype to clinical tool is specific. Next are catalogue extension for mechanism gaps of the kind the turmeric case exposed, external-series growth toward a powered, dually annotated sample, non-English literature expansion, confidence reformulation and panel observations; the four-semantics evaluation geometry is reusable for LLM-augmented clinical tools.
 
-**Generalizability boundaries.** The scope is narrow: adult Chinese-context patients on
-Western-style glaucoma topical therapy, co-exposed to items in a Chinese pharmacopoeia
-diet-therapy catalogue. Nothing supports extension to other ethnomedical traditions, non-Chinese
-herbal classifications, specific Chinese-market formulations, pediatric or pregnant populations
-(only four patient factors are modelled), or non-glaucoma ophthalmic therapy. United States label
-logic applied to Chinese prescribing is an undeclared transfer, and patient-facing deployment
-depends on the first mile this paper could not close: patients disclosing supplement use to their
-ophthalmologist.
+Generalizability boundaries. Mingmu was built for adult Chinese-context patients on Western-style glaucoma topical therapy who use items from a Chinese pharmacopoeia diet–therapy catalogue, and its results hold within that scope. Extension to other ethnomedical traditions, non-Chinese herbal classifications, specific Chinese-market formulations, pediatric or pregnant populations (only three patient-factor keys plus renal impairment are modelled) or non-glaucoma ophthalmic therapy has not been tested. Two boundaries deserve naming: US label logic applied to Chinese prescribing is a transfer we have not examined, and patient-facing use depends on patients disclosing supplement use to their ophthalmologist, a step outside what this study could observe.

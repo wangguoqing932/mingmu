@@ -74,8 +74,8 @@ def main() -> int:
         print("[FATAL] 无 predictions——先跑 run_phase5_eval --full")
         return 1
     role_map = {"dev": "development", "intval": "internal_consistency",
-                "negval": "external_validation", "layer1": "external_validation",
-                "inscope": "external_validation"}
+                "negval": "external_negative_control", "layer1": "external_rejection_layer",
+                "inscope": "external_case_series"}
     phase_map = {"dev": 1, "intval": 2, "negval": 3, "layer1": 4, "inscope": 4}
     # 仅分级语义数据集（intval+inscope）：sens 处处有定义 → forest 零过滤零标签错位；
     # layer1/negval 是拒识/阴性语义，本就不进 sensitivity 森林图（数值在 stat_inference.json）

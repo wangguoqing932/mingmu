@@ -1,0 +1,23 @@
+{
+  "what": "Table 6 (table6_ablation.md) 的 kg_only / llm_only 两行在 inscope 层的六个三位小数指标的出处与算式",
+  "issue": "审查序号 19（L18）：run_ablation.py 旧复用分支对 inscope 只读 outputs/baseline_predictions.jsonl，而该文件不含 lightrag / pure_llm 的 inscope 行，导致表 6 把这两臂的 inscope 预测数记为 0、指标留空",
+  "source_files": [
+    "outputs/inscope31_baselines.jsonl (kg_only=lightrag 155 行, llm_only=pure_llm 155 行; 31 cases x 5 runs, seed=42,123,456,789,1024)",
+    "scripts/phase5_scoring.py::score_group(semantics='graded') — 与表 5 同一计分函数"
+  ],
+  "scoring": "score_group(plist, 'graded'): accuracy = mean(pred == gold); high_sensitivity = mean(pred == 'high' | gold == 'high'); under_warning_rate = mean(RANK[pred] < RANK[gold]), RANK = {unknown:0, low:1, medium:2, high:3}；与 scripts/rebuild_tables_v24b.py 表 5 inscope 行完全同口径",
+  "rows": {
+    "kg_only (graph-RAG answering) | inscope": {"n": 155, "accuracy": 0.432, "high_sensitivity": 0.840, "under_warning_rate": 0.568},
+    "llm_only (direct answering) | inscope": {"n": 155, "accuracy": 0.232, "high_sensitivity": 0.467, "under_warning_rate": 0.768}
+  },
+  "computed_by": "scripts/run_ablation.py --aggregate-only (2026-12-09, 只读冻结预测，无 LLM 调用) -> outputs/tables/ablation_matrix.csv",
+  "cross_checks": [
+    "表 5 已有同源数字反向验证：inscope 行 LightRAG = 0.432/0.840/0.568（table5_performance.md:18），Direct LLM = 0.232/0.467/0.768（table5_performance.md:20）——与本表两臂一致",
+    "rule_only inscope 155|0.935|0.867|0.065 与改动前 ablation_matrix.csv 一致（计分方式未变的旁证）"
+  ],
+  "rule_layer_split_for_footnote": {
+    "note": "表 6 表注（审查 56）引用的规则层拆分数，出自 outputs/inscope31_baselines.jsonl 的 rule_only 155 行",
+    "registry_scope_24_items": "120/120 predictions correct（case_id 以 inscope_ext_ 开头的 120 条）",
+    "literature_7_items": "25/35 predictions correct；case 级多数决 5/7"
+  }
+}

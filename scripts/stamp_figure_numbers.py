@@ -26,6 +26,7 @@ NAMES = {
     3: "figure3_arbiter_behaviour",
     4: "figure4_evaluation_design",
     5: "figure5_failure_modes",
+    6: "figure6_worked_example",
 }
 
 
@@ -64,8 +65,12 @@ def stamp(num: int, stem: str) -> None:
 
 
 def main() -> int:
-    for num, stem in NAMES.items():
-        stamp(num, stem)
+    wanted = [int(a) for a in sys.argv[1:]] or sorted(NAMES)
+    for num in wanted:
+        if num not in NAMES:
+            print(f"[skip] no figure {num}")
+            continue
+        stamp(num, NAMES[num])
     print("[stamp] all figures stamped")
     return 0
 

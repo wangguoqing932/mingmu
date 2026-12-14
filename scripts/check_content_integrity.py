@@ -43,15 +43,16 @@ def main() -> int:
     check(len(fig3) > 0 and len(fig3_per_run) == 5, "C1 figure3 仲裁行为源数据齐全",
           f"transitions={len(fig3)}, changes_per_run={len(fig3_per_run)}")
 
-    # C2 figure2 gap 表示完整
-    pbd = list(csv.DictReader(open(ROOT / "outputs/tables/performance_by_dataset.csv", encoding="utf-8")))
-    empty_gap = [r["dataset"] for r in pbd
-                 if r["dataset"] in ("intval", "inscope") and not r.get("generalization_gap", "").strip()]
-    check(not empty_gap, "C2a performance_by_dataset 关键行 gap 无空值", f"empty={empty_gap}")
-    gap_csv = src / "figure2_generalization_gap.csv"
-    gap_rows = list(csv.DictReader(open(gap_csv, encoding="utf-8"))) if gap_csv.exists() else []
-    check(len(gap_rows) >= 3 and all(str(r.get("generalization_gap", "")).strip() for r in gap_rows),
-          "C2b gap 源 CSV ≥3 行且 gap 列齐全", f"rows={len(gap_rows)}")
+    # C2 figure2 subset accuracy 源数据完整；已退役的 gap CSV 不得复活
+    sub_csv = src / "figure2_subset_accuracy.csv"
+    sub_rows = list(csv.DictReader(open(sub_csv, encoding="utf-8"))) if sub_csv.exists() else []
+    need = {(m, s) for m in ("pure_llm", "naive_rag", "lightrag", "full_system")
+            for s in ("literature", "registry_scope")}
+    got = {(r.get("method"), r.get("subset")) for r in sub_rows}
+    check(need <= got and all(str(r.get("accuracy", "")).strip() for r in sub_rows),
+          "C2a figure2 subset accuracy 源数据齐全", f"rows={len(sub_rows)}, missing={sorted(need - got)}")
+    check(not (src / "figure2_generalization_gap.csv").exists(),
+          "C2b 已退役 generalization-gap CSV 不存在", "figure2_generalization_gap.csv")
 
     # C3 dataset_summary vs meta 一致
     summary = {r["dataset_id"]: r for r in csv.DictReader(open(ROOT / "outputs/tables/dataset_summary.csv", encoding="utf-8"))}
@@ -159,7 +160,9 @@ def main() -> int:
             continue
         seen = {}
         for line in fp.read_text(encoding="utf-8", errors="ignore").splitlines():
-            m = _re.match(r"^#{2,3} (\d+\.\d+)[\. ]", line + " ")
+            # 取完整编号（2.5 与 2.5.1 是两个不同小节）。旧正则只取前两段，
+            # 把合法的子节 2.5.1 误报成 2.5 的重复。
+            m = _re.match(r"^#{2,3} (\d+(?:\.\d+)+)[\. ]", line + " ")
             if m:
                 num = m.group(1)
                 if num in seen:

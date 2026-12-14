@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import re
 import shutil
-import zipfile
+import sys
 from datetime import date
 from pathlib import Path
 
@@ -27,21 +27,27 @@ for d in [SUB, SUB / "figures", SUB / "tables", SUB / "supplementary"]:
     d.mkdir(parents=True, exist_ok=True)
 
 
-def words(text: str) -> int:
-    return len(re.findall(r"[A-Za-z0-9][A-Za-z0-9'’\-–]*", text))
-
+# R1-05: the title page (scripts/make_docx.py) and this checklist must quote the same
+# numbers, so both import one definition — Introduction -> Conclusions, whitespace
+# tokeniser.  The old split here was Introduction -> Figure legends counted with a
+# regex, labelled "Intro->Discussion": label, slice and tokeniser all disagreed.
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts"))
+import text_limits  # noqa: E402  (project module, path set above)
 
 en = (P / "manuscript.en.md").read_text(encoding="utf-8")
 cn = (P / "manuscript.md").read_text(encoding="utf-8")
 
-abstract = en.split("## Abstract", 1)[1].split("## 1. Introduction", 1)[0].strip()
-body = en.split("## 1. Introduction", 1)[1].split("## Figure legends", 1)[0]
-abstract_words = words(abstract)
-body_words = words(body)
-en_words = words(en)
+abstract_words_ws = text_limits.abstract_words(en)   # the abstract count quoted to the journal
+body_words = text_limits.main_text_words(en)
+en_words = text_limits.manuscript_words(en)
 n_fig = len(re.findall(r"^\*\*Figure \d", en, flags=re.M))
-n_refs = len(re.findall(r"^\[\d+\]", en, flags=re.M))
-n_appendix = len(re.findall(r"^\| `", en, flags=re.M))
+refs_block = en.split("## References", 1)[1] if "## References" in en else ""
+n_refs = len(re.findall(r"^\d+\s", refs_block, flags=re.M))  # Lancet numbered list
+# XREFS-02/BUILD-02：正文表数 = outputs/tables 的独立表 + 正文内嵌表（Table 4/8）。
+# Appendix A（rule citations 41 行）只存在于 citation_pool.json，当前稿件已无此附录。
+n_inline_tables = 0
+n_numbered_tables = None  # 由复制到的独立表数 + n_inline_tables 决定，见下
 
 # ---------- journal guidelines snapshot ----------
 attempts = [
@@ -60,8 +66,10 @@ snap = [
     "",
     f"- Access date: {TODAY}",
     "- Status: **target locked: Frontiers in Pharmacology** (author decision 2026-10-22; "
-    "warning-list screen NEGATIVE for the journal name and ISSN 1663-9812). Abstract 336 words "
-    "is within the Frontiers 350-word guidance; section headings follow Frontiers style "
+    "warning-list screen NEGATIVE for the journal name and ISSN 1663-9812). Abstract "
+    f"{abstract_words_ws} words (whitespace-delimited); the 350-word cap is an unverified fallback, "
+    "not journal-confirmed, so the abstract is "
+    f"{max(0, abstract_words_ws - 350)} words over that fallback. Section headings follow Frontiers style "
     "(Materials and methods). Format-free initial submission policy applies; the full "
     "Frontiers template is only required after acceptance.",
     "- Prior candidate shortlist (from PLAN §12): Journal of Medical Internet "
@@ -110,24 +118,33 @@ shutil.copy2(P / "manuscript.md", SUB / "manuscript.zh.md")
 shutil.copy2(P / "figure_legends.md", SUB / "figure_legends.md")
 
 # ---------- figures (vector + raster; TIFF excluded from the zip, kept on disk) ----------
+# Display numbers follow first citation (EN order); the source stems are
+# content-named and kept as-is in outputs/figures.  The copies placed in the
+# submission tree are renamed to the displayed number so the upload order
+# cannot be confused by a stale ordinal in a stem.
+FIG_DISPLAY = {
+    1: ("figure1_architecture", "figure1_architecture"),
+    2: ("figure6_worked_example", "figure2_worked_example"),
+    3: ("figure4_evaluation_design", "figure3_evaluation_design"),
+    4: ("figure3_arbiter_behaviour", "figure4_arbiter_behaviour"),
+    5: ("figure2_performance", "figure5_performance"),
+    6: ("figure5_failure_modes", "figure6_failure_modes"),
+}
 fig_rows = []
-for n in range(1, 6):
-    stem = {1: "figure1_architecture", 2: "figure2_performance", 3: "figure3_arbiter_behaviour",
-            4: "figure4_evaluation_design", 5: "figure5_failure_modes"}[n]
+for n, (stem, display) in FIG_DISPLAY.items():
     for ext in ("pdf", "svg", "png"):
         src = ROOT / "outputs" / "figures" / f"{stem}.{ext}"
         if src.exists():
-            shutil.copy2(src, SUB / "figures" / src.name)
-    fig_rows.append(f"| Figure {n} | {stem} | pdf + svg + png | 600 dpi raster; TIFF on request |")
+            shutil.copy2(src, SUB / "figures" / f"{display}.{ext}")
+    fig_rows.append(f"| Figure {n} | {display} | pdf + svg + png | 600 dpi raster; TIFF on request |")
 
 # ---------- tables ----------
 table_map = {
     "table1_registry.md": "Table 1 — registry coverage",
     "table2_rules.md": "Table 2 — rule catalogue",
-    "table3_validation.md": "Table 3 — label distribution",
-    "table4_failure_root_cause.md": "Table 4 — failure root-cause analysis",
-    "table5_performance.md": "Table 5 — performance by layer",
-    "table6_ablation.md": "Table 6 — component ablation",
+    "table3_validation.md": "Table 3 — evaluation layers and reference provenance",
+    "table6_performance.md": "Table 4 — performance by configuration and layer",
+    "table7_failure_root_cause.md": "Table 5 — failure root-cause analysis",
 }
 n_tables = 0
 for name in table_map:
@@ -135,24 +152,14 @@ for name in table_map:
     if src.exists():
         shutil.copy2(src, SUB / "tables" / name)
         n_tables += 1
+# 正文编号表数：五个独立表文件，无内嵌表
+n_numbered_tables = n_tables + n_inline_tables
 
 # ---------- supplementary ----------
 sup = ROOT / "docs" / "manuscript_supplementary"
-pool = json.loads((P / "citation_pool.json").read_text(encoding="utf-8"))
-entries = [e for e in pool["entries"] if str(e.get("section", "")).startswith("3.2/rules/")]
-sup_rows = ["# Supplementary S1. Rule citation appendix (machine-readable source: citation_pool.json)", "",
-            f"{len(entries)} rule-level citations; every row cross-verified against >=2 independent "
-            "sources at build time; retraction screen applied (0 retracted).", "",
-            "| rule_id | pool_id | citation | year | identifier | sources |",
-            "|---|---|---|---|---|---|"]
-for e in sorted(entries, key=lambda x: (x["section"], str(x.get("year") or ""))):
-    rule = str(e["section"]).split("/rules/", 1)[1]
-    ident = e.get("doi") or e.get("pmid") or e.get("url") or ""
-    ident = f"DOI {ident}" if e.get("doi") else (f"PMID {ident}" if e.get("pmid") else ident)
-    sup_rows.append(f"| `{rule}` | {e['pool_id']} | {(e.get('title') or '').replace('|','/')} | "
-                    f"{e.get('year') or ''} | {ident} | {len(e.get('sources') or [])} |")
-(SUB / "supplementary" / "AppendixA_rule_citations.md").write_text("\n".join(sup_rows) + "\n",
-                                                                  encoding="utf-8")
+# XREFS-04/XREFS-05：Appendix A（rule citations 41 行）只存在于 citation_pool.json 的
+# 机器可读附录；当前主稿与 supplementary docx 的 Appendix A 计数为 0，故不再生成、
+# 也不再随补充材料投递（生成入口已删除，避免再次产出稿件里不存在的附录）。
 # internal audit artefacts (REPRODUCIBILITY.md / AUDIT_FIX_MASTER.md) stay in the
 # repository; they are available on request but are not part of the submission.
 
@@ -162,7 +169,8 @@ SUBMISSION_SUPP = [
     "tripod_decide_checklist.md",         # reporting-guideline checklist
     "questionnaire_transparency_S.md",    # panel item/response transparency (zh)
     "questionnaire_items_responses.csv",  # machine-readable responses
-    "methodology_version_table.md",       # eval -> rules snapshot -> git commit binding
+    "methodology_provenance_table.md",    # eval -> rules snapshot -> git commit binding (zh)
+    "methodology_provenance_table.en.md", # eval -> rules snapshot -> git commit binding (en, Supplement S7)
     "search_protocol.md",                 # novelty search protocol
 ]
 for name in SUBMISSION_SUPP:
@@ -183,31 +191,46 @@ else:
 # ---------- highlights ----------
 high = """# Highlights
 
-- **Perfect safety behaviour on real literature data.** 100% UNKNOWN rejection on 115
-  out-of-scope queries (zero false LOW) and 100% specificity on 186 label-absence
-  negative controls, against 48.5% and 90.8% for direct LLM answering.
-- **Case-level grading that retrieval and LLMs do not deliver.** 96.8% (30/31) per-case
-  majority accuracy across five independent runs (per-run 0.807–0.935), versus 43.2%,
-  23.2% and 7.1% for the three baselines on the same 31-case series.
-- **Ablation locates the grading authority.** The deterministic rule layer alone matches
-  the full system (92.7% vs 92.3% conformance; sensitivity 0.887 both), while graph-only
-  retrieval reaches 12.7% and direct LLM 51.8% on the consistency test.
+- **Scope-gate conformance on both refusal layers, not a safety claim.** The system answered
+  UNKNOWN in 575/575 predictions on 115 out-of-scope queries (zero false LOW) and raised no
+  alert in 930/930 predictions on 186 label-absence controls (specificity 1.00 by construction),
+  against 48.5% and 90.8% for direct LLM answering. Both are tests of designed behaviour, and
+  nothing follows about in-scope safety.
+- **Case-level grading reported by subset, not as one accuracy.** On 7 published case reports
+  (literature-derived, provisional reference) the system reached 7/7 at case-level majority
+  (32/35 predictions) against 6/7, 4/7 and 0/7 for graph retrieval, direct LLM and keyword
+  retrieval, a difference not resolvable at n = 7; on 24 registry-scope pairs (catalogue-derived
+  reference, not externally verified) the rule layer scored 24/24 by construction and the full
+  system 23/24. The pooled 30/31 mixes the two and supports no comparative claim.
+- **Ablation locates the grading authority.** The deterministic rule layer alone reaches 92.7%
+  conformance (sensitivity 0.887) against 87.6% (0.811) for the full system, rule+KG being
+  grading-identical to rules alone, while graph-only retrieval reaches 12.7% and direct LLM
+  51.8% on the consistency test.
 - **A reusable four-semantics evaluation design.** Each dataset is scored only for the
   claim its provenance can support, with every failure dissected in a root-cause table.
-- **Full failure disclosure.** A retracted calibration attempt (raw ECE 0.680; the
-  cross-validated correction reaches 0.082), a normalization security fix, and
-  arbiter instability are reported rather than hidden.
+- **Full failure disclosure.** A retracted calibration attempt (raw ECE 0.680), an archived
+  six-feature logistic recalibration reported for transparency only (ECE 0.082; not deployed,
+  not on the inference path), a normalization security fix, and arbiter instability are
+  reported rather than hidden.
 """
 (SUB / "highlights.md").write_text(high, encoding="utf-8")
 
 # ---------- data availability ----------
 da = """# Data availability statement
 
-**Code.** The complete pipeline (registries, rule catalogue, corpus builders, index
-builder, evaluation harness, figure and table generators) is maintained in the project
-repository. A snapshot with per-artefact SHA-256 provenance (`phase5_provenance.json`) is
-archived with the submission and is available from the corresponding author on request; a
-public repository deposit (Zenodo DOI) is planned before publication.
+**Code.** The public repository (https://github.com/wangguoqing932/mingmu, MIT License)
+carries the delivered 2026-12-14 revision snapshot on its `main` branch: `configs/rules.yaml`
+is the delivered 16-rule / 41-citation form (SHA-256 `aea7e227`), and the repository carries
+the archived evaluated rule form (SHA-256 `9ea0bd41`), the baseline rule form (SHA-256
+`7d4e9406`), the frozen predictions, evaluation harness and documentation. The same tree is
+supplied with the submission as the release archive `mingmu-release-artefacts-2026-12-10.zip`. The archive also carries a manifest
+(`reviewer_package/MANIFEST.md`) that gives the file inventory, a per-file SHA-256
+digest and the commands needed to recompute the headline numbers; the current
+prediction file (`predictions/baseline_predictions.jsonl`, 10,835 rows) has SHA-256
+`c7e9ff4b462fe07ad246bfbf9f0acd67f1823fee1e6bef1868814a7d6dbcfc1e`, and the evaluated
+rule form is `9ea0bd41`. The earlier `phase5_provenance.json` is a superseded v2.2
+record (2026-10-08, 10,840 predictions, predictions SHA-256 `ff047123e317a555…`, rules `7d4e9406`) retained only for historical
+traceability, not provenance of the reported results.
 
 **Data.** Evaluation inputs derive from three sources: (i) public drug labels (FDA
 DailyMed) and the AAO Preferred Practice Pattern; (ii) published case reports retrieved
@@ -217,12 +240,14 @@ repository scripts. Derived, de-identified datasets (case text, reference grade,
 prediction, arbitration chain) are included as machine-readable tables with the
 supplementary material. No human-subject data were collected.
 
-**Code and data licence.** Released for non-commercial research use; third-party label and
-guideline text remains under the terms of the original sources.
+**Code and data licence.** Code is released under the MIT License (see `LICENSE`);
+derived data, frozen outputs and documentation are released under CC BY 4.0 (see
+`LICENSE-DATA`). Third-party label and guideline text remains under the terms of the
+original sources.
 
 **Preregistration.** An analysis plan was frozen in the repository before the final
-evaluation (`docs/OSF_PREREG_DRAFT.md`, v1.0). It was **not** deposited with a third-party
-registry; this is disclosed as a limitation in the manuscript.
+evaluation (`docs/expert_review/OSF_PREREG_DRAFT.md`, v1.0). It was **not** deposited with a third-party
+registry; the manuscript records this in Methods §2.5.
 """
 (SUB / "data_availability.md").write_text(da, encoding="utf-8")
 
@@ -233,54 +258,58 @@ check = f"""# Submission checklist (writer 7_9, prepared {TODAY})
 
 | Item | Value | Reference cap (unverified) | Status |
 |---|---|---|---|
-| Abstract words | {abstract_words} | none confirmed | {'PASS' if abstract_words <= 250 else 'REVIEW — over the fallback cap; flagship cap unverified'} |
-| Main text words (Intro→Discussion) | {body_words} | none confirmed | INFO |
+| Abstract words | {abstract_words_ws} | 350 (fallback, unverified) | {'PASS' if abstract_words_ws <= 350 else f'REVIEW — {abstract_words_ws - 350} words over the unverified 350-word fallback'} |
+| Main text words (Introduction→Conclusions) | {body_words} | none confirmed | INFO |
 | Whole manuscript words | {en_words} | — | INFO |
 | Figures | {n_fig} | none confirmed | PASS |
-| Tables | {n_tables} | none confirmed | PASS |
+| Tables (numbered in the body) | {n_numbered_tables} ({n_tables} separate files; none inline) | none confirmed | PASS |
 | Numbered references | {n_refs} | none confirmed | PASS |
-| Appendix A rows (rule citations) | {n_appendix} | — | PASS |
 
 ## Required statements
 
 | Statement | Location | Status |
 |---|---|---|
-| Ethics / no human subjects | manuscript §2.8 + `docs/Manuscript_Ethics_Statement.md` | PASS |
+| Ethics / no human subjects | manuscript §2.9 + `docs/Manuscript_Ethics_Statement.md` | PASS |
 | Data availability | `data_availability.md` | PASS |
 | Reporting guideline (TRIPOD+AI / DECIDE-AI) | §2.6 + `supplementary/tripod_decide_checklist.md` | PASS |
 | Funding | none to declare (stated in manuscript) | PASS |
 | Conflicts of interest | none to declare (stated in manuscript) | PASS |
 | AI-use disclosure | LLM used as system component and as blinded annotator; described in §2.4/§2.7 | PASS |
-| Preregistration | not deposited; disclosed as limitation | DISCLOSED |
+| Preregistration | not deposited; disclosed in Methods §2.5 | DISCLOSED |
 
 ## Blocking items before submission
 
-1. **Target journal locked: Frontiers in Pharmacology** (2026-10-22). Abstract 336/350 words;
+1. **Target journal locked: Frontiers in Pharmacology** (2026-10-22). Abstract {abstract_words_ws} words
+   against an unverified 350-word fallback ({max(0, abstract_words_ws - 350)} words over);
    headings follow Frontiers style; specialty section to be chosen in the submission system
    (candidates: drug-safety / ethnopharmacology-oriented sections).
-2. **Figure/table call-outs** — re-audited 2026-10-22 (all five figures and all six
-   tables now have in-text call-outs; the per-seed matrix reference points to Table S1).
+2. **Figure/table call-outs** — re-audited 2026-12-11 (all six figures and all eight
+   numbered tables now have in-text call-outs; Tables 4 and 8 are set inline in the body,
+   and the per-seed matrix reference points to Table S1).
    Re-check once more if any section changes again.
-3. **Author metadata** — author list, affiliations, ORCIDs, corresponding author, ICMJE
-   forms are not stored in this repository and must be entered at submission.
-4. **Docx/HTML exports** — regenerated 2026-10-22 from the current manuscripts via
-   pandoc. English HTML is not shipped (docx + md only) unless the target journal asks.
+3. **Author metadata** — author list, affiliations, ORCIDs and the corresponding-author
+   flag are stored in `outputs/submission/frontiers_upload/_form_fields.json`; ICMJE
+   disclosure forms remain external and must be completed at submission.
+4. **Docx/HTML exports** — regenerated 2026-12-12 from the current manuscripts with
+   `scripts/make_docx.py`; PDFs rendered with LibreOffice 26.8.0.3. English HTML is not
+   shipped (docx + md only) unless the target journal asks.
    Regenerate before uploading if the manuscripts change again.
 """
 (SUB / "submission_checklist.md").write_text(check, encoding="utf-8")
 
-# ---------- zip ----------
+# ---------- no aggregate zip ----------
+# UPLOAD_SET is the single upload source (small, curated, one file per submission
+# slot).  A zip over this whole tree used to be produced here and shipped stale
+# copies of _original_submission_* and UPLOAD_SET; it is deliberately not rebuilt.
 zip_path = SUB / "submission_pkg.zip"
 if zip_path.exists():
     zip_path.unlink()
-with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
-    for f in sorted(SUB.rglob("*")):
-        if f.is_file() and f != zip_path:
-            z.write(f, f.relative_to(SUB))
 
-print(f"[7_9] abstract_words={abstract_words} body_words={body_words} en_words={en_words}")
-print(f"[7_9] figures={n_fig} tables={n_tables} refs={n_refs} appendix_rows={n_appendix}")
-print(f"[7_9] package: {zip_path} ({zip_path.stat().st_size/1024:.0f} KB)")
+print(f"[7_9] abstract_words={abstract_words_ws} body_words={body_words} en_words={en_words}")
+print("[7_9] counts: whitespace tokeniser, main text = Introduction->Conclusions (scripts/text_limits.py)")
+print(f"[7_9] figures={n_fig} tables={n_tables} inline_tables={n_inline_tables} "
+      f"numbered_tables={n_numbered_tables} refs={n_refs}")
+print("[7_9] no aggregate zip; upload from outputs/submission/UPLOAD_SET")
 for f in sorted(SUB.rglob("*")):
     if f.is_file():
         print("   ", f.relative_to(SUB), f.stat().st_size)

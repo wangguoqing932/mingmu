@@ -32,7 +32,7 @@ def box(ax, x, y, w, h, title, body="", kind="io", tsize=6.2, bsize=4.9):
     ax.text(x + w / 2, y + h - 2.0, title, ha="center", va="top",
             fontsize=tsize, fontweight="bold", color=S.INK, zorder=3)
     if body:
-        ax.text(x + w / 2, y + h - 5.2, body, ha="center", va="top",
+        ax.text(x + w / 2, y + h - 5.0, body, ha="center", va="top",
                 fontsize=bsize, color=S.SOFT_INK, zorder=3, linespacing=1.35)
 
 
@@ -91,37 +91,45 @@ def fig1() -> None:
                                      mutation_scale=7, linewidth=0.7,
                                      color=STROKE, shrinkA=0, shrinkB=0, zorder=1))
 
-    # ---- decision path (common top edge at y = 34)
-    box(14, 22, 20, 12, "Query", "food or herb\n+ ophthalmic drug\n+ patient factors",
-        C["query"], note="unregistered \u2192 UNKNOWN")
-    box(38, 20, 24, 14, "Rule engine", "16 rules \u00b7 38 citations\ndeterministic",
-        C["rule"], note="owns the grade", tsize=6.7, bsize=5.3)
-    box(66, 22, 16, 12, "LLM arbiter", "\u00b11 grade maximum\nnever HIGH \u2192 LOW",
-        C["arbiter"], note="escalation floor")
-    box(86, 22, 13, 12, "Report", "grade\nrule IDs\nevidence\naudit chain", C["report"])
+    # ---- one grid: six equal boxes, aligned columns and rows
+    W, H = 19.0, 12.5
+    TOP_Y, BOT_Y = 21.5, 4.0
+    XS = (4.8, 28.6, 52.4, 76.2)          # four stage columns, equal gaps
+    MID_TOP = TOP_Y + H / 2               # 27.75: horizontal connector line
 
-    # ---- evidence: two filled sources sharing one frame
-    box(38, 5, 25, 8.8, "Evidence store", "225 curated chunks\nA\u00d75 > E\u00d71 \u00b7 top-5",
+    # ---- decision path (top row)
+    box(XS[0], TOP_Y, W, H, "Query", "food or herb\n+ ophthalmic or oral drug\n+ patient factors",
+        C["query"], note="unregistered → UNKNOWN", tsize=6.2, bsize=5.0)
+    box(XS[1], TOP_Y, W, H, "Rule engine", "16 rules · 41 citations\ndeterministic",
+        C["rule"], note="owns the grade", tsize=6.2, bsize=5.0)
+    box(XS[2], TOP_Y, W, H, "LLM arbiter", "±1 grade maximum\nnever HIGH → LOW",
+        C["arbiter"], note="escalation floor", tsize=6.2, bsize=5.0)
+    box(XS[3], TOP_Y, W, H, "Report", "grade\nrule IDs\nevidence\naudit chain",
+        C["report"], tsize=6.2, bsize=5.0)
+
+    # ---- one fused retrieval layer (two equal cells, shared border) under rule + arbiter
+    half = (XS[2] + W - XS[1]) / 2
+    box(XS[1], BOT_Y, half, H, "Evidence store", "225 curated chunks\nA×5 > E×1 · top-5",
         C["store"], tsize=5.8, bsize=4.9)
-    box(63, 5, 25, 8.8, "Knowledge graph", "1,867 nodes \u00b7 2,342 edges\nfills \u22642 of 5 slots",
+    box(XS[1] + half, BOT_Y, half, H, "Knowledge graph", "1,867 nodes · 2,342 edges\nfills ≤2 of 5 slots",
         C["graph"], tsize=5.8, bsize=4.9)
 
-    # ---- connectors
-    arrow(34, 28, 38, 28)
-    arrow(62, 28, 66, 28)
-    arrow(82, 28, 86, 28)
-    ax.text(84, 29.6, "\u00b11", ha="center", va="bottom", fontsize=4.8,
-            color=LIGHT, style="italic", zorder=4)
-    arrow(48, 20, 48, 13.8)
-    arrow(70, 13.8, 70, 22)
-    ax.text(49.2, 16.6, "signals", ha="left", va="center", fontsize=4.8,
-            color=LIGHT, style="italic", zorder=4)
-    ax.text(71.2, 17.6, "top-5 evidence", ha="left", va="center", fontsize=4.8,
-            color=LIGHT, style="italic", zorder=4)
+    # ---- connectors (horizontal at the shared mid-line, vertical on box centres)
+    for i in range(3):
+        arrow(XS[i] + W, MID_TOP, XS[i + 1], MID_TOP)
+    ax.text((XS[2] + W + XS[3]) / 2, MID_TOP + 1.6, "±1", ha="center", va="bottom",
+            fontsize=4.8, color=LIGHT, style="italic", zorder=4)
+    c_rule, c_arb = XS[1] + W / 2, XS[2] + W / 2
+    arrow(c_rule, TOP_Y, c_rule, BOT_Y + H)
+    arrow(c_arb, BOT_Y + H, c_arb, TOP_Y)
+    ax.text(c_rule + 1.2, (TOP_Y + BOT_Y + H) / 2, "signals", ha="left", va="center",
+            fontsize=4.8, color=LIGHT, style="italic", zorder=4)
+    ax.text(c_arb + 1.2, (TOP_Y + BOT_Y + H) / 2, "top-5 evidence", ha="left", va="center",
+            fontsize=4.8, color=LIGHT, style="italic", zorder=4)
 
-    # ---- stage numbers
-    for n, x in enumerate((15.2, 39.2, 67.2, 87.2), 1):
-        ax.text(x, 35.6, str(n), fontsize=4.7, color=LIGHT, ha="center", va="center")
+    # ---- stage numbers, centred over each top box
+    for n, x in enumerate(XS, 1):
+        ax.text(x + W / 2, 35.8, str(n), fontsize=4.7, color=LIGHT, ha="center", va="center")
 
     S.save(fig, "figure1_architecture")
 
@@ -131,7 +139,8 @@ def fig2() -> None:
     S.apply_style()
     perf = read_csv("figure2_performance.csv")
     conf = read_csv("figure2_confusion.csv")
-    gap = read_csv("figure2_generalization_gap.csv")
+    # figure2_generalization_gap.csv retired (NUMBERS-04); panel c now renders
+    # figure2_subset_accuracy.csv.
 
     fig = plt.figure(figsize=(S.fs.mm_to_inch(180), S.fs.mm_to_inch(136)))
     gs = fig.add_gridspec(2, 2, left=0.10, right=0.93, top=0.95, bottom=0.07,
@@ -156,10 +165,7 @@ def fig2() -> None:
     ax.set_yticklabels([S.METHOD_LABEL[r[1]] for r in rows])
     ax.set_xlim(-0.02, 1.02)
     ax.set_ylim(-0.7, 8.7)
-    ax.axhline(4.0, color=S.GRID, linewidth=0.8)
     ax.set_xlabel("High-risk sensitivity (mean ± SD across 5 seeds)")
-    ax.grid(axis="x", zorder=0)
-    ax.set_axisbelow(True)
     for di, (_, lab) in enumerate(ds_order):
         ax.text(-0.02, di * 5 + 3.55, lab, transform=ax.get_yaxis_transform(),
                 ha="right", va="bottom", fontsize=4.8, color=S.MUTED, style="italic")
@@ -232,8 +238,6 @@ def fig2() -> None:
     ax.set_xticklabels(["Full\nsystem", "Graph\nRAG", "Keyword\nRAG", "Direct\nLLM"], fontsize=4.6)
     ax.set_ylim(0, 1.12)
     ax.set_ylabel("Exact four-level accuracy")
-    ax.grid(axis="y")
-    ax.set_axisbelow(True)
     S.panel_label(ax, "c", -0.30, 1.10)
 
     # ---- panel d: run-to-run stability (seed strips + mean)
@@ -250,10 +254,7 @@ def fig2() -> None:
     ax.set_yticklabels([S.METHOD_LABEL[r[1]] for r in rows])
     ax.set_xlim(-0.02, 1.02)
     ax.set_ylim(-0.7, 8.7)
-    ax.axhline(4.0, color=S.GRID, linewidth=0.8)
     ax.set_xlabel("Exact four-level accuracy (5 seeds; diamond = mean)")
-    ax.grid(axis="x")
-    ax.set_axisbelow(True)
     for di, (_, lab) in enumerate(ds_order):
         ax.text(-0.02, di * 5 + 3.55, lab, transform=ax.get_yaxis_transform(),
                 ha="right", va="bottom", fontsize=4.8, color=S.MUTED, style="italic")
@@ -269,7 +270,7 @@ def fig3() -> None:
     trans = read_csv("figure3_arbiter_transitions.csv")
     per = read_csv("figure3_changes_per_run.csv")
 
-    fig = plt.figure(figsize=(S.fs.mm_to_inch(180), S.fs.mm_to_inch(70)))
+    fig = plt.figure(figsize=(S.fs.mm_to_inch(180), S.fs.mm_to_inch(58)))
     gs = fig.add_gridspec(1, 2, width_ratios=[1.05, 1.0], left=0.13, right=0.97,
                           top=0.90, bottom=0.24, wspace=0.52)
 
@@ -283,10 +284,16 @@ def fig3() -> None:
     row_tot = mat.sum(axis=1)
     ax.pcolormesh(np.arange(4), np.arange(3), mat, cmap=S.HEAT, vmin=0, vmax=mat.max(),
                   edgecolors="white", linewidth=1.2)
+    from matplotlib.patches import Rectangle
     for i in range(2):
         for j in range(3):
             v = int(mat[i, j])
             if v == 0:
+                # a real zero, not missing data: faint cell + "0" so the corner does not read as blank
+                ax.add_patch(Rectangle((j, i), 1, 1, facecolor="#F2F2F2", edgecolor="white",
+                                       linewidth=1.2, zorder=1.5))
+                ax.text(j + 0.5, i + 0.5, "0", ha="center", va="center",
+                        fontsize=5.0, color=S.MUTED)
                 continue
             share = v / row_tot[i] * 100
             ax.text(j + 0.5, i + 0.5, f"{v}\n{share:.0f}%", ha="center", va="center",
@@ -297,14 +304,12 @@ def fig3() -> None:
     ax.set_xticks(np.arange(3) + 0.5)
     ax.set_xticklabels(after)
     ax.set_yticks(np.arange(2) + 0.5)
-    ax.set_yticklabels(before)
+    ax.set_yticklabels([f"{lvl}\n(n = {int(n)})" for lvl, n in zip(before, row_tot)])
     ax.tick_params(length=0)
     for s in ax.spines.values():
         s.set_visible(False)
     ax.set_xlabel("Final level (after arbitration)")
     ax.set_ylabel("Rule level (before arbitration)")
-    for i, n in enumerate(row_tot):
-        ax.text(3.08, i + 0.5, f"n = {int(n)}", va="center", fontsize=5.2, color=S.MUTED)
     S.panel_label(ax, "a", -0.22, 1.10)
 
     # ---- b: changes per run
@@ -419,10 +424,117 @@ if __name__ == "__main__":
     fig3()
     fig4()
     fig5()
-    # Stamp "Figure N" into each canvas so the image carries its own number; the uploaded
-    # files must be self-identifying (reviewer 2, point 8). Runs on the fresh renders above,
-    # so it never double-stamps.
-    import subprocess
-    import sys as _sys
+    # Figure-number badges were removed at the author's request: the legends and the
+    # submission file names identify each figure, and the in-canvas stamp competed with
+    # the panel labels. Renders therefore carry no "Figure N" corner mark.
 
-    subprocess.run([_sys.executable, "scripts/stamp_figure_numbers.py"], check=True)
+
+# ---------------------------------------------------------------- Figure 2 (stem figure6)
+def fig6(out: str = "outputs/figures") -> None:
+    """Worked example: (a) the screening report as displayed, (b) its five-stage trace.
+
+    Layout fixed by the author on 2026-12-13: a white ground, the report page at the
+    top under the caption "(a) Screening report as displayed", and the trace as five tinted,
+    hairline-outlined boxes with small arrows under "(b) Five-stage trace of the same case".
+    Lettering is sentence case throughout; grades and identifiers keep their own form
+    (HIGH, MEDIUM, EV1-EV5, KG).
+
+    Not in __main__: panel (a) is a capture of app/demo_en.py, a build input written by
+    scripts/capture_demo_ui.py.
+    """
+    S.apply_style()
+    import json
+    recs = [json.loads(l) for l in (ROOT / "outputs/inscope31_full_multirun.jsonl")
+            .read_text(encoding="utf-8").splitlines() if l.strip()]
+    r = next(x for x in recs if x["case_id"] == "inscope_10994537" and x["seed"] == 42)
+    demo = json.loads((ROOT / "demo/ginkgo_warfarin_example.json").read_text(encoding="utf-8"))
+
+    from matplotlib.image import imread
+    from matplotlib.patches import FancyArrowPatch, Rectangle
+    # Build input: the English report page (app/demo_en.py), captured by
+    # scripts/capture_demo_ui.py.
+    ui = imread(ROOT / "outputs/figures/_ui_shot.png")
+
+    seeds = [x for x in recs if x["case_id"] == r["case_id"]]
+    same = sum(x["predicted_level"] == r["predicted_level"] for x in seeds)
+    stages = [
+        ("Query", [demo["food"], "× " + demo["drug"], "no patient factors"]),
+        ("Rule layer", ["Ginkgo–anticoagulant", "bleeding", "MEDIUM · pharmacodynamic"]),
+        ("Evidence", [f"{r['evidence_count']} chunks ({r['kg_evidence_count']} from KG)",
+                      "EV1–EV5", "grades B/C"]),
+        ("LLM arbiter", ["MEDIUM → HIGH", "bounded ±1", f"same in {same}/{len(seeds)} runs"]),
+        ("Report", ["HIGH", f"confidence {r['predicted_confidence']:.3f}", "rule ID · EV1–EV5"]),
+    ]
+
+    # ---- geometry in mm: PX is one pixel of the 600 dpi canvas, K one pixel of the trace
+    # panel, which is drawn 4075 px wide and scaled onto the page column
+    PAPER, INK, MUTED, HAIR, ARROW = "#FFFFFF", "#161616", "#6F6A62", "#D2CCC0", "#827D74"
+    TINTS = ["#F2F1EC", "#F7EDEA", "#EAF1F3", "#F3ECEF", "#F7F1E3"]
+    PX = 25.4 / 600
+    K = PX * 4075 / 4275
+    W = 181.0
+    X0, IMG_W = 100 * PX, 4075 * PX
+    TOP, LABEL_H, GAP = 40 * PX, 70 * PX, 50 * PX
+    img_h = IMG_W * ui.shape[0] / ui.shape[1]
+    img_y = TOP + LABEL_H
+    b_y = img_y + img_h + GAP
+    BOX_TOP = b_y + 150 * K
+    BOX_H = 600 * K
+    H = BOX_TOP + BOX_H + 130 * K + 60 * PX
+
+    fig = plt.figure(figsize=(S.fs.mm_to_inch(W), S.fs.mm_to_inch(H)))
+    fig.add_artist(Rectangle((0, 0), 1, 1, transform=fig.transFigure, facecolor=PAPER,
+                             edgecolor="none", zorder=-10))
+
+    # ---- the capture, then an overlay axes measured in mm from the top-left corner
+    ax_img = fig.add_axes([X0 / W, (H - img_y - img_h) / H, IMG_W / W, img_h / H])
+    ax_img.imshow(ui, interpolation="antialiased")
+    ax_img.axis("off")
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, W)
+    ax.set_ylim(H, 0)
+    ax.axis("off")
+
+    def caption(letter: str, text: str, y: float) -> None:
+        ax.text(X0 - 0.15, y, letter, fontsize=5.8, fontweight="bold", color=INK,
+                ha="left", va="center")
+        ax.text(X0 + 4.3, y + 0.05, text, fontsize=5.2, color=MUTED, ha="left", va="center")
+
+    # ---- (a) the report as displayed
+    caption("(a)", "Screening report as displayed", TOP + 1.05)
+
+    # ---- (b) the same case as a five-stage trace: one tinted box per stage
+    caption("(b)", "Five-stage trace of the same case", b_y + 1.05)
+    M, G, BW = 90 * K, 46 * K, 782 * K
+    for i, (title, body) in enumerate(stages):
+        x = M + i * (BW + G)
+        ax.add_patch(Rectangle((x, BOX_TOP), BW, BOX_H, facecolor=TINTS[i],
+                               edgecolor=HAIR, linewidth=0.3))
+        cx = x + BW / 2
+        ax.text(cx, BOX_TOP + 75 * K, title, ha="center", va="center", fontsize=5.4,
+                fontweight="bold", color=INK)
+        for j, line in enumerate(body):
+            ax.text(cx, BOX_TOP + (180 + 62 * j) * K, line, ha="center", va="center",
+                    fontsize=5.0, color=INK)
+        if i < len(stages) - 1:
+            ax.add_patch(FancyArrowPatch((x + BW + 8 * K, BOX_TOP + BOX_H / 2),
+                                         (x + BW + 38 * K, BOX_TOP + BOX_H / 2),
+                                         arrowstyle="-|>", mutation_scale=4.5, linewidth=0.45,
+                                         color=ARROW, shrinkA=0, shrinkB=0))
+
+    # pad 0: the white ground runs to the edge of the file
+    if Path(out).as_posix() == "outputs/figures":
+        for ext in ("svg", "pdf", "tiff", "png"):
+            stale = Path(out, "figure6_worked_example." + ext)
+            if stale.exists():
+                try:
+                    stale.unlink()
+                except OSError:
+                    pass
+        S.fs.save_pub_figure(fig, Path(out) / "figure6_worked_example",
+                             formats=["svg", "pdf", "tiff", "png"], dpi=600, pad=0.0)
+        print("[figure]", "figure6_worked_example")
+    else:  # a scratch directory: a preview is enough
+        S.fs.save_pub_figure(fig, Path(out) / "figure6_worked_example", formats=["png"],
+                             dpi=300, pad=0.0)
+        print("[figure]", Path(out) / "figure6_worked_example.png")

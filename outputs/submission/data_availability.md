@@ -1,10 +1,20 @@
 # Data availability statement
 
-**Code.** The complete pipeline (registries, rule catalogue, corpus builders, index
-builder, evaluation harness, figure and table generators) is maintained in the project
-repository. A snapshot with per-artefact SHA-256 provenance (`phase5_provenance.json`) is
-archived with the submission and is available from the corresponding author on request; a
-public repository deposit (Zenodo DOI) is planned before publication.
+**Code.** The public repository (https://github.com/wangguoqing932/mingmu, MIT License)
+carries the delivered 2026-12-14 revision snapshot on its `main` branch: `configs/rules.yaml`
+is the delivered 16-rule / 41-citation form (SHA-256 `aea7e227`), and the repository carries
+the archived evaluated rule form (SHA-256 `9ea0bd41`), the baseline rule form (SHA-256
+`7d4e9406`), the frozen predictions, evaluation harness, supplementary material and
+documentation. The same tree is supplied with the submission as the release archive
+`mingmu-release-artefacts-2026-12-10.zip`, whose `configs/rules.yaml` is the delivered
+16-rule / 41-citation form (SHA-256 `aea7e227`). The archive also carries a manifest
+(`reviewer_package/MANIFEST.md`) that gives the file inventory, a per-file SHA-256
+digest and the commands needed to recompute the headline numbers; the current
+prediction file (`predictions/baseline_predictions.jsonl`, 10,835 rows) has SHA-256
+`c7e9ff4b462fe07ad246bfbf9f0acd67f1823fee1e6bef1868814a7d6dbcfc1e`, and the evaluated
+rule form is `9ea0bd41`. The earlier `phase5_provenance.json` is a superseded v2.2
+record (2026-10-08, 10,840 predictions, predictions SHA-256 `ff047123e317a555…`, rules `7d4e9406`) retained only for historical
+traceability, not provenance of the reported results.
 
 **Data.** Evaluation inputs derive from three sources: (i) public drug labels (FDA
 DailyMed) and the AAO Preferred Practice Pattern; (ii) published case reports retrieved
@@ -14,9 +24,11 @@ repository scripts. Derived, de-identified datasets (case text, reference grade,
 prediction, arbitration chain) are included as machine-readable tables with the
 supplementary material. No human-subject data were collected.
 
-**Code and data licence.** Released for non-commercial research use; third-party label and
-guideline text remains under the terms of the original sources.
+**Code and data licence.** Code is released under the MIT License (see `LICENSE`);
+derived data, frozen outputs and documentation are released under CC BY 4.0 (see
+`LICENSE-DATA`). Third-party label and guideline text remains under the terms of the
+original sources.
 
 **Preregistration.** An analysis plan was frozen in the repository before the final
-evaluation (`docs/OSF_PREREG_DRAFT.md`, v1.0). It was **not** deposited with a third-party
-registry; this is disclosed as a limitation in the manuscript.
+evaluation (`docs/expert_review/OSF_PREREG_DRAFT.md`, v1.0). It was **not** deposited with a third-party
+registry; the manuscript records this in Methods §2.5.

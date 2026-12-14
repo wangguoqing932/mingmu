@@ -1,0 +1,4 @@
+# Extracted verbatim from scripts/run_llm_annotator_agreement.py
+# The f-string builds the annotator's user message; {abstract} resolves at call time.
+
+f"Case abstract:\n{abstract}\n\nWhat interaction level does this case document?"

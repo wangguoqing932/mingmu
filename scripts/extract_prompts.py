@@ -43,15 +43,22 @@ Path("reviewer_package/prompts/arbiter_user_template.txt").write_text(
 print("[user template]", len(m2.group(0)), "chars")
 
 # --- annotator prompt (the blinded second LLM of Methods 2.7) -----------------
-for cand in ("scripts/run_llm_annotator.py", "scripts/llm_annotator.py"):
-    p = Path(cand)
-    if p.exists():
-        t = p.read_text(encoding="utf-8")
-        mm = re.search(r'(SYSTEM|PROMPT|_SYSTEM)\w*\s*=\s*[\(\"]', t)
-        print("[annotator] found candidate prompt constant in", cand, "->", bool(mm))
-        Path("reviewer_package/prompts/annotator_source_excerpt.txt").write_text(
-            "# Source: " + cand + "\n\n" + t[:8000], encoding="utf-8"
-        )
-        break
+ann = Path("scripts/run_llm_annotator_agreement.py")
+if ann.exists():
+    t = ann.read_text(encoding="utf-8")
+    m3 = re.search(r"ann_system\s*=\s*\((.*?)\n    \)", t, re.S)
+    assert m3, "annotator system prompt not found"
+    ann_system = ast.literal_eval("(" + m3.group(1) + ")")
+    Path("reviewer_package/prompts/annotator_system.txt").write_text(ann_system, encoding="utf-8")
+    m4 = re.search(r'prompt\s*=\s*(f?"Case abstract:.*?")', t)
+    assert m4, "annotator user template not found"
+    header = (
+        "# Extracted verbatim from scripts/run_llm_annotator_agreement.py\n"
+        "# The f-string builds the annotator's user message; {abstract} resolves at call time.\n\n"
+    )
+    Path("reviewer_package/prompts/annotator_user_template.txt").write_text(
+        header + m4.group(1) + "\n", encoding="utf-8"
+    )
+    print("[annotator] wrote system + user template")
 else:
-    print("[annotator] no standalone annotator script found; see outputs/writer/annotator_run.log")
+    print("[annotator] run_llm_annotator_agreement.py not found")

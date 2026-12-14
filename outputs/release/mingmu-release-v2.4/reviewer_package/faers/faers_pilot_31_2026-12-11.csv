@@ -1,0 +1,32 @@
+case_id,food_id,drug_id,food_term,drug_term,food_total,drug_total,both,prr,ror,chi2,status
+inscope_27453705,kafei,dorzolamide,CAFFEINE,DORZOLAMIDE,24935,14700,114,6.59,6.62,536.9,signal
+inscope_10994537,yinxingye,warfarin,GINKGO,WARFARIN,4316,135031,82,2.96,3.00,107.3,signal
+inscope_30881279,jiang,rivaroxaban,GINGER,RIVAROXABAN,2655,29176,5,1.36,1.36,0.5,no_signal
+inscope_18281140,gouqizi,warfarin,GOJI,WARFARIN,22,135031,0,,,,no_reports
+extval_31231823,xigrapefruit,tacrolimus,GRAPEFRUIT,TACROLIMUS,332,134409,2,0.94,0.94,0.0,no_signal
+extval_31281366,jiang,warfarin,GINGER,WARFARIN,2655,135031,45,2.64,2.67,46.3,signal
+extval_28104136,jianghuang,tacrolimus,TURMERIC,TACROLIMUS,17012,134409,95,0.87,0.87,1.7,no_signal
+inscope_ext_bocai_warfarin,bocai,warfarin,SPINACH,WARFARIN,2,135031,0,,,,no_reports
+inscope_ext_danggui_aspirin,danggui,aspirin,DONG QUAI,ASPIRIN,37,626260,2,1.82,1.86,0.8,no_signal
+inscope_ext_danshen_aspirin,danshen,aspirin,DANSHEN,ASPIRIN,47,626260,5,3.58,3.88,9.6,signal
+inscope_ext_dasuan_clonidine-eye,dasuan,clonidine-eye,GARLIC,CLONIDINE,6144,63333,98,5.31,5.38,343.3,signal
+inscope_ext_dasuan_mannitol,dasuan,mannitol,GARLIC,MANNITOL,6144,6364,3,1.62,1.62,0.7,no_signal
+inscope_ext_gouqizi_aspirin,gouqizi,aspirin,GOJI,ASPIRIN,22,626260,6,9.17,12.23,45.0,signal
+inscope_ext_hongcha_clonidine-eye,hongcha,clonidine-eye,BLACK TEA,CLONIDINE,6,63333,0,,,,no_reports
+inscope_ext_hongcha_isosorbide,hongcha,isosorbide,BLACK TEA,ISOSORBIDE,6,43800,0,,,,no_reports
+inscope_ext_hongcha_mannitol,hongcha,mannitol,BLACK TEA,MANNITOL,6,6364,0,,,,no_reports
+inscope_ext_jiang_aspirin,jiang,aspirin,GINGER,ASPIRIN,2655,626260,514,6.51,7.84,2470.1,signal
+inscope_ext_jiang_warfarin,jiang,warfarin,GINGER,WARFARIN,2655,135031,45,2.64,2.67,46.3,signal
+inscope_ext_jianghuang_aspirin,jianghuang,aspirin,TURMERIC,ASPIRIN,17012,626260,3774,7.50,9.35,21769.6,signal
+inscope_ext_kafei_clonidine-eye,kafei,clonidine-eye,CAFFEINE,CLONIDINE,24935,63333,445,5.97,6.06,1832.8,signal
+inscope_ext_kafei_isosorbide,kafei,isosorbide,CAFFEINE,ISOSORBIDE,24935,43800,102,1.97,1.97,48.6,no_signal
+inscope_ext_kafei_mannitol,kafei,mannitol,CAFFEINE,MANNITOL,24935,6364,16,2.13,2.13,9.5,signal
+inscope_ext_lvcha_clonidine-eye,lvcha,clonidine-eye,GREEN TEA,CLONIDINE,66188,63333,16,0.08,0.08,169.4,no_signal
+inscope_ext_lvcha_isosorbide,lvcha,isosorbide,GREEN TEA,ISOSORBIDE,66188,43800,6,0.04,0.04,126.6,no_signal
+inscope_ext_lvcha_mannitol,lvcha,mannitol,GREEN TEA,MANNITOL,66188,6364,0,,,,no_reports
+inscope_ext_qincai_clonidine-eye,qincai,clonidine-eye,CELERY,CLONIDINE,54,63333,0,,,,no_reports
+inscope_ext_qincai_mannitol,qincai,mannitol,CELERY,MANNITOL,54,6364,0,,,,no_reports
+inscope_ext_xihonghua_aspirin,xihonghua,aspirin,SAFFRON,ASPIRIN,78,626260,5,2.16,2.23,3.2,no_signal
+inscope_ext_yangcong_clonidine-eye,yangcong,clonidine-eye,ONION,CLONIDINE,11,63333,0,,,,no_reports
+inscope_ext_yangcong_mannitol,yangcong,mannitol,ONION,MANNITOL,11,6364,0,,,,no_reports
+inscope_ext_yuyigalan_warfarin,yuyigalan,warfarin,KALE,WARFARIN,14,135031,0,,,,no_reports

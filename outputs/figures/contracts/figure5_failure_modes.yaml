@@ -27,7 +27,7 @@ panels:
       Horizontal stacked bars, one per method, segments = share of predictions at
       HIGH / MEDIUM / LOW / UNKNOWN. Reference grades on this series: 75 HIGH and
       80 MEDIUM predictions. The full system concentrates on the graded levels
-      (63 HIGH / 83 MEDIUM / 9 LOW / 0 UNKNOWN); direct LLM produces 82 LOW
+      (68 HIGH / 76 MEDIUM / 11 LOW / 0 UNKNOWN); direct LLM produces 82 LOW
       (false reassurance); naive retrieval abstains on 122.
     plot_type: stacked_bar
     x_axis: proportion

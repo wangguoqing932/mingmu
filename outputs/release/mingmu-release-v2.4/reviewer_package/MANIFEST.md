@@ -1,28 +1,57 @@
 # Reviewer package — Mingmu
 
-**Purpose.** Frozen artefacts behind every number in the manuscript, supplied so that
-the evaluation can be inspected without access to the retired LLM gateway.
+**Purpose.** Frozen artefacts behind the manuscript's reported numbers, supplied so that
+the evaluation can be inspected without a live LLM-arbiter endpoint (the LLM-arbiter
+endpoint was not recorded for either vintage; S7). The frozen five-run full-system
+outputs are the 2026-10-22 series; the 2026-12-11 artefacts are a separate
+`rule_only` / `rule_kg` / `rule_llm` replay under the delivered rule form.
 
-**Assembled:** 2026-12-09　**Repository state:** `9e3b494` on `main`
-**Commit subject:** state(writer): t7_1-t7_9 all author-confirmed via official update_state sync
+**Assembled:** 2026-12-14　**Repository state:** delivered 2026-12-14 snapshot (public repository https://github.com/wangguoqing932/mingmu, branch main)
 
 ## How the numbers were produced
 
-1. `rules/rules_shipped.yaml` is the content-frozen rule file (16 rules, SHA-256 prefix
-   `9ea0bd41`). Every scored evaluation in the paper ran on it.
+1. `rules/rules_shipped.yaml` is the delivered rule file (16 rules, 41 citations, SHA-256
+   prefix `aea7e227`). Its logic and severity are identical to the evaluated form
+   (`9ea0bd41`, preserved in git history), but no single rule form produced every
+   scored result in the paper:
+   - `9ea0bd41` (evaluated form): the 2026-10-22 full system on all four evaluation
+     layers (intval, negative controls, rejection, inscope) and the three inscope
+     baseline arms (`lightrag`/`naive_rag`/`pure_llm`);
+   - `7d4e9406` (v2.1 baseline run vintage): the 2026-10-08/09 baseline rows on
+     intval, negative controls and rejection (`lightrag`/`naive_rag`/`pure_llm`,
+     2,670 rows each) and, in the ablation, the intval `kg_only`/`llm_only` arms;
+   - `aea7e227` (delivered form): the 2026-12-11 `rule_only`/`rule_kg`/`rule_llm` replay
+     behind Table 5. Replaying the 31 external cases on the delivered form gives the same
+     fired rules and levels as the evaluated form.
 2. `predictions/` holds the raw per-item outputs, five runs per external item.
-3. `scoring/audit_claims_vs_artifacts.py` recomputes every headline number in the
-   manuscript from those files (44 checks, exit 0).
-4. `scoring/derive_canonical_numbers.py` derives the revision's numbers, including the
-   ECE decomposition and the arbiter net-effect table.
+3. `scoring/audit_claims_vs_artifacts.py` recomputes the manuscript values it lists
+   from those files (68 checks, exit 0), including the confidence distribution.
+4. `scoring/derive_canonical_numbers.py` derives the revision's reported numbers it
+   lists (ECE decomposition, confidence maxima/cap, arbiter net-effect table) and is the
+   generator of `docs/review_2026_12/CANONICAL_NUMBERS.json/.md`.
+5. `prompts/arbiter_system.txt` and `prompts/arbiter_user_template.txt` are the prompt text
+   run in the 2026-10-22 evaluation (commit `62be456`). The delivered source (2026-12-11)
+   rewords item 5 of the system prompt to state the escalation floor conditionally and
+   adds an 【升级硬底线】 line to the user message; the code already intercepted every
+   downgrade of an escalation-backed HIGH (`[arbiter_floor]`), so the evaluated predictions
+   and the delivered code share the same safeguard. The delivered text is in the release
+   archive (`src/mingmu_agent/safety_agent.py`, lines 98 and 126) and in the public
+   snapshot. The evaluated prompts are kept here because they produced the frozen
+   predictions; the delivered text additionally states the escalation floor in the prompt
+   itself.
 
-Reproduce, from the project root:
+Reproduce, from the root of the deposited release archive (the directory containing
+`reviewer_package/`, `scripts/` and `outputs/`):
 
 ```
+python -X utf8 scripts/verify_reviewer_manifest.py
 python -X utf8 scripts/audit_claims_vs_artifacts.py
 python -X utf8 scripts/derive_canonical_numbers.py
-python -X utf8 scripts/gate_review_revision.py
 ```
+
+`scoring/gate_review_revision.py` is the 103-check build-time gate. It reads the manuscript
+source and the full supplementary set, so it runs in the source repository, not from the
+package alone.
 
 ## Reproducibility, stated precisely
 
@@ -30,67 +59,126 @@ python -X utf8 scripts/gate_review_revision.py
 - The **arbitration endpoint is not bit-reproducible.** External results are therefore
   reported as per-case majority over five independent runs, with the per-run spread
   disclosed (0.806–0.935). We do not claim bit-level reproducibility of the full system.
-- The LLM gateway used for evaluation has been retired. The frozen files, not a live
-  endpoint, are the reproducibility record.
+- The LLM-arbiter endpoint was not recorded for either vintage (S7): the 2026-10-22
+  full-system five-run series or the 2026-12-11 `rule_only` / `rule_kg` / `rule_llm`
+  replay. The frozen files, not a live endpoint, are the reproducibility record.
 
 ## Manifest
 
+Coverage: 53 package files are listed below. `MANIFEST.md` itself is the only file not listed; the build checks that every other file is present and that no listed path is missing.
+
 | File | Size (bytes) | SHA-256 | What it is |
 |---|---|---|---|
-| `rules/rules_shipped.yaml` | 21,435 | `9ea0bd41e94bfe49…` | The content-frozen rule file every scored evaluation ran on (16 rules, 38 citations). |
+| `rules/rules_shipped.yaml` | 22,375 | `aea7e227bc0e57e4…` | The delivered rule file (16 rules, 41 citations); logic and severity are identical to the evaluated form and replaying the 31 external cases gives the same fired rules and levels. |
+| `rules/configs_rules.yaml` | 21,435 | `9ea0bd41e94bfe49…` | The evaluated rule form (16 rules, SHA-256 9ea0bd41, 21,435 B): it produced the 2026-10-22 LLM-scored results — the full system on all four evaluation layers and the three inscope baseline arms (lightrag/naive_rag/pure_llm). It did not produce the 2026-10-08/09 baseline rows (v2.1 baseline run vintage, 7d4e9406) or the 2026-12-11 rule-arm replay (delivered form aea7e227). The delivered form adds two human citations and the turmeric case report; logic and severity are identical. |
 | `rules/snapshot_rules_353431ee.yaml` | 16,327 | `353431ee5f7ce530…` | Archived prior snapshot; differs from the shipped file only by the turmeric rule and citation metadata. |
-| `rules/snapshot_rules_7d4e9406.yaml` | 15,638 | `7d4e9406cb2b9362…` | Second archived snapshot, retained for provenance. |
+| `rules/snapshot_rules_7d4e9406.yaml` | 15,638 | `7d4e9406cb2b9362…` | Baseline run vintage for the 2026-10-08/09 baseline rows on intval, negative controls and rejection (lightrag/naive_rag/pure_llm, 2,670 rows each) and, in the ablation, the intval kg_only/llm_only arms; otherwise archived. |
 | `rules/registry_food_herb_133.csv` | 12,131 | `9457ce1a0374a8b6…` | Food/herb registry: 133 entries; the flags column is what the rule engine matches on. |
 | `rules/registry_ophthalmic_drugs_62.csv` | 9,626 | `33256b50f336c7c9…` | Ophthalmic drug registry: 62 entries, 38 class labels, route and mechanism flags. |
-| `prompts/arbiter_system.txt` | 977 | `52d0dde527c1c123…` | Arbiter system prompt, extracted verbatim from src/mingmu_agent/safety_agent.py. |
-| `prompts/arbiter_user_template.txt` | 1,228 | `1c2c904cf0eb935d…` | Arbiter user-message template (the exact f-string that builds the call). |
+| `prompts/arbiter_system.txt` | 977 | `52d0dde527c1c123…` | Arbiter system prompt as run in the 2026-10-22 evaluation; matches src/mingmu_agent/safety_agent.py at commit 62be456. The delivered source (2026-12-11) rewords item 5 to state the escalation floor conditionally; the code already intercepted every downgrade of an escalation-backed HIGH. Kept as the evaluated text for reproducibility. The delivered text is in the delivered source (`src/mingmu_agent/safety_agent.py`, lines 98 and 126) and in the public snapshot. |
+| `prompts/arbiter_user_template.txt` | 1,228 | `1c2c904cf0eb935d…` | Arbiter user-message template as run in the 2026-10-22 evaluation (the f-string of commit 62be456); it does not carry the 【升级硬底线】 line added to the delivered source on 2026-12-11. Kept as the evaluated text for reproducibility. |
+| `prompts/annotator_system.txt` | 501 | `11763a070ea7a5c5…` | Blinded annotator system prompt (annotator documented as GLM-5.3-flash; the arbiter endpoint is not recorded, so annotator–arbiter model independence cannot be assumed — project record, unverified; S7), extracted from scripts/run_llm_annotator_agreement.py. |
+| `prompts/annotator_user_template.txt` | 237 | `fe7d2bc6d161677f…` | Blinded annotator user-message template (abstract-only input), extracted verbatim. |
 | `predictions/inscope31_full_multirun.jsonl` | 134,214 | `8356ecce21d18a28…` | Full system on the external in-registry series: 31 items x 5 runs = 155 predictions, with gold level, rule level before arbitration, final level, signals fired and graph-evidence count. |
+| `predictions/inscope31_full_multirun_summary.json` | 1,094 | `05b24c2f11acee57…` | Run summary for the 155 full-system predictions: 14 keys (protocol, evaluated rules 9ea0bd41, per-run accuracy and spread 0.8065-0.9355, 30/31 case-level majority, pooled n=155, pooled accuracy and sensitivity, and the arbiter-instability note). |
 | `predictions/inscope31_baselines.jsonl` | 335,335 | `ff3cd3e4d7b0d352…` | Baselines on the same 31 items x 5 runs: graph RAG, keyword RAG, direct LLM, rule-only, rule+KG. |
 | `predictions/baseline_predictions.jsonl` | 8,882,236 | `c7e9ff4b462fe07a…` | All 10,835 evaluation predictions across the four layers (intval, negval, layer1, inscope). |
-| `predictions/inscope_split_metrics.json` | 10,194 | `74bbcb509a270e96…` | Per-subset metrics, including the 7-literature / 24-registry-scope split used throughout. |
+| `predictions/inscope_split_metrics.json` | 17,440 | `27128ff1c622bf38…` | Per-subset metrics, including the 7-literature / 24-registry-scope split used throughout. `under` counts predictions ranked below the reference on UNKNOWN < LOW < MEDIUM < HIGH, so abstentions enter the numerator; `under_excluding_unknown` is retained for audit. `case_majority_wilson95` is the Wilson score interval reported in §2.5.1 (7/7 0.646-1.000, 23/24 0.798-0.993, 30/31 0.838-0.994). `ci95` is retained for audit only and is marked deprecated: its 2,000-resample percentile bootstrap is degenerate at saturated proportions and is a different pipeline from the 1,000-resample bootstrap over cases in §2.6. |
 | `predictions/dev_calibration_predictions_v24.jsonl` | 65,804 | `0694fb51ec8b5afa…` | Development-set predictions behind the archived logistic recalibration. |
-| `scoring/audit_claims_vs_artifacts.py` | 7,176 | `2af14100eefebbb3…` | Recomputes every headline number in the manuscript from the frozen artefacts (44 checks). |
-| `scoring/derive_canonical_numbers.py` | 19,798 | `4c813b60a5327894…` | Derives every number the revision quotes, plus the ECE decomposition and arbiter net effect. |
-| `scoring/gate_review_revision.py` | 21,848 | `1cdcc9fc3d2be2ca…` | Checks the revision against the reviewer points: numbers, forbidden claims, required qualifiers. |
+| `predictions/ablation_predictions.jsonl` | 1,308,746 | `40259ffb2a0813ae…` | Component-ablation predictions: rule_only, rule_kg and rule_llm on intval + inscope, five seeds (3,960 rows). |
+| `predictions/matched_information_arms.json` | 6,425 | `2695906db4d4c811…` | Matched-information arms: rule-only, rule+LLM (no KG) and full (catalogue + KG + arbiter), with paired tests by dataset/subset. `rule_kg` is a separate ablation arm (ablation_predictions.jsonl / phase5_ablation.json) and is not part of this file. |
+| `predictions/llm_annotator_predictions.jsonl` | 29,749 | `7f83554ce49963ed…` | Per-item blinded-annotator outputs behind the 4/31 exact agreement and kappa = 0.02. |
+| `predictions/perturbation_v2_predictions.jsonl` | 78,425 | `8a24c00ccc792fae…` | Robustness predictions behind the manuscript's 0.897-0.931 paraphrase range and the 58/58 character-deletion rejection result (five paraphrase templates plus deletion noise). |
+| `predictions/perturbation_noise_predictions.jsonl` | 19,356 | `eb1e6399748da3e9…` | Noise-type expansion predictions (transposition, traditional/simplified characters, space injection): every dangerous-error count is zero; each arm is all-UNKNOWN or same-grading. |
+| `predictions/phase5_perturbation_v2.json` | 633 | `9b97c75558a60f0e…` | Summary of the two-arm perturbation run: five paraphrase templates (accuracy 0.897-0.931, original 0.914, maximum drop 0.017) and 58/58 deletion rejections. |
+| `predictions/phase5_perturbation_noise_variants.json` | 704 | `1a7377162d94be6c…` | Summary of the noise-type expansion: per-arm pass/fail with dangerous = 0 required. |
+| `tables/table6_performance.md` | 3,101 | `d7f042a6eb7e6c1a…` | Table 4: performance by configuration and evaluation layer (the component-ablation and performance-by-layer tables of the earlier draft, merged). Its note gives the reference provenance of each layer, the conformance framing, run vintage and the under-warning decomposition. The same bytes are at `outputs/tables/table6_performance.md` in the archive root. |
+| `tables/table7_failure_root_cause.md` | 4,531 | `15f5fc0b3fa052ae…` | Table 5: failure root-cause analysis of every case-level discordant item (30 rows); root-cause and remediation are codes (C1-C5 -> R1-R4) defined in the note. The same bytes are at `outputs/tables/table7_failure_root_cause.md` in the archive root. |
+| `tables/table1_registry.md` | 637 | `42e042bb1cd9a597…` | Table 1: registry coverage, the same current-bytes file (`outputs/tables/table1_registry.md`); also present at that archive-root path. |
+| `tables/table2_rules.md` | 5,934 | `4af92f591ad4a175…` | Table 2 full 11-column rule catalogue (16 rules, 41 citations): interaction_class, evidence_directness, route_basis, entity flags, patient factors, escalation map and citation_count. The same current bytes are at `outputs/tables/table2_rules.md` in the archive root; the manuscript note names the reviewer_package copy. |
+| `tables/table3_validation.md` | 1,648 | `9e5992269abd58c7…` | Table 3: evaluation layers with case count, reference-level split, reference provenance and the claim each supports (the reference-kinds table of the earlier draft is merged in). The same bytes are at `outputs/tables/table3_validation.md` in the archive root. |
+| `tables/rule_list.csv` | 2,052 | `9f625bfeefc48614…` | Machine-readable rule catalogue: one row per rule with severity, risk_type, entity flags, patient_factors, escalation_map and citation_count. The same bytes are at `outputs/tables/rule_list.csv` in the archive root. |
+| `scoring/audit_claims_vs_artifacts.py` | 14,406 | `9271ce460e6a4efd…` | Recomputes the manuscript values it lists from the frozen artefacts (68 checks, including the confidence distribution: 19 distinct values, 0.477 observed maximum on intval, 0.496 across the 1,320 graded predictions, construction cap 0.525). |
+| `scoring/derive_canonical_numbers.py` | 31,017 | `b24af8199a386b6f…` | Derives the revision's reported numbers it lists, including the ECE decomposition, the confidence maxima/cap and the arbiter net effect; it is the generator of docs/review_2026_12/CANONICAL_NUMBERS.json/.md, not of every number in the manuscript. |
+| `scoring/derive_extension_analyses.py` | 18,648 | `26220df6556a63f6…` | Derives the 2026-12-14 supplementary analyses from frozen artefacts: development-set overlap and overlap-stratified calibration ECE, upgrade-only counterfactual, route-mismatch sensitivity, rule and patient-factor coverage, reference-reset sensitivity, clinician HIGH-reference items and the annotator graded-7 kappa; writes outputs/extension_analyses.json. |
+| `scoring/gate_review_revision.py` | 28,082 | `ef10d9ae9ff7c455…` | Checks the revision against the reviewer points: numbers, forbidden claims, required qualifiers. |
 | `scoring/run_calibration_v24.py` | 10,950 | `38bc3dd9aca521d4…` | The calibration procedure, including the ECE convention the paper reports. |
-| `cases/external_series_inscope.jsonl` | 35,587 | `a5adc6b3ce0b78db…` | The external in-registry series with per-item provenance (PMID, source, reference level). |
-| `cases/external_dataset_meta.json` | 2,465 | `e65b01644760a4e7…` | Dataset metadata: role, independence axis, and the split rationale. |
+| `scoring/run_llm_annotator_agreement.py` | 7,609 | `426cb3df6a7aa5bb…` | The blinded annotator protocol and kappa computation behind Methods 2.7 (annotator documented as GLM-5.3-flash; the arbiter endpoint is not recorded, so independence is not assumed — project record, unverified; S7). |
+| `faers/faers_scan_473_2026-12-11.json` | 254,449 | `be974eb928d26deb…` | FAERS input scan of the 473 rule-firing pairs (machine-readable). |
+| `faers/faers_scan_473_2026-12-11.csv` | 72,907 | `2f7f77d404a33f3d…` | FAERS input scan of the 473 rule-firing pairs (flat table). |
+| `faers/faers_pilot_31_2026-12-11.csv` | 3,085 | `40aae80df80cda20…` | FAERS pilot scan of the 31 external-series items. |
+| `faers/run_faers_scan.py` | 10,914 | `1dc93fdb1d6e3228…` | The FAERS scan code, including the query and signal aggregation. |
+| `cases/external_series_inscope.jsonl` | 27,145 | `fdef3a38a51ff9bd…` | The external in-registry series with per-item provenance (source, reference level; PMIDs only for the seven literature cases). |
+| `cases/cases.jsonl` | 236,175 | `15c353d2f828d848…` | The 115 out-of-scope rejection-layer cases with per-item provenance (PubMed case reports 2010-2026): 115 cases, 115 unique PMIDs, 114 abstracts, all scope_layer=out_of_scope_detection; the file named by cases/external_dataset_meta.json. |
+| `cases/external_dataset_meta.json` | 2,605 | `893cb3d06a27892d…` | Dataset metadata: role, independence axis, and the split rationale. |
 | `cases/negative_controls.jsonl` | 127,671 | `c34cc4a49aeba644…` | The 186 label-absence-matched negative controls. |
 | `cases/intval_dataset_meta.json` | 1,680 | `742af1b1ca93525d…` | Internal consistency test metadata, including the design-conformance framing decision. |
-| `cases/llm_annotator_agreement.json` | 5,437 | `a0f28c72e939ab5e…` | Blinded cross-vendor annotator: per-item grades for all 31 items and the resulting kappa. |
-| `cases/clinician_panel_responses.csv` | 4,999 | `0b1c513d3d58c65c…` | The three-clinician advisory panel responses, anonymised as A/B/C. |
-| `provenance/phase5_provenance.json` | 1,367 | `1148bac7168e13c1…` | Per-artefact SHA-256 provenance recorded at evaluation time. |
+| `cases/llm_annotator_agreement.json` | 5,652 | `803861b86a1f33ac…` | Blinded annotator (GLM-5.3-flash; the arbiter endpoint is not recorded, so annotator–arbiter model independence cannot be assumed — project record, unverified; S7): per-item grades for all 31 items and the resulting kappa. |
+| `cases/clinician_panel_responses.csv` | 5,707 | `a3435af4c373e81b…` | The three-clinician advisory panel responses, anonymised as A/B/C. |
+| `provenance/phase5_provenance.json` | 1,367 | `1148bac7168e13c1…` | SUPERSEDED: provenance record of the earlier v2.2 run (2026-10-08, 10,840 predictions, predictions SHA-256 ff047123…, rules snapshot 7d4e9406). It does not describe the current v2.4 evaluation (10,835 predictions; predictions/baseline_predictions.jsonl SHA-256 c7e9ff4b…; evaluated rules 9ea0bd41). Retained only for historical traceability; verify against the current prediction file, not against this record. |
+| `provenance/extension_analyses.json` | 10,055 | `86e62eb38deae1ea…` | 2026-12-14 supplementary analyses computed from the frozen predictions: development-set overlap, overlap-stratified calibration ECE, upgrade-only policy simulation, route-mismatch sensitivity, rule/patient-factor coverage, reference reset, clinician HIGH-reference items, annotator graded-7 kappa. |
 | `provenance/phase5_calibration_v24.json` | 640 | `90b898a9f369eea0…` | Calibration record: raw ECE 0.680, archived logistic 0.082, marked not deployed. |
-| `provenance/methodology_version_table.md` | 3,585 | `95d134b54ce56c65…` | Which system version produced which reported number. |
+| `provenance/phase5_stat_inference.json` | 2,253 | `703c26ef3ed04c32…` | Statistical inference summary: McNemar/Holm tests and bootstrap intervals behind the reported comparisons. |
+| `provenance/phase5_ablation.json` | 7,826 | `7b030ee669a3c5b4…` | Six-configuration ablation summary (rule_only, rule_kg, rule_llm, kg_only, llm_only, full) behind Table 5. |
+| `provenance/methodology_provenance_table.md` | 7,692 | `b2822788dce3a9d8…` | Which system version produced which reported number (Chinese). |
+| `provenance/methodology_provenance_table.en.md` | 7,525 | `26b3d1ebe79aba9c…` | Which system version produced which reported number (English; the version compiled into supplementary_material_en.docx as Supplement S7). |
 
 Full digests:
 
 ```
-9ea0bd41e94bfe49162cddc55e21f77d1f48c09cda3cbac09a87cafd88bc9dd6  rules/rules_shipped.yaml
+aea7e227bc0e57e4b2d52de009549317207ba5116fc33b9a6cf5aa7f0fa57f31  rules/rules_shipped.yaml
+9ea0bd41e94bfe49162cddc55e21f77d1f48c09cda3cbac09a87cafd88bc9dd6  rules/configs_rules.yaml
 353431ee5f7ce530079a3193855fc597fd6452748deef3d9773f3f95a495a6f0  rules/snapshot_rules_353431ee.yaml
 7d4e9406cb2b9362858aee5f3eb450dc4a9b607b9f49530af15ba2bcb096dad9  rules/snapshot_rules_7d4e9406.yaml
 9457ce1a0374a8b6670e1257720b3f5fb60ecbe0cc37c6c459cddf3c3db4409f  rules/registry_food_herb_133.csv
 33256b50f336c7c9946f84e0cf2b77743b4a2b7ee6af679127cd96f9e0625b5e  rules/registry_ophthalmic_drugs_62.csv
 52d0dde527c1c123b3542d529daef3b641e12ba6439c096f24300dac48b84c25  prompts/arbiter_system.txt
 1c2c904cf0eb935d217616882d5870bbbfe1ab77d727d4c5c5134c49b3c88ca4  prompts/arbiter_user_template.txt
+11763a070ea7a5c52f5938710da00ebf9e86d37de57db4aaa9cfff5863b695d6  prompts/annotator_system.txt
+fe7d2bc6d161677f1a8b480656fa8553369d8847452da2f9db260e1f70ee200c  prompts/annotator_user_template.txt
 8356ecce21d18a282d85c62b6d0c6fb742748caafec4e9eb085405c5679195b5  predictions/inscope31_full_multirun.jsonl
+05b24c2f11acee57d60f12e169e5bb2e3bf9000513bc95e9fc8c76eedbd8848a  predictions/inscope31_full_multirun_summary.json
 ff3cd3e4d7b0d3521e5943bf3cfef5dbb28e4ecdcd8fbb1de4067445ff80030b  predictions/inscope31_baselines.jsonl
 c7e9ff4b462fe07ad246bfbf9f0acd67f1823fee1e6bef1868814a7d6dbcfc1e  predictions/baseline_predictions.jsonl
-74bbcb509a270e9666f2f6357b70a0663a0ddbeeb2b8267cd45372f5591dd154  predictions/inscope_split_metrics.json
+27128ff1c622bf38dd000c525a96b3afd217f339247efb62fd92cd7b8c3ef0bf  predictions/inscope_split_metrics.json
 0694fb51ec8b5afab4093415e91cbdf8a9c21337f0a08e2d5b1564da2ec438b6  predictions/dev_calibration_predictions_v24.jsonl
-2af14100eefebbb3813f8491a91df13615f23def2dfcbd1563328ac47c594311  scoring/audit_claims_vs_artifacts.py
-4c813b60a53278945dbaa2b3e90137734be35f00327b7abfd9a4ef0a064e6043  scoring/derive_canonical_numbers.py
-1cdcc9fc3d2be2ca868d828933bd1238a91b3ea7973091fd25e4b914d91cdea2  scoring/gate_review_revision.py
+40259ffb2a0813aee1e79f3f7c4e75fc2eb8521b51cd638dc26c55c197c297ad  predictions/ablation_predictions.jsonl
+2695906db4d4c8112928a4c7aba67b8df76fbb99618e5dc7f60851406405772d  predictions/matched_information_arms.json
+7f83554ce49963edd66d42213a35ebf77818b5ac9b4b79161e727efff2755ec3  predictions/llm_annotator_predictions.jsonl
+8a24c00ccc792fae218a47d336ab64234aa6fde312b1bdd539f1051c7703ff78  predictions/perturbation_v2_predictions.jsonl
+eb1e6399748da3e99a923d7254bc85c37ce1bf5453a6e9f174d501afb685ebd7  predictions/perturbation_noise_predictions.jsonl
+9b97c75558a60f0e96aba899a5eb63e5e5aee64832c6a031de35a831153a04c7  predictions/phase5_perturbation_v2.json
+1a7377162d94be6c96614cb18ce7d87525134a0ace293ccd448a4602855f91b1  predictions/phase5_perturbation_noise_variants.json
+d7f042a6eb7e6c1a0514dbb13ce703541984b7089adf1111125926d76206c9ea  tables/table6_performance.md
+15f5fc0b3fa052aeea08fb1b68c5422b5aa9966b61db43ed71268958fa9a9e2a  tables/table7_failure_root_cause.md
+42e042bb1cd9a59781d1f19555de2e168f22fdd50bef81cbc612d18e461c3287  tables/table1_registry.md
+4af92f591ad4a17585bc14e54ab10411cffbc1a7eafbd76f35dcaf7ca1f7b556  tables/table2_rules.md
+9e5992269abd58c7ea9e4a5872993b56b9999108e9090c2091445968a42fbc1d  tables/table3_validation.md
+9f625bfeefc48614d197ad062b032a54bc8fc2bfd639d8994b1333fb36d4104a  tables/rule_list.csv
+9271ce460e6a4efdeaac38fe4f9e64b1d114ddb96ea176bd11b2a3d66faaa566  scoring/audit_claims_vs_artifacts.py
+b24af8199a386b6f961c8839fbbcfa24ffc823a99d553e4ae0abe1c0689aa1bc  scoring/derive_canonical_numbers.py
+26220df6556a63f6ba067a404bbd60078af4f53748558d26046a9e4a8b12eb71  scoring/derive_extension_analyses.py
+ef10d9ae9ff7c455e58303ee230ea5e72968800e2b5fc9f58a722aba6923d214  scoring/gate_review_revision.py
 38bc3dd9aca521d47f6924e2c9858fa59118db890f19c4e4c8aee61cdddabba0  scoring/run_calibration_v24.py
-a5adc6b3ce0b78dbfb53607d7bd74a2ce79b78596d977a520f751d4cf2cdbf38  cases/external_series_inscope.jsonl
-e65b01644760a4e7b6994f0a33a42cc7d9b0c487c4d5c63ef99a2c3a004718bb  cases/external_dataset_meta.json
+426cb3df6a7aa5bb2ba52ec7b111db9197a5a37c8b70eaf3835a0c9ee650d2ff  scoring/run_llm_annotator_agreement.py
+be974eb928d26debf0e481872ebb148a02937c4fb9d0d4a69a8e0c29f3fe5232  faers/faers_scan_473_2026-12-11.json
+2f7f77d404a33f3d790544310204abcf6dc413b527e10515241c634849510e89  faers/faers_scan_473_2026-12-11.csv
+40aae80df80cda20470bb4e6fd455c5ef6ab28716807a8115760a13fd7b521a1  faers/faers_pilot_31_2026-12-11.csv
+1dc93fdb1d6e322846495e5ee4e5071311b921e25da1644882cb2a2bf82b0bf4  faers/run_faers_scan.py
+fdef3a38a51ff9bdf19c7521e4671d75c48c50f08139f4228c07ea11048612aa  cases/external_series_inscope.jsonl
+15c353d2f828d8487d7b53f2e5fcedac4efa516bda716ce0b2bc21bd9ee5bb57  cases/cases.jsonl
+893cb3d06a27892d5b98456a25a660a998796448535f7d9df398903acf88455c  cases/external_dataset_meta.json
 c34cc4a49aeba644463af5ee67609d56da2032653c4577fce891c94d413eb3ed  cases/negative_controls.jsonl
 742af1b1ca93525dcdfd3e0ffe5c8de2186634dffb567765261ca74799779948  cases/intval_dataset_meta.json
-a0f28c72e939ab5e0f3b65d7406944ad9514a2ccbe8ec5957bae534d58e3b4b4  cases/llm_annotator_agreement.json
-0b1c513d3d58c65c34c943ebf765d603e625203afe0cfb001bf52521c6fe8a67  cases/clinician_panel_responses.csv
+803861b86a1f33ace476d1f2aa935b52364ee7973637b79febabbe21d21f1026  cases/llm_annotator_agreement.json
+a3435af4c373e81b64cef2f49693b7a061184922b8bc805b0797980d9ac169eb  cases/clinician_panel_responses.csv
 1148bac7168e13c17f794b25c1b19e7cc72c94d771b8354b801e1fa320a8b7f4  provenance/phase5_provenance.json
+86e62eb38deae1ea3c95040a45e87732f83d69fe692c1e076f8bd8063687f187  provenance/extension_analyses.json
 90b898a9f369eea0c96fa54bca36ce1348f64d925b8e165f258b8ff4fed82e57  provenance/phase5_calibration_v24.json
-95d134b54ce56c6591624773bf7a731633b2ed97c13f9a1582661164015955da  provenance/methodology_version_table.md
+703c26ef3ed04c3241eaa93d9a2307144b66303fbf01060f525473d929b802ae  provenance/phase5_stat_inference.json
+7b030ee669a3c5b44a770b56748a72ee8d6db1e7419dbd2416d0285cba4d3b8c  provenance/phase5_ablation.json
+b2822788dce3a9d8e86db1a765d1a3c33b6c7306b1b4996b6c9eae08344b5bcb  provenance/methodology_provenance_table.md
+26b3d1ebe79aba9c6e3bdf96ca486298e8f278b7453a8a16c72364ad83018e6c  provenance/methodology_provenance_table.en.md
 ```
 
 ## Licensing

@@ -69,6 +69,7 @@ class EvidenceChunk(BaseModel):
     title: str
     source: str
     source_type: str
+    retrieval_mode: str = ""   # LightRAG 实际检索模式；knowledge_graph 仅当模式为图检索
     evidence_level: str = ""
     evidence_relation: str = ""
     source_locator: str = ""

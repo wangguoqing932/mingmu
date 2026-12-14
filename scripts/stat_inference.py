@@ -61,12 +61,35 @@ def bootstrap_ci(values: list[float], stat_fn, n_boot: int = N_BOOT, seed: int =
     return (round(stats[int(0.025 * n_boot)], 3), round(stats[int(0.975 * n_boot)], 3))
 
 
-def main() -> int:
+def _load_predictions() -> list[dict]:
+    """Load the main prediction file plus the external-series baseline arms.
+
+    ``baseline_predictions.jsonl`` contains full_system rows for the inscope
+    series but not the three baseline arms (those live in
+    ``inscope31_baselines.jsonl``).  Merging them here keeps the inscope
+    McNemar comparison paired instead of silently counting every full-system
+    case as a discordant pair.  Duplicate (dataset, method) blocks already in
+    the main file win, so a future complete rerun is not double-counted.
+    """
     preds_path = ROOT / "outputs/baseline_predictions.jsonl"
     if not preds_path.exists():
+        raise FileNotFoundError(preds_path)
+    preds = _read(preds_path)
+    have = {(p["dataset_id"], p["baseline_method"]) for p in preds}
+    extra_path = ROOT / "outputs/inscope31_baselines.jsonl"
+    if extra_path.exists():
+        for p in _read(extra_path):
+            if (p["dataset_id"], p["baseline_method"]) not in have:
+                preds.append(p)
+    return preds
+
+
+def main() -> int:
+    try:
+        preds = _load_predictions()
+    except FileNotFoundError:
         print("[FATAL] 无 predictions")
         return 1
-    preds = _read(preds_path)
     fs = [p for p in preds if p["baseline_method"] == "full_system"]
     if not fs:
         print("[FATAL] 无 full_system 预测（v2.2 重跑未完成？）")
@@ -84,28 +107,29 @@ def main() -> int:
                  "n_cases": {"intval": sum(1 for k in cases if k[0] == "intval"),
                              "inscope": sum(1 for k in cases if k[0] == "inscope")}}
 
-    # ── McNemar: full_system vs 各基线（intval 主报）──
-    pvals = []
+    # ── McNemar: full_system vs 各基线（intval 主报；inscope 用外部基线文件）──
+    # Holm family = the three baseline comparisons within one dataset, matching
+    # the Methods statement ("Holm correction over the three baseline
+    # comparisons within each series").
     comp_rows = []
     for ds in ["intval", "inscope"]:
+        ds_rows = []
         for bl in BASELINES:
-            b = sum(1 for k, m in cases.items() if k[0] == ds and m.get("full_system") and not m.get(bl))
-            c = sum(1 for k, m in cases.items() if k[0] == ds and not m.get("full_system") and m.get(bl))
+            paired = [(k, m) for k, m in cases.items()
+                      if k[0] == ds and "full_system" in m and bl in m]
+            b = sum(1 for _, m in paired if m["full_system"] and not m[bl])
+            c = sum(1 for _, m in paired if not m["full_system"] and m[bl])
             p = mcnemar_exact(b, c)
-            pvals.append(p)
-            comp_rows.append({"dataset": ds, "baseline": bl, "fs_only_correct": b, "bl_only_correct": c,
-                              "mcnemar_p": round(p, 5)})
-    # Holm 校正（对全部比较族）
-    order = sorted(range(len(pvals)), key=lambda i: pvals[i])
-    adjusted = [0.0] * len(pvals)
-    m = len(pvals)
-    run_max = 0.0
-    for rank, idx in enumerate(order):
-        adj = min(1.0, (m - rank) * pvals[idx])
-        run_max = max(run_max, adj)
-        adjusted[idx] = round(run_max, 5)
-    for row, adj in zip(comp_rows, adjusted):
-        row["holm_adjusted_p"] = adj
+            ds_rows.append({"dataset": ds, "baseline": bl, "n_paired": len(paired),
+                            "fs_only_correct": b, "bl_only_correct": c,
+                            "mcnemar_p": float(f"{p:.3g}")})
+        order = sorted(range(len(ds_rows)), key=lambda i: ds_rows[i]["mcnemar_p"])
+        run_max = 0.0
+        for rank, idx in enumerate(order):
+            adj = min(1.0, (len(ds_rows) - rank) * ds_rows[idx]["mcnemar_p"])
+            run_max = max(run_max, adj)
+            ds_rows[idx]["holm_adjusted_p"] = float(f"{run_max:.3g}")
+        comp_rows.extend(ds_rows)
     out["mcnemar_full_system_vs_baselines"] = comp_rows
 
     # ── bootstrap CI（full_system，intval）──

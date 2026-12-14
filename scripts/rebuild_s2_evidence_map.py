@@ -50,6 +50,7 @@ OVERRIDES: dict[str, dict[str, str]] = {
     "oxalate_stone_risk_cai": {
         "dose": "Acetazolamide label 250 mg–1 g per 24 h; in Au 2016 daily dose was unrelated to stone formation (OR 0.95, 95% CI 0.86–1.05). Not modelled",
         "Direct evidence": "Au 2016 *J Neuro-Ophthalmol*: a registry-based **case–control study** of acetazolamide-treated idiopathic intracranial hypertension (19 stone cases, 40 controls); acetazolamide SPL, which lists renal stones among adverse reactions",
+        "Species and route": "Human; case–control study of acetazolamide-treated IIH patients; the abstract states no route, the label covers oral tablets",
         "card_dose": "Mean daily acetazolamide dose was analysed as a continuous variable and was **not** related to stone formation (OR 0.95, 95% CI 0.86–1.05); the abstract states no route. The label gives 250 mg to 1 g per 24 hours for glaucoma. **No dose threshold is modelled**",
         "check": "An earlier description called Au 2016 a case series that reported doses; it is a case–control study and found no dose relationship. The additive-risk claim therefore rests on the label warning, not on a dose–response.",
     },
@@ -73,15 +74,16 @@ OVERRIDES: dict[str, dict[str, str]] = {
     },
     "green_tea_juice_pgp_oatp": {
         "dose": "Mice: tacrolimus 1 mg/kg IP, extract 100 mg/kg SC; cells: FK506 50 µM, extract 6.25–25 µg/ml. No human dose",
+        "Mechanism claimed": "P-gp/OATP-modulating foods alter the exposure of narrow-therapeutic-index immunosuppressants. The rule's food flag `pgp_oatp_modulating_food` is carried by three registry entries — grapefruit, strong tea and green tea; the two citations and the grade shown describe the green-tea arm only",
         "Species and route": "Mouse (n = 20): extract 100 mg/kg by **subcutaneous** injection; LLC-PK1 cell culture. No oral human exposure studied",
-        "Species / route": "**Murine and in-vitro.** Mice (n = 20; four groups of five) received tacrolimus 1 mg/kg intraperitoneally and green tea extract 100 mg/kg by **subcutaneous** injection — not as juice or an oral dose; the second study added extract to LLC-PK1 kidney-cell cultures. Neither measures human transporter kinetics",
         "card_dose": "Animal: tacrolimus 1 mg/kg IP, green tea extract 100 mg/kg SC. Cell culture: FK506 50 µM (41.1 µg/ml) with extract 6.25, 12.5 and 25 µg/ml. **No human dose or route**",
         "Gap": "**The rule's claim is not supported by its citations.** Neither study addresses P-gp or OATP, both report a *protective* direction (green tea reduces tacrolimus nephrotoxicity or cytotoxicity), and the animal dose was not oral. The severity basis is restated as general transporter modulation in a narrow-therapeutic-index immunosuppressant context; the rule reaches 6 in-registry pairs and fired on one of the 31 external items (grapefruit–tacrolimus, PMID 31231823, in all five runs, at its design severity MEDIUM), which the arbiter raised to HIGH",
     },
     "turmeric_cyp3a4_immunosuppressant": {
         "dose": "No dose stated in the cited review's abstract. Not modelled",
+        "Evidence directness": "direct (human pharmacokinetic review; label retained, see card Evidence check)",
         "card_dose": "The cited review states no dose in its abstract. **No dose threshold is modelled**",
-        "check": "The review's abstract names cardiovascular drugs, antidepressants, anticoagulants, antibiotics, chemotherapeutic agents and antihistamines as the concomitant drugs studied — immunosuppressants are not among them — and states that only one clinical trial proved a significant alteration, indicating the need for further human studies. **The grade-A label assigned in the shipped catalogue is not supported by this source; the authors are asked to confirm or lower it.**",
+        "check": "The review's abstract names cardiovascular drugs, antidepressants, anticoagulants, antibiotics, chemotherapeutic agents and antihistamines as the concomitant drugs studied — immunosuppressants are not among them — and states that only one clinical trial proved a significant alteration, indicating the need for further human studies. **The grade-A label assigned to this rule in this revision is not supported by this source; the grade is retained as a catalogue attribute and the limitation is stated here.**",
     },
     "tyramine_maoi_context": {
         "dose": "No numerical dose; recommendations rest on the amine content of foods. Two of three records have no abstract. Not modelled",
@@ -108,6 +110,17 @@ OVERRIDES: dict[str, dict[str, str]] = {
 }
 COLS = ["rule_id", "Interaction class", "Mechanism claimed", "Direct evidence", "Species and route",
         "Dose", "Ophthalmic applicability", "Evidence directness", "Extrapolation grade", "Gap"]
+
+# Card-row-only replacements: applied to the per-rule card table but never to the summary map row
+# (whose short cells for the same field name must stay as they are).
+CARD_OVERRIDES: dict[str, dict[str, str]] = {
+    "oxalate_stone_risk_cai": {
+        "Species / route": "Human; a case–control study of acetazolamide-treated IIH patients; the abstract states no route, the label covers oral tablets",
+    },
+    "green_tea_juice_pgp_oatp": {
+        "Extrapolation grade": "**D for the green-tea arm — mechanistic inference only**; the grade is not a statement about the grapefruit–tacrolimus arm, which has case-level human evidence outside the rule's citations",
+    },
+}
 
 
 def cell(s: str) -> str:
@@ -154,7 +167,7 @@ def main() -> int:
                 if k.startswith("Evidence check"):
                     continue  # re-appended once from OVERRIDES below
                 if k not in {"Mechanism claimed", "Direct evidence", "Species / route", "Dose",
-                             "Ophthalmic applicability", "Extrapolation grade", "Gap"}:
+                             "Ophthalmic applicability", "Extrapolation grade", "Gap", "Pairs covered"}:
                     break  # first table only; later sections start with a different first column
                 fields.append((k, v.strip()))
             elif fields:
@@ -182,10 +195,18 @@ def main() -> int:
     ]
 
     out += ["## 1. Summary of grades", "", grades_table, "",
-            "**8 of 16 rules rest wholly or partly on indirect evidence (grades C–D).** The grades are "
-            "the ones assigned in the shipped catalogue. Where re-reading a cited source showed that "
-            "the source supports less than the card first stated, this is recorded under *Evidence "
-            "check* on the card; the grades themselves were not changed here.", "",
+            "**Eight rules carry extrapolation grade C or D; by the per-rule *Evidence directness* "
+            "entries in the map below, eleven rest wholly or partly on indirect or mechanistic "
+            "evidence** — the seven grade-C–D rules other than `tyramine_maoi_context` plus four "
+            "rules graded A or B (`glycyrrhizin_hypokalemia_cai`, `oxalate_stone_risk_cai`, "
+            "`antiplatelet_herb_bleeding`, `piperine_pgp_cyp3a4_inhibition`), whose evidence is "
+            "indirect for the combination, for the other herbs of the class, or mechanistic only; "
+            "`tyramine_maoi_context` is graded D for reachability, not evidence quality.",
+            "The A–D scale is introduced in this revision as a documentation label; it is not a field "
+            "of the shipped rule file, whose severity values are unchanged. Where re-reading a cited "
+            "source showed that the source supports less than the card first stated, this is recorded "
+            "under *Evidence check* on the card; the re-read did not alter any grade assigned in "
+            "Table 2 of the paper.", "",
             "---", "", "## 2. Per-rule map", ""]
 
     out.append("| " + " | ".join(COLS) + " |")
@@ -205,9 +226,12 @@ def main() -> int:
         ov = OVERRIDES[rid]
         out += [heading, "", "| Field | Content |", "|---|---|"]
         seen = set()
+        card_ov = CARD_OVERRIDES.get(rid, {})
         for k, v in fields:
             if k == "Dose":
                 v = ov["card_dose"]
+            elif k in card_ov:
+                v = card_ov[k]
             elif k in ov:
                 v = ov[k]
             out.append(f"| {k} | {cell(v)} |")
@@ -246,7 +270,9 @@ def main() -> int:
             "the tannin rule; grapefruit) no amount is stated in any retrieved source.",
             "2. **Per-herb evidence inside class-flag rules.** `antiplatelet_herb_bleeding` covers goji, "
             "danshen, ginger, turmeric and saffron under one flag, but case-level evidence exists for "
-            "goji only; this is a class-level extrapolation.",
+            "goji only; `green_tea_juice_pgp_oatp` covers grapefruit, strong tea and green tea under "
+            "one food flag, and its two citations describe the green-tea arm only. These are "
+            "class-level extrapolations.",
             "3. **Probability of the outcome.** No rule carries an incidence estimate, so a HIGH with a "
             "rare outcome and a HIGH with a common one are indistinguishable in the output.", "",
             "Two further points came out of re-reading the sources and are recorded on the cards: for "

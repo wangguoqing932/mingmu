@@ -95,3 +95,15 @@ def test_exact_and_alias_unchanged():
     assert resolve_entity_a("coffee").entity_a_id == "kafei"
     assert resolve_entity_b("华法林").entity_b_id == "warfarin"
     assert resolve_entity_b("甘露醇").entity_b_id == "mannitol"
+
+
+# ── 单字官方名不得在更长查询串内抢先命中（姜 ⊂ 姜黄素） ──
+
+def test_turmeric_compounds_resolve_to_turmeric():
+    from mingmu_agent.normalize import resolve_entity_a
+    for q in ("姜黄素", "姜黄粉", "姜黄片"):
+        rec = resolve_entity_a(q)
+        assert rec is not None and rec.entity_a_id == "jianghuang", q
+        assert "cyp3a4_inhibitor" in rec.flags, q
+    # 单字官方名本身仍可精确解析
+    assert resolve_entity_a("姜").entity_a_id == "jiang"

@@ -1,0 +1,7 @@
+arm,dataset,n,accuracy,high_sensitivity,under_warning_rate
+rule_only,intval,1165,0.9270,0.8870,0.0470
+rule_llm,intval,1165,0.9040,0.8530,0.0570
+full,intval,1165,0.8620,0.8110,0.0710
+rule_only,inscope,155,0.9350,0.8670,0.0650
+rule_llm,inscope,155,0.8580,0.8270,0.1420
+full,inscope,155,0.8840,0.9070,0.1160

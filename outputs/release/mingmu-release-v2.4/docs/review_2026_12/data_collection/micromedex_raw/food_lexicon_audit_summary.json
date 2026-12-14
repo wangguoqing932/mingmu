@@ -1,0 +1,26 @@
+{
+ "source": "Micromedex 2.0 (Merative), Drug Interactions lexicon",
+ "audit_date": "2026-12-09",
+ "catalogue_items": 133,
+ "whole_entity_entry": 6,
+ "preparation_only": 11,
+ "combination_only": 16,
+ "literal_collision": 6,
+ "not_indexed": 94,
+ "pct_whole_entity": 4.51,
+ "any_form_present": 33,
+ "pct_any_form": 24.81,
+ "possible_combinations": 8246,
+ "whole_entity_only_pairs": 372,
+ "pct_representable": 4.51,
+ "mingmu_reachable_pairs": 473,
+ "whole_entity_items": [
+  "金银花",
+  "菊苣",
+  "葛根",
+  "西兰花",
+  "洋葱",
+  "人参"
+ ],
+ "grading_rule": "most conservative: a plant-part/processed form does not count as a whole-entity entry; literal string collisions excluded"
+}

@@ -9,9 +9,9 @@ manuscript_section: Results → 3.8 External case series
 
 core_conclusion: >-
   The LLM arbiter is a bounded reviewer, not a decision maker: across 155 predictions
-  (31 cases x 5 runs) it changes the rule-engine level in 17 (11%), never promotes a
-  case above HIGH, and leaves 60 of 65 HIGH verdicts untouched. Run to run, 3-4 of the
-  31 cases change level, which is the mechanistic source of the reported 0.839-0.903
+  (31 cases x 5 runs) it changes the rule-engine level in 26 (16.8%), never promotes a
+  case above HIGH, and leaves 59 of 65 HIGH verdicts untouched. Run to run, 4-7 of the
+  31 cases change level, which is the mechanistic source of the reported 0.806-0.935
   per-run accuracy spread.
 
 archetype: quantitative_grid
@@ -24,8 +24,8 @@ panels:
     content: >-
       Rows are the level produced by the rule engine before arbitration, columns the
       final level after arbitration. Cell labels give the count and the share of that
-      row. Diagonal cells are unchanged; 5 HIGH verdicts are downgraded to MEDIUM and
-      9 MEDIUM verdicts to LOW, while 3 MEDIUM verdicts are upgraded to HIGH.
+      row. Diagonal cells are unchanged; 6 HIGH verdicts are downgraded to MEDIUM and
+      11 MEDIUM verdicts to LOW, while 9 MEDIUM verdicts are upgraded to HIGH.
     plot_type: heatmap
     csv_path: outputs/figures/source_data/figure3_arbiter_transitions.csv
     rows: before
@@ -38,7 +38,7 @@ panels:
     title: "Level changes per run"
     content: >-
       Number of the 31 cases whose final level differs from the rule level, for each of
-      the five independent runs (3, 3, 4, 3, 4). The instability is not concentrated in
+      the five independent runs (4, 7, 6, 4, 5). The instability is not concentrated in
       one run.
     plot_type: bar
     csv_path: outputs/figures/source_data/figure3_changes_per_run.csv
@@ -110,8 +110,8 @@ accessibility:
 
 review_risks:
   - id: floor_misread
-    risk: "A reader may think the 5 HIGH->MEDIUM downgrades violate the escalation floor"
+    risk: "A reader may think the 6 HIGH->MEDIUM downgrades violate the escalation floor"
     mitigation: "The floor protects only HIGH verdicts reached through patient-factor escalation; §2.4 states this"
   - id: small_n
-    risk: "17 changes out of 155 is a small absolute number"
+    risk: "26 changes out of 155 is a small absolute number"
     mitigation: "Reported per run; the spread is disclosed in §3.8 and mirrored in Figure 2d"

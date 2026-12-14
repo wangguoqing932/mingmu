@@ -15,49 +15,6 @@
 | inscope-registry | catalogue_consistency | rule severity (catalogue) | high | 9 | catalogue-derived, not externally verified |
 | inscope-registry | catalogue_consistency | rule severity (catalogue) | medium | 15 | catalogue-derived, not externally verified |
 
-The layers differ in what a label means: `dev` and `intval` levels are rule-derived design
-labels, `negval` is label absence, `layer1` expects UNKNOWN, and the 31-item external in-registry
-series splits into 7 literature-derived references and 24 catalogue-severity references. Only
-those seven rest on a literature reference, and they are a provisional case series: 7/7 at
-case-level majority (Wilson 95% CI 0.646–1.000), not an external accuracy estimate.
+**Rendered excerpt.** The typeset table prints 5 of the 6 columns in the source table; `Label semantics` is omitted for width, not because it is absent from the source — every row carries it (`gold_risk_level` on dev/intval, `expected(negative_control)` on negval, `expected_behavior` on layer1, `literature-derived` on inscope-literature, `rule severity (catalogue)` on inscope-registry). The complete 6-column table is delivered with the reviewer package as `reviewer_package/tables/table3_validation.md` (the same current bytes are at `outputs/tables/table3_validation.md`).
 
-**What each provenance can support.**
-
-- *Design label (development set and design intent).* The level was fixed by the study design,
-  not observed in patients, and for `intval` it follows from the rule engine's own severity and
-  escalation map. The reference therefore shares its origin with the rule engine, so agreement
-  measures design conformance, not clinical validity.
-- *Label absence.* The 186 negative controls are in-registry pairs whose drug label carries no
-  food warning and whose food carries no mechanism flag. The engine fires zero rule signals in
-  all 930 predictions, so the specificity of 1.00 is fixed by construction rather than measured
-  against an independent standard; absence of a label statement is not evidence of absence of an
-  interaction.
-- *Expected UNKNOWN.* The 115 rejection-layer cases fall outside the registry, and the correct
-  top-level answer is UNKNOWN. A system answering UNKNOWN unconditionally would score
-  identically, so this layer is a component (conformance) test of the scope gate.
-- *Literature-derived, provisional.* These levels were assigned by the authors from the
-  published case report and its abstract. They are not adjudicated and no independent external
-  cohort exists.
-- *Catalogue-derived, not externally verified.* These 24 in-registry pairs are combinations for
-  which the systematic search found no published case report. Their reference level is the rule
-  catalogue's own severity, so agreement measures consistency with the catalogue and not clinical
-  correctness. The layer is circular by design; it is reported as a catalogue-consistency check,
-  not as evidence that the catalogue's severity is clinically correct.
-
-**Remediation case (development).** One of the seven literature items, turmeric × tacrolimus
-(PMID 28104136), is a remediation case: in the pre-repair rounds it was graded LOW against a
-HIGH literature reference, which exposed a gap between the flag catalogue and the rule engine,
-and the gap was closed by adding the turmeric rule. It is therefore a development case rather
-than independent evidence, and the text reports a sensitivity analysis that excludes it: six
-cases, all correct at case level (6/6; Wilson 95% CI 0.610–1.000), 30 predictions, accuracy
-0.900, and 3/30 under-warnings (0.100).
-
-**Catalogue-derived, not externally verified.** This applies to the 24 `inscope-registry`
-items. Their agreement figure (23/24 case-level, Wilson 95% CI 0.798–0.993) is a
-catalogue-consistency result whose reference is the rule file itself; it is not an external
-verification and does not support a statement about clinical correctness.
-
-Limitation (see §4). No adjudicated reference standard exists: every level above is a design
-label, label absence, an expected behaviour, a provisional literature-derived grade, or the
-catalogue's own severity. The evidence base is therefore narrower than any accuracy figure
-read from this table, and no independent external cohort exists.
+Layers differ in what a label means: `dev`/`intval` levels are rule-derived design labels (agreement = design conformance, not validation); `negval` is label absence; `layer1` expects UNKNOWN; the external series splits into 7 literature-derived references (provisional; 7/7, Wilson 95% CI 0.646–1.000) and 24 catalogue-derived pairs (not externally verified; 23/24, 0.798–0.993). Turmeric × tacrolimus is a remediation case, excluded in the sensitivity analysis (6/6, 0.610–1.000). Provenance definitions: Supplement S3.

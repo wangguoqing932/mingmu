@@ -173,11 +173,11 @@
     },
     "layer1_content_validity": {
       "n": 61,
-      "annotator_identified_interaction": 53,
-      "rate": 0.869,
+      "annotator_identified_interaction": 55,
+      "rate": 0.902,
       "interpretation": "abstracts DO document real interactions; the system's UNKNOWN is a registry-scope decision, not a trivial pass on content-free cases",
-      "note": "matches outputs/writer/annotator_run.log (53/61); the 2026-10-09 JSON had 55/61 by a counting slip"
+      "note": "recomputed from the delivered outputs/writer/llm_annotator_predictions.jsonl: layer1 has 50 high + 5 medium = 55/61 (90.2%); the earlier 53/61 came from the older annotator_run.log run"
     }
   },
-  "honest_labels": "LLM-LLM agreement is NOT expert validation; same underlying model family (independent protocol). Purpose: strengthen the literature-derived reference standard via dual independent extraction."
+  "honest_labels": "LLM-LLM agreement is NOT expert validation; the annotator is documented as GLM-5.3-flash, but the arbiter endpoint is not recorded, so annotator–arbiter model independence cannot be assumed (project record, unverified; S7). Purpose: strengthen the literature-derived reference standard via dual independent extraction."
 }

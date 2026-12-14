@@ -1,9 +1,9 @@
 """明目 (mingmu) — modern Streamlit UI (v2.4, 3-tab).
 
 Three tabs (forced by Executor Phase 6 since skill v2.4):
-  1. 📊 项目介绍 (Overview)   — agent intro + LightRAG build status + rule/citation status
-  2. 💬 RAG 问答 (Chat)        — free-form Q&A: LightRAG retrieval → DeepSeek answers
-  3. 🔍 风险评估 (Screening)   — original A×B pick → risk report (4 sub-tabs)
+  1. 项目介绍 (Overview)   — agent intro + LightRAG build status + rule/citation status
+  2. 证据问答 (Chat)        — free-form Q&A: LightRAG retrieval → LLM answers
+  3. 风险评估 (Screening)   — original A×B pick → risk report (4 sub-tabs)
 
 The Overview and Chat tabs read everything from project files at runtime
 (.planner.config.json, PLAN.md, .executor/progress.json, configs/rules.yaml),
@@ -43,18 +43,18 @@ from mingmu_agent.safety_agent import SafetyAgent, SafetyAgentConfig
 # Design tokens — aligned with manuscript Figure 1-5 (NMI pastel palette)
 # ─────────────────────────────────────────────────────────────────────────────
 RISK_COLORS = {
-    "high":    {"bg": "#dc2626", "fg": "#ffffff", "soft": "#fef2f2", "border": "#991b1b"},
-    "medium":  {"bg": "#ea580c", "fg": "#ffffff", "soft": "#fff7ed", "border": "#9a3412"},
-    "low":     {"bg": "#16a34a", "fg": "#ffffff", "soft": "#f0fdf4", "border": "#166534"},
-    "unknown": {"bg": "#6b7280", "fg": "#ffffff", "soft": "#f9fafb", "border": "#374151"},
+    "high":    {"bg": "#9B2C2C", "fg": "#ffffff", "soft": "#FAF4F2", "border": "#6E1F1F"},
+    "medium":  {"bg": "#A16207", "fg": "#ffffff", "soft": "#FAF6EC", "border": "#6B4305"},
+    "low":     {"bg": "#2F6B4F", "fg": "#ffffff", "soft": "#F3F8F5", "border": "#1F4A36"},
+    "unknown": {"bg": "#6B7280", "fg": "#ffffff", "soft": "#F6F6F4", "border": "#44403C"},
 }
 
 EVIDENCE_LEVEL_COLORS = {
-    "A": "#003f5c",  # deep blue — regulatory
-    "B": "#58508d",  # purple — meta-analysis
-    "C": "#bc5090",  # pink — original study
-    "D": "#ff6361",  # red-orange — in vitro
-    "E": "#ffa600",  # amber — mechanism inference
+    "A": "#2F4F5F",  # deep petrol — regulatory
+    "B": "#4B3F6B",  # muted indigo — meta-analysis
+    "C": "#7A3E5A",  # muted plum — original study
+    "D": "#8C3B32",  # oxide — in vitro
+    "E": "#8A6A1F",  # ochre — mechanism inference
 }
 
 MECHANISM_COLORS = {
@@ -72,114 +72,69 @@ MECHANISM_COLORS = {
 # ─────────────────────────────────────────────────────────────────────────────
 def set_page_config() -> None:
     st.set_page_config(
-        page_title="明目",
-        page_icon="🧬",
+        page_title="明目 · Mingmu",
         layout="wide",
         initial_sidebar_state="expanded",
     )
 
     st.markdown("""
     <style>
-        /* Typography */
-        .stApp { font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
-        h1, h2, h3 { letter-spacing: -0.02em; }
-
-        /* Main container tighter */
-        .block-container { padding-top: 1.5rem; padding-bottom: 1rem; max-width: 1400px; }
-
-        /* Risk hero card */
-        .risk-hero {
-            border-radius: 12px;
-            padding: 1.5rem 2rem;
-            margin-bottom: 1.5rem;
-            border-left: 6px solid;
+        :root {
+          --paper:#FAFAF7; --ink:#161616; --muted:#6F6A62; --hair:#DCD8CF;
+          --accent:#7A2E2E; --accent-soft:#F2E9E7;
+          --high:#9B2C2C; --medium:#A16207; --low:#2F6B4F; --unknown:#6B7280;
         }
-        .risk-hero-title { font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.8; }
-        .risk-hero-level {
-            font-size: 3rem;
-            font-weight: 700;
-            line-height: 1;
-            margin-bottom: 0.5rem;
-        }
-        .risk-hero-meta {
-            font-size: 0.875rem;
-            opacity: 0.85;
-        }
-
-        /* Stat cards */
-        .stat-card {
-            background: #ffffff;
-            border: 1px solid #e5e7eb;
-            border-radius: 8px;
-            padding: 1rem;
-            text-align: center;
-        }
-        .stat-card .label { font-size: 0.75rem; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; }
-        .stat-card .value { font-size: 1.5rem; font-weight: 700; color: #111827; }
-
-        /* Evidence card */
-        .evidence-card {
-            background: #ffffff;
-            border: 1px solid #e5e7eb;
-            border-left: 4px solid;
-            border-radius: 6px;
-            padding: 0.875rem 1rem;
-            margin-bottom: 0.75rem;
-        }
-        .evidence-card .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 0.5rem;
-        }
-        .evidence-card .level-badge {
-            display: inline-block;
-            color: white;
-            font-weight: 700;
-            font-size: 0.75rem;
-            padding: 2px 8px;
-            border-radius: 4px;
-        }
-        .evidence-card .source { font-size: 0.75rem; color: #6b7280; }
-        .evidence-card .body { font-size: 0.875rem; color: #374151; line-height: 1.5; }
-
-        /* Rule chip */
-        .rule-chip {
-            display: inline-block;
-            background: #f3f4f6;
-            color: #374151;
-            font-size: 0.75rem;
-            padding: 4px 10px;
-            border-radius: 12px;
-            margin-right: 6px;
-            margin-bottom: 4px;
-            border: 1px solid #e5e7eb;
-        }
-
-        /* Status pill (Overview tab) */
-        .status-pill {
-            display: inline-block;
-            font-size: 0.75rem;
-            font-weight: 700;
-            padding: 3px 10px;
-            border-radius: 12px;
-            color: white;
-        }
-
-        /* Footer */
-        .app-footer {
-            margin-top: 3rem;
-            padding-top: 1rem;
-            border-top: 1px solid #e5e7eb;
-            font-size: 0.75rem;
-            color: #6b7280;
-            text-align: center;
-        }
-
-        /* Hide Streamlit branding */
-        #MainMenu { visibility: hidden; }
-        footer { visibility: hidden; }
-    </style>
+        html, body, .stApp { background: var(--paper); color: var(--ink);
+          font-family: Arial,'Helvetica Neue',Helvetica,'PingFang SC','Microsoft YaHei',sans-serif; }
+        .block-container { padding-top: 2.4rem; padding-bottom: 3rem; max-width: 1180px; }
+        h1, h2, h3 { font-family: Arial,'Helvetica Neue',Helvetica,'Songti SC',sans-serif;
+          font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+        h1 { font-size: 2.1rem; margin-bottom: .2rem; }
+        h2 { font-size: 1.35rem; margin-top: 2.2rem; }
+        h3 { font-size: 1.05rem; font-family: Arial,'Helvetica Neue',Helvetica,sans-serif; font-weight: 600; }
+        p, li, label, .stMarkdown { line-height: 1.62; }
+        .app-kicker { font-size:.70rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+        .app-sub { color:var(--muted); font-size:.95rem; margin:.35rem 0 2rem; max-width: 900px; }
+        .risk-hero { background:transparent; border:1px solid var(--hair); border-left:3px solid var(--accent);
+          border-radius:2px; padding:1.5rem 1.7rem; margin:1.1rem 0 1.5rem; }
+        .risk-hero-title { font-size:.70rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+        .risk-hero-level { font-family:Arial,'Helvetica Neue',Helvetica,sans-serif; font-size:2.9rem; font-weight:700;
+          line-height:1.05; margin:.35rem 0 .55rem; }
+        .risk-hero-meta { font-size:.84rem; color:var(--muted); }
+        .risk-hero-rec { margin-top:1rem; padding-top:.85rem; border-top:1px solid var(--hair);
+          font-size:.92rem; color:var(--ink); }
+        .stat-card { background:transparent; border:0; border-top:1px solid var(--hair);
+          border-radius:0; padding:.75rem 0 0; text-align:left; }
+        .stat-card .label { font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+        .stat-card .value { font-family:Arial,'Helvetica Neue',Helvetica,sans-serif; font-size:1.5rem;
+          font-weight:600; color:var(--ink); margin-top:.2rem; }
+        .evidence-card { background:transparent; border:0; border-bottom:1px solid var(--hair);
+          border-radius:0; padding:.85rem 0; margin:0; }
+        .evidence-card .header { display:flex; justify-content:space-between; align-items:baseline;
+          margin-bottom:.35rem; }
+        .evidence-card .level-badge { display:inline-block; background:transparent!important;
+          color:var(--ink)!important; border:1px solid var(--hair); font-weight:600; font-size:.68rem;
+          letter-spacing:.08em; padding:1px 7px; border-radius:0; }
+        .evidence-card .source { font-size:.72rem; color:var(--muted); }
+        .evidence-card .body { font-size:.86rem; color:#3A3A3A; }
+        .rule-chip { display:inline-block; background:transparent; color:var(--ink); font-size:.72rem;
+          padding:3px 9px; border-radius:0; margin-right:6px; margin-bottom:4px; border:1px solid var(--hair); }
+        .status-pill { display:inline-block; font-size:.70rem; font-weight:600; letter-spacing:.06em;
+          padding:2px 0; border-radius:0; background:transparent!important; border-bottom:2px solid currentColor; }
+        .app-footer { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--hair);
+          font-size:.74rem; color:var(--muted); text-align:left; }
+        [data-testid="stSidebar"] { background:var(--paper); border-right:1px solid var(--hair); }
+        .stTabs [data-baseweb="tab-list"] { gap:1.6rem; border-bottom:1px solid var(--hair); }
+        .stTabs [data-baseweb="tab"] { padding:.5rem 0; color:var(--muted); font-size:.9rem; }
+        .stTabs [aria-selected="true"] { color:var(--ink); border-bottom:2px solid var(--accent); }
+        .stButton>button { border-radius:2px; border:1px solid var(--ink); background:transparent;
+          color:var(--ink); font-weight:500; padding:.42rem 1.05rem; }
+        .stButton>button:hover { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+        .stTextInput input, .stTextArea textarea { border-radius:2px; border-color:var(--hair); background:#fff; }
+        div[data-testid="stMetricValue"] { font-family:Arial,'Helvetica Neue',Helvetica,sans-serif; }
+        #MainMenu, footer, [data-testid="stToolbar"], .stDeployButton { display:none !important; }
+            [data-testid="stAppDeployButton"], [data-testid="stToolbar"] { display:none !important; }
+</style>
     """, unsafe_allow_html=True)
 
 
@@ -249,30 +204,33 @@ def index_freshness() -> tuple[str, str]:
 # ─────────────────────────────────────────────────────────────────────────────
 def render_risk_hero(risk_level: str, confidence: float, n_signals: int,
                      n_evidence: int, elapsed: float, llm_label: str) -> None:
-    colors = RISK_COLORS.get(risk_level, RISK_COLORS["unknown"])
-    icon = {"high": "⚠️", "medium": "⚡", "low": "✅", "unknown": "❓"}.get(risk_level, "❓")
-
-    recommendation = {
-        "high": "强烈建议规避该暴露；临床随访 + 生物监测",
-        "medium": "建议减少暴露；必要时进一步评估",
-        "low": "目前证据不足以提示显著风险",
-        "unknown": "证据不足，建议持续关注研究进展",
-    }.get(risk_level, "")
+    # 无规则命中时内部 risk_level 仍是 LOW（risk_rules.assess 的无信号默认值），
+    # 但报告文本（report.py）显示 NOT EVALUATED。hero 必须与报告一致。
+    no_rule_fired = n_signals == 0 and risk_level == "low"
+    if no_rule_fired:
+        colors = RISK_COLORS["unknown"]
+        display_level = "NOT EVALUATED"
+        hero_title = "评估状态"
+        recommendation = "未触发任何规则（no rule fired / not evaluated）；不能解读为「无相互作用」"
+    else:
+        colors = RISK_COLORS.get(risk_level, RISK_COLORS["unknown"])
+        display_level = risk_level.upper()
+        hero_title = "风险分级"
+        recommendation = {
+            "high": "建议规避该暴露；临床随访并结合生物监测。",
+            "medium": "建议减少暴露；必要时进一步评估。",
+            "low": "现有证据不足以提示显著风险。",
+            "unknown": "证据不足，建议持续关注研究进展。",
+        }.get(risk_level, "")
 
     st.markdown(f"""
-    <div class="risk-hero" style="background:{colors['soft']}; border-left-color:{colors['bg']};">
-        <div class="risk-hero-title" style="color:{colors['bg']};">风险分级 / Risk Level</div>
-        <div class="risk-hero-level" style="color:{colors['bg']};">{icon} {risk_level.upper()}</div>
-        <div class="risk-hero-meta" style="color:{colors['border']};">
-            <strong>置信度:</strong> {confidence:.0%} &nbsp;·&nbsp;
-            <strong>触发规则:</strong> {n_signals} 条 &nbsp;·&nbsp;
-            <strong>证据片段:</strong> {n_evidence} 条 &nbsp;·&nbsp;
-            <strong>耗时:</strong> {elapsed:.1f}s &nbsp;·&nbsp;
-            <strong>LLM:</strong> {llm_label}
-        </div>
-        <div style="margin-top:0.75rem; padding:0.5rem 0.75rem; background:white; border-radius:6px; font-size:0.875rem; color:#374151;">
-            <strong>建议:</strong> {recommendation}
-        </div>
+    <div class="risk-hero" style="border-left-color:{colors['bg']};">
+        <div class="risk-hero-title">{hero_title} · Risk level</div>
+        <div class="risk-hero-level" style="color:{colors['bg']};">{display_level}</div>
+        <div class="risk-hero-meta">置信度 {confidence:.0%} &nbsp;·&nbsp; 触发规则 {n_signals} 条
+            &nbsp;·&nbsp; 证据片段 {n_evidence} 条 &nbsp;·&nbsp; {elapsed:.1f}s
+            &nbsp;·&nbsp; LLM {llm_label}</div>
+        <div class="risk-hero-rec">{recommendation}</div>
     </div>
     """, unsafe_allow_html=True)
 
@@ -291,9 +249,9 @@ def render_evidence_card(level: str, title: str, source: str, text: str) -> None
     # Truncate text to keep cards compact
     display_text = text[:400] + ("..." if len(text) > 400 else "")
     st.markdown(f"""
-    <div class="evidence-card" style="border-left-color:{color};">
+    <div class="evidence-card">
         <div class="header">
-            <span class="level-badge" style="background:{color};">Level {level}</span>
+            <span class="level-badge">Level {level}</span>
             <span class="source">{source}</span>
         </div>
         <div style="font-weight:600; font-size:0.875rem; margin-bottom:0.25rem; color:#111827;">{title}</div>
@@ -312,27 +270,27 @@ def render_rule_chip(rule_id: str, severity: str, mechanism: str) -> None:
 
 
 def render_status_pill(status: str) -> None:
-    colors = {"fresh": "#16a34a", "stale_rules_changed": "#ea580c",
-              "stale_not_built": "#dc2626", "unknown": "#6b7280"}
-    labels = {"fresh": "✅ 新鲜", "stale_rules_changed": "⚠️ 规则已改须重建",
-              "stale_not_built": "❌ 未构建", "unknown": "❓ 未知"}
-    c = colors.get(status, "#6b7280")
+    colors = {"fresh": "#2F6B4F", "stale_rules_changed": "#A16207",
+              "stale_not_built": "#9B2C2C", "unknown": "#6B7280"}
+    labels = {"fresh": "索引一致", "stale_rules_changed": "规则已改，须重建",
+              "stale_not_built": "索引未构建", "unknown": "状态未知"}
+    c = colors.get(status, "#6B7280")
     l = labels.get(status, status)
-    st.markdown(f'<span class="status-pill" style="background:{c};">{l}</span>',
+    st.markdown(f'<span class="status-pill" style="color:{c};">{l}</span>',
                 unsafe_allow_html=True)
 
 
 def render_footer(report_metadata: dict) -> None:
     st.markdown(f"""
     <div class="app-footer">
-        <div>🧬 明目 · 由规则引擎 + LightRAG + LLM 仲裁三层架构生成 · {report_metadata.get('system_version', 'mingmu-screening')}</div>
+        <div>明目 · 规则引擎 + LightRAG + LLM 仲裁</div>
         <div style="margin-top:0.5rem;">
             case_id: <code>{report_metadata.get('case_id', '-')}</code> ·
             LLM: <code>{report_metadata.get('llm_label', '-')}</code> ·
             context: <code>{report_metadata.get('context_chars', 0)}</code> chars
         </div>
         <div style="margin-top:0.5rem; opacity:0.7;">
-            ⚠️ 本输出仅供临床决策支持；最终判断由临床医生做出。请勿用于自动诊断。
+            注意：本输出仅供临床决策支持；最终判断由临床医生做出。请勿用于自动诊断。
         </div>
     </div>
     """, unsafe_allow_html=True)
@@ -382,13 +340,13 @@ def get_lightrag_adapter():
         return None
 
 
-@st.cache_resource(show_spinner="加载 DeepSeek 客户端…")
+@st.cache_resource(show_spinner="加载 LLM 客户端…")
 def get_chat_llm():
-    """DeepSeek chat client for the Chat tab. Reads key from .env via llm_client."""
+    """LLM chat client for the Chat tab. Reads configuration from .env via llm_client."""
     try:
         return LLMClient(provider="deepseek", temperature=0.2, max_tokens=1024)
     except Exception as e:
-        st.warning(f"DeepSeek 客户端初始化失败: {e}")
+        st.warning(f"LLM 客户端初始化失败: {e}")
         return None
 
 
@@ -396,14 +354,14 @@ def get_chat_llm():
 # TAB 1 — 项目介绍 / Overview
 # ─────────────────────────────────────────────────────────────────────────────
 def overview_tab() -> None:
-    st.header("📊 项目介绍 & 构建状态")
+    st.header("项目介绍与构建状态")
 
     cfg = read_project_config()
     progress = read_progress()
     plan_title = read_plan_title()
 
     # --- Agent intro ---
-    st.subheader("🧬 Agent 定位")
+    st.subheader("定位")
     project = cfg.get("project", {}) or {}
     intro_cols = st.columns([2, 1])
     with intro_cols[0]:
@@ -424,7 +382,7 @@ def overview_tab() -> None:
             st.write(str(tj or '-'))
 
     # --- Architecture ---
-    st.subheader("🏗️ 三层混合架构")
+    st.subheader("三层架构")
     entities = cfg.get("entities", {}) or {}
     ea = entities.get("a", {}) or {}
     eb = entities.get("b", {}) or {}
@@ -438,10 +396,10 @@ def overview_tab() -> None:
    │     └─ 触发条件：{', '.join(interaction.get('mechanisms', []) or [])}
    │
    ├─ ② LightRAG 图组织证据检索（lightrag_adapter.py）
-   │     └─ DeepSeek 实体抽取 + Volcengine Ark 嵌入
+   │     └─ LLM 实体抽取 + Ark 嵌入
    │
    └─ ③ LLM 仲裁（safety_agent.py）
-         └─ DeepSeek 基于规则信号 + 证据生成结构化报告
+         └─ LLM 基于规则信号 + 证据生成结构化报告
    │
    ▼
 可追溯、可解释的安全性/推荐性分级报告
@@ -451,7 +409,7 @@ def overview_tab() -> None:
     st.divider()
 
     # --- LightRAG build status ---
-    st.subheader("📚 LightRAG 构建情况")
+    st.subheader("LightRAG 索引")
     p4 = progress.get("phase4", {}) or {}
     p2 = progress.get("phase2", {}) or {}
     p1 = progress.get("phase1", {}) or {}
@@ -494,7 +452,7 @@ def overview_tab() -> None:
     st.divider()
 
     # --- Rule engine + citation verification status ---
-    st.subheader("⚙️ 规则引擎 & 文献核验状态")
+    st.subheader("规则引擎与文献核验")
     p3 = progress.get("phase3", {}) or {}
     cite_cols = st.columns(4)
     with cite_cols[0]:
@@ -504,9 +462,9 @@ def overview_tab() -> None:
     with cite_cols[2]:
         verified = p3.get("citations_verified")
         if verified is True:
-            render_stat_card("文献核验", "✅ 通过", "#16a34a")
+            render_stat_card("文献核验", "通过", "#2F6B4F")
         elif verified is False:
-            render_stat_card("文献核验", "❌ 失败", "#dc2626")
+            render_stat_card("文献核验", "未通过", "#9B2C2C")
         else:
             render_stat_card("文献核验", "— 未跑", "#6b7280")
     with cite_cols[3]:
@@ -527,8 +485,8 @@ def overview_tab() -> None:
     if p3.get("citations_report"):
         st.caption(f"核验报告：`{p3['citations_report']}`")
 
-    # --- Phase 5 frozen evaluation results (system v2.2) ---
-    st.subheader("🧪 Phase 5 计分结果（系统 v2.2 冻结态）")
+    # --- Frozen evaluation results ---
+    st.subheader("评估结果（冻结）")
     metrics = _load_json(PROJECT_ROOT / "outputs" / "phase5_metrics.json")
     stat_inf = _load_json(PROJECT_ROOT / "outputs" / "phase5_stat_inference.json")
     prov = _load_json(PROJECT_ROOT / "outputs" / "phase5_provenance.json")
@@ -548,7 +506,7 @@ def overview_tab() -> None:
             render_stat_card("negval 特异度 (n=186)", str(nv.get("specificity", "-")), "#16a34a")
         if stat_inf and "design_conformance_check" in stat_inf:
             ap = stat_inf["design_conformance_check"]
-            verdict = "✅ PASS" if ap.get("overall") == "PASS" else "❌ FAIL"
+            verdict = "PASS" if ap.get("overall") == "PASS" else "FAIL"
             st.caption(
                 f"Phase 2 验收线（sens≥0.70 / spec≥0.60 / 4-level≥0.50）：{verdict}"
                 f" · 95% CI：acc {stat_inf.get('full_system_intval_point_and_ci', {}).get('accuracy_ci95', '-')}"
@@ -564,8 +522,8 @@ def overview_tab() -> None:
 # TAB 2 — RAG 问答 / Chat
 # ─────────────────────────────────────────────────────────────────────────────
 def chat_tab() -> None:
-    st.header("💬 RAG 增强问答")
-    st.caption("每条问题先查 LightRAG 知识库，再由 DeepSeek 基于检索证据回答（无证据时明说）。")
+    st.header("证据检索问答")
+    st.caption("每条问题先查 LightRAG 知识库，再由 LLM 基于检索证据回答（无证据时明说）。")
 
     # guard: index must exist
     index_dir = PROJECT_ROOT / "data" / "processed" / "lightrag_index"
@@ -576,7 +534,7 @@ def chat_tab() -> None:
 
     fresh_status, _ = index_freshness()
     if fresh_status == "stale_rules_changed":
-        st.warning("⚠️ 索引相对当前 rules.yaml 已 stale，回答可能基于旧规则。建议重跑 phase4 重建。")
+        st.warning("索引相对当前 rules.yaml 已过期，回答可能基于旧规则；建议重建索引。")
 
     # sidebar-ish controls inline (chat tab keeps its own controls)
     ctrl_cols = st.columns([1, 1, 2])
@@ -590,11 +548,11 @@ def chat_tab() -> None:
     adapter = get_lightrag_adapter()
     llm = get_chat_llm()
     if adapter is None or llm is None:
-        st.error("LightRAG 或 DeepSeek 客户端初始化失败，请检查 .env（DEEPSEEK_API_KEY / ARK_DOUBAO_API_KEY）。")
+        st.error("LightRAG 或 LLM 客户端初始化失败，请检查 .env。")
         return
 
     if getattr(llm, "degraded", False):
-        st.warning("⚠️ DeepSeek 无可用 API key，将使用 stub 模式（仅模板回复）。请配置 .env。")
+        st.warning("LLM 端点不可用，将使用 stub 模式（仅模板回复）；请检查 .env。")
 
     # init history
     st.session_state.setdefault("chat_messages", [])
@@ -604,7 +562,7 @@ def chat_tab() -> None:
         with st.chat_message(msg["role"]):
             st.write(msg["content"])
             if msg["role"] == "assistant" and show_evidence and msg.get("evidence"):
-                with st.expander(f"📚 检索证据（{len(msg['evidence'])} 段）"):
+                with st.expander(f"检索证据（{len(msg['evidence'])} 段）"):
                     for i, ev in enumerate(msg["evidence"], 1):
                         st.caption(f"片段 {i}")
                         st.write(ev[:600] + ("..." if len(ev) > 600 else ""))
@@ -634,7 +592,7 @@ def chat_tab() -> None:
             answer = "知识库中未检索到与该问题相关的证据，无法回答。请尝试更具体的关键词。"
         else:
             # 2) DeepSeek answer grounded in evidence
-            with st.spinner("DeepSeek 基于证据生成回答…"):
+            with st.spinner("LLM 基于证据生成回答…"):
                 system = (
                     "你是基于知识库的医学问答助手。**只能**基于下面给出的证据片段回答用户问题。"
                     "如果证据不足以回答，明确说「证据不足」，不要编造。"
@@ -645,11 +603,11 @@ def chat_tab() -> None:
                     resp = llm.complete(prompt=prompt, system=system)
                     answer = resp.text
                 except Exception as e:
-                    answer = f"DeepSeek 调用失败: {e}"
+                    answer = f"LLM 调用失败: {e}"
 
         st.write(answer)
         if show_evidence and evidence_chunks:
-            with st.expander(f"📚 检索证据（{len(evidence_chunks)} 段）"):
+            with st.expander(f"检索证据（{len(evidence_chunks)} 段）"):
                 for i, ev in enumerate(evidence_chunks, 1):
                     st.caption(f"片段 {i}")
                     st.write(ev[:600] + ("..." if len(ev) > 600 else ""))
@@ -663,10 +621,10 @@ def chat_tab() -> None:
 # TAB 3 — 风险评估 / Screening (original A×B pick → report)
 # ─────────────────────────────────────────────────────────────────────────────
 def screening_tab(use_real_llm: bool, use_lightrag: bool, top_k: int) -> None:
-    st.header("🔍 风险评估")
+    st.header("风险评估")
 
     # ─── Input selection ───
-    st.subheader("选择待评估的组合")
+    st.subheader("选择评估组合")
     col_a, col_b = st.columns(2)
     with col_a:
         st.markdown("**👩 药食同源食物及常见风险食物**")
@@ -687,7 +645,7 @@ def screening_tab(use_real_llm: bool, use_lightrag: bool, top_k: int) -> None:
             b_reg = load_entity_b_registry()
             b_options = {f"{r.entity_b_id}: {r.generic_name}": r.entity_b_id for r in b_reg.values()}
             search = st.text_input("搜索", "", help="输入关键词筛选", label_visibility="collapsed",
-                                    placeholder="🔍 输入关键词筛选...", key="screen_b_search")
+                                    placeholder="输入关键词筛选…", key="screen_b_search")
             filtered = [k for k in b_options if search.lower() in k.lower()] if search else list(b_options)
             if not filtered:
                 st.warning("无匹配，显示全部")
@@ -747,15 +705,15 @@ def screening_tab(use_real_llm: bool, use_lightrag: bool, top_k: int) -> None:
 
     # ─── Sub-tabs ───
     tab_summary, tab_rules, tab_evidence, tab_technical = st.tabs([
-        "📋 摘要", "⚙️ 规则详情", "📚 证据链", "🔧 技术细节"
+        "摘要", "规则", "证据", "技术细节"
     ])
 
     with tab_summary:
-        st.subheader("📄 完整报告")
+        st.subheader("完整报告")
         st.code(report.report_text, language="markdown")
 
         if report.risk_assessment.signals:
-            st.subheader("🎯 主要风险信号（按严重度）")
+            st.subheader("主要风险信号")
             sorted_signals = sorted(
                 report.risk_assessment.signals,
                 key=lambda s: {"high": 0, "medium": 1, "low": 2, "unknown": 3}.get(s.risk_level.value, 4)
@@ -766,7 +724,7 @@ def screening_tab(use_real_llm: bool, use_lightrag: bool, top_k: int) -> None:
 
     with tab_rules:
         if not report.risk_assessment.signals:
-            st.info("✅ 未触发任何规则")
+            st.info("未触发任何规则")
         else:
             sorted_signals = sorted(
                 report.risk_assessment.signals,
@@ -790,7 +748,7 @@ def screening_tab(use_real_llm: bool, use_lightrag: bool, top_k: int) -> None:
 
     with tab_evidence:
         if not report.evidence:
-            st.info("📚 未检索到证据")
+            st.info("未检索到证据")
         else:
             # Filter by level
             levels_present = sorted({ev.evidence_level for ev in report.evidence})
@@ -807,7 +765,7 @@ def screening_tab(use_real_llm: bool, use_lightrag: bool, top_k: int) -> None:
                 render_evidence_card(ev.evidence_level, ev.title[:80], ev.source, ev.text)
 
     with tab_technical:
-        st.subheader("🔧 元数据")
+        st.subheader("元数据")
         meta_cols = st.columns(3)
         with meta_cols[0]:
             st.metric("case_id", report.case_id)
@@ -822,8 +780,8 @@ def screening_tab(use_real_llm: bool, use_lightrag: bool, top_k: int) -> None:
             st.metric("证据片段数", report.metadata.get("n_evidence"))
             st.metric("耗时 (s)", f"{elapsed:.2f}")
 
-        # ─── v2.2 仲裁审计链（level_before_arbiter → final；升级硬底线事件） ───
-        st.subheader("⚖️ 仲裁链（v2.2）")
+        # ─── 仲裁审计链（level_before_arbiter → final；升级硬底线事件） ───
+        st.subheader("仲裁链")
         arb_cols = st.columns(4)
         with arb_cols[0]:
             st.metric("规则层分级", report.metadata.get("level_before_arbiter", "-"))
@@ -859,20 +817,21 @@ def main() -> None:
     set_page_config()
 
     # Header
-    st.title("🧬 明目")
+    st.markdown('<div class="app-kicker">Mingmu · glaucoma pharmacotherapy</div>', unsafe_allow_html=True)
+    st.markdown("<h1>明目</h1>", unsafe_allow_html=True)
     st.caption("药食同源食物及常见风险食物 × 眼科降眼压及相关专科药物 · 三层混合架构（规则 + KG + LLM 仲裁）")
 
     # ─── Sidebar (applies to Screening tab; Chat has its own inline controls) ───
     with st.sidebar:
-        st.header("⚙️ 配置（风险评估 tab）")
-        use_real_llm = st.toggle("使用真实 LLM (DeepSeek)", value=True,
-                                  help="关闭则用 stub LLM（仅规则引擎）")
+        st.header("配置")
+        use_real_llm = st.toggle("启用 LLM 仲裁（opt-in）", value=False,
+                                  help="默认关闭，仅用确定性规则层（rule-only）；开启后调用 LLM 仲裁")
         use_lightrag = st.toggle("使用 LightRAG 检索", value=True,
                                   help="关闭则用 EvidenceStore 关键词检索")
         top_k = st.slider("Top-K 证据片段", min_value=1, max_value=15, value=5)
 
         st.divider()
-        st.subheader("📊 注册表状态")
+        st.subheader("注册表状态")
         try:
             a_reg = load_entity_a_registry()
             b_reg = load_entity_b_registry()
@@ -881,14 +840,14 @@ def main() -> None:
         except Exception as e:
             st.error(f"注册表加载失败: {e}")
 
-        if st.button("🔄 清空缓存", use_container_width=True):
+        if st.button("清空缓存", use_container_width=True):
             clear_cache()
             st.cache_resource.clear()
             st.success("缓存已清空")
 
     # ─── 3 top-level tabs ───
     tab_overview, tab_chat, tab_screening = st.tabs([
-        "📊 项目介绍", "💬 RAG 问答", "🔍 风险评估"
+        "项目介绍", "证据问答", "风险评估"
     ])
 
     with tab_overview:

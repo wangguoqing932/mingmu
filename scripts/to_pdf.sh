@@ -9,7 +9,18 @@
 #   bash scripts/to_pdf.sh                       # the manuscript (default)
 #   bash scripts/to_pdf.sh <name> [<name> ...]   # any outputs/paper/<name>.docx
 set -euo pipefail
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+# BUILD-04: the caller's PATH can arrive trimmed (the build previously died on a bare
+# `dirname`), so put Git Bash's own utilities back in front before using dirname/cygpath.
+export PATH=/usr/bin:/bin:$PATH
+
+# Resolve the repository root without calling external dirname (absent from some
+# minimal Git Bash PATHs). Works for "bash scripts/to_pdf.sh" and an absolute path.
+SCRIPT_DIR="${BASH_SOURCE[0]%/*}"
+if [ "$SCRIPT_DIR" = "${BASH_SOURCE[0]}" ]; then
+  SCRIPT_DIR="."
+fi
+cd "$SCRIPT_DIR/.."
+ROOT="$(pwd)"
 SRC="$ROOT/outputs/paper"
 WORK="$LOCALAPPDATA/Temp/mingmu_build"
 PROFILE="file:///$(cygpath -m "$LOCALAPPDATA")/Temp/lo_profile_mingmu"

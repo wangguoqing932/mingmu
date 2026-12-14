@@ -8,50 +8,56 @@
     {
       "dataset": "intval",
       "baseline": "pure_llm",
+      "n_paired": 233,
       "fs_only_correct": 92,
       "bl_only_correct": 10,
-      "mcnemar_p": 0.0,
-      "holm_adjusted_p": 0.0
+      "mcnemar_p": 9.4e-18,
+      "holm_adjusted_p": 9.4e-18
     },
     {
       "dataset": "intval",
       "baseline": "naive_rag",
+      "n_paired": 233,
       "fs_only_correct": 204,
       "bl_only_correct": 0,
-      "mcnemar_p": 0.0,
-      "holm_adjusted_p": 0.0
+      "mcnemar_p": 7.78e-62,
+      "holm_adjusted_p": 2.33e-61
     },
     {
       "dataset": "intval",
       "baseline": "lightrag",
+      "n_paired": 233,
       "fs_only_correct": 177,
       "bl_only_correct": 3,
-      "mcnemar_p": 0.0,
-      "holm_adjusted_p": 0.0
+      "mcnemar_p": 1.27e-48,
+      "holm_adjusted_p": 2.54e-48
     },
     {
       "dataset": "inscope",
       "baseline": "pure_llm",
-      "fs_only_correct": 30,
+      "n_paired": 31,
+      "fs_only_correct": 23,
       "bl_only_correct": 0,
-      "mcnemar_p": 0.0,
-      "holm_adjusted_p": 0.0
+      "mcnemar_p": 2.38e-07,
+      "holm_adjusted_p": 4.76e-07
     },
     {
       "dataset": "inscope",
       "baseline": "naive_rag",
-      "fs_only_correct": 30,
+      "n_paired": 31,
+      "fs_only_correct": 28,
       "bl_only_correct": 0,
-      "mcnemar_p": 0.0,
-      "holm_adjusted_p": 0.0
+      "mcnemar_p": 7.45e-09,
+      "holm_adjusted_p": 2.23e-08
     },
     {
       "dataset": "inscope",
       "baseline": "lightrag",
-      "fs_only_correct": 30,
+      "n_paired": 31,
+      "fs_only_correct": 16,
       "bl_only_correct": 0,
-      "mcnemar_p": 0.0,
-      "holm_adjusted_p": 0.0
+      "mcnemar_p": 3.05e-05,
+      "holm_adjusted_p": 3.05e-05
     }
   ],
   "full_system_intval_point_and_ci": {

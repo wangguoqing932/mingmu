@@ -98,7 +98,8 @@ def _resolve(name: str, registry: dict, primary_key: str, alias_attr: str):
     安全纪律（v2.2.1，2026-10-09 审计 B1v2 臂B）：旧版包含式兜底
     （`pn in ql or ql in pn` 双向子串、无最小长度）会把 1 字符残缺输入
     静默解析到错误实体（实例：山楂→"山"→山药→无旗标→LOW 假安心）。
-    现仅允许「查询串为官方名前缀且长度 ≥2」的截断输入；其余一律 None
+    现仅允许「查询串为官方名前缀且长度 ≥2」的截断输入，或「官方名（≥2 字）
+    完整出现于查询串」的包含输入，并在多条命中时取最长官方名；其余一律 None
     （上游按范围外拒识 → UNKNOWN）。
     """
     if not name:
@@ -115,14 +116,23 @@ def _resolve(name: str, registry: dict, primary_key: str, alias_attr: str):
         if ql in aliases:
             return rec
     # 兜底（v2.2.1 安全化）：仅两条信息充分的方向——
-    #   a) 官方名完整出现于查询串（如"甘草片"含"甘草"）
+    #   a) 官方名（≥2 字）完整出现于查询串（如"甘草片"含"甘草"）
     #   b) 查询串为官方名 ≥2 字前缀（如"华法"→华法林，截断输入）
-    # 封死方向：短查询串含于官方名（如"山"⊂"山药"→错实体沉默低警）
+    # 封死方向：短查询串含于官方名（如"山"⊂"山药"→错实体沉默低警）；
+    # 官方名单字（"姜"）也不得在更长查询串（"姜黄素"）内抢先命中——
+    # 多条命中时取最长官方名，保证"姜黄素/姜黄粉/姜黄片"落到"姜黄"。
     if len(ql) >= 2:
+        best = None
+        best_len = 0
         for rec in registry.values():
             pn = getattr(rec, primary_key, "").strip().lower()
-            if pn and (pn in ql or pn.startswith(ql)):
-                return rec
+            if len(pn) < 2:
+                continue
+            if (pn in ql or pn.startswith(ql)) and len(pn) > best_len:
+                best = rec
+                best_len = len(pn)
+        if best is not None:
+            return best
     return None
 
 

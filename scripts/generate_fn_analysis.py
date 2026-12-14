@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
-"""FN（漏警/危险错误）根因分析表 —— outputs/tables/fn_root_cause.csv。
+"""DEPRECATED — use scripts/rebuild_fn_root_cause.py (Table 7 is the source of truth).
+
+FN（漏警/危险错误）根因分析表 —— outputs/tables/fn_root_cause.csv。
 
 FN 定义（安全关键方向）:
   graded (intval/inscope): full_system 预测严格低于 gold（漏警）——多数 seed 一致（>=3/5）才入表
@@ -65,12 +67,12 @@ def classify(fn: dict) -> str:
 
 
 def main() -> int:
-    preds_path = ROOT / "outputs/baseline_predictions.jsonl"
-    if not preds_path.exists():
-        print("[FATAL] 无 baseline_predictions.jsonl")
-        return 1
-    preds = _read(preds_path)
-    fs = [p for p in preds if p["baseline_method"] == "full_system"]
+    # Deprecated: this generator's auto-classification contradicts the published
+    # Table 7 (it calls the 15 reference-construction artefacts "rule severity /
+    # escalation gaps"). The deliverable CSV is now derived from Table 7 itself.
+    print("[fn_root_cause] deprecated; rebuilding from outputs/tables/table7_failure_root_cause.md")
+    from rebuild_fn_root_cause import main as rebuild_main
+    return rebuild_main()
 
     # 按 (dataset, case_id) 聚合 seed
     by_case: dict = {}

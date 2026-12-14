@@ -8,7 +8,7 @@ consideration as an Original Research in *Frontiers in Pharmacology*.
 **What the paper reports.** Patients on lifelong glaucoma pharmacotherapy are routinely exposed to
 medicinal foods and herbal supplements, yet no food–drug interaction (FDI) screening tool is
 specialised for ophthalmic therapy. Mingmu is a three-layer decision-support system in which a
-deterministic, citation-backed rule engine (16 rules, 38 verified citations) owns the risk grade,
+deterministic, citation-backed rule engine (16 rules; 41 citations: 30 formally verified, 11 authoritative) owns the risk grade,
 risk-guided retrieval over a knowledge graph (1,867 nodes / 2,342 edges) supplies traceable
 evidence, and a large language model is confined to arbitration within a ±1-grade corridor with an
 escalation floor that cannot downgrade a patient-factor-backed HIGH verdict.

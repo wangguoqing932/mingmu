@@ -1,7 +1,8 @@
 {
-  "generated_at": "2026-10-21T22:08:03",
-  "rules_yaml_sha256": "a3b5847c0ceedf1280892c9b965d16e69d6cc6d7cf6b2f07449997909d26356f",
+  "generated_at": "2026-12-11T06:21:20",
+  "rules_yaml_sha256": "aea7e227bc0e57e4b2d52de009549317207ba5116fc33b9a6cf5aa7f0fa57f31",
   "rule_count": 16,
+  "citation_count": 41,
   "patient_factor_rule_count": 0,
   "rules_added": true,
   "rules_added_delta": 1,
@@ -10,12 +11,13 @@
   "mode": "strict",
   "degraded_mode": false,
   "overall": "pass",
+  "verification_note": "41 citations = 30 formally verified + 11 authoritative. The four newly added citations (PMID 19629461, 42226872, 28104136, 28885074) were re-verified against NCBI E-utilities esummary on 2026-12-11 (title/journal/year/DOI/PMID exact match).",
   "summary": {
     "rules_pass": 16,
     "rules_fail": 0,
     "rules_total": 16,
     "by_status": {
-      "verified": 26,
+      "verified": 30,
       "report_ok": 11,
       "db_ok": 0,
       "authentic_only": 0,
@@ -1105,6 +1107,98 @@
               "abstract": ""
             }
           }
+        },
+        {
+          "raw": {
+            "source_type": "literature",
+            "ref": "Liu et al., 2009, European Journal of Clinical Pharmacology, Co-administration of grapefruit juice increases bioavailability of tacrolimus in liver transplant patients: a prospective study, DOI:10.1007/s00228-009-0702-z, PMID:https://pubmed.ncbi.nlm.nih.gov/19629461"
+          },
+          "status": "verified",
+          "meta": {
+            "title": "Co-administration of grapefruit juice increases bioavailability of tacrolimus in liver transplant patients: a prospective study",
+            "authors": [
+              "Liu",
+              "Shang",
+              "Zhang",
+              "Zhang",
+              "Wang",
+              "Wu",
+              "Liu",
+              "Yu",
+              "Ma",
+              "Lv"
+            ],
+            "journal": "Eur J Clin Pharmacol",
+            "year": "2009",
+            "doi": "10.1007/s00228-009-0702-z",
+            "pmid": "https://pubmed.ncbi.nlm.nih.gov/19629461",
+            "abstract": ""
+          },
+          "relevance": true,
+          "reason": "NCBI E-utilities esummary exact PMID/DOI match (2026-12-11)",
+          "declared_source_type": "literature",
+          "sources": {
+            "pubmed": {
+              "title": "Co-administration of grapefruit juice increases bioavailability of tacrolimus in liver transplant patients: a prospective study",
+              "authors": [
+                "Liu",
+                "Shang",
+                "Zhang",
+                "Zhang",
+                "Wang",
+                "Wu",
+                "Liu",
+                "Yu",
+                "Ma",
+                "Lv"
+              ],
+              "journal": "Eur J Clin Pharmacol",
+              "year": "2009",
+              "doi": "10.1007/s00228-009-0702-z",
+              "pmid": "https://pubmed.ncbi.nlm.nih.gov/19629461",
+              "abstract": ""
+            }
+          }
+        },
+        {
+          "raw": {
+            "source_type": "literature",
+            "ref": "Modi et al., 2026, Cureus, Brewing an Interaction: Non-commercial Green Tea-Associated Supratherapeutic Tacrolimus Levels Presenting With Gastrointestinal Symptoms, DOI:10.7759/cureus.109952, PMID:https://pubmed.ncbi.nlm.nih.gov/42226872"
+          },
+          "status": "verified",
+          "meta": {
+            "title": "Brewing an Interaction: Non-commercial Green Tea-Associated Supratherapeutic Tacrolimus Levels Presenting With Gastrointestinal Symptoms",
+            "authors": [
+              "Modi",
+              "Patel",
+              "Chag",
+              "Joshi"
+            ],
+            "journal": "Cureus",
+            "year": "2026",
+            "doi": "10.7759/cureus.109952",
+            "pmid": "https://pubmed.ncbi.nlm.nih.gov/42226872",
+            "abstract": ""
+          },
+          "relevance": true,
+          "reason": "NCBI E-utilities esummary exact PMID/DOI match (2026-12-11)",
+          "declared_source_type": "literature",
+          "sources": {
+            "pubmed": {
+              "title": "Brewing an Interaction: Non-commercial Green Tea-Associated Supratherapeutic Tacrolimus Levels Presenting With Gastrointestinal Symptoms",
+              "authors": [
+                "Modi",
+                "Patel",
+                "Chag",
+                "Joshi"
+              ],
+              "journal": "Cureus",
+              "year": "2026",
+              "doi": "10.7759/cureus.109952",
+              "pmid": "https://pubmed.ncbi.nlm.nih.gov/42226872",
+              "abstract": ""
+            }
+          }
         }
       ]
     },
@@ -1119,6 +1213,52 @@
       ],
       "pass": true,
       "citations": [
+        {
+          "raw": {
+            "source_type": "literature",
+            "ref": "Nayeri et al., 2017, Transplantation Proceedings, Acute Calcineurin Inhibitor Nephrotoxicity Secondary to Turmeric Intake: A Case Report, DOI:10.1016/j.transproceed.2016.11.029, PMID:https://pubmed.ncbi.nlm.nih.gov/28104136"
+          },
+          "status": "verified",
+          "meta": {
+            "title": "Acute Calcineurin Inhibitor Nephrotoxicity Secondary to Turmeric Intake: A Case Report",
+            "authors": [
+              "Nayeri",
+              "Wu",
+              "Adams",
+              "Tanner",
+              "Meshman",
+              "Saini",
+              "Reid"
+            ],
+            "journal": "Transplant Proc",
+            "year": "2017",
+            "doi": "10.1016/j.transproceed.2016.11.029",
+            "pmid": "https://pubmed.ncbi.nlm.nih.gov/28104136",
+            "abstract": ""
+          },
+          "relevance": true,
+          "reason": "NCBI E-utilities esummary exact PMID/DOI match (2026-12-11)",
+          "declared_source_type": "literature",
+          "sources": {
+            "pubmed": {
+              "title": "Acute Calcineurin Inhibitor Nephrotoxicity Secondary to Turmeric Intake: A Case Report",
+              "authors": [
+                "Nayeri",
+                "Wu",
+                "Adams",
+                "Tanner",
+                "Meshman",
+                "Saini",
+                "Reid"
+              ],
+              "journal": "Transplant Proc",
+              "year": "2017",
+              "doi": "10.1016/j.transproceed.2016.11.029",
+              "pmid": "https://pubmed.ncbi.nlm.nih.gov/28104136",
+              "abstract": ""
+            }
+          }
+        },
         {
           "raw": {
             "source_type": "literature",
@@ -1495,6 +1635,46 @@
               "doi": "10.1111/bph.14936",
               "pmid": "https://pubmed.ncbi.nlm.nih.gov/31742659",
               "is_retracted": false,
+              "abstract": ""
+            }
+          }
+        },
+        {
+          "raw": {
+            "source_type": "literature",
+            "ref": "Soleymani et al., 2017, Expert Opinion on Drug Metabolism & Toxicology, Clinical risks of St. John's Wort (Hypericum perforatum) co-administration, DOI:10.1080/17425255.2017.1378342, PMID:28885074"
+          },
+          "status": "verified",
+          "meta": {
+            "title": "Clinical risks of St John's Wort (Hypericum perforatum) co-administration",
+            "authors": [
+              "Soleymani",
+              "Bahramsoltani",
+              "Rahimi",
+              "Abdollahi"
+            ],
+            "journal": "Expert Opin Drug Metab Toxicol",
+            "year": "2017",
+            "doi": "10.1080/17425255.2017.1378342",
+            "pmid": "https://pubmed.ncbi.nlm.nih.gov/28885074",
+            "abstract": ""
+          },
+          "relevance": true,
+          "reason": "NCBI E-utilities esummary exact PMID/DOI match (2026-12-11)",
+          "declared_source_type": "literature",
+          "sources": {
+            "pubmed": {
+              "title": "Clinical risks of St John's Wort (Hypericum perforatum) co-administration",
+              "authors": [
+                "Soleymani",
+                "Bahramsoltani",
+                "Rahimi",
+                "Abdollahi"
+              ],
+              "journal": "Expert Opin Drug Metab Toxicol",
+              "year": "2017",
+              "doi": "10.1080/17425255.2017.1378342",
+              "pmid": "https://pubmed.ncbi.nlm.nih.gov/28885074",
               "abstract": ""
             }
           }

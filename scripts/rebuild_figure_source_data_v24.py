@@ -116,33 +116,10 @@ def main() -> int:
     rows = [[g, p, round(c / n, 4), c] for (g, p), c in sorted(conf.items(), key=lambda kv: (-RANK[kv[0][0]], -RANK[kv[0][1]]))]
     w_csv("figure2_confusion.csv", ["gold_level", "predicted_level", "proportion", "count"], rows)
 
-    # ── figure2_generalization_gap：gap = inscope − intval，双方均取 case 级多数决 ── #
-    # （与 §3.1 / §3.8 头条口径一致；v2.3 时代 seed 级恰与多数决相等，v2.4 起显式用多数决）
-    fs_intval = [r for r in base if r["baseline_method"] == "full_system" and r["dataset_id"] == "intval"]
-
-    def case_majority(plist: list[dict]) -> dict:
-        by_case = defaultdict(list)
-        for r in plist:
-            by_case[r["case_id"]].append(r)
-        rows_m = []
-        for cid, rs in by_case.items():
-            cnt = Counter(r["predicted_level"] for r in rs if r["predicted_level"] != "error")
-            maj = cnt.most_common(1)[0][0] if cnt else "error"
-            rows_m.append({"case_id": cid, "gold_level": rs[0]["gold_level"], "predicted_level": maj})
-        return metrics(rows_m)
-
-    mi, ms = case_majority(fs_intval), case_majority(fs_multi)
-    gap_rows = [
-        ["Sens (HIGH)", mi["sensitivity_high"], ms["sensitivity_high"],
-         round(ms["sensitivity_high"] - mi["sensitivity_high"], 4)],
-        ["Acc (exact)", mi["exact_4_level_accuracy"], ms["exact_4_level_accuracy"],
-         round(ms["exact_4_level_accuracy"] - mi["exact_4_level_accuracy"], 4)],
-        ["Under-warn", mi["under_warning_rate"], ms["under_warning_rate"],
-         round(ms["under_warning_rate"] - mi["under_warning_rate"], 4)],
-    ]
-    w_csv("figure2_generalization_gap.csv", ["metric", "intval", "inscope", "generalization_gap"], gap_rows)
-    for r in gap_rows:
-        print("   gap (majority vs majority):", r)
+    # ── figure2_generalization_gap：已退役（NUMBERS-04）── #
+    # 31 项混合系列含 24 个 catalogue pairs，不构成 transfer/accuracy estimate；
+    # 主稿已否定该比较，Figure 2 改渲染 figure2_subset_accuracy（literature vs
+    # registry-scope）。不再生成 gap CSV，避免已退役指标被重建复活。
 
     # ── figure3_arbiter_transitions：rule level -> final level（池化 155） ── #
     trans = Counter((r["level_before_arbiter"], r["predicted_level"]) for r in fs_multi

@@ -1,0 +1,47 @@
+{
+  "case_id": "inscope_10994537",
+  "pmid": "10994537",
+  "food": "Ginkgo biloba",
+  "drug": "warfarin",
+  "factors": [],
+  "rule": {
+    "rule_id": "ginkgo_anticoag_bleeding",
+    "level": "MEDIUM",
+    "class": "pharmacodynamic_bleeding"
+  },
+  "evidence": [
+    {
+      "id": "pmid_23538078",
+      "level": "B",
+      "title": "Ginkgo biloba: indications, mechanisms, and safety."
+    },
+    {
+      "id": "pmid_40198642",
+      "level": "C",
+      "title": "Impact of Ginkgo biloba drug interactions on bleeding risk and coagulation profiles: A comprehensive analysis."
+    },
+    {
+      "id": "pmid_32478963",
+      "level": "B",
+      "title": "Warfarin and food, herbal or dietary supplement interactions: A systematic review."
+    },
+    {
+      "id": "pmid_28797065",
+      "level": "B",
+      "title": "A systematic review of the pharmacokinetic and pharmacodynamic interactions of herbal medicines with warfarin."
+    },
+    {
+      "id": "cnki_cnki_specific_herbs_txt_2",
+      "level": "C",
+      "title": "基于病例报告文献对草药和膳食补充剂增强华法林抗凝作用的分析与评价题录"
+    }
+  ],
+  "rule_level": "medium",
+  "final_level": "high",
+  "confidence": 0.283,
+  "seed": 42,
+  "runs_total": 5,
+  "runs_upgraded": 4,
+  "reference": "high",
+  "note": "Frozen full-system run (seed 42). The rule-only offline demo reproduces the rule level and the five evidence chunks; the arbiter upgrade is frozen."
+}

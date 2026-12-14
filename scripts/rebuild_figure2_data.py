@@ -5,8 +5,10 @@ Outputs
 -------
 outputs/figures/source_data/figure2_performance.csv   per method x dataset x seed
 outputs/figures/source_data/figure2_confusion.csv     full_system, inscope pooled (n=155)
-outputs/figures/source_data/figure2_generalization_gap.csv
 outputs/figures/source_data/figure5_failure_modes.csv per-method level composition (n=155)
+
+The old figure2_generalization_gap.csv is deliberately not emitted (NUMBERS-04):
+the mixed 31-item series cannot support a transfer-gap estimate.
 
 Rules
 -----
@@ -85,7 +87,7 @@ def main() -> int:
         m = metrics(full_by_seed[seed])
         rows_out.append({
             "method": "full_system", "dataset_id": "inscope",
-            "dataset_role": "external_validation", "phase": 4, "seed": seed,
+            "dataset_role": "external_case_series", "phase": 4, "seed": seed,
             "sensitivity_high": f"{m['sens']:.3f}", "specificity_high": f"{m['spec']:.3f}",
             "f1_high": f"{m['f1']:.3f}", "exact_4_level_accuracy": f"{m['acc']:.3f}",
             "evidence_count": f"{m['ev']:.1f}"})
@@ -97,7 +99,7 @@ def main() -> int:
             m = metrics(base_by[(method, seed)])
             rows_out.append({
                 "method": method, "dataset_id": "inscope",
-                "dataset_role": "external_validation", "phase": 4, "seed": seed,
+                "dataset_role": "external_case_series", "phase": 4, "seed": seed,
                 "sensitivity_high": f"{m['sens']:.3f}", "specificity_high": f"{m['spec']:.3f}",
                 "f1_high": f"{m['f1']:.3f}", "exact_4_level_accuracy": f"{m['acc']:.3f}",
                 "evidence_count": f"{m['ev']:.1f}"})
@@ -122,17 +124,10 @@ def main() -> int:
                             "proportion": f"{cm[(g, p)] / total:.4f}",
                             "count": cm[(g, p)]})
 
-    # ---- generalization gap (v2.4, pooled semantics on both sides)
+    # ---- generalization-gap CSV retired (NUMBERS-04): the 31-item mixed series
+    # is not a transfer/accuracy estimate; Figure 2 renders subset accuracy instead.
     intval_pooled = metrics([r for r in intval if r["baseline_method"] == "full_system"])
     inscope_pooled = metrics(pooled)
-    pairs = [("Sens (HIGH)", intval_pooled["sens"], inscope_pooled["sens"]),
-             ("Acc (exact)", intval_pooled["acc"], inscope_pooled["acc"]),
-             ("Under-warn", intval_pooled["under"], inscope_pooled["under"])]
-    with (SRC / "figure2_generalization_gap.csv").open("w", encoding="utf-8", newline="") as fh:
-        w = csv.writer(fh)
-        w.writerow(["metric", "intval", "inscope", "generalization_gap"])
-        for name, a, b in pairs:
-            w.writerow([name, f"{a:.3f}", f"{b:.3f}", f"{b - a:+.3f}"])
 
     # ---- figure 5: per-method level composition on the external series (n=155 each)
     comp_rows = []

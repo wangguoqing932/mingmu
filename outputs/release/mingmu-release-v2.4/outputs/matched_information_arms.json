@@ -1,0 +1,283 @@
+{
+  "arms": [
+    "rule_only",
+    "rule_llm",
+    "full"
+  ],
+  "by_dataset": {
+    "intval": {
+      "rule_only": {
+        "n": 1165,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 235,
+          "medium": 300,
+          "low": 630,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.927,
+        "high_sensitivity": 0.887,
+        "under_warning_rate": 0.047
+      },
+      "rule_llm": {
+        "n": 1165,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 232,
+          "medium": 311,
+          "low": 622,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.904,
+        "high_sensitivity": 0.853,
+        "under_warning_rate": 0.057
+      },
+      "full": {
+        "n": 1165,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 228,
+          "medium": 334,
+          "low": 603,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.862,
+        "high_sensitivity": 0.811,
+        "under_warning_rate": 0.071
+      }
+    },
+    "inscope": {
+      "rule_only": {
+        "n": 155,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 65,
+          "medium": 90,
+          "low": 0,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.935,
+        "high_sensitivity": 0.867,
+        "under_warning_rate": 0.065
+      },
+      "rule_llm": {
+        "n": 155,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 62,
+          "medium": 84,
+          "low": 9,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.858,
+        "high_sensitivity": 0.827,
+        "under_warning_rate": 0.142
+      },
+      "full": {
+        "n": 155,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 68,
+          "medium": 76,
+          "low": 11,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.884,
+        "high_sensitivity": 0.907,
+        "under_warning_rate": 0.116
+      }
+    }
+  },
+  "paired_tests": {
+    "intval": {
+      "rule_only_vs_rule_llm": {
+        "n_pairs": 1165,
+        "b": 30,
+        "c": 3,
+        "p": 1.4011748135089874e-06
+      },
+      "rule_llm_vs_full": {
+        "n_pairs": 1165,
+        "b": 69,
+        "c": 20,
+        "p": 1.7769640600713887e-07
+      },
+      "rule_only_vs_full": {
+        "n_pairs": 1165,
+        "b": 85,
+        "c": 9,
+        "p": 1.1976554450525877e-16
+      }
+    },
+    "inscope": {
+      "rule_only_vs_rule_llm": {
+        "n_pairs": 155,
+        "b": 18,
+        "c": 6,
+        "p": 0.022655844688415527
+      },
+      "rule_llm_vs_full": {
+        "n_pairs": 155,
+        "b": 14,
+        "c": 18,
+        "p": 0.5966148958541453
+      },
+      "rule_only_vs_full": {
+        "n_pairs": 155,
+        "b": 17,
+        "c": 9,
+        "p": 0.16863754391670227
+      }
+    }
+  },
+  "by_subset": {
+    "literature7": {
+      "rule_only": {
+        "n": 35,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 20,
+          "medium": 15,
+          "low": 0,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.714,
+        "high_sensitivity": 0.667,
+        "under_warning_rate": 0.286
+      },
+      "rule_llm": {
+        "n": 35,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 24,
+          "medium": 11,
+          "low": 0,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.829,
+        "high_sensitivity": 0.8,
+        "under_warning_rate": 0.171
+      },
+      "full": {
+        "n": 35,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 28,
+          "medium": 6,
+          "low": 1,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.914,
+        "high_sensitivity": 0.933,
+        "under_warning_rate": 0.086
+      }
+    },
+    "registry24": {
+      "rule_only": {
+        "n": 120,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 45,
+          "medium": 75,
+          "low": 0,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 1.0,
+        "high_sensitivity": 1.0,
+        "under_warning_rate": 0.0
+      },
+      "rule_llm": {
+        "n": 120,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 38,
+          "medium": 73,
+          "low": 9,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.867,
+        "high_sensitivity": 0.844,
+        "under_warning_rate": 0.133
+      },
+      "full": {
+        "n": 120,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 40,
+          "medium": 70,
+          "low": 10,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.875,
+        "high_sensitivity": 0.889,
+        "under_warning_rate": 0.125
+      }
+    }
+  },
+  "paired_tests_by_subset": {
+    "literature7": {
+      "rule_only_vs_rule_llm": {
+        "n_pairs": 35,
+        "b": 2,
+        "c": 6,
+        "p": 0.2890625
+      },
+      "rule_llm_vs_full": {
+        "n_pairs": 35,
+        "b": 2,
+        "c": 5,
+        "p": 0.453125
+      },
+      "rule_only_vs_full": {
+        "n_pairs": 35,
+        "b": 2,
+        "c": 9,
+        "p": 0.0654296875
+      }
+    },
+    "registry24": {
+      "rule_only_vs_rule_llm": {
+        "n_pairs": 120,
+        "b": 16,
+        "c": 0,
+        "p": 3.0517578125e-05
+      },
+      "rule_llm_vs_full": {
+        "n_pairs": 120,
+        "b": 12,
+        "c": 13,
+        "p": 1.0
+      },
+      "rule_only_vs_full": {
+        "n_pairs": 120,
+        "b": 15,
+        "c": 0,
+        "p": 6.103515625e-05
+      }
+    }
+  }
+}

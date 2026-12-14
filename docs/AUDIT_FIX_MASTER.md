@@ -68,7 +68,7 @@
 | O2 | 目标期刊未定 + 其官方要求未核 | OPEN | 作者决定期刊可变；包内候选 4 个（JMIR / CSBJ / Front Pharmacol / IJMI），作者另有意向 JAMIA 待并入候选。选定后需按该刊核对摘要上限、参考文献体例、图表上限、是否要 Key Points |
 | O3 | 专家面板（原 B4/B5，30 例 × 3 专家、Gwet AC1） | DISCLOSED | 专家未锁定，改为盲态跨厂商 LLM 注释者；不可复现的 6/8 与 κ=0.385 已于 2026-10-22 定稿轮删除，现口径=31 例臂 4/31（κ=0.02，24/31 UNKNOWN）+ 三医师探索性面板（建议级一致率）；§2.7/§4 已披露 |
 | O4 | 31 例外部系列的双标注金标准 | DISCLOSED | 现为文献衍生 + 单 LLM 注释者，`gold_status=provisional_pending_dual_annotation` |
-| O5 | OSF 预注册 | DISCLOSED | 作者决定跳过（2026-10-08），分析计划冻结在 `docs/OSF_PREREG_DRAFT.md` 但无第三方时间戳；§4 限制已写 |
+| O5 | OSF 预注册 | DISCLOSED | 作者决定跳过（2026-10-08），分析计划冻结在 `docs/expert_review/OSF_PREREG_DRAFT.md` 但无第三方时间戳；§4 限制已写 |
 | O6 | LightRAG 索引未随规则快照重建 | DISCLOSED | 索引建于 7d4e9406 快照，v2.4 全量重跑未重建（版本表已绑定披露：图检索供给证据文本而非判级）；v2.4 检索集成修复后全部四层重跑 |
 | O7 | `manuscript_cn.docx/.html`、`manuscript_en.docx` 旧版 | FIXED（2026-10-22） | 已用 pandoc 从现行主稿重导出；英文 HTML 不随包（docx + md），目标刊要求时再补 |
 | O8 | 作者信息、ORCID、ICMJE 表单 | OPEN | 仓库不含作者元数据，只能投稿系统内填 |
@@ -226,7 +226,7 @@ python scripts/build_submission_pkg_local.py   # 投稿包
 | V3 | McNemar 按 155 条 case×seed 配对（不独立），p 值 1e-38 不可信 | FIXED | 改为 case 级（n=31）精确 McNemar：3.0e-5 / 2.4e-7 / 7.5e-9；`phase5_stat_inference.json` 的 0.0 记录问题由 `scripts/audit_claims_vs_artifacts.py` 重算覆盖 |
 | V4 | 自检脚本仍断言 v2.2 旧数（必 FAIL） | FIXED | 重写 `scripts/audit_claims_vs_artifacts.py`，44 项检查全 PASS |
 | V5 | `crosscut_analysis.json` / `phase5_anchored_subset.json` 为 v2.2 旧口径 | FIXED | 由 `scripts/rebuild_crosscut_v24.py` 从冻结预测重算（ECE 0.680/0.082；锚定 case 级 0.773） |
-| V6 | 注释者 JSON 与运行日志不一致（55/61 vs 53/61），且"never higher"与逐条记录矛盾 | FIXED | JSON 改为 53/61=0.869，并记录 4 精确 / 2 低一档 / 1 高一档 |
+| V6 | 注释者 JSON 与运行日志不一致（55/61 vs 53/61），且"never higher"与逐条记录矛盾 | FIXED | JSON 改为 55/61=0.902（按交付 predictions 重算：50 high + 5 medium），并记录 4 精确 / 2 低一档 / 1 高一档；旧 53/61=0.869 只来自 annotator_run.log |
 | V7 | Highlights 写 92.3%/0.887 both，与正文 87.6%/0.811 相反 | FIXED | 重写 Highlights |
 | V8 | 稿件缺 Funding / COI / Keywords / Data availability | FIXED | 新增 `## Declarations` 与 Keywords；checklist 同步 |
 | V9 | 医师面板无伦理表述；伦理声明文档仍是"回顾性病历"规划模板 | FIXED（待作者补号） | 重写 `docs/Manuscript_Ethics_Statement.{md,en.md}`；稿件 Declarations 留 `[AUTHOR TO COMPLETE]` 批件号 |

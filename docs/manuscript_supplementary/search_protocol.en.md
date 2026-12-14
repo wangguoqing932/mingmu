@@ -1,4 +1,4 @@
-# Supplementary S5a. Original search protocol (v2.4, PubMed only)
+# Supplementary S5a. Original search protocol (PubMed only)
 
 Date executed: 2026-10-09 | Database: PubMed (NLM E-utilities) | All years (no year restriction)
 
@@ -10,9 +10,6 @@ Date executed: 2026-10-09 | Database: PubMed (NLM E-utilities) | All years (no y
 
 ## Screening conclusions
 
-All records returned by Q1/Q2 were re-checked manually, item by item, against title/abstract (execution records are in the audit archive): all are
-(a) general FDI database or knowledge-graph studies (not targeted at ophthalmic topical medication, with no interpretable screening decision support);
-(b) basic-science or case reports of a single herb–ophthalmic drug interaction (not screening systems); or
-(c) reviews of glaucoma drug treatment (containing no FDI screening tools).
+Q1 and Q2 each returned 0 records, so no title/abstract screening was required for these two queries; the only record screened was the single Q3 hit.
 The only close Q3 hit (PMID 42536629, PLoS One 2026) is a cross-sectional epidemiological study of "herbal-product use disclosure and database flagging of potential interactions" (not targeted at ophthalmic topical medication, and not an interpretable screening decision support system).
-**No interpretable FDI screening decision support system targeted at ophthalmic/glaucoma topical medication was found** — supporting the novelty claim in the main text. The search strings and hit counts will be rerun and updated at the submission date.
+**No interpretable FDI screening decision support system targeted at ophthalmic/glaucoma topical medication was found** — supporting the novelty claim in the main text. Rerun on 2026-12-06 with the same three query families (terms extended); hits unchanged (0/0/1) — see S5 §2.1.

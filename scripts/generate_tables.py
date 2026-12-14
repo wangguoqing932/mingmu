@@ -8,6 +8,8 @@
   4. validation_distribution.csv  — 验证集分布（按语义：layer1=UNKNOWN 拒识目标，非 gold 准确率）
   5. dataset_summary.csv          — 数据集汇总
   6. performance_by_dataset.csv   — full_system 逐数据集（layer1 以拒识语义呈现，含 entity_queryable 拆分）
+                                     no transfer/generalisation gap is computed (NUMBERS-04 retired it;
+                                     the mixed 31-item series cannot support a gap estimate)
 
 用法: python scripts/generate_tables.py   （须在 run_phase5_eval.py --full 完成后运行）
 """
@@ -51,7 +53,7 @@ def main():
     flagged_drugs = sum(1 for r in drugs if (r.get("flags") or "").strip())
     w_csv(OUT / "registry_summary.csv",
           ["entity_side", "total", "with_flags", "without_flags", "registry_source"],
-          [["A (foods)", len(foods), flagged_foods, len(foods) - flagged_foods, "NHC catalog 106 + ext 21"],
+          [["A (foods)", len(foods), flagged_foods, len(foods) - flagged_foods, "NHC catalog 106 + ext 27"],
            ["B (drugs)", len(drugs), flagged_drugs, len(drugs) - flagged_drugs, "DailyMed/AAO PPP/权威书籍 62 种 14 类"]])
 
     # ── 2. rule_list ──
@@ -78,8 +80,22 @@ def main():
         return 1
     seeds = sorted(set(p["seed"] for p in preds))
 
+    # The external in-scope baselines and the five full-system runs live in their own
+    # frozen files (they are not rows of baseline_predictions.jsonl).  The per-seed
+    # matrix must include them or it silently drops 25 of its 90 cells; Table S1 and
+    # the unknown-rate columns are derived from this matrix.
+    matrix_preds = list(preds)
+    for rel in ("outputs/inscope31_full_multirun.jsonl", "outputs/inscope31_baselines.jsonl"):
+        p = ROOT / rel
+        if p.exists():
+            matrix_preds.extend(_read(p))
+    dedup: dict[tuple, dict] = {}
+    for p in matrix_preds:
+        dedup.setdefault((p["dataset_id"], p["baseline_method"], p["seed"], p["case_id"]), p)
+    matrix_preds = list(dedup.values())
+
     agg: dict = {}
-    for p in preds:
+    for p in matrix_preds:
         agg.setdefault((p["dataset_id"], p["baseline_method"], p["seed"]), []).append(p)
 
     # ── 3. performance_matrix（layer-aware） ──
@@ -129,36 +145,34 @@ def main():
     n_inscope = len(_read(ext / "cases_inscope.jsonl"))
     n_dev = sum(1 for _ in open(ROOT / "data/datasets/dev-guideline-label/cases.jsonl", encoding="utf-8"))
     ds_rows = [
-        ["dev", "dev_tuning", "guideline_label", "clinical_pharmacist_review", n_dev, 320],
-        ["intval", "internal", "exam_bank", "design_conformance(A1 consistency-test framing; 216/233 rule-reproduction)", n_intval, 233],
-        ["negval", "in_scope_negative", "label_absence_matched",
-         "label_absence_pending_dual_annotation", n_negval, 186],
-        ["layer1", "out_of_scope_detection", "literature_case_series",
-         "rejection_UNKNOWN(pending_expert_panel_F4)", n_layer1, 115],
-        ["inscope", "in_scope_positive", "literature_case_series",
-         "literature_claim_pending_expert_panel_F4", n_inscope, 8],
+        ["dev-guideline-label", "development", "guideline", "label_guideline", n_dev, 320,
+         "development set; engine reproduces the design table (321/321)"],
+        ["intval-exam-bank", "internal_consistency", "exam_bank",
+         "rule_engine_design_intent conformance (design-table gold; 216/233 rule-reproduction verified)",
+         n_intval, 233,
+         "A1: consistency test (216/233 rule-reproduction); 128 anchored for sensitivity analysis"],
+        ["extval-literature-cases", "external_case_series", "literature",
+         "provisional literature-derived grades for the 7 case reports; "
+         "catalogue-derived reference for the 24 registry-scope pairs",
+         n_layer1, 100,
+         f"layer1 rejection ({n_layer1}) + inscope graded series ({n_inscope}) + negval ({n_negval} pairs)"],
     ]
     w_csv(OUT / "dataset_summary.csv",
-          ["dataset_id", "role", "source_type", "ground_truth_method", "actual_n", "expected_n"], ds_rows)
+          ["dataset_id", "role", "source_type", "ground_truth_method", "n_cases", "expected_n", "note"], ds_rows)
 
     # ── 6. performance_by_dataset（full_system，seeds 池化，layer1 拆分） ──
+    # NUMBERS-04: no transfer/generalisation gap is computed. The old gap column
+    # subtracted the 204/233 internal case-majority value from the 30/31 mixed
+    # in-scope value (+0.092), i.e. it compared a catalogue-derived internal
+    # reference with a series that mixes 24 catalogue-scope pairs into the
+    # denominator. The manuscript reports the two series separately and makes no
+    # transfer claim, so the column is removed rather than left to drift.
     by_rows = []
-    _ref_intval = None  # A2: 泛化落差参照（一致性检验 intval → 外部转移 inscope）
     for ds in ["intval", "negval", "layer1", "inscope"]:
         plist = [p for p in preds if p["dataset_id"] == ds and p["baseline_method"] == "full_system"]
         sem = semantics_for(ds)
         s = score_group(plist, sem)
-        if ds == "intval":
-            _ref_intval = s
-        gap = ""
-        if ds == "intval":
-            gap = "0.000 (reference)"
-        if ds == "inscope" and _ref_intval:
-            METRICS = ["accuracy", "high_sensitivity", "under_warning_rate"]
-            gap = "; ".join(
-                f"{m}: {round((s.get(m) or 0) - (_ref_intval.get(m) or 0), 3)}"
-                for m in METRICS if s.get(m) is not None and _ref_intval.get(m) is not None)
-        row = [ds, s["n"], s["n"] // 5, sem, gap]
+        row = [ds, s["n"], s["n"] // 5, sem]
         for col in ["accuracy", "high_sensitivity", "under_warning_rate",
                     "unknown_rate", "false_low", "false_specific",
                     "specificity", "false_positive_rate", "error_rate"]:
@@ -170,14 +184,14 @@ def main():
                              (lambda p: not p.get("entity_a"), "layer1_pair_unavailable")]:
                 sp = [p for p in plist if sub(p)]
                 s2 = score_group(sp, sem)
-                row2 = [tag, s2.get("n", 0), s2.get("n", 0) // 5, sem, ""]
+                row2 = [tag, s2.get("n", 0), s2.get("n", 0) // 5, sem]
                 for col in ["accuracy", "high_sensitivity", "under_warning_rate",
                             "unknown_rate", "false_low", "false_specific",
                             "specificity", "false_positive_rate", "error_rate"]:
                     row2.append(s2.get(col, ""))
                 by_rows.append(row2)
     w_csv(OUT / "performance_by_dataset.csv",
-          ["dataset", "n_predictions", "n_cases", "semantics", "generalization_gap",
+          ["dataset", "n_predictions", "n_cases", "semantics",
            "accuracy", "high_sensitivity", "under_warning_rate",
            "unknown_rate", "false_low", "false_specific",
            "specificity", "false_positive_rate", "error_rate"], by_rows)

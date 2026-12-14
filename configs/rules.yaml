@@ -235,6 +235,16 @@ rules:
       PMID:16445594 | DOI:10.1111/j.1742-7843.2006.pto_284.x | Protective effect of
       green tea extract and tea polyphenols against FK506-induced cytotoxicity in
       renal cells.]'
+  - source_type: literature
+    ref: 'Liu et al., 2009, European Journal of Clinical Pharmacology, Co-administration
+      of grapefruit juice increases bioavailability of tacrolimus in liver transplant
+      patients: a prospective study, DOI:10.1007/s00228-009-0702-z,
+      PMID:https://pubmed.ncbi.nlm.nih.gov/19629461'
+  - source_type: literature
+    ref: 'Modi et al., 2026, Cureus, Brewing an Interaction: Non-commercial Green
+      Tea-Associated Supratherapeutic Tacrolimus Levels Presenting With Gastrointestinal
+      Symptoms, DOI:10.7759/cureus.109952,
+      PMID:https://pubmed.ncbi.nlm.nih.gov/42226872'
 - id: turmeric_cyp3a4_immunosuppressant
   severity: high
   risk_type: pharmacokinetic_cyp3a4
@@ -242,9 +252,13 @@ rules:
   - cyp3a4_inhibitor
   entity_b_flags:
   - immunosuppressant_context
-  rationale: 姜黄素（curcumin）抑制 CYP3A4/P-gp，可升高他克莫司/环孢素等免疫抑制剂暴露（PMID 28734960 病例证据）。免疫抑制剂为共病用药。
+  rationale: 姜黄素（curcumin）抑制 CYP3A4/P-gp，可升高他克莫司/环孢素等免疫抑制剂暴露（PMID 28104136 病例证据；机制综述见 PMID 28734960）。免疫抑制剂为共病用药。
   recommendation: 服用免疫抑制剂者避免大量姜黄/姜黄素补充剂；移植受者按 TDM 监测他克莫司血药浓度。
   citations:
+  - source_type: literature
+    ref: 'Nayeri et al., 2017, Transplantation Proceedings, Acute Calcineurin Inhibitor
+      Nephrotoxicity Secondary to Turmeric Intake: A Case Report, DOI:10.1016/j.transproceed.2016.11.029,
+      PMID:https://pubmed.ncbi.nlm.nih.gov/28104136'
   - source_type: literature
     ref: 'Bahramsoltani R et al., 2017, Journal of ethnopharmacology, Pharmacokinetic
       interactions of curcuminoids with conventional drugs: A review, PMID:28734960,

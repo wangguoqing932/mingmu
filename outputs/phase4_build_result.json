@@ -3,8 +3,13 @@
   "rules_sha256": "7d4e9406cb2b9362858aee5f3eb450dc4a9b607b9f49530af15ba2bcb096dad9",
   "corpus_units": 193,
   "build_seconds": 1211.7,
-  "entities": 965,
-  "relations": 965,
+  "entities": 1867,
+  "relations": 2342,
+  "entity_count_source": "graph_chunk_entity_relation.graphml (nodes/edges; deduplicated)",
+  "kv_metadata_sum": {
+    "entities": 965,
+    "relations": 965
+  },
   "failed_batches": 0,
   "degraded_mode": false,
   "idempotency_pass": true,

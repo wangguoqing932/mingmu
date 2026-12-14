@@ -1,0 +1,319 @@
+{
+  "resource": "Lexicomp Drug Interactions (Wolters Kluwer Clinical Drug Information), accessed via UpToDate",
+  "access_date": "2026-12-10",
+  "method": "Manual queries in the Lexi-Interact interface; each item entered separately and selected from the autocomplete list; risk ratings as displayed (A no known interaction, B no action needed, C monitor therapy, D consider therapy modification, X avoid combination). Multi-item lists were analysed together; only food-drug rows are counted here, and unrelated drug-drug rows (for example clonidine-isosorbide C) are excluded.",
+  "scope": "All 31 items of the external in-registry series (30 distinct pairs; ginger x warfarin appears as a literature case and a registry-scope twin).",
+  "results": [
+    {
+      "pair": "ginkgo x warfarin",
+      "case_ids": [
+        "inscope_10994537"
+      ],
+      "food_resolved": true,
+      "drug_resolved": true,
+      "result": "Interaction listed",
+      "rating": "D"
+    },
+    {
+      "pair": "ginger x rivaroxaban",
+      "case_ids": [
+        "inscope_30881279"
+      ],
+      "food_resolved": true,
+      "drug_resolved": true,
+      "result": "Interaction listed",
+      "rating": "D"
+    },
+    {
+      "pair": "ginger x warfarin",
+      "case_ids": [
+        "extval_31281366",
+        "inscope_ext_jiang_warfarin"
+      ],
+      "food_resolved": true,
+      "drug_resolved": true,
+      "result": "Interaction listed",
+      "rating": "D"
+    },
+    {
+      "pair": "ginger x aspirin",
+      "case_ids": [
+        "inscope_ext_jiang_aspirin"
+      ],
+      "food_resolved": true,
+      "drug_resolved": true,
+      "result": "Interaction listed",
+      "rating": "D"
+    },
+    {
+      "pair": "turmeric x aspirin",
+      "case_ids": [
+        "inscope_ext_jianghuang_aspirin"
+      ],
+      "food_resolved": true,
+      "drug_resolved": true,
+      "result": "Interaction listed",
+      "rating": "D"
+    },
+    {
+      "pair": "turmeric x tacrolimus",
+      "case_ids": [
+        "extval_28104136"
+      ],
+      "food_resolved": true,
+      "drug_resolved": true,
+      "result": "No interactions of Risk Level A or greater identified",
+      "rating": null
+    },
+    {
+      "pair": "grapefruit juice x tacrolimus",
+      "case_ids": [
+        "extval_31231823"
+      ],
+      "food_resolved": true,
+      "drug_resolved": true,
+      "result": "Interaction listed",
+      "rating": "X"
+    },
+    {
+      "pair": "caffeine x dorzolamide",
+      "case_ids": [
+        "inscope_27453705"
+      ],
+      "food_resolved": true,
+      "drug_resolved": true,
+      "result": "No interactions of Risk Level A or greater identified",
+      "rating": null
+    },
+    {
+      "pair": "caffeine x clonidine (ophthalmic)",
+      "case_ids": [
+        "inscope_ext_kafei_clonidine-eye"
+      ],
+      "food_resolved": true,
+      "drug_resolved": true,
+      "result": "No interactions of Risk Level A or greater identified",
+      "rating": null
+    },
+    {
+      "pair": "caffeine x isosorbide",
+      "case_ids": [
+        "inscope_ext_kafei_isosorbide"
+      ],
+      "food_resolved": true,
+      "drug_resolved": true,
+      "result": "No interactions of Risk Level A or greater identified",
+      "rating": null
+    },
+    {
+      "pair": "caffeine x mannitol",
+      "case_ids": [
+        "inscope_ext_kafei_mannitol"
+      ],
+      "food_resolved": true,
+      "drug_resolved": true,
+      "result": "No interactions of Risk Level A or greater identified",
+      "rating": null
+    },
+    {
+      "pair": "garlic x clonidine (ophthalmic)",
+      "case_ids": [
+        "inscope_ext_dasuan_clonidine-eye"
+      ],
+      "food_resolved": true,
+      "drug_resolved": true,
+      "result": "No interactions of Risk Level A or greater identified",
+      "rating": null
+    },
+    {
+      "pair": "garlic x mannitol",
+      "case_ids": [
+        "inscope_ext_dasuan_mannitol"
+      ],
+      "food_resolved": true,
+      "drug_resolved": true,
+      "result": "No interactions of Risk Level A or greater identified",
+      "rating": null
+    },
+    {
+      "pair": "green tea x clonidine (ophthalmic)",
+      "case_ids": [
+        "inscope_ext_lvcha_clonidine-eye"
+      ],
+      "food_resolved": true,
+      "drug_resolved": true,
+      "result": "No interactions of Risk Level A or greater identified",
+      "rating": null
+    },
+    {
+      "pair": "green tea x isosorbide",
+      "case_ids": [
+        "inscope_ext_lvcha_isosorbide"
+      ],
+      "food_resolved": true,
+      "drug_resolved": true,
+      "result": "No interactions of Risk Level A or greater identified",
+      "rating": null
+    },
+    {
+      "pair": "green tea x mannitol",
+      "case_ids": [
+        "inscope_ext_lvcha_mannitol"
+      ],
+      "food_resolved": true,
+      "drug_resolved": true,
+      "result": "No interactions of Risk Level A or greater identified",
+      "rating": null
+    },
+    {
+      "pair": "celery x clonidine (ophthalmic)",
+      "case_ids": [
+        "inscope_ext_qincai_clonidine-eye"
+      ],
+      "food_resolved": true,
+      "drug_resolved": true,
+      "result": "No interactions of Risk Level A or greater identified",
+      "rating": null
+    },
+    {
+      "pair": "celery x mannitol",
+      "case_ids": [
+        "inscope_ext_qincai_mannitol"
+      ],
+      "food_resolved": true,
+      "drug_resolved": true,
+      "result": "No interactions of Risk Level A or greater identified",
+      "rating": null
+    },
+    {
+      "pair": "spinach x warfarin",
+      "case_ids": [
+        "inscope_ext_bocai_warfarin"
+      ],
+      "food_resolved": false,
+      "drug_resolved": true,
+      "result": "No items found for this term (spinach)",
+      "rating": null
+    },
+    {
+      "pair": "angelica x aspirin",
+      "case_ids": [
+        "inscope_ext_danggui_aspirin"
+      ],
+      "food_resolved": false,
+      "drug_resolved": true,
+      "result": "No items found for this term (angelica)",
+      "rating": null
+    },
+    {
+      "pair": "danshen x aspirin",
+      "case_ids": [
+        "inscope_ext_danshen_aspirin"
+      ],
+      "food_resolved": false,
+      "drug_resolved": true,
+      "result": "No items found for this term (danshen)",
+      "rating": null
+    },
+    {
+      "pair": "black tea x clonidine (ophthalmic)",
+      "case_ids": [
+        "inscope_ext_hongcha_clonidine-eye"
+      ],
+      "food_resolved": false,
+      "drug_resolved": true,
+      "result": "No items found for this term (black tea)",
+      "rating": null
+    },
+    {
+      "pair": "black tea x isosorbide",
+      "case_ids": [
+        "inscope_ext_hongcha_isosorbide"
+      ],
+      "food_resolved": false,
+      "drug_resolved": true,
+      "result": "No items found for this term (black tea)",
+      "rating": null
+    },
+    {
+      "pair": "black tea x mannitol",
+      "case_ids": [
+        "inscope_ext_hongcha_mannitol"
+      ],
+      "food_resolved": false,
+      "drug_resolved": true,
+      "result": "No items found for this term (black tea)",
+      "rating": null
+    },
+    {
+      "pair": "goji x warfarin",
+      "case_ids": [
+        "inscope_18281140"
+      ],
+      "food_resolved": false,
+      "drug_resolved": true,
+      "result": "No items found for this term (goji; lycium also not found)",
+      "rating": null
+    },
+    {
+      "pair": "goji x aspirin",
+      "case_ids": [
+        "inscope_ext_gouqizi_aspirin"
+      ],
+      "food_resolved": false,
+      "drug_resolved": true,
+      "result": "No items found for this term (goji)",
+      "rating": null
+    },
+    {
+      "pair": "onion x clonidine (ophthalmic)",
+      "case_ids": [
+        "inscope_ext_yangcong_clonidine-eye"
+      ],
+      "food_resolved": false,
+      "drug_resolved": true,
+      "result": "No items found for this term (onion)",
+      "rating": null
+    },
+    {
+      "pair": "onion x mannitol",
+      "case_ids": [
+        "inscope_ext_yangcong_mannitol"
+      ],
+      "food_resolved": false,
+      "drug_resolved": true,
+      "result": "No items found for this term (onion)",
+      "rating": null
+    },
+    {
+      "pair": "saffron x aspirin",
+      "case_ids": [
+        "inscope_ext_xihonghua_aspirin"
+      ],
+      "food_resolved": false,
+      "drug_resolved": true,
+      "result": "No items found for this term (saffron)",
+      "rating": null
+    },
+    {
+      "pair": "kale x warfarin",
+      "case_ids": [
+        "inscope_ext_yuyigalan_warfarin"
+      ],
+      "food_resolved": false,
+      "drug_resolved": true,
+      "result": "No exact entry; hits were Kaletra and Kalexate (literal collisions)",
+      "rating": null
+    }
+  ],
+  "summary": {
+    "rows": 31,
+    "distinct_pairs": 30,
+    "both_items_resolved": 18,
+    "rating_D": 5,
+    "rating_X": 1,
+    "no_interaction_ge_A": 12,
+    "food_not_indexed_pairs": 12,
+    "discordant_pairs": 1
+  }
+}

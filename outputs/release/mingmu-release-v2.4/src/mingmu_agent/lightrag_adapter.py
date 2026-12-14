@@ -303,12 +303,25 @@ class LightRAGAdapter:
         hl_keywords: list[str] | None = None,
         mode: str = "hybrid",
     ) -> str:
-        """仅取图检索上下文、零 LLM 调用的快速通道（v2.4，全量重评用）。
+        """仅取图检索上下文、零 LLM 调用的快速通道（兼容旧调用，仅返回文本）。
 
-        与 query() 的区别：only_need_context=True（跳过答案合成 LLM）+ 直接传
-        关键词（跳过关键词抽取 LLM）。返回实体/关系/文本块的原始上下文，
-        恰好是 SafetyAgent 配额取证需要的形态；基线臂仍走 query()（合成交互）
-        保持与已冻结基线产物可比。空结果时降级 naive 纯向量。"""
+        需要知道实际检索模式（hybrid vs naive 回退）的调用方请用
+        ``query_context_with_mode``——naive 回退块不能标成 knowledge_graph。"""
+        text, _ = self.query_context_with_mode(
+            question, ll_keywords=ll_keywords, hl_keywords=hl_keywords, mode=mode
+        )
+        return text
+
+    def query_context_with_mode(
+        self,
+        question: str,
+        ll_keywords: list[str] | None = None,
+        hl_keywords: list[str] | None = None,
+        mode: str = "hybrid",
+    ) -> tuple[str, str]:
+        """与 query() 的区别：only_need_context=True（跳过答案合成 LLM）+ 直接传
+        关键词（跳过关键词抽取 LLM）。返回 ``(context, mode_used)``，mode_used 为
+        ``naive`` 时表示 hybrid 空结果后的纯向量回退，调用方不得把这些块当作图检索命中。"""
         question = self._expand_bilingual(question)
         self._ensure_init()
         param = self._QueryParam(
@@ -319,10 +332,13 @@ class LightRAGAdapter:
             ll_keywords=[k for k in (ll_keywords or []) if k],
         )
         result = self._run(self.rag.aquery(question, param=param))
+        mode_used = mode
         if not (result or "").strip():
             param = self._QueryParam(mode="naive", only_need_context=True, enable_rerank=False)
             result = self._run(self.rag.aquery(question, param=param))
-        return result or ""
+            mode_used = "naive"
+        self.last_context_mode = mode_used
+        return result or "", mode_used
 
     def stats(self) -> dict:
         """Return a small stats dict for phase4 progress.json + Streamlit Overview."""

@@ -2,7 +2,8 @@
 """Phase 4 全量建图：193 单元 → data/processed/lightrag_index/（T3.1 量化验收）。
 
 流程：清空目标目录 → 分批插入（25/批，限流 async=3/4，失败重试退避）→
-KV 计数 → 5 查询 grounding → 幂等性测试（重复插入 8 单元，实体不翻倍）→
+graphml 节点/边计数（验收唯一口径）+ KV 元数据计数（degraded 守卫）→
+5 查询 grounding → 幂等性测试（重复插入 8 单元，实体不翻倍）→
 结果写 outputs/phase4_build_result.json + progress.json phase4 字段。
 
 退出码：0 = 全部验收过；2 = 量化基线未达（停机排查信号）；1 = 构建异常。
@@ -74,8 +75,10 @@ def main() -> int:
     t_build = time.time() - t0
 
     ent, rel = kv_counts(INDEX_DIR)
+    g_nodes, g_edges = graphml_counts(INDEX_DIR)
     degraded = failed_batches > 0 or ent < 600 or rel < 300
-    print(f"\n[build done] {t_build:.0f}s | entities={ent} relations={rel} | failed_batches={failed_batches} | degraded={degraded}")
+    print(f"\n[build done] {t_build:.0f}s | entities={g_nodes} relations={g_edges} (graphml) | "
+          f"kv_metadata_sum={ent}/{rel} | failed_batches={failed_batches} | degraded={degraded}")
 
     # ── grounding 抽查 ──
     GROUNDING_KEYWORDS = {
@@ -107,16 +110,22 @@ def main() -> int:
     idempotent = ent2 <= before * 1.05  # 允许合并微增，不允许翻倍
     print(f"[idempotency] reinsert 8 units: entities {before} -> {ent2} | {'PASS' if idempotent else 'FAIL'}")
 
+    # 图真值计数（去重合并后）：验收与交付记录的唯一口径。KV 逐单元和是
+    # 去重前元数据计数（193 桶 × 5 键在旧记录里被误写成 965），不是实体数。
+    g_nodes2, g_edges2 = graphml_counts(INDEX_DIR)
+
     ok = (not degraded) and idempotent and all(g.get("hit") for g in grounding) and len(grounding) == 5
     result = {
         "phase": 4, "rules_sha256": RULES_SHA, "corpus_units": len(units),
-        "build_seconds": round(t_build, 1), "entities": ent2, "relations": rel2,
+        "build_seconds": round(t_build, 1), "entities": g_nodes2, "relations": g_edges2,
+        "entity_count_source": "graph_chunk_entity_relation.graphml (nodes/edges; deduplicated)",
+        "kv_metadata_sum": {"entities": ent2, "relations": rel2},
         "failed_batches": failed_batches, "degraded_mode": degraded,
         "idempotency_pass": idempotent,
         "grounding": grounding,
         "acceptance": {
             "kv_complete": True, "degraded_mode_false": not degraded,
-            "graphml_nodes_500": ent2 >= 500, "graphml_edges_400": rel2 >= 400,
+            "graphml_nodes_500": g_nodes2 >= 500, "graphml_edges_400": g_edges2 >= 400,
             "grounding_5of5": all(g.get("hit") for g in grounding) and len(grounding) == 5,
             "idempotent": idempotent,
         },

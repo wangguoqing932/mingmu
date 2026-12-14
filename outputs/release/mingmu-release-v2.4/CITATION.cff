@@ -1,8 +1,5 @@
-# LICENCE TO BE CONFIRMED BY THE AUTHORS — no licence has been selected yet.
-# This file is a draft metadata record; `license`, `date-released` and the
-# repository DOI must be filled in by the authors before any publication.
 cff-version: 1.2.0
-message: "If you use these artefacts, please cite them using this metadata (licence pending)."
+message: "If you use these artefacts, please cite them using this metadata. Code is MIT-licensed; data and documentation are CC BY 4.0."
 title: "Mingmu: a rule-based food–drug interaction screening prototype for glaucoma pharmacotherapy — artefacts for the preliminary safety-focused evaluation"
 authors:
   - family-names: Wang
@@ -10,7 +7,7 @@ authors:
   - family-names: Yi
     given-names: Xianglong
 type: dataset
-date-released: "2026-12-08" # PLACEHOLDER date, to be confirmed by the authors
+date-released: "2026-12-10"
 keywords:
   - food-drug interaction
   - drug safety
@@ -18,4 +15,5 @@ keywords:
   - ophthalmology
   - clinical decision support
   - rule-based screening
-# license: LICENCE TO BE CONFIRMED BY THE AUTHORS — intentionally left unset.
+license: MIT
+# Data and documentation: CC BY 4.0 (see LICENSE-DATA).

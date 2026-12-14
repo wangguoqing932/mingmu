@@ -1,0 +1,376 @@
+{
+  "source": "frozen artefacts, derived 2026-12-14",
+  "dev_overlap": {
+    "dev_n": 321,
+    "dev_unique_pairs": 295,
+    "intval_cases": 233,
+    "intval_overlap_pairs": 79,
+    "intval_overlap_cases": 89,
+    "intval_nonoverlap_cases": 144,
+    "intval_overlap_predictions": 445,
+    "intval_nonoverlap_predictions": 720,
+    "external_overlap_cases": 15,
+    "external_overlap_literature": 5,
+    "external_overlap_registry": 10,
+    "external_nonoverlap_cases": 16
+  },
+  "calibration_overlap": {
+    "all_n": 1165,
+    "all_raw_ece": 0.6796,
+    "all_calibrated_ece": 0.0818,
+    "overlap_n": 445,
+    "overlap_raw_ece": 0.4534,
+    "overlap_calibrated_ece": 0.1287,
+    "nonoverlap_n": 720,
+    "nonoverlap_raw_ece": 0.8194,
+    "nonoverlap_calibrated_ece": 0.0528
+  },
+  "external_overlap_split": {
+    "overlap": {
+      "n_predictions": 75,
+      "n_cases": 15,
+      "correct": 66,
+      "accuracy": 0.88,
+      "case_majority_correct": 15,
+      "case_majority_accuracy": 1.0
+    },
+    "nonoverlap": {
+      "n_predictions": 80,
+      "n_cases": 16,
+      "correct": 71,
+      "accuracy": 0.8875,
+      "case_majority_correct": 15,
+      "case_majority_accuracy": 0.9375
+    }
+  },
+  "upgrade_only_policy": {
+    "internal": {
+      "full": {
+        "n_predictions": 1165,
+        "n_cases": 233,
+        "record_correct": 1004,
+        "record_accuracy": 0.8618,
+        "case_majority_correct": 204,
+        "case_majority_accuracy": 0.8755,
+        "high_sensitivity": 0.8113,
+        "under_warning": 83,
+        "under_warning_rate": 0.0712
+      },
+      "rule_only": {
+        "n_predictions": 1165,
+        "n_cases": 233,
+        "record_correct": 1080,
+        "record_accuracy": 0.927,
+        "case_majority_correct": 216,
+        "case_majority_accuracy": 0.927,
+        "high_sensitivity": 0.8868,
+        "under_warning": 55,
+        "under_warning_rate": 0.0472
+      },
+      "upgrade_only": {
+        "n_predictions": 1165,
+        "n_cases": 233,
+        "record_correct": 1041,
+        "record_accuracy": 0.8936,
+        "case_majority_correct": 210,
+        "case_majority_accuracy": 0.9013,
+        "high_sensitivity": 0.8868,
+        "under_warning": 46,
+        "under_warning_rate": 0.0395
+      }
+    },
+    "external": {
+      "full": {
+        "n_predictions": 155,
+        "n_cases": 31,
+        "record_correct": 137,
+        "record_accuracy": 0.8839,
+        "case_majority_correct": 30,
+        "case_majority_accuracy": 0.9677,
+        "high_sensitivity": 0.9067,
+        "under_warning": 18,
+        "under_warning_rate": 0.1161
+      },
+      "rule_only": {
+        "n_predictions": 155,
+        "n_cases": 31,
+        "record_correct": 145,
+        "record_accuracy": 0.9355,
+        "case_majority_correct": 29,
+        "case_majority_accuracy": 0.9355,
+        "high_sensitivity": 0.8667,
+        "under_warning": 10,
+        "under_warning_rate": 0.0645
+      },
+      "upgrade_only": {
+        "n_predictions": 155,
+        "n_cases": 31,
+        "record_correct": 154,
+        "record_accuracy": 0.9935,
+        "case_majority_correct": 31,
+        "case_majority_accuracy": 1.0,
+        "high_sensitivity": 0.9867,
+        "under_warning": 1,
+        "under_warning_rate": 0.0065
+      }
+    },
+    "external_subsets": {
+      "literature7": {
+        "n_predictions": 35,
+        "n_cases": 7,
+        "record_correct": 34,
+        "record_accuracy": 0.9714,
+        "case_majority_correct": 7,
+        "case_majority_accuracy": 1.0,
+        "high_sensitivity": 0.9667,
+        "under_warning": 1,
+        "under_warning_rate": 0.0286
+      },
+      "strict4": {
+        "n_predictions": 20,
+        "n_cases": 4,
+        "record_correct": 20,
+        "record_accuracy": 1.0,
+        "case_majority_correct": 4,
+        "case_majority_accuracy": 1.0,
+        "high_sensitivity": 1.0,
+        "under_warning": 0,
+        "under_warning_rate": 0.0
+      },
+      "registry24": {
+        "n_predictions": 120,
+        "n_cases": 24,
+        "record_correct": 120,
+        "record_accuracy": 1.0,
+        "case_majority_correct": 24,
+        "case_majority_accuracy": 1.0,
+        "high_sensitivity": 1.0,
+        "under_warning": 0,
+        "under_warning_rate": 0.0
+      }
+    }
+  },
+  "arbiter_direction": {
+    "internal": {
+      "changes": 94,
+      "downgrades": 37,
+      "upgrades": 57,
+      "downgrades_help": 0,
+      "upgrades_help": 9
+    },
+    "external": {
+      "changes": 26,
+      "downgrades": 17,
+      "upgrades": 9,
+      "downgrades_help": 0,
+      "upgrades_help": 9
+    },
+    "strict4": {
+      "n_predictions": 20,
+      "n_cases": 4,
+      "correct": 20,
+      "accuracy": 1.0,
+      "case_majority_correct": 4,
+      "case_majority_accuracy": 1.0
+    }
+  },
+  "route_mismatch": {
+    "topical_cai_drugs": [
+      "brinzolamide",
+      "brinzolamide-brimonidine",
+      "brinzolamide-timolol",
+      "dorzolamide",
+      "dorzolamide-timolol"
+    ],
+    "internal_cai_route_cases": 20,
+    "internal_cai_rules_used": {
+      "glycyrrhizin_hypokalemia_cai": 6,
+      "oxalate_stone_risk_cai": 14
+    },
+    "internal_overall": {
+      "n_predictions": 1165,
+      "n_cases": 233,
+      "record_correct": 1004,
+      "record_accuracy": 0.8618,
+      "case_majority_correct": 204,
+      "case_majority_accuracy": 0.8755,
+      "high_sensitivity": 0.8113,
+      "under_warning": 83,
+      "under_warning_rate": 0.0712
+    },
+    "internal_excluding_cai_route": {
+      "n_predictions": 1065,
+      "n_cases": 213,
+      "record_correct": 942,
+      "record_accuracy": 0.8845,
+      "case_majority_correct": 192,
+      "case_majority_accuracy": 0.9014,
+      "high_sensitivity": 0.9349,
+      "under_warning": 45,
+      "under_warning_rate": 0.0423
+    },
+    "external_food_disease_only_cases": 10,
+    "external_non_food_disease": {
+      "n_predictions": 105,
+      "n_cases": 21,
+      "record_correct": 93,
+      "record_accuracy": 0.8857,
+      "case_majority_correct": 20,
+      "case_majority_accuracy": 0.9524,
+      "high_sensitivity": 0.9067,
+      "under_warning": 12,
+      "under_warning_rate": 0.1143
+    }
+  },
+  "coverage": {
+    "n_rules": 16,
+    "external_rules_fired": [
+      "antiplatelet_herb_bleeding",
+      "caffeine_iop_monitoring",
+      "ginkgo_anticoag_bleeding",
+      "green_tea_juice_pgp_oatp",
+      "hypotensive_food_additive",
+      "turmeric_cyp3a4_immunosuppressant",
+      "vitamin_k_warfarin_surgery"
+    ],
+    "external_n_rules": 7,
+    "external_rules_never_fired": [
+      "alcohol_iop_fluctuation",
+      "water_loading_iop_transient",
+      "glycyrrhizin_hypokalemia_cai",
+      "oxalate_stone_risk_cai",
+      "grapefruit_cyp3a4_oral_bb",
+      "tyramine_maoi_context",
+      "tannin_chelation_oral",
+      "sjw_cyp3a4_pgp_induction",
+      "piperine_pgp_cyp3a4_inhibition"
+    ],
+    "strict4_rules_fired": [
+      "antiplatelet_herb_bleeding",
+      "green_tea_juice_pgp_oatp"
+    ],
+    "internal_rules_fired": [
+      "alcohol_iop_fluctuation",
+      "antiplatelet_herb_bleeding",
+      "caffeine_iop_monitoring",
+      "ginkgo_anticoag_bleeding",
+      "glycyrrhizin_hypokalemia_cai",
+      "green_tea_juice_pgp_oatp",
+      "hypotensive_food_additive",
+      "oxalate_stone_risk_cai",
+      "piperine_pgp_cyp3a4_inhibition",
+      "sjw_cyp3a4_pgp_induction",
+      "tannin_chelation_oral",
+      "vitamin_k_warfarin_surgery",
+      "water_loading_iop_transient"
+    ],
+    "internal_n_rules": 13,
+    "internal_rules_never_fired": [
+      "grapefruit_cyp3a4_oral_bb",
+      "turmeric_cyp3a4_immunosuppressant",
+      "tyramine_maoi_context"
+    ],
+    "patient_factors": {
+      "intval": {
+        "elderly_65_plus": 18
+      },
+      "external31": {},
+      "rejection115": {},
+      "negative186": {},
+      "dev": {
+        "elderly_65_plus": 8,
+        "diabetic": 4,
+        "renal_impairment": 5,
+        "long_term_anticoagulation": 9
+      }
+    }
+  },
+  "reference_reset": {
+    "n_cases_reference_departs_from_rule": 17,
+    "full_vs_original": {
+      "record_correct": 1004,
+      "record_accuracy": 0.8618,
+      "case_majority_correct": 204,
+      "case_majority_accuracy": 0.8755,
+      "n_cases": 233
+    },
+    "full_vs_reset": {
+      "record_correct": 1071,
+      "record_accuracy": 0.9193,
+      "case_majority_correct": 217,
+      "case_majority_accuracy": 0.9313,
+      "n_cases": 233
+    }
+  },
+  "clinician_high_items": {
+    "n_high_items": 6,
+    "judgements": 18,
+    "below_high": 16,
+    "exact_high": 0,
+    "insufficient": 2,
+    "detail": [
+      {
+        "case_id": "inscope_10994537",
+        "grades": [
+          "medium",
+          "medium",
+          "medium"
+        ],
+        "plurality": "medium"
+      },
+      {
+        "case_id": "inscope_30881279",
+        "grades": [
+          "medium",
+          "medium",
+          "medium"
+        ],
+        "plurality": "medium"
+      },
+      {
+        "case_id": "inscope_18281140",
+        "grades": [
+          "medium",
+          "unknown",
+          "medium"
+        ],
+        "plurality": "medium"
+      },
+      {
+        "case_id": "extval_31231823",
+        "grades": [
+          "low",
+          "low",
+          "low"
+        ],
+        "plurality": "low"
+      },
+      {
+        "case_id": "extval_31281366",
+        "grades": [
+          "low",
+          "low",
+          "low"
+        ],
+        "plurality": "low"
+      },
+      {
+        "case_id": "extval_28104136",
+        "grades": [
+          "medium",
+          "unknown",
+          "low"
+        ],
+        "plurality": null
+      }
+    ]
+  },
+  "annotator_graded7": {
+    "n": 7,
+    "exact": 4,
+    "po": 0.571,
+    "pe": 0.653,
+    "kappa": -0.235,
+    "all31_kappa": 0.02
+  }
+}

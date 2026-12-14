@@ -1,0 +1,136 @@
+{"case_id": "intval_0001", "kind": "transposition", "level": "unknown", "signals": [], "gold": "high", "query": "kfaei 和 甘醇露"}
+{"case_id": "intval_0001", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "high", "query": "ka fei 和 甘 露醇"}
+{"case_id": "intval_0005", "kind": "transposition", "level": "unknown", "signals": [], "gold": "medium", "query": "nnogcha 和 异梨山醇"}
+{"case_id": "intval_0005", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "medium", "query": "non gcha 和 异山 梨醇"}
+{"case_id": "intval_0009", "kind": "transposition", "level": "unknown", "signals": [], "gold": "medium", "query": "nnogcha 和 乙胆酰碱(术中)"}
+{"case_id": "intval_0009", "kind": "tradsimp", "level": "unknown", "signals": [], "gold": "medium", "query": "nongcha 和 乙醯膽碱(术中)"}
+{"case_id": "intval_0009", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "medium", "query": "non gcha 和 乙酰胆碱 (术中)"}
+{"case_id": "intval_0013", "kind": "transposition", "level": "unknown", "signals": [], "gold": "high", "query": "nnogcha 和 奥帕米格异丙基"}
+{"case_id": "intval_0013", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "high", "query": "non gcha 和 奥米帕 格异丙基"}
+{"case_id": "intval_0017", "kind": "transposition", "level": "unknown", "signals": [], "gold": "high", "query": "lcvha 和 可定乐(眼部)"}
+{"case_id": "intval_0017", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "high", "query": "lv cha 和 可乐定 (眼部)"}
+{"case_id": "intval_0021", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "hnogjiu 和 贝前美列素/噻吗洛尔"}
+{"case_id": "intval_0021", "kind": "tradsimp", "level": "medium", "signals": ["alcohol_iop_fluctuation"], "gold": "low", "query": "hongjiu 和 貝美前列素/噻吗洛尔"}
+{"case_id": "intval_0021", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "hon gjiu 和 贝美前列素 /噻吗洛尔"}
+{"case_id": "intval_0025", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "hnogjiu 和 奥帕米格异丙基"}
+{"case_id": "intval_0025", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "hon gjiu 和 奥米帕 格异丙基"}
+{"case_id": "intval_0029", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "suhifuhuo 和 拉前坦列素/噻吗洛尔"}
+{"case_id": "intval_0029", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "shui fuhuo 和 拉坦前列素 /噻吗洛尔"}
+{"case_id": "intval_0033", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "suhifuhuo 和 倍洛他尔"}
+{"case_id": "intval_0033", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "shui fuhuo 和 倍他 洛尔"}
+{"case_id": "intval_0037", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "suhifuhuo 和 贝前美列素"}
+{"case_id": "intval_0037", "kind": "tradsimp", "level": "unknown", "signals": [], "gold": "low", "query": "shuifuhuo 和 貝美前列素"}
+{"case_id": "intval_0037", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "shui fuhuo 和 贝美 前列素"}
+{"case_id": "intval_0041", "kind": "transposition", "level": "unknown", "signals": [], "gold": "high", "query": "gnacao 和 布佐林胺/噻吗洛尔"}
+{"case_id": "intval_0041", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "high", "query": "gan cao 和 布林佐胺 /噻吗洛尔"}
+{"case_id": "intval_0045", "kind": "transposition", "level": "unknown", "signals": [], "gold": "high", "query": "gnacao 和 双非氯那胺"}
+{"case_id": "intval_0045", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "high", "query": "gan cao 和 双氯 非那胺"}
+{"case_id": "intval_0049", "kind": "transposition", "level": "unknown", "signals": [], "gold": "medium", "query": "xaincai 和 布佐林胺"}
+{"case_id": "intval_0049", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "medium", "query": "xia ncai 和 布林 佐胺"}
+{"case_id": "intval_0053", "kind": "transposition", "level": "unknown", "signals": [], "gold": "high", "query": "taincaigen 和 布佐林胺"}
+{"case_id": "intval_0053", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "high", "query": "tianc aigen 和 布林 佐胺"}
+{"case_id": "intval_0057", "kind": "transposition", "level": "unknown", "signals": [], "gold": "medium", "query": "bcoai 和 布佐林胺"}
+{"case_id": "intval_0057", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "medium", "query": "bo cai 和 布林 佐胺"}
+{"case_id": "intval_0061", "kind": "transposition", "level": "unknown", "signals": [], "gold": "medium", "query": "xaincai 和 布佐林胺/溴莫尼定"}
+{"case_id": "intval_0061", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "medium", "query": "xia ncai 和 布林佐胺 /溴莫尼定"}
+{"case_id": "intval_0065", "kind": "transposition", "level": "unknown", "signals": [], "gold": "medium", "query": "xaincai 和 布佐林胺/噻吗洛尔"}
+{"case_id": "intval_0065", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "medium", "query": "xia ncai 和 布林佐胺 /噻吗洛尔"}
+{"case_id": "intval_0069", "kind": "transposition", "level": "unknown", "signals": [], "gold": "high", "query": "xlianhua 和 华林法"}
+{"case_id": "intval_0069", "kind": "tradsimp", "level": "unknown", "signals": [], "gold": "high", "query": "xilanhua 和 華法林"}
+{"case_id": "intval_0069", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "high", "query": "xila nhua 和 华 法林"}
+{"case_id": "intval_0073", "kind": "transposition", "level": "unknown", "signals": [], "gold": "high", "query": "yyuigalan 和 华林法"}
+{"case_id": "intval_0073", "kind": "tradsimp", "level": "unknown", "signals": [], "gold": "high", "query": "yuyigalan 和 華法林"}
+{"case_id": "intval_0073", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "high", "query": "yuyi galan 和 华 法林"}
+{"case_id": "intval_0077", "kind": "transposition", "level": "unknown", "signals": [], "gold": "high", "query": "dnaggui 和 氯格吡雷"}
+{"case_id": "intval_0077", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "high", "query": "dan ggui 和 氯吡 格雷"}
+{"case_id": "intval_0081", "kind": "transposition", "level": "unknown", "signals": [], "gold": "high", "query": "jainghuang 和 华林法"}
+{"case_id": "intval_0081", "kind": "tradsimp", "level": "unknown", "signals": [], "gold": "high", "query": "jianghuang 和 華法林"}
+{"case_id": "intval_0081", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "high", "query": "jiang huang 和 华 法林"}
+{"case_id": "intval_0085", "kind": "transposition", "level": "unknown", "signals": [], "gold": "high", "query": "qnicai 和 溴尼莫定"}
+{"case_id": "intval_0085", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "high", "query": "qin cai 和 溴莫 尼定"}
+{"case_id": "intval_0089", "kind": "transposition", "level": "unknown", "signals": [], "gold": "high", "query": "楂山 和 噻洛吗尔"}
+{"case_id": "intval_0089", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "high", "query": "山 楂 和 噻吗 洛尔"}
+{"case_id": "intval_0093", "kind": "transposition", "level": "unknown", "signals": [], "gold": "high", "query": "楂山 和 乙唑酰胺"}
+{"case_id": "intval_0093", "kind": "tradsimp", "level": "unknown", "signals": [], "gold": "high", "query": "山楂 和 乙醯唑胺"}
+{"case_id": "intval_0093", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "high", "query": "山 楂 和 乙酰 唑胺"}
+{"case_id": "intval_0097", "kind": "transposition", "level": "unknown", "signals": [], "gold": "high", "query": "楂山 和 拉前坦列素/噻吗洛尔"}
+{"case_id": "intval_0097", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "high", "query": "山 楂 和 拉坦前列素 /噻吗洛尔"}
+{"case_id": "intval_0101", "kind": "transposition", "level": "unknown", "signals": [], "gold": "high", "query": "楂山 和 卡洛替尔"}
+{"case_id": "intval_0101", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "high", "query": "山 楂 和 卡替 洛尔"}
+{"case_id": "intval_0105", "kind": "transposition", "level": "unknown", "signals": [], "gold": "medium", "query": "qnicai 和 卡洛替尔"}
+{"case_id": "intval_0105", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "medium", "query": "qin cai 和 卡替 洛尔"}
+{"case_id": "intval_0109", "kind": "transposition", "level": "unknown", "signals": [], "gold": "medium", "query": "lcvha 和 他莫克司"}
+{"case_id": "intval_0109", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "medium", "query": "lv cha 和 他克 莫司"}
+{"case_id": "intval_0113", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "hnogcha 和 乙唑酰胺"}
+{"case_id": "intval_0113", "kind": "tradsimp", "level": "unknown", "signals": [], "gold": "low", "query": "hongcha 和 乙醯唑胺"}
+{"case_id": "intval_0113", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "hon gcha 和 乙酰 唑胺"}
+{"case_id": "intval_0117", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "nnogcha 和 醋唑甲胺"}
+{"case_id": "intval_0117", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "non gcha 和 醋甲 唑胺"}
+{"case_id": "intval_0121", "kind": "transposition", "level": "unknown", "signals": [], "gold": "medium", "query": "ynixingye 和 达加比群"}
+{"case_id": "intval_0121", "kind": "tradsimp", "level": "unknown", "signals": [], "gold": "medium", "query": "yinxingye 和 達比加群"}
+{"case_id": "intval_0121", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "medium", "query": "yinx ingye 和 达比 加群"}
+{"case_id": "intval_0125", "kind": "transposition", "level": "unknown", "signals": [], "gold": "high", "query": "bbio 和 他莫克司"}
+{"case_id": "intval_0125", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "high", "query": "bi bo 和 他克 莫司"}
+{"case_id": "intval_0129", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "棘沙 和 拉前坦列素"}
+{"case_id": "intval_0129", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "沙 棘 和 拉坦 前列素"}
+{"case_id": "intval_0133", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "麻天 和 乙唑酰胺"}
+{"case_id": "intval_0133", "kind": "tradsimp", "level": "unknown", "signals": [], "gold": "low", "query": "天麻 和 乙醯唑胺"}
+{"case_id": "intval_0133", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "天 麻 和 乙酰 唑胺"}
+{"case_id": "intval_0137", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "果青 和 溴尼莫定"}
+{"case_id": "intval_0137", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "青 果 和 溴莫 尼定"}
+{"case_id": "intval_0141", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "黄地 和 乙唑酰胺"}
+{"case_id": "intval_0141", "kind": "tradsimp", "level": "unknown", "signals": [], "gold": "low", "query": "地黃 和 乙醯唑胺"}
+{"case_id": "intval_0141", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "地 黄 和 乙酰 唑胺"}
+{"case_id": "intval_0145", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "山萸茱 和 噻洛吗尔"}
+{"case_id": "intval_0145", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "山 茱萸 和 噻吗 洛尔"}
+{"case_id": "intval_0149", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "叶荷 和 溴尼莫定"}
+{"case_id": "intval_0149", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "荷 叶 和 溴莫 尼定"}
+{"case_id": "intval_0153", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "子莲 和 拉前坦列素"}
+{"case_id": "intval_0153", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "莲 子 和 拉坦 前列素"}
+{"case_id": "intval_0157", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "实芡 和 拉前坦列素"}
+{"case_id": "intval_0157", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "芡 实 和 拉坦 前列素"}
+{"case_id": "intval_0161", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "蓟小 和 乙唑酰胺"}
+{"case_id": "intval_0161", "kind": "tradsimp", "level": "unknown", "signals": [], "gold": "low", "query": "小蓟 和 乙醯唑胺"}
+{"case_id": "intval_0161", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "小 蓟 和 乙酰 唑胺"}
+{"case_id": "intval_0165", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "芪黄 和 溴尼莫定"}
+{"case_id": "intval_0165", "kind": "tradsimp", "level": "unknown", "signals": [], "gold": "low", "query": "黃芪 和 溴莫尼定"}
+{"case_id": "intval_0165", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "黄 芪 和 溴莫 尼定"}
+{"case_id": "intval_0169", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "柰山 和 溴尼莫定"}
+{"case_id": "intval_0169", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "山 柰 和 溴莫 尼定"}
+{"case_id": "intval_0173", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "马苋齿 和 乙唑酰胺"}
+{"case_id": "intval_0173", "kind": "tradsimp", "level": "unknown", "signals": [], "gold": "low", "query": "马齿苋 和 乙醯唑胺"}
+{"case_id": "intval_0173", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "马 齿苋 和 乙酰 唑胺"}
+{"case_id": "intval_0177", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "肉蔻豆 和 噻洛吗尔"}
+{"case_id": "intval_0177", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "肉 豆蔻 和 噻吗 洛尔"}
+{"case_id": "intval_0181", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "火仁麻 和 乙唑酰胺"}
+{"case_id": "intval_0181", "kind": "tradsimp", "level": "unknown", "signals": [], "gold": "low", "query": "火麻仁 和 乙醯唑胺"}
+{"case_id": "intval_0181", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "火 麻仁 和 乙酰 唑胺"}
+{"case_id": "intval_0185", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "胶阿 和 溴尼莫定"}
+{"case_id": "intval_0185", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "阿 胶 和 溴莫 尼定"}
+{"case_id": "intval_0189", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "蛎牡 和 溴尼莫定"}
+{"case_id": "intval_0189", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "牡 蛎 和 溴莫 尼定"}
+{"case_id": "intval_0193", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "冬麦 和 溴尼莫定"}
+{"case_id": "intval_0193", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "麦 冬 和 溴莫 尼定"}
+{"case_id": "intval_0197", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "花槐 和 拉前坦列素"}
+{"case_id": "intval_0197", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "槐 花 和 拉坦 前列素"}
+{"case_id": "intval_0201", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "蜜蜂 和 乙唑酰胺"}
+{"case_id": "intval_0201", "kind": "tradsimp", "level": "unknown", "signals": [], "gold": "low", "query": "蜂蜜 和 乙醯唑胺"}
+{"case_id": "intval_0201", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "蜂 蜜 和 乙酰 唑胺"}
+{"case_id": "intval_0205", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "橼香 和 噻洛吗尔"}
+{"case_id": "intval_0205", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "香 橼 和 噻吗 洛尔"}
+{"case_id": "intval_0209", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "白豆扁 和 乙唑酰胺"}
+{"case_id": "intval_0209", "kind": "tradsimp", "level": "unknown", "signals": [], "gold": "low", "query": "白扁豆 和 乙醯唑胺"}
+{"case_id": "intval_0209", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "白 扁豆 和 乙酰 唑胺"}
+{"case_id": "intval_0213", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "参党 和 溴尼莫定"}
+{"case_id": "intval_0213", "kind": "tradsimp", "level": "unknown", "signals": [], "gold": "low", "query": "党參 和 溴莫尼定"}
+{"case_id": "intval_0213", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "党 参 和 溴莫 尼定"}
+{"case_id": "intval_0217", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "hiehujiao 和 阿匹司林"}
+{"case_id": "intval_0217", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "heih ujiao 和 阿司 匹林"}
+{"case_id": "intval_0221", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "jui 和 阿匹司林"}
+{"case_id": "intval_0221", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "j iu 和 阿司 匹林"}
+{"case_id": "intval_0225", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "lcvha 和 华林法"}
+{"case_id": "intval_0225", "kind": "tradsimp", "level": "unknown", "signals": [], "gold": "low", "query": "lvcha 和 華法林"}
+{"case_id": "intval_0225", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "lv cha 和 华 法林"}
+{"case_id": "intval_0229", "kind": "transposition", "level": "unknown", "signals": [], "gold": "low", "query": "taincaigen 和 华林法"}
+{"case_id": "intval_0229", "kind": "tradsimp", "level": "unknown", "signals": [], "gold": "low", "query": "tiancaigen 和 華法林"}
+{"case_id": "intval_0229", "kind": "space_inject", "level": "unknown", "signals": [], "gold": "low", "query": "tianc aigen 和 华 法林"}

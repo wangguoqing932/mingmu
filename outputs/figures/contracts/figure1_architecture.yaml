@@ -23,7 +23,7 @@ panels:
     title: "Three-layer pipeline with a traceability contract"
     content: >-
       Query → normalization (133 × 62 registries; UNKNOWN for unregistered entities) →
-      deterministic rule engine (16 rules, 38 citations, owns the grade) → risk-guided
+      deterministic rule engine (16 rules, 41 citations, owns the grade) → risk-guided
       retrieval (evidence store + LightRAG knowledge graph) → LLM arbiter (±1 corridor,
       escalation floor) → structured report carrying rule IDs, evidence chunks and the
       arbitration chain.

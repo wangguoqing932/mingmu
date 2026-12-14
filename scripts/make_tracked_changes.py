@@ -51,12 +51,12 @@ from docx.oxml.ns import qn
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 R = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
 
-AUTHOR = "Mingmu authors"
-DATE = "2026-12-08T00:00:00Z"
+AUTHOR = "Mingmu revision"
+DATE = "2026-12-10T00:00:00Z"
 REV_ID_BASE = 1000
 
 _ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OLD = Path(r"D:\mingmu_upload\manuscript_en_polished.docx")
+DEFAULT_OLD = _ROOT / "outputs" / "paper" / "manuscript_en_polished.docx"
 DEFAULT_NEW = _ROOT / "outputs" / "paper" / "manuscript_en_formatted.docx"
 DEFAULT_OUT = _ROOT / "outputs" / "paper" / "manuscript_en_tracked_changes.docx"
 
@@ -352,6 +352,22 @@ def table_key(tbl_el) -> str:
     return "\x00TBL\x00%d\x00%s" % (len(rows), first)
 
 
+def table_header_text(tbl_el) -> str:
+    """Header-row text, used to pair renumbered tables in a replace region.
+
+    A table's number lives in the caption paragraph, not in the table object, so
+    renumbering (DEDUPE-17) changes table order without changing the table itself.
+    Pairing by position would then delete and re-insert whole tables; pairing by
+    header text keeps the cell-level diff and the row-level revisions.  All w:t
+    descendants are read so the helper also works before inserted runs are
+    unwrapped from their w:ins wrappers.
+    """
+    rows = tbl_el.findall(W + "tr")
+    if not rows:
+        return ""
+    return norm_text(" ".join(t.text or "" for t in rows[0].iter(W + "t")))
+
+
 def cell_text(tc_el) -> str:
     return norm_text(" ".join(para_text(p) for p in tc_el.findall(W + "p")))
 
@@ -450,6 +466,10 @@ class Generator:
         self.new = new_blocks
         self.rev = RevFactory()
         self.out = []          # ordered list of elements for the NEW body
+        # Deleted-table output element -> pristine OLD table element.  The emitted
+        # deletion copy has its runs wrapped in w:del, so it is unusable as the OLD
+        # side of a later cell-level diff; the original block element is not.
+        self.deleted_table_originals = {}
         self.stats = {
             "para_equal": 0, "para_modified": 0, "para_inserted": 0,
             "para_deleted": 0, "blocks_insert_skipped_unsafe": 0,
@@ -510,7 +530,9 @@ class Generator:
         if has_external_refs(self.old.els[oi]):
             self.stats["blocks_delete_skipped_unsafe"] += 1
             return
-        self.out.append(make_deleted_table(self.old.els[oi], self.rev))
+        deleted = make_deleted_table(self.old.els[oi], self.rev)
+        self.deleted_table_originals[id(deleted)] = self.old.els[oi]
+        self.out.append(deleted)
         self.stats["tables_deleted"] += 1
 
     def emit_table_pair(self, oi, nj):
@@ -548,7 +570,71 @@ class Generator:
                         self.emit_table_inserted(nj)
             else:  # replace: pair tables with tables, paragraphs with paragraphs
                 self.handle_replace(i1, i2, j1, j2)
+        self.pair_orphan_tables()
         return self.out
+
+    def pair_orphan_tables(self):
+        """Pair a whole-table delete with a whole-table insert of the same table.
+
+        SequenceMatcher can split a renumbered table into a delete opcode and an
+        insert opcode when the row count changes as well (DEDUPE-17).  Treating
+        that as a deleted table plus an inserted table is technically correct but
+        loses every cell-level revision and bloats the tracked document.  Pair
+        the orphans by header text and re-run the cell diff on the pristine OLD
+        table element, keeping genuine deletions (e.g. the 39-row citation table
+        that exists only in the 10-28 version) untouched.
+        """
+        def all_rows_marked(tbl_el, kind: str) -> bool:
+            rows = tbl_el.findall(W + "tr")
+            return bool(rows) and all(
+                row.find(W + "trPr") is not None
+                and row.find(W + "trPr").find(W + kind) is not None
+                for row in rows
+            )
+
+        def unwrap_insertions(tbl_el) -> None:
+            for ins in list(tbl_el.iter(W + "ins")):
+                parent = ins.getparent()
+                idx = list(parent).index(ins)
+                for child in list(ins):
+                    parent.insert(idx, child)
+                    idx += 1
+                parent.remove(ins)
+
+        tables = [el for el in self.out if el.tag == W + "tbl"]
+        deleted = [el for el in tables if all_rows_marked(el, "del")]
+        inserted = [el for el in tables if all_rows_marked(el, "ins")]
+        if not deleted or not inserted:
+            return
+
+        cand = []
+        for d in deleted:
+            old_el = self.deleted_table_originals.get(id(d), d)
+            a = table_header_text(old_el).split()
+            for n in inserted:
+                b = table_header_text(n).split()
+                if not a or not b:
+                    continue
+                r = difflib.SequenceMatcher(None, a, b).ratio()
+                if r >= 0.6:
+                    cand.append((r, d, n))
+        cand.sort(key=lambda item: item[0], reverse=True)
+
+        used_d, used_n = set(), set()
+        for _r, d, n in cand:
+            if id(d) in used_d or id(n) in used_n:
+                continue
+            used_d.add(id(d))
+            used_n.add(id(n))
+            unwrap_insertions(n)
+            old_el = self.deleted_table_originals.get(id(d), d)
+            self.out.remove(d)
+            if diff_tables(old_el, n, self.rev, self.stats):
+                self.stats["tables_diffed"] += 1
+            else:
+                self.stats["tables_equal"] += 1
+            self.stats["tables_deleted"] -= 1
+            self.stats["tables_inserted"] -= 1
 
     def pair_paragraphs(self, old_ps, new_ps):
         """Pair OLD and NEW paragraph indices inside a replace region.
@@ -582,13 +668,35 @@ class Generator:
         old, new = self.old, self.new
         old_idx = list(range(i1, i2))
         new_idx = list(range(j1, j2))
-        # pair tables with tables in order
+        # Pair tables by header similarity, not by position: DEDUPE-17 renumbers
+        # and reorders the appended tables, while the table objects themselves stay
+        # the same. Position pairing would turn a renumbered table into a wholesale
+        # delete + insert and lose the cell-level revision marks.
         old_tbls = [i for i in old_idx if old.kinds[i] == "tbl"]
         new_tbls = [j for j in new_idx if new.kinds[j] == "tbl"]
-        npairs = min(len(old_tbls), len(new_tbls))
-        table_pairs = dict(zip(new_tbls[:npairs], old_tbls[:npairs]))
-        deleted_tbls = old_tbls[npairs:]
-        inserted_tbls = new_tbls[npairs:]
+        cand = []
+        for oi in old_tbls:
+            for nj in new_tbls:
+                a = table_header_text(old.els[oi]).split()
+                b = table_header_text(new.els[nj]).split()
+                if not a or not b:
+                    continue
+                r = difflib.SequenceMatcher(None, a, b).ratio()
+                # Identical headers are always a pair; otherwise require a clear
+                # lexical overlap so an unrelated table is not diffed against this one.
+                if r >= 0.6:
+                    cand.append((r, oi, nj))
+        cand.sort(reverse=True)
+        used_o, used_n = set(), set()
+        table_pairs = {}
+        for _r, oi, nj in cand:
+            if oi in used_o or nj in used_n:
+                continue
+            used_o.add(oi)
+            used_n.add(nj)
+            table_pairs[nj] = oi
+        deleted_tbls = [i for i in old_tbls if i not in used_o]
+        inserted_tbls = [j for j in new_tbls if j not in used_n]
         old_ps = [i for i in old_idx if old.kinds[i] == "p"]
         new_ps = [j for j in new_idx if new.kinds[j] == "p"]
         sim = self.pair_paragraphs(old_ps, new_ps)
@@ -642,6 +750,17 @@ def assemble_body(new_doc, out_elements):
 # main
 # --------------------------------------------------------------------------
 
+def color_revisions(doc):
+    """Colour every insertion and deletion red: changed text is visible at a glance."""
+    body = doc.element.body
+    for kind in ("ins", "del"):
+        for el in body.iter(W + kind):
+            for r in el.iter(W + "r"):
+                rpr = r.get_or_add_rPr()
+                color = rpr.get_or_add_color()
+                color.set(W + "val", "FF0000")
+
+
 def main(argv):
     paths = argv[1:]
     if len(paths) == 0:
@@ -652,6 +771,14 @@ def main(argv):
         print(__doc__)
         return 2
 
+    for label, p in (("old", old_p), ("new", new_p)):
+        if not p.is_file():
+            print(f"[make_tracked_changes] ERROR: {label} document not found: {p}",
+                  file=sys.stderr)
+            print("[make_tracked_changes] pass <old.docx> <new.docx> <out.docx>, or place "
+                  "the baseline at outputs/paper/manuscript_en_polished.docx", file=sys.stderr)
+            return 2
+
     old_doc = Document(str(old_p))
     new_doc = Document(str(new_p))
 
@@ -661,6 +788,7 @@ def main(argv):
     gen = Generator(old_blocks, new_blocks)
     out_elements = gen.run()
     assemble_body(new_doc, out_elements)
+    color_revisions(new_doc)
     new_doc.save(str(out_p))
 
     # counts from the file actually written

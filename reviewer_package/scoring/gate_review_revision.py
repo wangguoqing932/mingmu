@@ -20,7 +20,10 @@ import re
 import sys
 from pathlib import Path
 
-sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", line_buffering=True)
+# errors="replace"：管道/重定向下遇到不可编码字符时退化为替换符，
+# 不让 print 抛 UnicodeEncodeError/OSError 而吞掉 PASS/SUMMARY（BUILD-ERR-01）。
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8",
+                              errors="replace", line_buffering=True)
 
 ROOT = Path(".").resolve()
 MS_PATH = "outputs/paper/manuscript.en.md"
@@ -134,9 +137,9 @@ def main() -> int:
         RES_PATH,
     )
     check(
-        "Table 4 row count reconciled",
+        "Table 5 row count reconciled",
         "30" in ms and re.search(r"29 (intval|internal)", body) is not None,
-        "must reconcile Table 4's 30 rows with the 29 internal-test discordances",
+        "must reconcile Table 5's 30 rows with the 29 internal-test discordances",
         RES_PATH,
     )
     check(
@@ -189,6 +192,8 @@ def main() -> int:
         ("beats every baseline", FIG_PATH, "unsupported comparative claim"),
         ("validated cohort", MS_PATH, "no validated cohort exists"),
         ("no prior system", ASM_PATH, "prior HDI decision support systems are cited; narrow the claim"),
+        ("keeps it safe", MS_PATH, "safety claim in the abstract conclusions; scope-gating is a design behaviour, not safety evidence"),
+        ("graded 7/7 correctly", MS_PATH, "the provisional reference is not ground truth; say concordant/matched"),
     ]:
         occurrences = [m.start() for m in re.finditer(re.escape(phrase), body_n)]
         unqualified = []
@@ -216,12 +221,17 @@ def main() -> int:
         ("provisional", MET_PATH, "reference standard is provisional"),
         ("food-disease", MET_PATH, "R3-M6: distinguish IOP-physiology rules from FDI"),
         ("ophthalmology-specialised", INT_PATH, "R3-M18: narrowed novelty claim"),
-        ("lexicomp", DIS_PATH, "R3-M17: name the commercial resources that could not be compared"),
+        ("coverage", DIS_PATH, "R3-M17: the commercial comparison is described as a coverage check with no superiority claim"),
         ("reviewer package", MS_PATH, "R2-7/R3-M19: point to the frozen artefacts"),
         ("unevaluated", RES_PATH, "R2-4: an un-flagged pair is unevaluated, not low-risk"),
         ("absence of", RES_PATH, "R3-M8: label absence is not evidence of absence"),
     ]:
-        check(f"required: {phrase!r}", phrase in body_n, why, where)
+        ok = phrase in body_n
+        if phrase == "unevaluated":
+            # Code/report wording uses "NOT EVALUATED (no rule fired / not evaluated)";
+            # accept the spaced form for the same R2-4 semantic.
+            ok = ok or "not evaluated" in body_n
+        check(f"required: {phrase!r}", ok, why, where)
 
     # ================================================== D. coverage of reviewer asks
     check("title says preliminary", "preliminary" in first_line, "R3-minor1", ASM_PATH)
@@ -245,9 +255,9 @@ def main() -> int:
     )
     check(
         "introduction cites added FDI/HDI literature",
-        sum(1 for n in ("Muylle et al., 2021", "van der Sijs et al., 2006", "Bates et al., 2003",
-                       "Kawamoto et al., 2005", "Sutton et al., 2020") if n in ms) >= 3,
-        "R3-minor3: at least three new verified citations (Harvard author-year in text)",
+        sum(1 for n in ("Muylle KM", "van der Sijs H", "Bates DW",
+                       "Kawamoto K", "Sutton RT") if n in ms) >= 3,
+        "R3-minor3: at least three added references present in the numbered reference list",
         INT_PATH,
     )
     check(
@@ -279,6 +289,24 @@ def main() -> int:
         "deployable default" in body or "default configuration" in body,
         "R3-M10: the rule-only configuration must be named as the deployable default",
         DIS_PATH,
+    )
+    check(
+        "strict-independent external subset reported",
+        "19/20" in ms and "4/4" in ms and "0.510" in ms,
+        "exclude the remediation case and the two qualified references: 4 cases, 19/20 predictions, 4/4 majority, Wilson 0.510-1.000",
+        RES_PATH,
+    )
+    check(
+        "shipped configuration defaults to rule-only",
+        "opt-in" in body and "use_llm_arbiter: bool = False" in text("src/mingmu_agent/safety_agent.py"),
+        "R3-M10: SafetyAgentConfig must default to use_llm_arbiter=False and the text must say the arbiter is opt-in",
+        DIS_PATH,
+    )
+    check(
+        "demo toggle defaults to rule-only",
+        'value=False' in text("app/streamlit_app.py") and "启用 LLM 仲裁（opt-in）" in text("app/streamlit_app.py"),
+        "R3-M10: Streamlit toggle must default off",
+        "app/streamlit_app.py",
     )
     check(
         "ethics basis stated",
@@ -323,6 +351,83 @@ def main() -> int:
         "R1-12: limitations must be surfaced beside the results that depend on them",
         RES_PATH,
     )
+    check(
+        "development-set overlap disclosed",
+        "89 of 233" in ms and "15 of the 31" in ms and "applied without leakage" not in ms,
+        "dev overlap: 89/233 internal cases and 15/31 external items; remove any 'without leakage' claim",
+        RES_PATH,
+    )
+    check(
+        "calibration overlap ECE reported",
+        "0.453 to 0.129" in ms and "0.819 to 0.053" in ms,
+        "overlap-stratified calibration ECE (0.453->0.129; 0.819->0.053)",
+        RES_PATH,
+    )
+    check(
+        "upgrade-only counterfactual reported",
+        "154/155" in ms and "210/233" in ms and "not an evaluated configuration" in ms,
+        "post-hoc upgrade-only policy simulation must be labelled as such",
+        RES_PATH,
+    )
+    check(
+        "route-mismatch sensitivity quantified",
+        "192/213" in ms,
+        "exclude 20 topical-CAI route-mismatch vignettes: 192/213 (0.901)",
+        RES_PATH,
+    )
+    check(
+        "external rule coverage stated",
+        "7 of the 16 rules" in ms,
+        "the 31 external items exercise 7 of 16 rules; strict-independent four exercise two",
+        RES_PATH,
+    )
+    check(
+        "patient-factor coverage limitation stated",
+        "long-term anticoagulation, diabetes and renal impairment appear in no evaluation layer" in ms,
+        "patient-factor escalation is exercised only for age >=65",
+        DIS_PATH,
+    )
+    check(
+        "clinician HIGH-reference wording corrected",
+        "five of seven MEDIUM or LOW" not in ms and "Six of the seven carry a HIGH reference" in ms,
+        "7 literature items contain 6 HIGH references, not 7; 16/18 judgements below HIGH",
+        RES_PATH,
+    )
+    check(
+        "annotator graded-7 kappa reported",
+        "−0.24" in ms or "-0.24" in ms,
+        "annotator agreement on the seven graded items: 4/7 exact, kappa -0.24",
+        RES_PATH,
+    )
+    check(
+        "reference-reset sensitivity reported",
+        "217/233" in ms,
+        "resetting the 17 reference-construction artefacts to rule output: 217/233 (0.931)",
+        RES_PATH,
+    )
+    # R2-8: counts stated in the text must match the tables they point at.
+    # Table 4 lists seven configurations; Table 3 lists five reference kinds.
+    n_config = len([l for l in text(f"{TAB_PATH}/table6_performance.md").splitlines()
+                    if l.startswith("|") and "---" not in l]) - 1
+    check(
+        "text's configuration count matches Table 4",
+        "Seven configurations" in ms and "Six configurations" not in ms and n_config == 7,
+        f"Table 4 lists {n_config} configuration rows; the text must say seven",
+        RES_PATH,
+    )
+    t3_kinds = set()
+    for l in text(f"{TAB_PATH}/table3_validation.md").splitlines():
+        if l.startswith("|") and "---" not in l:
+            cols = [c.strip() for c in l.strip("|").split("|")]
+            if len(cols) >= 4 and cols[0] != "Layer":
+                t3_kinds.add(cols[3])
+    check(
+        "text's reference-kind count matches Table 3",
+        "Five reference kinds" in ms and "Four reference kinds" not in ms
+        and len(t3_kinds) == 5,
+        f"Table 3 lists {len(t3_kinds)} reference kinds; the text must say five",
+        MET_PATH,
+    )
 
     # ================================================== E. supplement + package
     for rel, why in [
@@ -350,12 +455,12 @@ def main() -> int:
         "docs/manuscript_supplementary/table_S2_rule_evidence_map.md",
     )
     check(
-        "S2 flags the green-tea rule as indirect",
+        "S2 anchors the green-tea rule on human evidence",
         "green_tea_juice_pgp_oatp" in s2
-        and re.search(
-            r"green_tea_juice_pgp_oatp[^\n]*(grade\s*d|indirect|murine)", s2.lower()
-        ) is not None,
-        "R2-1: the green-tea rule's evidence must be graded indirect/murine-cell",
+        and re.search(r"green_tea_juice_pgp_oatp[^\n]*grade\s*b", s2.lower()) is not None
+        and "19629461" in s2
+        and "42226872" in s2,
+        "R2-1: the green-tea rule must cite the human records and carry grade B",
         "docs/manuscript_supplementary/table_S2_rule_evidence_map.md",
     )
     check(
@@ -408,10 +513,9 @@ def main() -> int:
 
     # ================================================== F. tables carry provenance
     t3 = text(f"{TAB_PATH}/table3_validation.md").lower()
-    t5 = text(f"{TAB_PATH}/table5_performance.md").lower()
-    t6 = text(f"{TAB_PATH}/table6_ablation.md").lower()
+    t6_perf = text(f"{TAB_PATH}/table6_performance.md").lower()
     t2 = text(f"{TAB_PATH}/table2_rules.md").lower()
-    t4 = text(f"{TAB_PATH}/table4_failure_root_cause.md").lower()
+    t7 = text(f"{TAB_PATH}/table7_failure_root_cause.md").lower()
     check(
         "Table 3 carries reference provenance",
         "provenance" in t3 and "catalogue-derived" in t3,
@@ -425,22 +529,22 @@ def main() -> int:
         f"{TAB_PATH}/table3_validation.md",
     )
     check(
-        "Table 5 marks reference provenance per layer",
-        "catalogue-derived" in t5 and "not externally verified" in t5,
+        "Table 4 marks reference provenance per layer",
+        "catalogue-derived" in t6_perf and "not externally verified" in t6_perf,
         "R1-3",
-        f"{TAB_PATH}/table5_performance.md",
+        f"{TAB_PATH}/table6_performance.md",
     )
     check(
-        "Table 6 framed as conformance not efficacy",
-        "conformance" in t6 and "comparative" in t6,
+        "Table 4 framed as conformance not efficacy",
+        "conformance" in t6_perf and "comparative" in t6_perf,
         "R2-6",
-        f"{TAB_PATH}/table6_ablation.md",
+        f"{TAB_PATH}/table6_performance.md",
     )
     check(
-        "Table 4 states 30 = 29 + 1",
-        "30" in t4 and "29" in t4,
+        "Table 5 states 30 = 29 + 1",
+        "30" in t7 and "29" in t7,
         "R2-8",
-        f"{TAB_PATH}/table4_failure_root_cause.md",
+        f"{TAB_PATH}/table7_failure_root_cause.md",
     )
     check(
         "Table 2 classifies interaction type",
@@ -459,13 +563,13 @@ def main() -> int:
     legends = text(FIG_PATH)
     check(
         "legends open with Figure 1..5 in order",
-        all(f"**Figure {i}." in legends for i in range(1, 6)),
+        all(f"**Figure {i}." in legends for i in range(1, 7)),
         "R2-8: each legend must open with its number",
         FIG_PATH,
     )
     check(
         "legends carry the file mapping",
-        "figure1_" in legends and "figure5_" in legends,
+        "figure1_" in legends and "figure6_" in legends,
         "R2-8: map each legend to its file",
         FIG_PATH,
     )
@@ -503,6 +607,20 @@ def main() -> int:
         "0.773", "0.995", "0.908", "0.485", "0.892", "0.946",
         "0.857", "0.935", "0.839", "0.806", "0.903", "0.958", "0.792", "0.917",
         "0.680", "0.082", "0.458", "0.457",
+        # 0.023: McNemar p = 0.0227 for rule_only vs rule+LLM on the in-scope set
+        # (outputs/matched_information_arms.json), rounded to 0.023 in §3.4.
+        "0.023",
+        # strict-independent subset (4 cases, dropping the remediation case and the two
+        # qualified references): 19/20 predictions = 0.950; Wilson lower bound 0.510.
+        # Recomputed by scripts/audit_claims_vs_artifacts.py from
+        # outputs/inscope31_full_multirun.jsonl and CANONICAL_NUMBERS.json.
+        "0.950", "0.510",
+        # extension analyses (2026-12-14), outputs/extension_analyses.json (rounded to
+        # three decimals in the text; the JSON stores four):
+        # calibration overlap/non-overlap, route mismatch, coverage, reference reset,
+        # upgrade-only policy and clinician HIGH-reference counts.
+        "0.053", "0.819", "0.880", "0.885", "0.886", "0.894", "0.901", "0.971",
+        "0.129", "0.0528", "0.453", "0.8194", "0.9935", "0.987", "0.0395",
     }
     unknown = {n for n in re.findall(r"\b0\.\d{3}\b", ms)
                if n not in attested and n not in historical}

@@ -1,6 +1,7 @@
-dataset,n
-dev,321
-intval,233
-negval,186
-layer1,115
-inscope,31
+layer,count
+development,321
+internal_consistency,233
+negative_control,186
+out_of_scope,115
+external_literature,7
+external_registry_scope,24

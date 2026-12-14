@@ -132,9 +132,11 @@ def main() -> int:
     }
     print(f"[layer1] 内容效度: {n_content}/{len(l1)} = {result['arms']['layer1_content_validity']['rate']}")
 
-    result["honest_labels"] = ("LLM-LLM agreement is NOT expert validation; same underlying model family "
-                               "(independent protocol). Purpose: strengthen the literature-derived reference "
-                               "standard via dual independent extraction.")
+    result["honest_labels"] = ("LLM-LLM agreement is NOT expert validation; the annotator is "
+                               "documented as GLM-5.3-flash, but the arbiter endpoint is not recorded, "
+                               "so annotator–arbiter model independence cannot be assumed (project "
+                               "record, unverified; S7). Purpose: strengthen the literature-derived "
+                               "reference standard via dual independent extraction.")
     OUT_RESULT.write_text(
         json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"[write] {OUT_RESULT.name}")

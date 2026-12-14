@@ -1,0 +1,279 @@
+{
+  "config": {
+    "seeds": [
+      42,
+      123,
+      456,
+      789,
+      1024
+    ],
+    "datasets": [
+      "intval",
+      "inscope"
+    ],
+    "rules_path": "configs/rules.yaml",
+    "rules_sha256_16": "aea7e227bc0e57e4",
+    "eval_rules_sha256_16": "9ea0bd41e94bfe49",
+    "reuse": "kg_only=lightrag, llm_only=pure_llm, full=full_system. intval kg_only/llm_only: 2026-10-08/09 v2.1 baseline rows of baseline_predictions.jsonl, produced under the v2.1 rules snapshot 7d4e9406 (NOT eval_rules_sha256_16); inscope kg_only/llm_only: 2026-10-22 rows of inscope31_baselines.jsonl, produced under eval_rules_sha256_16; full (both datasets): 2026-10-22 full_system rows of baseline_predictions.jsonl under eval_rules_sha256_16; rule_only/rule_kg/rule_llm: 2026-12-11 replay under rules_sha256_16 (the delivered file this run names). Only the replay and the inscope/full rows share a rule form; the intval reuse arms do not.",
+    "baseline_rules_sha256_16": "7d4e9406cb2b9362",
+    "provenance_by_arm": {
+      "rule_only": {
+        "source": "reviewer_package/predictions/ablation_predictions.jsonl",
+        "run_date": "2026-12-11",
+        "rules_sha256_16": "aea7e227bc0e57e4",
+        "deterministic": true,
+        "llm_arbiter": false
+      },
+      "rule_kg": {
+        "source": "reviewer_package/predictions/ablation_predictions.jsonl",
+        "run_date": "2026-12-11",
+        "rules_sha256_16": "aea7e227bc0e57e4",
+        "deterministic": true,
+        "llm_arbiter": false
+      },
+      "rule_llm": {
+        "source": "reviewer_package/predictions/ablation_predictions.jsonl",
+        "run_date": "2026-12-11",
+        "rules_sha256_16": "aea7e227bc0e57e4",
+        "deterministic": false,
+        "llm_arbiter": true,
+        "note": "LLM-arbiter arm, not bit-reproducible; these frozen rows predate the llm_role field"
+      },
+      "kg_only": {
+        "intval": {
+          "source": "outputs/baseline_predictions.jsonl",
+          "run_date": "2026-10-08/09",
+          "rules_sha256_16": "7d4e9406cb2b9362"
+        },
+        "inscope": {
+          "source": "outputs/inscope31_baselines.jsonl",
+          "run_date": "2026-10-22",
+          "rules_sha256_16": "9ea0bd41e94bfe49"
+        }
+      },
+      "llm_only": {
+        "intval": {
+          "source": "outputs/baseline_predictions.jsonl",
+          "run_date": "2026-10-08/09",
+          "rules_sha256_16": "7d4e9406cb2b9362"
+        },
+        "inscope": {
+          "source": "outputs/inscope31_baselines.jsonl",
+          "run_date": "2026-10-22",
+          "rules_sha256_16": "9ea0bd41e94bfe49"
+        }
+      },
+      "full": {
+        "intval": {
+          "source": "outputs/baseline_predictions.jsonl",
+          "run_date": "2026-10-22",
+          "rules_sha256_16": "9ea0bd41e94bfe49"
+        },
+        "inscope": {
+          "source": "outputs/baseline_predictions.jsonl",
+          "run_date": "2026-10-22",
+          "rules_sha256_16": "9ea0bd41e94bfe49"
+        }
+      }
+    },
+    "kg_evidence": {
+      "rule_kg_rows": 1320,
+      "n_kg_ge1": 1320,
+      "mean_n_kg": 2.0
+    }
+  },
+  "by_config": {
+    "rule_only": {
+      "intval": {
+        "n": 1165,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 235,
+          "medium": 300,
+          "low": 630,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.927,
+        "high_sensitivity": 0.887,
+        "under_warning_rate": 0.047
+      },
+      "inscope": {
+        "n": 155,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 65,
+          "medium": 90,
+          "low": 0,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.935,
+        "high_sensitivity": 0.867,
+        "under_warning_rate": 0.065
+      }
+    },
+    "rule_kg": {
+      "intval": {
+        "n": 1165,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 235,
+          "medium": 300,
+          "low": 630,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.927,
+        "high_sensitivity": 0.887,
+        "under_warning_rate": 0.047
+      },
+      "inscope": {
+        "n": 155,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 65,
+          "medium": 90,
+          "low": 0,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.935,
+        "high_sensitivity": 0.867,
+        "under_warning_rate": 0.065
+      }
+    },
+    "rule_llm": {
+      "intval": {
+        "n": 1165,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 232,
+          "medium": 311,
+          "low": 622,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.904,
+        "high_sensitivity": 0.853,
+        "under_warning_rate": 0.057
+      },
+      "inscope": {
+        "n": 155,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 62,
+          "medium": 84,
+          "low": 9,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.858,
+        "high_sensitivity": 0.827,
+        "under_warning_rate": 0.142
+      }
+    },
+    "kg_only": {
+      "intval": {
+        "n": 1165,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 140,
+          "medium": 71,
+          "low": 64,
+          "unknown": 890,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.127,
+        "high_sensitivity": 0.377,
+        "under_warning_rate": 0.833
+      },
+      "inscope": {
+        "n": 155,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 63,
+          "medium": 12,
+          "low": 14,
+          "unknown": 66,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.432,
+        "high_sensitivity": 0.84,
+        "under_warning_rate": 0.568
+      }
+    },
+    "llm_only": {
+      "intval": {
+        "n": 1165,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 83,
+          "medium": 182,
+          "low": 867,
+          "unknown": 33,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.518,
+        "high_sensitivity": 0.136,
+        "under_warning_rate": 0.397
+      },
+      "inscope": {
+        "n": 155,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 35,
+          "medium": 38,
+          "low": 82,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.232,
+        "high_sensitivity": 0.467,
+        "under_warning_rate": 0.768
+      }
+    },
+    "full": {
+      "intval": {
+        "n": 1165,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 228,
+          "medium": 334,
+          "low": 603,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.862,
+        "high_sensitivity": 0.811,
+        "under_warning_rate": 0.071
+      },
+      "inscope": {
+        "n": 155,
+        "semantics": "graded",
+        "level_distribution": {
+          "high": 68,
+          "medium": 76,
+          "low": 11,
+          "unknown": 0,
+          "error": 0
+        },
+        "error_rate": 0.0,
+        "accuracy": 0.884,
+        "high_sensitivity": 0.907,
+        "under_warning_rate": 0.116
+      }
+    }
+  }
+}

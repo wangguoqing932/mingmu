@@ -15,6 +15,11 @@ LEVEL_LABELS: dict[RiskLevel, str] = {
     RiskLevel.UNKNOWN: "证据不足 — 建议关注后续研究并随访",
 }
 
+# 在册但规则库无信号的组合：内部 risk_level 仍是 LOW（risk_rules.assess 的
+# 无信号默认值），但报告必须显示为「未评估」而不是「低风险—未见显著相互作用」，
+# 否则会把「没有规则覆盖」伪装成「已评估且安全」（METHODS-01）。
+NO_RULE_LABEL = "未评估 — 未触发任何规则（no rule fired / not evaluated）"
+
 _DISCLAIMER = (
     "本报告为说明书/指南/文献证据的可解释筛查输出，仅供临床决策支持，"
     "不构成诊疗建议；最终判断由临床医生做出。"
@@ -41,7 +46,8 @@ def build_report(
     registered: tuple[bool, bool] = (True, True),
 ) -> str:
     """组装 markdown 筛查报告。registered=(A是否在册, B是否在册)。"""
-    level_label = LEVEL_LABELS[assessment.risk_level]
+    no_rule_fired = all(registered) and not assessment.signals
+    level_label = NO_RULE_LABEL if no_rule_fired else LEVEL_LABELS[assessment.risk_level]
     factors = "、".join(patient_factors) if patient_factors else "无"
 
     lines: list[str] = []
@@ -55,10 +61,20 @@ def build_report(
             f"- ⚠️ **范围外条目**: {'、'.join(off)}不在明目注册表中——"
             "本报告仅基于通用机制库给出保守参考，**不能视为「无相互作用」的结论**，请以说明书与医生意见为准。"
         )
-    lines.append(
-        f"- **综合风险**: **{assessment.risk_level.value.upper()}**（{level_label}）"
-        f" · 置信度 **{assessment.confidence_score:.0%}**"
-    )
+    if no_rule_fired:
+        lines.append(
+            f"- **综合风险**: **NOT EVALUATED** — {level_label}；"
+            f"内部 risk_level=LOW, 置信度 **{assessment.confidence_score:.0%}**"
+        )
+        lines.append(
+            "- **评估状态**: 规则库未覆盖该组合，不能解读为「无相互作用」；"
+            "请以说明书与临床判断为准。"
+        )
+    else:
+        lines.append(
+            f"- **综合风险**: **{assessment.risk_level.value.upper()}**（{level_label}）"
+            f" · 置信度 **{assessment.confidence_score:.0%}**"
+        )
     if arbiter_note:
         lines.append(f"- **LLM 仲裁**: {arbiter_note}")
     lines.append("")
@@ -66,7 +82,8 @@ def build_report(
     # ── 触发规则 ──
     lines.append(f"## 触发规则（{len(assessment.signals)} 条）")
     if not assessment.signals:
-        lines.append("未触发任何规则：当前规则库在该食物×药物组合上无可识别的相互作用机制。")
+        lines.append("未触发任何规则（no rule fired）：该组合未进入规则评估（not evaluated），"
+                     "不等于「无相互作用」。")
     else:
         order = {"high": 0, "medium": 1, "low": 2, "unknown": 3}
         for sig in sorted(assessment.signals, key=lambda s: order.get(s.risk_level.value, 9)):

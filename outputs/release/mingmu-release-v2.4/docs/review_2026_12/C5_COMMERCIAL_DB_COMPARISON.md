@@ -2,8 +2,8 @@
 
 > 检索日期：2026-12-08 / 09
 > 数据库：Micromedex 2.0（Merative），Drug Interactions 模块
-> 原始查询记录：`data_collection/micromedex_raw/queries_2026-12-08.jsonl`
-> 逐条结果表：`data_collection/C5_commercial_db_query_sheet_filled.csv`（31 行）
+> 原始查询记录：`docs/review_2026_12/data_collection/micromedex_raw/queries_2026-12-08.jsonl`
+> 逐条结果表：`docs/review_2026_12/data_collection/C5_commercial_db_query_sheet_filled.csv`（31 行）
 
 ---
 
@@ -21,13 +21,25 @@
 |---|---|---|
 | concordant | 2 | 双方都收录且方向一致 |
 | concordant_lower_tier | 1 | 方向一致，但 Micromedex 分级低一档 |
-| discordant | 6 | 双方都收录、我方有判级，Micromedex 无该组合记录 |
+| pair_absent_both_entities（Pair absent though both entities exist，覆盖缺失） | 6 | 双方实体在 Micromedex 中均可解析，但该具体组合无记录；属覆盖缺失，不计为不一致 |
 | discordant_by_lexicon_gap | 5 | 食物/草药在 Micromedex 词表中不存在 |
 | discordant_by_route_gap | 15 | 该药在 Micromedex 中**没有任何** food 相互作用条目 |
 | not_comparable | 2 | 条目完全缺失（枸杞） |
 
-**真正可做一致性统计的只有 9 对**（双方条目都存在且都可判定）：
-一致 3/9（其中 1 对分级更低）——即 **3/9 agreement, 2 exact + 1 same-direction-lower-tier**。
+**分级口径（先声明，再比较）。** Micromedex 的 Severity 只有 Major / Moderate / Minor 三档；
+本文只作序数对应 **Major → HIGH、Moderate → MEDIUM、Minor → LOW**，不把两套分级当作等同：
+Micromedex 的 Major 有其自己的定义，严重度与证据质量分轴，Mingmu 的 HIGH 也不是它的翻译。
+比较所用的 Mingmu 级别是**病例级五轮多数**（`outputs/inscope31_full_multirun.jsonl` 的
+`predicted_level`）；若改用确定性规则层（`level_before_arbiter`），ginkgo–warfarin 与
+grapefruit–tacrolimus 在仲裁前为 MEDIUM，“两对分级相同”的读法就不成立（按规则层反而是
+Micromedex 高一级，只有 ginger–rivaroxaban 仍低一级）。31 行中无 Minor 记录，故本表实际
+只用到 Major/Moderate 两档。
+
+**可做一致性统计的只有 Micromedex 有记录的 3 对（3 行；query_no 2、3、5）**：
+一致 **3/3**（病例级多数口径下 2 对方向与分级相同，1 对方向一致但 Micromedex 分级低一档；
+规则层口径见上）。
+另有 5 对（6 行；姜 × 华法林同时出现在文献病例与登记范围两个子集）双方实体均可解析、
+但 Micromedex 无该组合记录，属**覆盖缺失，不计入分母**。
 
 ## 3　三个必须写进方法学的事实
 
@@ -75,22 +87,35 @@
 ## 4　可以直接写进稿件的句子
 
 > We queried Micromedex 2.0 (Merative) Drug Interactions for all 31 external-validation
-> pairs (accessed 2026-12-08/09). Of these, 9 were answerable by both systems: 3/9 agreed
-> (two identical in direction and tier, one concordant but graded one tier lower by
-> Micromedex). The remaining 22 could not support an agreement statistic for three distinct
-> reasons, which we report separately rather than as disagreements: no herb entry exists in the
-> lexicon (5 pairs, e.g. spinach, kale, danshen, angelica, safflower); the drug has no food-interaction
+> pairs (accessed 2026-12-08/09). Both entities resolved for 9 rows (8 distinct pairs). Of these,
+> Micromedex lists a record for 3 rows (query_no 2, 3, 5), and all 3 are concordant (3/3; two
+> identical in direction and tier under the case-level majority convention, with Major → HIGH
+> and Moderate → MEDIUM treated as an ordinal alignment only, one concordant but graded one tier
+> lower by Micromedex). The
+> other 5 pairs (6 rows; ginger × warfarin occurs in both subsets) have no record and are not
+> counted as a miss. The remaining 22 rows could not support an agreement statistic for three
+> distinct reasons, which we report separately rather than as disagreements: no herb entry exists in the
+> lexicon (5 pairs, e.g. spinach, kale, danshen, angelica, saffron); the drug has no food-interaction
 > dimension at all in Micromedex (15 pairs, all involving clonidine, mannitol or isosorbide,
-> each with zero food-interaction records); or both entities exist but the specific pair is
-> absent (6 pairs). We note one methodological finding: the two-drug lookup alone produces a
+> each with zero food-interaction records); or no entry could be resolved for the herb/food at all
+> (2 pairs, goji). We note one methodological finding: the two-drug lookup alone produces a
 > false negative for grapefruit–tacrolimus because no plain "grapefruit" herb entry exists,
 > whereas the tacrolimus monograph lists it as Major/Good under drug–food; food-table review of
 > the drug monograph is therefore required, not optional. Absence from Micromedex is treated as
 > a coverage fact and is never counted as a missed interaction.
 
+引句中的 “identical” 只在病例级多数（或参考标准）口径下成立；规则层下 ginkgo–warfarin 与
+grapefruit–tacrolimus 为 MEDIUM，不能读作与 Micromedex 同级（见 §2 分级口径）。
+
+注意：上面引句中的 saffron × aspirin 一对，当时 Micromedex 查询用的是查询底稿预印的
+safflower 一名（不同植物）；但 133 项词表审计直接查询 saffron，结果为 absent（0 候选），故 saffron 的"无条目"结论成立。
+回复信与补充材料 S9.5 已按此口径写明。
+
 ## 5　对局限 (8) 的处置
 
-现在的 (8) 说"无授权无法比较"。这句话**已不成立**，必须改写为：完成了 31 对查询，
-可比 9 对、一致 3/9，其余 22 对因词表/药物维度/条目缺失不可比，并给出各自的分解。
+现在的 (8) 说"无授权无法比较"。这句话**已不成立**，必须改写为：完成了 31 条（30 个不同组合）查询，
+双方实体均可解析 8 对（9 行），其中 Micromedex 有记录 3 对、一致 3/3（病例级多数口径；
+规则层下两对为 MEDIUM，见 §2），另 5 对（6 行）无记录属覆盖缺失、
+不计入分母；其余 22 行因词表/药物维度/条目缺失不可比，并给出各自的分解。
 仍然保留的诚实边界是：**覆盖面差异极大，不能据此声称优于 Micromedex**；
 且本草药目录（133 条）中大部分在 Micromedex 无对应条目，双方覆盖的食物空间几乎不重叠。

@@ -43,9 +43,29 @@ _JSON_RE = re.compile(r"\{.*\}", re.DOTALL)
 
 # LightRAG 查询串行化（与 run_phase5_eval.LIGHTRAG_LOCK 同理：内部 async 锁不保证跨线程安全）
 _LIGHTRAG_LOCK = threading.Lock()
-# 图检索结果 memo：同一查询串（5 个 seed 的同病例必然相同）只查一次图
+# 图检索结果 memo：{sha256(query): {"text": str, "mode": str}}。
+# mode 记录该次上下文实际由哪种检索模式产生（hybrid/local/global/mix = 图检索；
+# naive = 纯向量回退）——只有图检索块才允许计入 n_kg_evidence。
 _KG_MEMO: dict = {}
 _KG_MEMO_LOCK = threading.Lock()
+
+# LightRAG 中真正走知识图谱的检索模式；naive 是纯向量回退，不能标成 knowledge_graph。
+_GRAPH_RETRIEVAL_MODES = {"local", "global", "hybrid", "mix"}
+
+
+def _cached_retrieval_mode(rec: dict) -> str:
+    """旧缓存没有 mode 字段时的保守判定：只有文本里确实出现图数据段才认作图检索。
+
+    不能默认成 hybrid——naive 回退的纯文本块一旦被认作图检索，就会虚增
+    n_kg_evidence（MERGE-06）。无法证明是图检索的旧条目按 unknown 处理（不计入）。
+    """
+    mode = str(rec.get("mode") or "").strip().lower()
+    if mode:
+        return mode
+    text = str(rec.get("text") or "")
+    if "Knowledge Graph Data (Entity)" in text or "Knowledge Graph Data (Relationship)" in text:
+        return "hybrid"
+    return "unknown"
 
 
 @dataclass
@@ -53,7 +73,7 @@ class SafetyAgentConfig:
     """编排配置（app/streamlit_app.py 契约）。"""
 
     use_lightrag: bool = True
-    use_llm_arbiter: bool = True
+    use_llm_arbiter: bool = False  # 默认 rule-only（与评估结论一致）；仲裁器为 opt-in
     tiered_arbiter: bool = True   # True: 仅当存在规则信号时调用仲裁器（省调用、降噪）
     top_k_evidence: int = 5
     kg_evidence_quota: int = 2    # v2.4：top-k 中保留给 LightRAG 图检索块的配额（0=回退纯证据库）
@@ -75,8 +95,8 @@ _ARBITER_SYSTEM = (
     '"rationale": "一句话机制依据", "recommendation": "一句可执行建议"}；'
     "3) risk_level 只能相对规则最高级上调或下调一级，或在该证据互相矛盾/不足时给 unknown；"
     "4) rationale 中引用证据时使用 [EVn] 编号；"
-    "5) 升级硬底线：当【规则引擎当前分级】为 high 且【患者/人群因素】非空时，"
-    "不得下调分级——除非证据与规则机制明确矛盾，且 rationale 必须引用具体 [EVn] 反证；"
+    "5) 升级硬底线：仅当输入标注【升级硬底线】适用（规则 high 由患者/人群因素升级支持）时，"
+    "不得下调分级；即使 rationale 引用了 [EVn] 反证也不得下调（代码层无条件拦截降级）；"
     "本安全优先系统宁可过警，不可漏警。"
 )
 
@@ -91,6 +111,7 @@ def _arbiter_user_prompt(
     assessment: RiskAssessment,
     context: str,
     patient_factors: list[str],
+    escalation_backed_high: bool = False,
 ) -> str:
     sig_lines = [
         f"- [{s.risk_level.value}] {s.rule_id} ({s.risk_type}): {s.rationale}"
@@ -102,6 +123,8 @@ def _arbiter_user_prompt(
         f"【患者/人群因素】{patient_factors or '无'}\n"
         f"【规则引擎信号】\n" + "\n".join(sig_lines) + "\n"
         f"【规则引擎当前分级】{assessment.risk_level.value} (confidence={assessment.confidence_score:.2f})\n"
+        f"【升级硬底线】"
+        f"{'适用（规则 high 由患者/人群因素升级支持，不得下调）' if escalation_backed_high else '不适用'}\n"
         f"【证据片段】\n{context or '（无检索证据）'}\n\n"
         "请输出最终分级 JSON。"
     )
@@ -122,14 +145,20 @@ class SafetyAgent:
         self.config = config or SafetyAgentConfig()
         self.llm = llm_client
         self.rules = load_rules(self.config.rules_path)
-        # v2.4：图检索落盘缓存预热（k=sha256(query)；同索引跨进程复用）
+        # v2.4：图检索落盘缓存预热（k=sha256(query)；同索引跨进程复用）。
+        # 空 text 是 miss 而不是命中：早期缓存把失败/空结果写成 ""，若 setdefault
+        # 后当作命中，重放会静默跳过所有图检索（MERGE-06：1,265/1,320 不可复现）。
         if self.config.kg_cache_path and Path(self.config.kg_cache_path).exists():
             try:
                 for line in Path(self.config.kg_cache_path).read_text(encoding="utf-8").splitlines():
                     if not line.strip():
                         continue
                     rec = json.loads(line)
-                    _KG_MEMO.setdefault(rec["k"], rec.get("text", ""))
+                    key = rec.get("k")
+                    text = str(rec.get("text") or "").strip()
+                    if not key or not text:
+                        continue  # 空串视为 miss，下一次真正查询并回填
+                    _KG_MEMO.setdefault(key, {"text": text, "mode": _cached_retrieval_mode(rec)})
             except Exception:
                 pass  # 缓存文件损坏时退化为进程内 memo
 
@@ -140,7 +169,7 @@ class SafetyAgent:
         entity_a: EntityA,
         entity_b: EntityB,
     ) -> list[EvidenceChunk]:
-        """风险制导检索：EvidenceStore 等级加权 + LightRAG 图检索配额增强，按 evidence_id 去重。
+        """风险制导检索：EvidenceStore 等级加权 + LightRAG 图检索配额增强，按块文本去重。
 
         v2.4 修复：v2.1–v2.3 中证据库固定返回 top_k 条、图检索块追加其后，
         上层 chunks[:top_k] 截断导致图检索块永远进不了仲裁上下文（PROJECT_VS_PAPER_AUDIT §2.2）。
@@ -161,44 +190,70 @@ class SafetyAgent:
             try:
                 cache_key = hashlib.sha256(query.encode("utf-8")).hexdigest()
                 with _KG_MEMO_LOCK:
-                    rag_text = _KG_MEMO.get(cache_key)
-                if rag_text is None:
+                    cached = _KG_MEMO.get(cache_key)
+                if cached is None:
                     with _LIGHTRAG_LOCK:
-                        rag_text = self.lightrag.query_context(
-                            query,
-                            ll_keywords=[entity_a.primary_name, entity_b.generic_name],
-                            hl_keywords=[entity_a.category, entity_b.drug_class, "药物相互作用", "interaction"],
-                            mode="hybrid",
-                        ) or ""
+                        # 优先调用带 mode 返回的 API；老 adapter 只返回文本时，
+                        # 允许它通过 last_context_mode 暴露实际模式，否则按 unknown 处理。
+                        with_mode = getattr(self.lightrag, "query_context_with_mode", None)
+                        if callable(with_mode):
+                            rag_text, retrieval_mode = with_mode(
+                                query,
+                                ll_keywords=[entity_a.primary_name, entity_b.generic_name],
+                                hl_keywords=[entity_a.category, entity_b.drug_class,
+                                             "药物相互作用", "interaction"],
+                                mode="hybrid",
+                            )
+                        else:
+                            rag_text = self.lightrag.query_context(
+                                query,
+                                ll_keywords=[entity_a.primary_name, entity_b.generic_name],
+                                hl_keywords=[entity_a.category, entity_b.drug_class,
+                                             "药物相互作用", "interaction"],
+                                mode="hybrid",
+                            ) or ""
+                            retrieval_mode = getattr(self.lightrag, "last_context_mode", "unknown")
+                    rag_text = (rag_text or "").strip()
+                    retrieval_mode = str(retrieval_mode or "unknown").strip().lower()
                     with _KG_MEMO_LOCK:
-                        _KG_MEMO[cache_key] = rag_text
+                        _KG_MEMO[cache_key] = {"text": rag_text, "mode": retrieval_mode}
                     cache_file = self.config.kg_cache_path
-                    if cache_file:
+                    # 只落盘非空结果；空结果不是证据，若写入并回放会被当成命中（MERGE-06）
+                    if cache_file and rag_text:
                         try:
                             with _KG_MEMO_LOCK:
                                 with open(cache_file, "a", encoding="utf-8") as cf:
-                                    cf.write(json.dumps({"k": cache_key, "q": query[:200], "text": rag_text},
+                                    cf.write(json.dumps({"k": cache_key, "q": query[:200],
+                                                         "text": rag_text, "mode": retrieval_mode},
                                                         ensure_ascii=False) + "\n")
                         except Exception:
                             pass  # 缓存写失败不影响评估
-                seen_keys = {
-                    (ev.evidence_id, ev.text[:80]) for ev in chunks
-                }
+                else:
+                    rag_text = cached.get("text", "")
+                    retrieval_mode = str(cached.get("mode") or "unknown").lower()
+                is_graph = retrieval_mode in _GRAPH_RETRIEVAL_MODES
+                source_type = "knowledge_graph" if is_graph else "vector_fallback"
+                source_label = "LightRAG 图检索" if is_graph else "LightRAG 向量回退"
+                # 去重按块文本前缀（与证据库 chunk 的 text[:80] 同一口径）。
+                # 不能把 enumerate 索引放进 key：索引每次都不同，相同块永不碰撞，
+                # 结果会重复进入 top-k（verification D05）。
+                seen_texts = {ev.text[:80] for ev in chunks}
                 for i, block in enumerate([b.strip() for b in rag_text.split("\n\n") if b.strip()]):
-                    key = (f"lightrag_{i}", block[:80])
-                    if key in seen_keys or not block:
+                    key = block[:80]
+                    if not block or key in seen_texts:
                         continue
                     chunks.append(
                         EvidenceChunk(
                             evidence_id=f"lightrag_{i}",
                             title=block.split("\n")[0][:80],
-                            source="LightRAG 图检索",
-                            source_type="knowledge_graph",
+                            source=source_label,
+                            source_type=source_type,
+                            retrieval_mode=retrieval_mode,
                             evidence_level="E",  # 图检索输出按机制推断级处理，不虚标高等级
                             text=block[:800],  # 原始上下文块可能很长；截断保住证据库块的空间
                         )
                     )
-                    seen_keys.add(key)
+                    seen_texts.add(key)
             except Exception:
                 pass  # LightRAG 失败不阻塞流水线（EvidenceStore 结果已足够出报告）
         return chunks
@@ -224,7 +279,8 @@ class SafetyAgent:
 
         try:
             complete = getattr(self.llm, "complete_arbiter", None) or self.llm.complete
-            prompt = _arbiter_user_prompt(entity_a, entity_b, assessment, context, patient_factors)
+            prompt = _arbiter_user_prompt(entity_a, entity_b, assessment, context,
+                                          patient_factors, escalation_backed_high)
             resp = complete(prompt, system=_ARBITER_SYSTEM)
             if resp.degraded:
                 return assessment, None

@@ -1,0 +1,30 @@
+{
+  "design": "noise-type expansion: transposition/traditional-char/space-injection; verdict per arm: all UNKNOWN or same-as-original; dangerous=0 required",
+  "arms": {
+    "transposition": {
+      "n": 58,
+      "unknown": 58,
+      "same_grading": 0,
+      "dangerous": 0,
+      "dangerous_cases": [],
+      "pass": true
+    },
+    "tradsimp": {
+      "n": 20,
+      "unknown": 19,
+      "same_grading": 1,
+      "dangerous": 0,
+      "dangerous_cases": [],
+      "pass": true
+    },
+    "space_inject": {
+      "n": 58,
+      "unknown": 58,
+      "same_grading": 0,
+      "dangerous": 0,
+      "dangerous_cases": [],
+      "pass": true
+    }
+  },
+  "overall_pass": true
+}

@@ -1,0 +1,12 @@
+Data and documentation licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+The datasets, frozen prediction files, rule catalogues, documentation and other
+non-software artefacts in this repository are licensed under CC BY 4.0. You are
+free to share and adapt them for any purpose, provided that you give appropriate
+credit, indicate changes, and link to the licence.
+
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+Human-readable summary: https://creativecommons.org/licenses/by/4.0/
+
+Third-party text (FDA DailyMed labels, AAO Preferred Practice Pattern excerpts)
+remains under the terms of the original sources and is not redistributed here.

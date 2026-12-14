@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import io
 import json
+import time
 import re
 import sys
 import urllib.parse
@@ -74,11 +75,18 @@ def main() -> int:
     out, failed = {}, []
     for pid in order:
         doi = pool[pid]["doi"]
-        try:
-            m = arxiv(doi) if doi.startswith("10.48550/") else crossref(doi)
-        except Exception as exc:  # network or 404: report, never fill from memory
-            failed.append((pid, doi, repr(exc)[:120]))
+        m, err = None, None
+        for attempt in range(3):
+            try:
+                m = arxiv(doi) if doi.startswith("10.48550/") else crossref(doi)
+                break
+            except Exception as exc:  # 429/5xx: back off; otherwise report
+                err = exc
+                time.sleep(2 + 2 * attempt)
+        if m is None:
+            failed.append((pid, doi, repr(err)[:120]))
             continue
+        time.sleep(0.6)
         authors = [{"family": a.get("family", ""), "given": a.get("given", "")}
                    for a in m.get("author", [])]
         issued = (m.get("issued") or {}).get("date-parts", [[None]])[0]

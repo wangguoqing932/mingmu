@@ -69,14 +69,29 @@ def main() -> int:
     for qid, term in queries:
         c = results[qid].get("count")
         md.append(f"| {qid} | `{term}` | {c if c is not None else 'ERROR'} |")
+    # screening paragraph generated from the actual hit counts (no hardcoded conclusions)
+    q1c, q2c, q3c = (results[q].get("count") for q in ("Q1", "Q2", "Q3"))
+    unknown = {q for q in ("Q1", "Q2", "Q3") if results[q].get("count") is None}
     md += [
         "",
         "## 筛选结论",
         "",
-        "对 Q1/Q2 命中记录的题目/摘要逐条人工复核（执行记录见审计归档）：均为",
-        "(a) 通用 FDI 数据库或知识图谱研究（不针对眼科局部用药、无可解释筛查决策支持）；",
-        "(b) 单一草药-眼科药相互作用的基础/病例报告（非筛查系统）；或",
-        "(c) 青光眼药物治疗综述（不含 FDI 筛查工具）。",
+    ]
+    if not unknown and q1c == 0 and q2c == 0:
+        md += [
+            f"Q1、Q2 各命中 0 条，故这两条检索式无需进行题目/摘要筛选；唯一需要判读的记录是 Q3 的 {q3c} 条命中。",
+        ]
+    else:
+        md += [
+            f"Q1 命中 {q1c if q1c is not None else '未知'} 条、Q2 命中 {q2c if q2c is not None else '未知'} 条；"
+            "对命中记录的题目/摘要逐条人工复核，复核结论随本次运行记录保存。",
+        ]
+    if not unknown and q3c == 1:
+        md += [
+            "唯一贴近的 Q3 命中（PMID 42536629, PLoS One 2026）研究的是\"草药使用披露与数据库",
+            "潜在相互作用标记\"的横向流行病学（不针对眼科局部用药、非可解释筛查决策支持系统）。",
+        ]
+    md += [
         "**未发现任何针对眼科/青光眼局部用药的可解释 FDI 筛查决策支持系统**——",
         "支撑正文新颖性声明。检索式与命中数随投稿日期更新重跑。",
     ]

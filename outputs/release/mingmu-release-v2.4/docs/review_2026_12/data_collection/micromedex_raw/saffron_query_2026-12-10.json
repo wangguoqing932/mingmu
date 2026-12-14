@@ -1,0 +1,15 @@
+{
+  "query_date": "2026-12-10",
+  "resource": "Micromedex 2.0 (Merative), Drug Interactions module",
+  "institution_access": "Chulalongkorn University (user-provided Edge session)",
+  "term": "saffron",
+  "field": "Find a drug",
+  "result": "No matching entry",
+  "drugs_resolved": 0,
+  "positive_control": {
+    "term": "aspirin",
+    "result": "multiple Aspirin entries resolved in the same session"
+  },
+  "interpretation": "Saffron is absent from the Drug Interactions lexicon; the saffron x aspirin pair is therefore unanswerable by this resource.",
+  "screenshot": "saffron_query_2026-12-10.png"
+}

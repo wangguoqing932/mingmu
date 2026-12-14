@@ -28,7 +28,7 @@
 | T1 | ✅ | validation_distribution.csv OK |
 | T1 | ✅ | dataset_summary.csv OK |
 | T1 | ✅ | performance_by_dataset.csv OK |
-| T2 | ✅ | 6 publication markdown tables |
+| T2 | ✅ | 8 numbered body tables (6 publication markdown files in outputs/tables + 2 inline: Table 4, Table 8) |
 | T3 | ✅ | dev-guideline-label: declared n_cases=321 vs cases.jsonl=321 |
 | T3 | ✅ | intval-exam-bank: declared n_cases=233 vs cases.jsonl=233 |
 | T3 | ✅ | extval-literature-cases: declared n_cases=115 vs cases.jsonl=115 |

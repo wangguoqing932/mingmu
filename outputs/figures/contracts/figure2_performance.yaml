@@ -8,12 +8,14 @@ figure_number: 2
 manuscript_section: Results → Quantitative Performance
 
 core_conclusion: >-
-  The full 明目 system achieves significantly higher
-  high-risk sensitivity than three baseline methods (pure_llm, naive_rag,
-  lightrag-only) on BOTH internal and external validation datasets, with a
-  small generalization gap — demonstrating that both rule engine and KG
-  retrieval contribute incremental value that generalizes beyond the
-  development source.
+  Figure 2 reports per-dataset performance for the full 明目 system and three
+  baseline methods (pure_llm, naive_rag, lightrag-only). Comparisons use exact
+  McNemar tests on case-level five-seed majority correctness with Holm
+  correction over the three baseline comparisons; on the external seven-case
+  literature series no superiority is established. Figure 2 also reports a
+  descriptive external-subset breakdown (literature cases vs registry-scope
+  pairs); it makes no transfer/accuracy estimate from the mixed 31-item
+  series.
 
 archetype: quantitative_grid
 
@@ -31,18 +33,18 @@ panels:
     y_axis: method (pure_llm / naive_rag / lightrag / full_system)
     facets: ["dataset: intval (internal consistency test, n=233)", "dataset: inscope (external case series, n=31 x 5 runs)"]
     annotations:
-      - "p < 0.05 paired t-test vs pure_llm marked with *"
-      - "p < 0.01 marked with **"
+      - "exact McNemar on case-level five-seed majority; Holm correction over three baseline comparisons"
+      - "no significance stars; the external seven-case series shows no superiority"
 
   - id: panel_b_confusion_matrix
     role: primary
     layout_template: ultra_wide_multi_metric_bar
     layout: top_right
-    title: "4-level confusion matrix (full system, external_validation)"
+    title: "4-level confusion matrix (full system, external case series)"
     content: >-
       Full system on the external case series, five runs pooled (n=155):
       gold level (rows) x predicted level (columns), cell = proportion of all
-      predictions. Diagonal = exact agreement (134/155); every off-diagonal mass
+      predictions. Diagonal = exact agreement (137/155); every off-diagonal mass
       is a downgrade (arbiter), never a false HIGH.
     csv_path: outputs/figures/source_data/figure2_confusion.csv
     plot_type: heatmap
@@ -53,26 +55,27 @@ panels:
       - "Diagonal = exact-match accuracy"
       - "Off-diagonal asymmetry = direction of errors"
 
-  - id: panel_c_generalization_gap
-    edges_from: outputs/figures/source_data/figure2_generalization_gap.csv
+  - id: panel_c_subset_accuracy
+    edges_from: outputs/figures/source_data/figure2_subset_accuracy.csv
     role: primary
     layout_template: asymmetric_hero_panel
     layout: bottom_left
-    title: "Internal vs external: generalization gap"
+    title: "Exact four-level accuracy by external case subset"
     content: >-
-      Conformance (intval consistency test, n=233) vs external transfer (inscope
-      case series, n=155 pooled) per metric. gap = inscope - intval (negative = drop):
-      sensitivity -0.047 / exact accuracy -0.058 / under-warning +0.088
-      (figure2_generalization_gap.csv). The v2.2 n=8 subset gaps
-      (-0.316/-0.298/+0.328) are reported in the text as history.
-    csv_path: outputs/figures/source_data/figure2_generalization_gap.csv
-    plot_type: dumbbell
-    x_axis: metric
-    y_axis: score (0-1)
-    groups: [intval, inscope]
+      External series split into the 7 published literature cases and the 24
+      registry-scope pairs; bars show exact four-level accuracy per method.
+      This is a descriptive subset comparison, not a transfer/accuracy
+      estimate: the 24 catalogue pairs were constructed from registry coverage,
+      so their accuracy is not evidence of generalization. The retired
+      pooled intval-vs-inscope gap comparison is not shown.
+    csv_path: outputs/figures/source_data/figure2_subset_accuracy.csv
+    plot_type: grouped_bar
+    x_axis: method
+    y_axis: exact four-level accuracy
+    groups: ["literature (n = 7)", "registry_scope (n = 24)"]
     annotations:
-      - "gap(metric) = internal − external; annotated above each pair"
-      - "sens_high gap ≤ 0.10 marked with ✓"
+      - "subset split replaces the retired generalization-gap panel"
+      - "no transfer/accuracy claim is made from the mixed 31-item series"
 
   - id: panel_d_efficiency
     role: supporting
@@ -89,6 +92,8 @@ panels:
     csv_path: outputs/figures/source_data/figure2_accuracy_seeds.csv
     plot_type: strip
     x_axis: exact 4-level accuracy (mean ± SD)
+    annotations:
+      - "source CSV columns are method,dataset,estimate only — no seed column, so source_data.schema seed enum does not apply to this panel"
 
 backend:
   value: python
@@ -145,15 +150,17 @@ source_data:
   csv_path: outputs/figures/source_data/figure2_performance.csv
   schema:
     - column: method
-      values: [pure_llm, naive_rag, lightrag, full_system]
+      values: [pure_llm, naive_rag, lightrag, full_system, rule_only, rule_kg]
+      note: "pure_llm / naive_rag / lightrag / full_system on both datasets; rule_only and rule_kg only on inscope (the six-configuration ablation arms behind Table 5)"
     - column: dataset_id
       note: "v3.0 — one row per dataset × method × seed; must match config datasets[] ids"
     - column: dataset_role
-      values: [development, internal_consistency, external_validation]
+      values: [development, internal_consistency, external_case_series]
     - column: phase
       values: [1, 2, 3, 4]
     - column: seed
-      values: [42, 43, 44, 45, 46]
+      values: [42, 123, 456, 789, 1024]
+      note: "five runs per method × dataset (scripts/run_inscope31_full_multirun.py SEEDS); this enum describes figure2_performance.csv, the only source file with a seed column — figure2_accuracy_seeds.csv (panel_d) has columns method,dataset,estimate and no seed column, so the enum does not apply to panel_d"
     - column: sensitivity_high
     - column: specificity_high
     - column: f1_high
@@ -167,27 +174,27 @@ review_risks:
     risk: "Mean-only plot hides high variance"
     mitigation: "Mandatory error bars (SD) + report SD in caption"
   - id: multiple_testing
-    risk: "80 paired comparisons inflate Type I"
-    mitigation: "Apply Benjamini-Hochberg FDR; mark adj-p < 0.05"
+    risk: "Three baseline comparisons per series could inflate Type I if left unadjusted"
+    mitigation: "Exact McNemar on case-level five-seed majority with Holm correction over the three baseline comparisons; report Holm-adjusted p, no significance stars"
   - id: ci_vs_sd_confusion
     risk: "Reviewers ask if error bars are SD or 95% CI"
     mitigation: "Explicit caption: 'bars = SD across 5 runs; 95% CI in source data'"
-  - id: pooled_metrics_hide_gap
-    risk: "v3.0 — pooling internal+external metrics hides a generalization gap"
-    mitigation: "All headline metrics reported PER DATASET; gap panel mandatory; never report pooled-only numbers"
+  - id: pooled_metrics_hide_series_mix
+    risk: "v3.0 — pooling the 31-item external series across literature cases and registry-scope pairs can be read as a transfer/accuracy estimate"
+    mitigation: "All headline metrics reported PER DATASET; external results also shown by subset (figure2_subset_accuracy.csv); no generalization-gap panel or claim"
 
 legend:
   position: below
   font_size_pt: 7
   items:
     - "n(method=4) × n(dataset≥2) × n(seed=5) evaluations per metric, reported per dataset"
-    - "Paired t-test, * = p < 0.05, ** = p < 0.01 (BH-FDR adjusted)"
+    - "Exact McNemar on case-level five-seed majority correctness; Holm correction over three baseline comparisons (Holm-adjusted p, no significance stars)"
     - "Error bars: SD across 5 random seeds"
-    - "Generalization gap = conformance (intval consistency test) − external transfer (per metric)"
+    - "External subset bars split the 31-item series into 7 literature cases and 24 registry-scope pairs (descriptive only)"
 
 accessibility:
   alt_text: >-
     Four-panel figure showing per-dataset sensitivity forest plot, external
-    validation confusion matrix heatmap, internal-vs-external generalization
-    gap chart, and retrieval efficiency scatter.
+    validation confusion matrix heatmap, external accuracy by case subset,
+    and run-to-run accuracy stability.
   color_blind_safe: true

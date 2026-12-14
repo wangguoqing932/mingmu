@@ -1,13 +1,36 @@
-# Mingmu release v2.4 — artefacts for the preliminary safety-focused evaluation
+# Mingmu artefact release (2026-12-12) — artefacts for the preliminary safety-focused evaluation
 
 Mingmu (明目) is a rule-based food–drug interaction screening prototype for
 glaucoma pharmacotherapy. This folder bundles the source code, rule layer,
 evaluation datasets, frozen prediction outputs and scoring scripts behind the
 numbers reported in the manuscript, so that reviewers and readers can verify
-every headline figure without access to the (retired) LLM gateway.
+the reported figures from the frozen artefacts without a live LLM-arbiter
+endpoint (the LLM-arbiter endpoint was not recorded for either vintage; S7). The frozen five-run
+full-system outputs are from the 2026-10-22 series; the 2026-12-11 artefacts are
+a separate `rule_only` / `rule_kg` / `rule_llm` replay under the delivered rule
+form (`aea7e227`).
 
-**No licence is granted by this release yet — see the "Licence" section at the
-end of this file.**
+**Code is released under the MIT licence; data and documentation under CC BY 4.0
+(see `LICENSE` and `LICENSE-DATA`).**
+
+> Run and provenance records carry internal artefact identifiers; they are not
+> versions of the manuscript or supplements.
+
+## Try it offline
+
+The deterministic rule layer and the evidence store run without an API key:
+
+```bash
+pip install -r requirements-demo.txt
+PYTHONUTF8=1 PYTHONPATH=src python scripts/demo_case.py --example   # Figure 2 case
+PYTHONUTF8=1 PYTHONPATH=src python scripts/demo_case.py --food "Ginkgo biloba" --drug warfarin
+```
+
+See `DEMO.md`. The LLM-arbiter endpoint was not recorded (S7), so
+the offline demo stops at the rule-level verdict plus evidence. The frozen five-run full-system
+arbiter outputs are the 2026-10-22 series in `reviewer_package/predictions/`; the separate
+2026-12-11 `rule_only` / `rule_kg` / `rule_llm` replay is recorded in
+`reviewer_package/predictions/ablation_predictions.jsonl`.
 
 ## Contents
 
@@ -15,11 +38,11 @@ end of this file.**
 src/mingmu_agent/        Source modules of the screening agent (rule engine,
                          evidence store, retrieval adapters, LLM client,
                          arbiter, report generation).
-configs/rules.yaml       The shipped rule layer (16 rules) plus two archived
+configs/rules.yaml       The shipped rule layer (16 rules / 41 citations) plus two archived
 configs/snapshots/       rule snapshots for provenance.
-data/seed/               Entity registries (133 foods/herbs, 62 ophthalmic
-                         drugs) and a REDACTED evidence-chunk index (see
-                         "Redaction" below).
+data/seed/               Entity registries (133 foods/herbs, 62 drugs: 55
+                         ophthalmic + 7 oral comorbidity) and a REDACTED
+                         evidence-chunk index (see "Redaction" below).
 data/datasets/           The three evaluation datasets:
                            dev-guideline-label      development/guideline set
                            intval-exam-bank         internal consistency set
@@ -31,8 +54,9 @@ outputs/                 Exactly the frozen prediction / summary files the
                          two scoring scripts read (10,835 predictions across
                          four evaluation layers, plus ablation, calibration,
                          anchored-subset and annotator-agreement records).
-docs/review_2026_12/     CANONICAL_NUMBERS.json/.md — the single source of
-                         every number the revision may quote.
+docs/review_2026_12/     CANONICAL_NUMBERS.json/.md — the derived numbers
+                         the revision quotes, with the field set the derivation
+                         script writes.
 docs/manuscript_supplementary/
                          questionnaire_items_responses.csv — clinician panel
                          item-level responses used by the numbers script.
@@ -54,21 +78,26 @@ python -X utf8 scripts/derive_canonical_numbers.py
 
 (On Windows set `PYTHONUTF8=1` first if your console encoding is not UTF-8.)
 
-**`scripts/audit_claims_vs_artifacts.py`** recomputes every headline number in
-the manuscript directly from the frozen files under `outputs/` — accuracy,
-sensitivity, specificity on negative controls, out-of-scope refusal rates,
-per-method baselines, the literature/registry split, case-level McNemar
-p-values, ablation accuracies, calibration ECE, annotator agreement and the
-anchored subset — and compares each against the value claimed in the paper.
-Expected output ends with `44 checks, 0 DIFF` and exit code 0.
+**`scripts/audit_claims_vs_artifacts.py`** recomputes the manuscript values it
+lists directly from the frozen files under `outputs/` — accuracy, sensitivity,
+specificity on negative controls, out-of-scope refusal rates, per-method
+baselines, the literature/registry split, case-level McNemar p-values, ablation
+accuracies, calibration ECE, the confidence distribution (19 distinct values,
+0.477 observed maximum on intval, 0.496 across the 1,320 graded predictions,
+construction cap 0.525), annotator agreement and the anchored subset — and
+compares each against the value claimed in the paper. It is not a proof that
+every number in the manuscript is covered. Expected output ends with
+`54 checks, 0 DIFF` and exit code 0.
 
-**`scripts/derive_canonical_numbers.py`** derives every number the revision may
-quote (subset metrics with Wilson intervals, per-method accuracies, arbiter net
-effect, rule/retrieval decoupling, registry coverage, ECE decomposition,
-construction-guaranteed layers, clinician-panel sensitivity analysis) and
-writes `docs/review_2026_12/CANONICAL_NUMBERS.json` and `.md` in this folder.
-Re-running it inside this folder regenerates files numerically identical to
-the copies shipped here.
+**`scripts/derive_canonical_numbers.py`** derives the revision's reported
+numbers it lists (subset metrics with Wilson intervals, per-method accuracies,
+arbiter net effect, rule/retrieval decoupling, registry coverage, ECE
+decomposition, confidence maxima/cap, construction-guaranteed layers,
+clinician-panel sensitivity analysis) and is the generator of
+`docs/review_2026_12/CANONICAL_NUMBERS.json` and `.md` in this folder.
+Re-running it inside this folder rewrites those two files from the frozen
+artefacts included here (verified byte-identical in this release tree); it does
+not generate every number in the manuscript.
 
 ## What can and cannot be re-executed
 
@@ -76,12 +105,16 @@ the copies shipped here.
   the registries in `data/seed/` reproduce every rule-level judgement
   bit-identically, and the scoring scripts replay deterministically from the
   frozen files.
-- The **arbitration LLM endpoint has been retired**. Full-system runs
+- The **arbitration endpoint is not bit-reproducible**, and the LLM-arbiter
+  endpoint was not recorded for either vintage (S7). Full-system runs
   (retrieval-augmented arbitration over live LLM calls) therefore cannot be
-  re-executed and are not bit-reproducible by design. The **frozen prediction
-  files in `outputs/` are the reproducibility record**: external results are
-  reported as per-case majority over five independent runs, with the per-run
-  spread disclosed in the manuscript.
+  re-executed bit-for-bit. The **frozen prediction
+  files in `outputs/` are the reproducibility record**: the frozen five-run
+  full-system outputs are from the 2026-10-22 series, and external results are
+  reported as per-case majority over those five independent runs, with the
+  per-run spread disclosed in the manuscript. The separate 2026-12-11
+  `rule_only` / `rule_kg` / `rule_llm` replay does not re-create those frozen
+  full-system predictions.
 
 ## Redaction of `data/seed/evidence_chunks.jsonl`
 
@@ -107,19 +140,18 @@ is unchanged.
 | `data/seed/evidence_chunks.jsonl` (original text) | Copyrighted third-party text; shipped redacted instead (see above). |
 | `.tmp/`, `_dom_dump.json`, `SUBMISSION_STATUS.md` | Internal working files and submission-bookkeeping, not research artefacts. |
 | `docs/AUDIT_*` | Internal audit working documents. |
-| `docs/review_2026_12/` except the two `CANONICAL_NUMBERS` files | Internal review-response workflow material. |
+| `docs/review_2026_12/` except the two `CANONICAL_NUMBERS` files, the eight C5/Micromedex/S9 files shipped for Supplement S9 (`C5_COMMERCIAL_DB_COMPARISON.md`, `C5_commercial_db_query_sheet_filled.csv`, `lexicomp_7cases_2026-12-10.json`, and five files under `data_collection/micromedex_raw/`, including `saffron_query_2026-12-10.png`), and `data_collection/faers_scan_473_2026-12-11.json` (read by `derive_canonical_numbers.py`) | Internal review-response workflow material; the listed C5/Micromedex/S9 and FAERS files are included because S9 and the numbers script read them. |
 | `outputs/paper/` (manuscript drafts) | The manuscript is submitted through the journal channel; drafts are not redistributed here. |
 | Other `outputs/` files (backups `.bak*`, logs, figure sources, calibrated prediction variants) | Not read by the two verification scripts; superseded or intermediate material. |
 
 ## Licence
 
-**TO BE CONFIRMED BY THE AUTHORS.** No licence has been chosen or granted for
-this release yet. Candidate options under discussion (MIT for code, CC BY 4.0
-for data and documentation) are described in `LICENSE.placeholder.txt`; until
-the authors decide, all rights are reserved by the authors and reuse is not
-permitted beyond scholarly review of this artefact package.
+- **Code** (`src/`, `scripts/`, `configs/` code): MIT licence — see `LICENSE`.
+- **Data, frozen outputs and documentation**: Creative Commons Attribution 4.0
+  International (CC BY 4.0) — see `LICENSE-DATA`.
+- **Third-party sources** (FDA DailyMed drug labelling, AAO Preferred Practice
+  Pattern guidelines, PubMed abstracts) remain under their original terms; the
+  redacted evidence index and the registries keep only identifiers, flags and
+  locators derived from them.
 
-Third-party underlying sources (FDA DailyMed drug labelling, AAO Preferred
-Practice Pattern guidelines, PubMed abstracts) remain under their original
-terms; the redacted evidence index and the registries keep only identifiers,
-flags and locators derived from them.
+Please cite the artefacts using `CITATION.cff`.

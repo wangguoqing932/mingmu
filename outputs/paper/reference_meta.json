@@ -2126,5 +2126,1665 @@
   "article_number": "",
   "event": "",
   "publisher": "SAGE Publications"
+ },
+ "POOL-glaucoma-quigley": {
+  "doi": "10.1136/bjo.2005.081224",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Quigley",
+    "given": "H A"
+   }
+  ],
+  "year": 2006,
+  "title": "The number of people with glaucoma worldwide in 2010 and 2020",
+  "container": "British Journal of Ophthalmology",
+  "short_container": "British Journal of Ophthalmology",
+  "volume": "90",
+  "issue": "3",
+  "page": "262-267",
+  "article_number": "",
+  "event": "",
+  "publisher": "BMJ"
+ },
+ "POOL-glaucoma-tham": {
+  "doi": "10.1016/j.ophtha.2014.05.013",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Tham",
+    "given": "Yih-Chung"
+   },
+   {
+    "family": "Li",
+    "given": "Xiang"
+   },
+   {
+    "family": "Wong",
+    "given": "Tien Y."
+   },
+   {
+    "family": "Quigley",
+    "given": "Harry A."
+   },
+   {
+    "family": "Aung",
+    "given": "Tin"
+   },
+   {
+    "family": "Cheng",
+    "given": "Ching-Yu"
+   }
+  ],
+  "year": 2014,
+  "title": "Global Prevalence of Glaucoma and Projections of Glaucoma Burden through 2040",
+  "container": "Ophthalmology",
+  "short_container": "Ophthalmology",
+  "volume": "121",
+  "issue": "11",
+  "page": "2081-2090",
+  "article_number": "",
+  "event": "",
+  "publisher": "Elsevier BV"
+ },
+ "POOL-glaucoma-treatment": {
+  "doi": "10.1001/jama.2014.3192",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Weinreb",
+    "given": "Robert N."
+   },
+   {
+    "family": "Aung",
+    "given": "Tin"
+   },
+   {
+    "family": "Medeiros",
+    "given": "Felipe A."
+   }
+  ],
+  "year": 2014,
+  "title": "The Pathophysiology and Treatment of Glaucoma",
+  "container": "JAMA",
+  "short_container": "JAMA",
+  "volume": "311",
+  "issue": "18",
+  "page": "1901",
+  "article_number": "",
+  "event": "",
+  "publisher": "American Medical Association (AMA)"
+ },
+ "POOL-glaucoma-adherence": {
+  "doi": "10.2147/ppa.s264926",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Tapply",
+    "given": "Ian"
+   },
+   {
+    "family": "Broadway",
+    "given": "David C"
+   }
+  ],
+  "year": 2021,
+  "title": "Improving Adherence to Topical Medication in Patients with Glaucoma",
+  "container": "Patient Preference and Adherence",
+  "short_container": "PPA",
+  "volume": "Volume 15",
+  "issue": "",
+  "page": "1477-1489",
+  "article_number": "",
+  "event": "",
+  "publisher": "Informa UK Limited"
+ },
+ "POOL-cds-bright": {
+  "doi": "10.7326/0003-4819-157-1-201207030-00450",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Bright",
+    "given": "Tiffani J."
+   },
+   {
+    "family": "Wong",
+    "given": "Anthony"
+   },
+   {
+    "family": "Dhurjati",
+    "given": "Ravi"
+   },
+   {
+    "family": "Bristow",
+    "given": "Erin"
+   },
+   {
+    "family": "Bastian",
+    "given": "Lori"
+   },
+   {
+    "family": "Coeytaux",
+    "given": "Remy R."
+   },
+   {
+    "family": "Samsa",
+    "given": "Gregory"
+   },
+   {
+    "family": "Hasselblad",
+    "given": "Vic"
+   },
+   {
+    "family": "Williams",
+    "given": "John W."
+   },
+   {
+    "family": "Musty",
+    "given": "Michael D."
+   },
+   {
+    "family": "Wing",
+    "given": "Liz"
+   },
+   {
+    "family": "Kendrick",
+    "given": "Amy S."
+   },
+   {
+    "family": "Sanders",
+    "given": "Gillian D."
+   },
+   {
+    "family": "Lobach",
+    "given": "David"
+   }
+  ],
+  "year": 2012,
+  "title": "Effect of Clinical Decision-Support Systems",
+  "container": "Annals of Internal Medicine",
+  "short_container": "Ann Intern Med",
+  "volume": "157",
+  "issue": "1",
+  "page": "29-43",
+  "article_number": "",
+  "event": "",
+  "publisher": "American College of Physicians"
+ },
+ "POOL-cds-features": {
+  "doi": "10.1136/bmj.f657",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Roshanov",
+    "given": "P. S."
+   },
+   {
+    "family": "Fernandes",
+    "given": "N."
+   },
+   {
+    "family": "Wilczynski",
+    "given": "J. M."
+   },
+   {
+    "family": "Hemens",
+    "given": "B. J."
+   },
+   {
+    "family": "You",
+    "given": "J. J."
+   },
+   {
+    "family": "Handler",
+    "given": "S. M."
+   },
+   {
+    "family": "Nieuwlaat",
+    "given": "R."
+   },
+   {
+    "family": "Souza",
+    "given": "N. M."
+   },
+   {
+    "family": "Beyene",
+    "given": "J."
+   },
+   {
+    "family": "Spall",
+    "given": "H. G. C. V."
+   },
+   {
+    "family": "Garg",
+    "given": "A. X."
+   },
+   {
+    "family": "Haynes",
+    "given": "R. B."
+   }
+  ],
+  "year": 2013,
+  "title": "Features of effective computerised clinical decision support systems: meta-regression of 162 randomised trials",
+  "container": "BMJ",
+  "short_container": "BMJ",
+  "volume": "346",
+  "issue": "feb14 1",
+  "page": "f657-f657",
+  "article_number": "",
+  "event": "",
+  "publisher": "BMJ"
+ },
+ "POOL-cds-uptake": {
+  "doi": "10.1186/s13012-022-01199-3",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Kouri",
+    "given": "Andrew"
+   },
+   {
+    "family": "Yamada",
+    "given": "Janet"
+   },
+   {
+    "family": "Lam Shin Cheung",
+    "given": "Jeffrey"
+   },
+   {
+    "family": "Van de Velde",
+    "given": "Stijn"
+   },
+   {
+    "family": "Gupta",
+    "given": "Samir"
+   }
+  ],
+  "year": 2022,
+  "title": "Do providers use computerized clinical decision support systems? A systematic review and meta-regression of clinical decision support uptake",
+  "container": "Implementation Science",
+  "short_container": "Implementation Sci",
+  "volume": "17",
+  "issue": "1",
+  "page": "",
+  "article_number": "21",
+  "event": "",
+  "publisher": "Springer Science and Business Media LLC"
+ },
+ "POOL-llm-medicine": {
+  "doi": "10.1038/s41591-023-02448-8",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Thirunavukarasu",
+    "given": "Arun James"
+   },
+   {
+    "family": "Ting",
+    "given": "Darren Shu Jeng"
+   },
+   {
+    "family": "Elangovan",
+    "given": "Kabilan"
+   },
+   {
+    "family": "Gutierrez",
+    "given": "Laura"
+   },
+   {
+    "family": "Tan",
+    "given": "Ting Fang"
+   },
+   {
+    "family": "Ting",
+    "given": "Daniel Shu Wei"
+   }
+  ],
+  "year": 2023,
+  "title": "Large language models in medicine",
+  "container": "Nature Medicine",
+  "short_container": "Nat Med",
+  "volume": "29",
+  "issue": "8",
+  "page": "1930-1940",
+  "article_number": "",
+  "event": "",
+  "publisher": "Springer Science and Business Media LLC"
+ },
+ "POOL-llm-clinical-knowledge": {
+  "doi": "10.1038/s41586-023-06291-2",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Singhal",
+    "given": "Karan"
+   },
+   {
+    "family": "Azizi",
+    "given": "Shekoofeh"
+   },
+   {
+    "family": "Tu",
+    "given": "Tao"
+   },
+   {
+    "family": "Mahdavi",
+    "given": "S. Sara"
+   },
+   {
+    "family": "Wei",
+    "given": "Jason"
+   },
+   {
+    "family": "Chung",
+    "given": "Hyung Won"
+   },
+   {
+    "family": "Scales",
+    "given": "Nathan"
+   },
+   {
+    "family": "Tanwani",
+    "given": "Ajay"
+   },
+   {
+    "family": "Cole-Lewis",
+    "given": "Heather"
+   },
+   {
+    "family": "Pfohl",
+    "given": "Stephen"
+   },
+   {
+    "family": "Payne",
+    "given": "Perry"
+   },
+   {
+    "family": "Seneviratne",
+    "given": "Martin"
+   },
+   {
+    "family": "Gamble",
+    "given": "Paul"
+   },
+   {
+    "family": "Kelly",
+    "given": "Chris"
+   },
+   {
+    "family": "Babiker",
+    "given": "Abubakr"
+   },
+   {
+    "family": "Schärli",
+    "given": "Nathanael"
+   },
+   {
+    "family": "Chowdhery",
+    "given": "Aakanksha"
+   },
+   {
+    "family": "Mansfield",
+    "given": "Philip"
+   },
+   {
+    "family": "Demner-Fushman",
+    "given": "Dina"
+   },
+   {
+    "family": "Agüera y Arcas",
+    "given": "Blaise"
+   },
+   {
+    "family": "Webster",
+    "given": "Dale"
+   },
+   {
+    "family": "Corrado",
+    "given": "Greg S."
+   },
+   {
+    "family": "Matias",
+    "given": "Yossi"
+   },
+   {
+    "family": "Chou",
+    "given": "Katherine"
+   },
+   {
+    "family": "Gottweis",
+    "given": "Juraj"
+   },
+   {
+    "family": "Tomasev",
+    "given": "Nenad"
+   },
+   {
+    "family": "Liu",
+    "given": "Yun"
+   },
+   {
+    "family": "Rajkomar",
+    "given": "Alvin"
+   },
+   {
+    "family": "Barral",
+    "given": "Joelle"
+   },
+   {
+    "family": "Semturs",
+    "given": "Christopher"
+   },
+   {
+    "family": "Karthikesalingam",
+    "given": "Alan"
+   },
+   {
+    "family": "Natarajan",
+    "given": "Vivek"
+   }
+  ],
+  "year": 2023,
+  "title": "Large language models encode clinical knowledge",
+  "container": "Nature",
+  "short_container": "Nature",
+  "volume": "620",
+  "issue": "7972",
+  "page": "172-180",
+  "article_number": "",
+  "event": "",
+  "publisher": "Springer Science and Business Media LLC"
+ },
+ "POOL-rag": {
+  "doi": "10.48550/arXiv.2005.11401",
+  "type": "arxiv",
+  "authors": [
+   {
+    "family": "Patrick Lewis",
+    "given": ""
+   },
+   {
+    "family": "Ethan Perez",
+    "given": ""
+   },
+   {
+    "family": "Aleksandra Piktus",
+    "given": ""
+   },
+   {
+    "family": "Fabio Petroni",
+    "given": ""
+   },
+   {
+    "family": "Vladimir Karpukhin",
+    "given": ""
+   },
+   {
+    "family": "Naman Goyal",
+    "given": ""
+   },
+   {
+    "family": "Heinrich Küttler",
+    "given": ""
+   },
+   {
+    "family": "Mike Lewis",
+    "given": ""
+   },
+   {
+    "family": "Wen-tau Yih",
+    "given": ""
+   },
+   {
+    "family": "Tim Rocktäschel",
+    "given": ""
+   },
+   {
+    "family": "Sebastian Riedel",
+    "given": ""
+   },
+   {
+    "family": "Douwe Kiela",
+    "given": ""
+   }
+  ],
+  "year": "2020",
+  "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+  "container": "",
+  "short_container": "",
+  "volume": "",
+  "issue": "",
+  "page": "",
+  "article_number": "",
+  "event": "",
+  "publisher": ""
+ },
+ "POOL-almanac": {
+  "doi": "10.1056/AIoa2300068",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Zakka",
+    "given": "Cyril"
+   },
+   {
+    "family": "Shad",
+    "given": "Rohan"
+   },
+   {
+    "family": "Chaurasia",
+    "given": "Akash"
+   },
+   {
+    "family": "Dalal",
+    "given": "Alex R."
+   },
+   {
+    "family": "Kim",
+    "given": "Jennifer L."
+   },
+   {
+    "family": "Moor",
+    "given": "Michael"
+   },
+   {
+    "family": "Fong",
+    "given": "Robyn"
+   },
+   {
+    "family": "Phillips",
+    "given": "Curran"
+   },
+   {
+    "family": "Alexander",
+    "given": "Kevin"
+   },
+   {
+    "family": "Ashley",
+    "given": "Euan"
+   },
+   {
+    "family": "Boyd",
+    "given": "Jack"
+   },
+   {
+    "family": "Boyd",
+    "given": "Kathleen"
+   },
+   {
+    "family": "Hirsch",
+    "given": "Karen"
+   },
+   {
+    "family": "Langlotz",
+    "given": "Curt"
+   },
+   {
+    "family": "Lee",
+    "given": "Rita"
+   },
+   {
+    "family": "Melia",
+    "given": "Joanna"
+   },
+   {
+    "family": "Nelson",
+    "given": "Joanna"
+   },
+   {
+    "family": "Sallam",
+    "given": "Karim"
+   },
+   {
+    "family": "Tullis",
+    "given": "Stacey"
+   },
+   {
+    "family": "Vogelsong",
+    "given": "Melissa Ann"
+   },
+   {
+    "family": "Cunningham",
+    "given": "John Patrick"
+   },
+   {
+    "family": "Hiesinger",
+    "given": "William"
+   }
+  ],
+  "year": 2024,
+  "title": "Almanac — Retrieval-Augmented Language Models for Clinical Medicine",
+  "container": "NEJM AI",
+  "short_container": "NEJM AI",
+  "volume": "1",
+  "issue": "2",
+  "page": "",
+  "article_number": "",
+  "event": "",
+  "publisher": "Massachusetts Medical Society"
+ },
+ "POOL-kg-survey": {
+  "doi": "10.1109/tnnls.2021.3070843",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Ji",
+    "given": "Shaoxiong"
+   },
+   {
+    "family": "Pan",
+    "given": "Shirui"
+   },
+   {
+    "family": "Cambria",
+    "given": "Erik"
+   },
+   {
+    "family": "Marttinen",
+    "given": "Pekka"
+   },
+   {
+    "family": "Yu",
+    "given": "Philip S."
+   }
+  ],
+  "year": 2022,
+  "title": "A Survey on Knowledge Graphs: Representation, Acquisition, and Applications",
+  "container": "IEEE Transactions on Neural Networks and Learning Systems",
+  "short_container": "IEEE Trans. Neural Netw. Learning Syst.",
+  "volume": "33",
+  "issue": "2",
+  "page": "494-514",
+  "article_number": "",
+  "event": "",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)"
+ },
+ "POOL-sjw-interactions": {
+  "doi": "10.2165/00002018-200427110-00003",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Mannel",
+    "given": "Marcus"
+   }
+  ],
+  "year": 2004,
+  "title": "Drug Interactions with St John???s Wort",
+  "container": "Drug Safety",
+  "short_container": "Drug Safety",
+  "volume": "27",
+  "issue": "11",
+  "page": "773-797",
+  "article_number": "",
+  "event": "",
+  "publisher": "Springer Science and Business Media LLC"
+ },
+ "POOL-ginseng-interactions": {
+  "doi": "10.2165/00002018-200225050-00003",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Coon",
+    "given": "Joanna Thompson"
+   },
+   {
+    "family": "Ernst",
+    "given": "Edzard"
+   }
+  ],
+  "year": 2002,
+  "title": "Panax ginseng",
+  "container": "Drug Safety",
+  "short_container": "Drug Safety",
+  "volume": "25",
+  "issue": "5",
+  "page": "323-344",
+  "article_number": "",
+  "event": "",
+  "publisher": "Springer Science and Business Media LLC"
+ },
+ "POOL-green-tea-interactions": {
+  "doi": "10.1055/s-0043-100934",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Albassam",
+    "given": "Ahmed"
+   },
+   {
+    "family": "Markowitz",
+    "given": "John"
+   }
+  ],
+  "year": 2017,
+  "title": "An Appraisal of Drug-Drug Interactions with Green Tea (Camellia sinensis)",
+  "container": "Planta Medica",
+  "short_container": "Planta Med",
+  "volume": "83",
+  "issue": "06",
+  "page": "496-508",
+  "article_number": "",
+  "event": "",
+  "publisher": "Georg Thieme Verlag KG"
+ },
+ "POOL-caffeine-iop": {
+  "doi": "10.2147/opth.s25291",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Varma",
+    "given": "Shambhu"
+   },
+   {
+    "family": "Chandra",
+    "given": ""
+   }
+  ],
+  "year": 2011,
+  "title": "Effect of caffeine on the intraocular pressure in patients with primary open angle glaucoma",
+  "container": "Clinical Ophthalmology",
+  "short_container": "OPTH",
+  "volume": "",
+  "issue": "",
+  "page": "1623",
+  "article_number": "",
+  "event": "",
+  "publisher": "Informa UK Limited"
+ },
+ "POOL-wilson-1927": {
+  "doi": "10.1080/01621459.1927.10502953",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Wilson",
+    "given": "Edwin B."
+   }
+  ],
+  "year": 1927,
+  "title": "Probable Inference, the Law of Succession, and Statistical Inference",
+  "container": "Journal of the American Statistical Association",
+  "short_container": "Journal of the American Statistical Association",
+  "volume": "22",
+  "issue": "158",
+  "page": "209-212",
+  "article_number": "",
+  "event": "",
+  "publisher": "Informa UK Limited"
+ },
+ "POOL-fleiss-1971": {
+  "doi": "10.1037/h0031619",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Fleiss",
+    "given": "Joseph L."
+   }
+  ],
+  "year": 1971,
+  "title": "Measuring nominal scale agreement among many raters.",
+  "container": "Psychological Bulletin",
+  "short_container": "Psychological Bulletin",
+  "volume": "76",
+  "issue": "5",
+  "page": "378-382",
+  "article_number": "",
+  "event": "",
+  "publisher": "American Psychological Association (APA)"
+ },
+ "POOL-tripod-2015": {
+  "doi": "10.1136/bmj.g7594",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Collins",
+    "given": "G. S."
+   },
+   {
+    "family": "Reitsma",
+    "given": "J. B."
+   },
+   {
+    "family": "Altman",
+    "given": "D. G."
+   },
+   {
+    "family": "Moons",
+    "given": "K. G. M."
+   }
+  ],
+  "year": 2015,
+  "title": "Transparent reporting of a multivariable prediction model for individual prognosis or diagnosis (TRIPOD): the TRIPOD statement",
+  "container": "BMJ",
+  "short_container": "BMJ",
+  "volume": "350",
+  "issue": "jan07 4",
+  "page": "g7594-g7594",
+  "article_number": "",
+  "event": "",
+  "publisher": "BMJ"
+ },
+ "POOL-drugbank": {
+  "doi": "10.1093/nar/gkx1037",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Wishart",
+    "given": "David S"
+   },
+   {
+    "family": "Feunang",
+    "given": "Yannick D"
+   },
+   {
+    "family": "Guo",
+    "given": "An C"
+   },
+   {
+    "family": "Lo",
+    "given": "Elvis J"
+   },
+   {
+    "family": "Marcu",
+    "given": "Ana"
+   },
+   {
+    "family": "Grant",
+    "given": "Jason R"
+   },
+   {
+    "family": "Sajed",
+    "given": "Tanvir"
+   },
+   {
+    "family": "Johnson",
+    "given": "Daniel"
+   },
+   {
+    "family": "Li",
+    "given": "Carin"
+   },
+   {
+    "family": "Sayeeda",
+    "given": "Zinat"
+   },
+   {
+    "family": "Assempour",
+    "given": "Nazanin"
+   },
+   {
+    "family": "Iynkkaran",
+    "given": "Ithayavani"
+   },
+   {
+    "family": "Liu",
+    "given": "Yifeng"
+   },
+   {
+    "family": "Maciejewski",
+    "given": "Adam"
+   },
+   {
+    "family": "Gale",
+    "given": "Nicola"
+   },
+   {
+    "family": "Wilson",
+    "given": "Alex"
+   },
+   {
+    "family": "Chin",
+    "given": "Lucy"
+   },
+   {
+    "family": "Cummings",
+    "given": "Ryan"
+   },
+   {
+    "family": "Le",
+    "given": "Diana"
+   },
+   {
+    "family": "Pon",
+    "given": "Allison"
+   },
+   {
+    "family": "Knox",
+    "given": "Craig"
+   },
+   {
+    "family": "Wilson",
+    "given": "Michael"
+   }
+  ],
+  "year": 2017,
+  "title": "DrugBank 5.0: a major update to the DrugBank database for 2018",
+  "container": "Nucleic Acids Research",
+  "short_container": "",
+  "volume": "46",
+  "issue": "D1",
+  "page": "D1074-D1082",
+  "article_number": "",
+  "event": "",
+  "publisher": "Oxford University Press (OUP)"
+ },
+ "POOL-ddinter": {
+  "doi": "10.1093/nar/gkae726",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Tian",
+    "given": "Yao"
+   },
+   {
+    "family": "Yi",
+    "given": "Jiacai"
+   },
+   {
+    "family": "Wang",
+    "given": "Ningning"
+   },
+   {
+    "family": "Wu",
+    "given": "Chengkun"
+   },
+   {
+    "family": "Peng",
+    "given": "Jinfu"
+   },
+   {
+    "family": "Liu",
+    "given": "Shao"
+   },
+   {
+    "family": "Yang",
+    "given": "Guoping"
+   },
+   {
+    "family": "Cao",
+    "given": "Dongsheng"
+   }
+  ],
+  "year": 2024,
+  "title": "DDInter 2.0: an enhanced drug interaction resource with expanded data coverage, new interaction types, and improved user interface",
+  "container": "Nucleic Acids Research",
+  "short_container": "",
+  "volume": "53",
+  "issue": "D1",
+  "page": "D1356-D1362",
+  "article_number": "",
+  "event": "",
+  "publisher": "Oxford University Press (OUP)"
+ },
+ "POOL-gbd-vision": {
+  "doi": "10.1016/S2214-109X(20)30425-3",
+  "type": "journal-article",
+  "authors": [
+   {
+    "family": "Bourne",
+    "given": "Rupert"
+   },
+   {
+    "family": "Steinmetz",
+    "given": "Jaimie D"
+   },
+   {
+    "family": "Flaxman",
+    "given": "Seth"
+   },
+   {
+    "family": "Briant",
+    "given": "Paul Svitil"
+   },
+   {
+    "family": "Taylor",
+    "given": "Hugh R"
+   },
+   {
+    "family": "Resnikoff",
+    "given": "Serge"
+   },
+   {
+    "family": "Casson",
+    "given": "Robert James"
+   },
+   {
+    "family": "Abdoli",
+    "given": "Amir"
+   },
+   {
+    "family": "Abu-Gharbieh",
+    "given": "Eman"
+   },
+   {
+    "family": "Afshin",
+    "given": "Ashkan"
+   },
+   {
+    "family": "Ahmadieh",
+    "given": "Hamid"
+   },
+   {
+    "family": "Akalu",
+    "given": "Yonas"
+   },
+   {
+    "family": "Alamneh",
+    "given": "Alehegn Aderaw"
+   },
+   {
+    "family": "Alemayehu",
+    "given": "Wondu"
+   },
+   {
+    "family": "Alfaar",
+    "given": "Ahmed Samir"
+   },
+   {
+    "family": "Alipour",
+    "given": "Vahid"
+   },
+   {
+    "family": "Anbesu",
+    "given": "Etsay Woldu"
+   },
+   {
+    "family": "Androudi",
+    "given": "Sofia"
+   },
+   {
+    "family": "Arabloo",
+    "given": "Jalal"
+   },
+   {
+    "family": "Arditi",
+    "given": "Aries"
+   },
+   {
+    "family": "Asaad",
+    "given": "Malke"
+   },
+   {
+    "family": "Bagli",
+    "given": "Eleni"
+   },
+   {
+    "family": "Baig",
+    "given": "Atif Amin"
+   },
+   {
+    "family": "Bärnighausen",
+    "given": "Till Winfried"
+   },
+   {
+    "family": "Battaglia Parodi",
+    "given": "Maurizio"
+   },
+   {
+    "family": "Bhagavathula",
+    "given": "Akshaya Srikanth"
+   },
+   {
+    "family": "Bhardwaj",
+    "given": "Nikha"
+   },
+   {
+    "family": "Bhardwaj",
+    "given": "Pankaj"
+   },
+   {
+    "family": "Bhattacharyya",
+    "given": "Krittika"
+   },
+   {
+    "family": "Bijani",
+    "given": "Ali"
+   },
+   {
+    "family": "Bikbov",
+    "given": "Mukharram"
+   },
+   {
+    "family": "Bottone",
+    "given": "Michele"
+   },
+   {
+    "family": "Braithwaite",
+    "given": "Tasanee"
+   },
+   {
+    "family": "Bron",
+    "given": "Alain M"
+   },
+   {
+    "family": "Butt",
+    "given": "Zahid A"
+   },
+   {
+    "family": "Cheng",
+    "given": "Ching-Yu"
+   },
+   {
+    "family": "Chu",
+    "given": "Dinh-Toi"
+   },
+   {
+    "family": "Cicinelli",
+    "given": "Maria Vittoria"
+   },
+   {
+    "family": "Coelho",
+    "given": "João M"
+   },
+   {
+    "family": "Dagnew",
+    "given": "Baye"
+   },
+   {
+    "family": "Dai",
+    "given": "Xiaochen"
+   },
+   {
+    "family": "Dana",
+    "given": "Reza"
+   },
+   {
+    "family": "Dandona",
+    "given": "Lalit"
+   },
+   {
+    "family": "Dandona",
+    "given": "Rakhi"
+   },
+   {
+    "family": "Del Monte",
+    "given": "Monte A"
+   },
+   {
+    "family": "Deva",
+    "given": "Jenny P"
+   },
+   {
+    "family": "Diaz",
+    "given": "Daniel"
+   },
+   {
+    "family": "Djalalinia",
+    "given": "Shirin"
+   },
+   {
+    "family": "Dreer",
+    "given": "Laura E"
+   },
+   {
+    "family": "Ehrlich",
+    "given": "Joshua R"
+   },
+   {
+    "family": "Ellwein",
+    "given": "Leon B"
+   },
+   {
+    "family": "Emamian",
+    "given": "Mohammad Hassan"
+   },
+   {
+    "family": "Fernandes",
+    "given": "Arthur G"
+   },
+   {
+    "family": "Fischer",
+    "given": "Florian"
+   },
+   {
+    "family": "Friedman",
+    "given": "David S"
+   },
+   {
+    "family": "Furtado",
+    "given": "João M"
+   },
+   {
+    "family": "Gaidhane",
+    "given": "Abhay Motiramji"
+   },
+   {
+    "family": "Gaidhane",
+    "given": "Shilpa"
+   },
+   {
+    "family": "Gazzard",
+    "given": "Gus"
+   },
+   {
+    "family": "Gebremichael",
+    "given": "Berhe"
+   },
+   {
+    "family": "George",
+    "given": "Ronnie"
+   },
+   {
+    "family": "Ghashghaee",
+    "given": "Ahmad"
+   },
+   {
+    "family": "Golechha",
+    "given": "Mahaveer"
+   },
+   {
+    "family": "Hamidi",
+    "given": "Samer"
+   },
+   {
+    "family": "Hammond",
+    "given": "Billy Randall"
+   },
+   {
+    "family": "Hartnett",
+    "given": "Mary Elizabeth R"
+   },
+   {
+    "family": "Hartono",
+    "given": "Risky Kusuma"
+   },
+   {
+    "family": "Hay",
+    "given": "Simon I"
+   },
+   {
+    "family": "Heidari",
+    "given": "Golnaz"
+   },
+   {
+    "family": "Ho",
+    "given": "Hung Chak"
+   },
+   {
+    "family": "Hoang",
+    "given": "Chi Linh"
+   },
+   {
+    "family": "Househ",
+    "given": "Mowafa"
+   },
+   {
+    "family": "Ibitoye",
+    "given": "Segun Emmanuel"
+   },
+   {
+    "family": "Ilic",
+    "given": "Irena M"
+   },
+   {
+    "family": "Ilic",
+    "given": "Milena D"
+   },
+   {
+    "family": "Ingram",
+    "given": "April D"
+   },
+   {
+    "family": "Irvani",
+    "given": "Seyed Sina Naghibi"
+   },
+   {
+    "family": "Jha",
+    "given": "Ravi Prakash"
+   },
+   {
+    "family": "Kahloun",
+    "given": "Rim"
+   },
+   {
+    "family": "Kandel",
+    "given": "Himal"
+   },
+   {
+    "family": "Kasa",
+    "given": "Ayele Semachew"
+   },
+   {
+    "family": "Kempen",
+    "given": "John H"
+   },
+   {
+    "family": "Keramati",
+    "given": "Maryam"
+   },
+   {
+    "family": "Khairallah",
+    "given": "Moncef"
+   },
+   {
+    "family": "Khan",
+    "given": "Ejaz Ahmad"
+   },
+   {
+    "family": "Khanna",
+    "given": "Rohit C"
+   },
+   {
+    "family": "Khatib",
+    "given": "Mahalaqua Nazli"
+   },
+   {
+    "family": "Kim",
+    "given": "Judy E"
+   },
+   {
+    "family": "Kim",
+    "given": "Yun Jin"
+   },
+   {
+    "family": "Kisa",
+    "given": "Sezer"
+   },
+   {
+    "family": "Kisa",
+    "given": "Adnan"
+   },
+   {
+    "family": "Koyanagi",
+    "given": "Ai"
+   },
+   {
+    "family": "Kurmi",
+    "given": "Om P"
+   },
+   {
+    "family": "Lansingh",
+    "given": "Van Charles"
+   },
+   {
+    "family": "Leasher",
+    "given": "Janet L"
+   },
+   {
+    "family": "Leveziel",
+    "given": "Nicolas"
+   },
+   {
+    "family": "Limburg",
+    "given": "Hans"
+   },
+   {
+    "family": "Majdan",
+    "given": "Marek"
+   },
+   {
+    "family": "Manafi",
+    "given": "Navid"
+   },
+   {
+    "family": "Mansouri",
+    "given": "Kaweh"
+   },
+   {
+    "family": "McAlinden",
+    "given": "Colm"
+   },
+   {
+    "family": "Mohammadi",
+    "given": "Seyed Farzad"
+   },
+   {
+    "family": "Mohammadian-Hafshejani",
+    "given": "Abdollah"
+   },
+   {
+    "family": "Mohammadpourhodki",
+    "given": "Reza"
+   },
+   {
+    "family": "Mokdad",
+    "given": "Ali H"
+   },
+   {
+    "family": "Moosavi",
+    "given": "Delaram"
+   },
+   {
+    "family": "Morse",
+    "given": "Alan R"
+   },
+   {
+    "family": "Naderi",
+    "given": "Mehdi"
+   },
+   {
+    "family": "Naidoo",
+    "given": "Kovin S"
+   },
+   {
+    "family": "Nangia",
+    "given": "Vinay"
+   },
+   {
+    "family": "Nguyen",
+    "given": "Cuong Tat"
+   },
+   {
+    "family": "Nguyen",
+    "given": "Huong Lan Thi"
+   },
+   {
+    "family": "Ogundimu",
+    "given": "Kolawole"
+   },
+   {
+    "family": "Olagunju",
+    "given": "Andrew T"
+   },
+   {
+    "family": "Ostroff",
+    "given": "Samuel M"
+   },
+   {
+    "family": "Panda-Jonas",
+    "given": "Songhomitra"
+   },
+   {
+    "family": "Pesudovs",
+    "given": "Konrad"
+   },
+   {
+    "family": "Peto",
+    "given": "Tunde"
+   },
+   {
+    "family": "Quazi Syed",
+    "given": "Zahiruddin"
+   },
+   {
+    "family": "Rahman",
+    "given": "Mohammad Hifz Ur"
+   },
+   {
+    "family": "Ramulu",
+    "given": "Pradeep Y"
+   },
+   {
+    "family": "Rawaf",
+    "given": "Salman"
+   },
+   {
+    "family": "Rawaf",
+    "given": "David Laith"
+   },
+   {
+    "family": "Reinig",
+    "given": "Nickolas"
+   },
+   {
+    "family": "Robin",
+    "given": "Alan L"
+   },
+   {
+    "family": "Rossetti",
+    "given": "Luca"
+   },
+   {
+    "family": "Safi",
+    "given": "Sare"
+   },
+   {
+    "family": "Sahebkar",
+    "given": "Amirhossein"
+   },
+   {
+    "family": "Samy",
+    "given": "Abdallah M"
+   },
+   {
+    "family": "Saxena",
+    "given": "Deepak"
+   },
+   {
+    "family": "Serle",
+    "given": "Janet B"
+   },
+   {
+    "family": "Shaikh",
+    "given": "Masood Ali"
+   },
+   {
+    "family": "Shen",
+    "given": "Tueng T"
+   },
+   {
+    "family": "Shibuya",
+    "given": "Kenji"
+   },
+   {
+    "family": "Shin",
+    "given": "Jae Il"
+   },
+   {
+    "family": "Silva",
+    "given": "Juan Carlos"
+   },
+   {
+    "family": "Silvester",
+    "given": "Alexander"
+   },
+   {
+    "family": "Singh",
+    "given": "Jasvinder A"
+   },
+   {
+    "family": "Singhal",
+    "given": "Deepika"
+   },
+   {
+    "family": "Sitorus",
+    "given": "Rita S"
+   },
+   {
+    "family": "Skiadaresi",
+    "given": "Eirini"
+   },
+   {
+    "family": "Skirbekk",
+    "given": "Vegard"
+   },
+   {
+    "family": "Soheili",
+    "given": "Amin"
+   },
+   {
+    "family": "Sousa",
+    "given": "Raúl A R C"
+   },
+   {
+    "family": "Spurlock",
+    "given": "Emma Elizabeth"
+   },
+   {
+    "family": "Stambolian",
+    "given": "Dwight"
+   },
+   {
+    "family": "Taddele",
+    "given": "Biruk Wogayehu"
+   },
+   {
+    "family": "Tadesse",
+    "given": "Eyayou Girma"
+   },
+   {
+    "family": "Tahhan",
+    "given": "Nina"
+   },
+   {
+    "family": "Tareque",
+    "given": "Md Ismail"
+   },
+   {
+    "family": "Topouzis",
+    "given": "Fotis"
+   },
+   {
+    "family": "Tran",
+    "given": "Bach Xuan"
+   },
+   {
+    "family": "Travillian",
+    "given": "Ravensara S"
+   },
+   {
+    "family": "Tsilimbaris",
+    "given": "Miltiadis K"
+   },
+   {
+    "family": "Varma",
+    "given": "Rohit"
+   },
+   {
+    "family": "Virgili",
+    "given": "Gianni"
+   },
+   {
+    "family": "Wang",
+    "given": "Ya Xing"
+   },
+   {
+    "family": "Wang",
+    "given": "Ningli"
+   },
+   {
+    "family": "West",
+    "given": "Sheila K"
+   },
+   {
+    "family": "Wong",
+    "given": "Tien Y"
+   },
+   {
+    "family": "Zaidi",
+    "given": "Zoubida"
+   },
+   {
+    "family": "Zewdie",
+    "given": "Kaleab Alemayehu"
+   },
+   {
+    "family": "Jonas",
+    "given": "Jost B"
+   },
+   {
+    "family": "Vos",
+    "given": "Theo"
+   }
+  ],
+  "year": 2021,
+  "title": "Trends in prevalence of blindness and distance and near vision impairment over 30 years: an analysis for the Global Burden of Disease Study",
+  "container": "The Lancet Global Health",
+  "short_container": "The Lancet Global Health",
+  "volume": "9",
+  "issue": "2",
+  "page": "e130-e143",
+  "article_number": "",
+  "event": "",
+  "publisher": "Elsevier BV"
  }
 }

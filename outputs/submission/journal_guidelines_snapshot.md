@@ -1,7 +1,7 @@
 # Journal guidelines snapshot — target journal: Frontiers in Pharmacology
 
-- Access date: 2026-12-09
-- Status: **target locked: Frontiers in Pharmacology** (author decision 2026-10-22; warning-list screen NEGATIVE for the journal name and ISSN 1663-9812). Abstract 336 words is within the Frontiers 350-word guidance; section headings follow Frontiers style (Materials and methods). Format-free initial submission policy applies; the full Frontiers template is only required after acceptance.
+- Access date: 2026-12-13
+- Status: **target locked: Frontiers in Pharmacology** (author decision 2026-10-22; warning-list screen NEGATIVE for the journal name and ISSN 1663-9812). Abstract 373 words (whitespace-delimited); the 350-word cap is an unverified fallback, not journal-confirmed, so the abstract is 23 words over that fallback. Section headings follow Frontiers style (Materials and methods). Format-free initial submission policy applies; the full Frontiers template is only required after acceptance.
 - Prior candidate shortlist (from PLAN §12): Journal of Medical Internet Research; Computational and Structural Biotechnology Journal (KG-DFI published there); Frontiers in Pharmacology (SELECTED); International Journal of Medical Informatics.
 - Fetching a candidate's author guidelines was attempted for JMIR only, and failed (404 / Cloudflare 403 / JS-only / archive unreachable); see the table below. No limit in this package is journal-confirmed.
 

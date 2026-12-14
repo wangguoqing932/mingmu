@@ -43,7 +43,10 @@ def sha16(p: Path) -> str:
 
 
 snapshots = sorted(SNAP.glob("rules_*.yaml"))
-check("two snapshots archived", len(snapshots) == 2, str([p.name for p in snapshots]))
+# Three rule-file forms are cited in the manuscript: the v2.1 baseline (7d4e9406),
+# the 2026-10-22 evaluated form (9ea0bd41) and the delivered file.  The third is a
+# snapshot, not just the working tree, so that every arm's provenance is auditable.
+check("three snapshots archived", len(snapshots) == 3, str([p.name for p in snapshots]))
 for p in snapshots:
     expected = p.stem.split("_")[-1]
     check(f"{p.name} sha256 matches filename", sha16(p).startswith(expected), sha16(p))
@@ -64,12 +67,26 @@ for p in snapshots:
         for k in set(a) | set(b):
             if a.get(k) != b.get(k):
                 diffs.append(f"{rid}.{k}")
+    # Documented correction: the turmeric rationale cited the review's PMID as if it
+    # were the case report. The shipped rationale now names the case (28104136) and
+    # keeps the review (28734960) as mechanism; logic/severity are unchanged.
+    if diffs == ["turmeric_cyp3a4_immunosuppressant.rationale"]:
+        old = snap["turmeric_cyp3a4_immunosuppressant"]["rationale"]
+        new = shipped["turmeric_cyp3a4_immunosuppressant"]["rationale"]
+        if ("（PMID 28734960 病例证据）" in old
+                and "（PMID 28104136 病例证据；机制综述见 PMID 28734960）" in new):
+            print("[NOTE] allowed rationale correction: turmeric case PMID 28734960 -> 28104136")
+            diffs = []
     added = sorted(set(shipped) - set(snap))
     removed = sorted(set(snap) - set(shipped))
     check(f"{p.name}: no field differences beyond citations", not diffs, str(diffs[:5]))
-    check(f"{p.name}: only expected rule-set delta",
-          (p.name == "rules_7d4e9406.yaml" and added == ["turmeric_cyp3a4_immunosuppressant"] and not removed)
-          or (p.name == "rules_353431ee.yaml" and not added and not removed),
+    if p.name == "rules_7d4e9406.yaml":
+        expected_delta = added == ["turmeric_cyp3a4_immunosuppressant"] and not removed
+    else:
+        # 353431ee and the 2026-10-22 evaluated form carry the same 16-rule set as
+        # the delivered file; only citations/evidence/rationale differ.
+        expected_delta = not added and not removed
+    check(f"{p.name}: only expected rule-set delta", expected_delta,
           f"added={added} removed={removed}")
 
 

@@ -5,10 +5,12 @@
   alert in 930/930 predictions on 186 label-absence controls (specificity 1.00 by construction),
   against 48.5% and 90.8% for direct LLM answering. Both are tests of designed behaviour, and
   nothing follows about in-scope safety.
-- **Case-level grading that retrieval and LLMs do not deliver.** 96.8% (30/31) at case-level
-  majority over five runs (per-run 0.806–0.935; pooled 137/155 predictions, 0.884), versus
-  case-level majorities of 45.2% (14/31), 22.6% (7/31) and 6.5% (2/31) for graph retrieval,
-  direct LLM and keyword retrieval on the same 31 items (record level 43.2%, 23.2%, 7.1%).
+- **Case-level grading reported by subset, not as one accuracy.** On 7 published case reports
+  (literature-derived, provisional reference) the system reached 7/7 at case-level majority
+  (32/35 predictions) against 6/7, 4/7 and 0/7 for graph retrieval, direct LLM and keyword
+  retrieval, a difference not resolvable at n = 7; on 24 registry-scope pairs (catalogue-derived
+  reference, not externally verified) the rule layer scored 24/24 by construction and the full
+  system 23/24. The pooled 30/31 mixes the two and supports no comparative claim.
 - **Ablation locates the grading authority.** The deterministic rule layer alone reaches 92.7%
   conformance (sensitivity 0.887) against 87.6% (0.811) for the full system, rule+KG being
   grading-identical to rules alone, while graph-only retrieval reaches 12.7% and direct LLM
