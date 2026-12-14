@@ -23,6 +23,7 @@ reported numbers. The same tree is shipped as
 | `docs/manuscript_supplementary/methodology_provenance_table.en.md` | current | Supplement S7, English (the version compiled into `supplementary_material_en.docx`); all three rule forms behind the reported numbers: baseline (`7d4e9406`), evaluated (`9ea0bd41`) and delivered (`aea7e227`). |
 | `docs/manuscript_supplementary/methodology_provenance_table.md` | current | Supplement S7, Chinese mirror of the `.en.md`. |
 | `docs/review_2026_12/CANONICAL_NUMBERS.json` / `.md` | current | Numbers the audit script checks against; quotes no review material. |
+| `docs/review_2026_12/RESPONSE_TO_REVIEWERS.md` | current | Point-by-point response to the reviewers (rendered DOCX/PDF under `outputs/submission/UPLOAD_SET/04_Response/`). |
 | `outputs/extension_analyses.json` | current | 2026-12-14 supplementary analyses derived from the frozen predictions (development-set overlap, upgrade-only counterfactual, route mismatch, coverage, reference reset, clinician HIGH-reference items, annotator graded-7 kappa). |
 | `outputs/paper/manuscript.en.md` | current | English manuscript source. |
 | `outputs/paper/manuscript.md` | current | Chinese manuscript source. |

@@ -67,6 +67,7 @@ turmeric rule and was not rebuilt; that staleness is disclosed in the manuscript
 - Scoring and verification scripts (`scripts/`, `reviewer_package/scoring/`).
 - The reviewer package with its per-file manifest (`reviewer_package/`).
 - Canonical numbers used by the manuscript (`docs/review_2026_12/CANONICAL_NUMBERS.*`).
+- The point-by-point response to the reviewers (`docs/review_2026_12/RESPONSE_TO_REVIEWERS.md`; rendered copies `outputs/submission/UPLOAD_SET/04_Response/response_to_reviewers.docx` and `.pdf`).
 
 ## What is excluded, and why
 
