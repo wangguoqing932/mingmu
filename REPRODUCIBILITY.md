@@ -8,7 +8,7 @@
 
 ### 手稿 Manuscript
 
-- **outputs/paper/manuscript.en.md** — `e21d4922a398b875` · 70,522 B · 英文主稿（投稿/发布用，41 条编号引用）
+- **outputs/paper/manuscript.en.md** — `41f64855e311ca25` · 70,327 B · 英文主稿（投稿/发布用，41 条编号引用）
 - **outputs/paper/manuscript.md** — `d00ed5d01ca8b14e` · 63,737 B · 中文全文（逐节镜像，作者审阅版）
 - **outputs/paper/figure_legends.md** — `3e7512ed8c832360` · 3,318 B · 图注（双语，图 1–6）
 - **outputs/paper/outline.md** — `9aae623e6517c80b` · 5,852 B · T7.1 大纲（历史存档）
