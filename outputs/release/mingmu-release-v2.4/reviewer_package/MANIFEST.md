@@ -6,7 +6,7 @@ endpoint was not recorded for either vintage; S7). The frozen five-run full-syst
 outputs are the 2026-10-22 series; the 2026-12-11 artefacts are a separate
 `rule_only` / `rule_kg` / `rule_llm` replay under the delivered rule form.
 
-**Assembled:** 2026-12-15　**Repository state:** delivered 2026-12-14 snapshot (public repository https://github.com/wangguoqing932/mingmu, branch main)
+**Assembled:** 2026-12-16　**Repository state:** delivered 2026-12-14 snapshot (public repository https://github.com/wangguoqing932/mingmu, branch main)
 
 ## How the numbers were produced
 
@@ -21,7 +21,7 @@ outputs are the 2026-10-22 series; the 2026-12-11 artefacts are a separate
      intval, negative controls and rejection (`lightrag`/`naive_rag`/`pure_llm`,
      2,670 rows each) and, in the ablation, the intval `kg_only`/`llm_only` arms;
    - `aea7e227` (delivered form): the 2026-12-11 `rule_only`/`rule_kg`/`rule_llm` replay
-     behind Table 5. Replaying the 31 external cases on the delivered form gives the same
+     behind Table 4. Replaying the 31 external cases on the delivered form gives the same
      fired rules and levels as the evaluated form.
 2. `predictions/` holds the raw per-item outputs, five runs per external item.
 3. `scoring/audit_claims_vs_artifacts.py` recomputes the manuscript values it lists
@@ -99,7 +99,7 @@ Coverage: 56 package files are listed below. `MANIFEST.md` itself is the only fi
 | `tables/table3_validation.md` | 1,648 | `9e5992269abd58c7…` | Table 3: evaluation layers with case count, reference-level split, reference provenance and the claim each supports (the reference-kinds table of the earlier draft is merged in). The same bytes are at `outputs/tables/table3_validation.md` in the archive root. |
 | `tables/rule_list.csv` | 2,052 | `9f625bfeefc48614…` | Machine-readable rule catalogue: one row per rule with severity, risk_type, entity flags, patient_factors, escalation_map and citation_count. The same bytes are at `outputs/tables/rule_list.csv` in the archive root. |
 | `scoring/audit_claims_vs_artifacts.py` | 17,790 | `1f1be8b6688b4f13…` | Recomputes the manuscript values it lists from the frozen artefacts (77 checks, including the confidence distribution: 19 distinct values, 0.477 observed maximum on intval, 0.496 across the 1,320 graded predictions, construction cap 0.525). |
-| `scoring/derive_canonical_numbers.py` | 31,017 | `b24af8199a386b6f…` | Derives the revision's reported numbers it lists, including the ECE decomposition, the confidence maxima/cap and the arbiter net effect; it is the generator of docs/review_2026_12/CANONICAL_NUMBERS.json/.md, not of every number in the manuscript. |
+| `scoring/derive_canonical_numbers.py` | 31,182 | `6ab8b3a19b2a0f22…` | Derives the revision's reported numbers it lists, including the ECE decomposition, the confidence maxima/cap and the arbiter net effect; it is the generator of docs/review_2026_12/CANONICAL_NUMBERS.json/.md, not of every number in the manuscript. |
 | `scoring/derive_extension_analyses.py` | 18,648 | `26220df6556a63f6…` | Derives the 2026-12-14 supplementary analyses from frozen artefacts: development-set overlap and overlap-stratified calibration ECE, upgrade-only counterfactual, route-mismatch sensitivity, rule and patient-factor coverage, reference-reset sensitivity, clinician HIGH-reference items and the annotator graded-7 kappa; writes outputs/extension_analyses.json. |
 | `scoring/derive_reference_triangulation.py` | 17,131 | `741fe3bd4540646b…` | Derives the six-stream triangulation of the seven literature grades and the reference-misclassification sensitivity scenarios from the frozen external predictions; writes outputs/reference_grading_dossier.json. |
 | `scoring/gate_review_revision.py` | 33,356 | `2ec484083274a0e1…` | Checks the revision against the reviewer points: numbers, forbidden claims, required qualifiers. |
@@ -118,13 +118,13 @@ Coverage: 56 package files are listed below. `MANIFEST.md` itself is the only fi
 | `cases/clinician_panel_responses.csv` | 5,707 | `a3435af4c373e81b…` | The three-clinician advisory panel responses, anonymised as A/B/C. |
 | `provenance/phase5_provenance.json` | 1,367 | `1148bac7168e13c1…` | SUPERSEDED: provenance record of the earlier v2.2 run (2026-10-08, 10,840 predictions, predictions SHA-256 ff047123…, rules snapshot 7d4e9406). It does not describe the current v2.4 evaluation (10,835 predictions; predictions/baseline_predictions.jsonl SHA-256 c7e9ff4b…; evaluated rules 9ea0bd41). Retained only for historical traceability; verify against the current prediction file, not against this record. |
 | `provenance/reference_grading_dossier.json` | 36,259 | `7c0c49a97369650a…` | Structured record of the seven literature-case evidence dossiers behind the provisional reference grades: outcome domain, attribution, severity, certainty, external-anchor status, concordance, six-stream triangulation and reference-misclassification sensitivity. |
-| `provenance/reference_grading_dossier.md` | 28,657 | `3a9499d2ba4405f8…` | Supplement S11: the seven evidence dossiers, decision rule, external anchors, six-stream triangulation, reference-misclassification sensitivity and the criteria-based re-coding protocol. |
+| `provenance/reference_grading_dossier.md` | 29,362 | `3840fcffcdc99a58…` | Supplement S11: the seven evidence dossiers, decision rule, external anchors, six-stream triangulation, reference-misclassification sensitivity and the criteria-based re-coding protocol. |
 | `provenance/extension_analyses.json` | 10,055 | `86e62eb38deae1ea…` | 2026-12-14 supplementary analyses computed from the frozen predictions: development-set overlap, overlap-stratified calibration ECE, upgrade-only policy simulation, route-mismatch sensitivity, rule/patient-factor coverage, reference reset, clinician HIGH-reference items, annotator graded-7 kappa. |
 | `provenance/phase5_calibration_v24.json` | 640 | `90b898a9f369eea0…` | Calibration record: raw ECE 0.680, archived logistic 0.082, marked not deployed. |
 | `provenance/phase5_stat_inference.json` | 2,253 | `703c26ef3ed04c32…` | Statistical inference summary: McNemar/Holm tests and bootstrap intervals behind the reported comparisons. |
-| `provenance/phase5_ablation.json` | 7,826 | `7b030ee669a3c5b4…` | Six-configuration ablation summary (rule_only, rule_kg, rule_llm, kg_only, llm_only, full) behind Table 5. |
+| `provenance/phase5_ablation.json` | 7,826 | `7b030ee669a3c5b4…` | Six-configuration ablation summary (rule_only, rule_kg, rule_llm, kg_only, llm_only, full) behind Table 4. |
 | `provenance/methodology_provenance_table.md` | 7,692 | `b2822788dce3a9d8…` | Which system version produced which reported number (Chinese). |
-| `provenance/methodology_provenance_table.en.md` | 7,525 | `26b3d1ebe79aba9c…` | Which system version produced which reported number (English; the version compiled into supplementary_material_en.docx as Supplement S7). |
+| `provenance/methodology_provenance_table.en.md` | 7,520 | `510dd429e597fe69…` | Which system version produced which reported number (English; the version compiled into supplementary_material_en.docx as Supplement S7). |
 
 Full digests:
 
@@ -159,7 +159,7 @@ d7f042a6eb7e6c1a0514dbb13ce703541984b7089adf1111125926d76206c9ea  tables/table6_
 9e5992269abd58c7ea9e4a5872993b56b9999108e9090c2091445968a42fbc1d  tables/table3_validation.md
 9f625bfeefc48614d197ad062b032a54bc8fc2bfd639d8994b1333fb36d4104a  tables/rule_list.csv
 1f1be8b6688b4f13928b6d781b5fb0c23a93bdb21c3a0e25f51c4e3e2eb303f0  scoring/audit_claims_vs_artifacts.py
-b24af8199a386b6f961c8839fbbcfa24ffc823a99d553e4ae0abe1c0689aa1bc  scoring/derive_canonical_numbers.py
+6ab8b3a19b2a0f2273efac3f67b1333836ea3559512acc18c20e89feadc540d3  scoring/derive_canonical_numbers.py
 26220df6556a63f6ba067a404bbd60078af4f53748558d26046a9e4a8b12eb71  scoring/derive_extension_analyses.py
 741fe3bd4540646b76759cea6c3d8d81095aae3a4dadaa47e02206eb6f8d50e4  scoring/derive_reference_triangulation.py
 2ec484083274a0e130f20b96b611f494fa4f11a0182e3762859bd2a917f32b63  scoring/gate_review_revision.py
@@ -178,13 +178,13 @@ c34cc4a49aeba644463af5ee67609d56da2032653c4577fce891c94d413eb3ed  cases/negative
 a3435af4c373e81b64cef2f49693b7a061184922b8bc805b0797980d9ac169eb  cases/clinician_panel_responses.csv
 1148bac7168e13c17f794b25c1b19e7cc72c94d771b8354b801e1fa320a8b7f4  provenance/phase5_provenance.json
 7c0c49a97369650a2946f91f02795ca765e715669839b9f80edc7570a670b4af  provenance/reference_grading_dossier.json
-3a9499d2ba4405f867dfe16f3f25459f37e0a233c87d0589970753a41f3d36e6  provenance/reference_grading_dossier.md
+3840fcffcdc99a584bf137e3b1cade4243b0d9318b0d5a7917d67648311f9a60  provenance/reference_grading_dossier.md
 86e62eb38deae1ea3c95040a45e87732f83d69fe692c1e076f8bd8063687f187  provenance/extension_analyses.json
 90b898a9f369eea0c96fa54bca36ce1348f64d925b8e165f258b8ff4fed82e57  provenance/phase5_calibration_v24.json
 703c26ef3ed04c3241eaa93d9a2307144b66303fbf01060f525473d929b802ae  provenance/phase5_stat_inference.json
 7b030ee669a3c5b44a770b56748a72ee8d6db1e7419dbd2416d0285cba4d3b8c  provenance/phase5_ablation.json
 b2822788dce3a9d8e86db1a765d1a3c33b6c7306b1b4996b6c9eae08344b5bcb  provenance/methodology_provenance_table.md
-26b3d1ebe79aba9c6e3bdf96ca486298e8f278b7453a8a16c72364ad83018e6c  provenance/methodology_provenance_table.en.md
+510dd429e597fe69ff04e8b4a34925515d1b77adfb7ab37b75d27d07377b2af3  provenance/methodology_provenance_table.en.md
 ```
 
 ## Licensing

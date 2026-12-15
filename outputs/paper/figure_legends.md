@@ -44,8 +44,8 @@ case-level majority, Holm-corrected; Wilson intervals for small subsets.
 
 **Figure 6. Predicted-level composition of each method on the external in-registry series.**
 Shares of 155 predictions graded HIGH, MEDIUM, LOW or UNKNOWN (reference: 75 HIGH, 80 MEDIUM). The
-full system never abstains and emits no false HIGH; direct LLM emits mostly LOW; graph and keyword
-retrieval abstain on most items. Pooled for transparency only; §3.8 reports the subsets separately.
+full system never abstains and emits no false HIGH; direct LLM emits mostly LOW; graph retrieval
+abstains on 66/155 (43%) and keyword retrieval on 122/155 (79%). Pooled for transparency only; §3.8 reports the subsets separately.
 
 Figure files: 600 dpi LZW TIFF in `outputs/submission/UPLOAD_SET/02_Figures/`; Figure 1
 `figure1_architecture`; Figure 2 `figure2_worked_example`; Figure 3 `figure3_evaluation_design`;

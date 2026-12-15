@@ -59,9 +59,9 @@ An item whose report does not concern the pair (O0) is not used to derive an int
 The severity grade answers "if the interaction occurs, how serious is the clinical consequence?"; **certainty** answers "how strong is the evidence that the interaction occurs?". The two are recorded separately in each evidence dossier (Supplement S11).
 
 - **high:** a regulatory label statement plus consistent independent reports, or a controlled pharmacokinetic study.
-- **moderate:** a single case report with exposure details (dose/route/timing), a plausible mechanism and a temporal relationship; or external anchors concordant with the grade.
-- **low:** a single case report missing exposure details or with unexcluded confounders; a class-level statement without case detail; or one external anchor concordant.
-- **very low:** abstract-only with no case detail; external sources disagree; or the report does not concern the pair.
+- **moderate:** a single case report with exposure details (dose/route/timing), a plausible mechanism and a temporal relationship; or a single case report whose abstract gives route, timing, outcome and a concentration change or dechallenge/rechallenge but not the dose, with a plausible mechanism and a temporal relationship; or external anchors concordant with the grade.
+- **low:** a single case report missing exposure details or with unexcluded confounders that does not meet the moderate criterion above; a class-level statement without case detail; or one external anchor concordant.
+- **very low:** abstract-only with no case detail; external sources disagree with each other; or the report does not concern the pair.
 
 Certainty never changes the severity grade.
 
@@ -86,7 +86,7 @@ Because probability, dose and duration are absent, **the same grade is issued fo
 
 | Patient factor | Rules that respond | Effect |
 |---|---|---|
-| `elderly_65_plus` | `caffeine_iop_monitoring`, `hypotensive_food_additive` | Raises the rule one level (`medium` → `high`; `patient_factors` field). For `hypotensive_food_additive` the escalation rests on the rule's rationale (postural hypotension and fall risk in older adults); for `caffeine_iop_monitoring` the cited sources report a transient, clinically insignificant IOP rise (Supplement S2), and the escalation is a safety-first design choice. The escalated verdicts are the most stable part of the system: under the rule-only configuration the elderly subgroup is 16/18 (88.9%) versus 200/215 (93.0%) in the general subgroup. |
+| `elderly_65_plus` | `caffeine_iop_monitoring`, `hypotensive_food_additive` | Raises the rule one level (`medium` → `high`; `patient_factors` field). For `hypotensive_food_additive` the escalation rests on the rule's rationale (postural hypotension and fall risk in older adults); for `caffeine_iop_monitoring` the cited sources report a transient, clinically insignificant IOP rise (Supplement S2), and the escalation is a safety-first design choice. The patient-factor-escalated HIGHs — not the subgroup as a whole — are the stable graded part: the 16 patient-factor-escalated HIGH cases (80/80 seed-items) are correct with and without arbitration, whereas under the rule-only configuration the elderly subgroup as a whole is 16/18 (88.9%) versus 200/215 (93.0%) in the general subgroup. |
 | `renal_impairment` | `glycyrrhizin_hypokalemia_cai`, `oxalate_stone_risk_cai` | Explicit escalation to HIGH via `escalation_map` |
 | `long_term_anticoagulation` | `vitamin_k_warfarin_surgery`, `antiplatelet_herb_bleeding`, `ginkgo_anticoag_bleeding` | Matches `ginkgo_anticoag_bleeding` and escalates MEDIUM→HIGH; the vitamin-K and antiplatelet rules are already HIGH |
 | `diabetic` | `water_loading_iop_transient`, `glycyrrhizin_hypokalemia_cai` | Matches `water_loading_iop_transient` and escalates LOW→MEDIUM; `glycyrrhizin_hypokalemia_cai` is already HIGH |

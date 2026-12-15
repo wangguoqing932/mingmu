@@ -202,7 +202,7 @@ FILES: list[tuple[str, str, str]] = [
     ("outputs/phase5_stat_inference.json", "provenance/phase5_stat_inference.json",
      "Statistical inference summary: McNemar/Holm tests and bootstrap intervals behind the reported comparisons."),
     ("outputs/phase5_ablation.json", "provenance/phase5_ablation.json",
-     "Six-configuration ablation summary (rule_only, rule_kg, rule_llm, kg_only, llm_only, full) behind Table 5."),
+     "Six-configuration ablation summary (rule_only, rule_kg, rule_llm, kg_only, llm_only, full) behind Table 4."),
     ("docs/manuscript_supplementary/methodology_provenance_table.md", "provenance/methodology_provenance_table.md",
      "Which system version produced which reported number (Chinese)."),
     ("docs/manuscript_supplementary/methodology_provenance_table.en.md", "provenance/methodology_provenance_table.en.md",
@@ -277,7 +277,7 @@ def main() -> int:
     L.append("     intval, negative controls and rejection (`lightrag`/`naive_rag`/`pure_llm`,")
     L.append("     2,670 rows each) and, in the ablation, the intval `kg_only`/`llm_only` arms;")
     L.append("   - `aea7e227` (delivered form): the 2026-12-11 `rule_only`/`rule_kg`/`rule_llm` replay")
-    L.append("     behind Table 5. Replaying the 31 external cases on the delivered form gives the same")
+    L.append("     behind Table 4. Replaying the 31 external cases on the delivered form gives the same")
     L.append("     fired rules and levels as the evaluated form.")
     L.append("2. `predictions/` holds the raw per-item outputs, five runs per external item.")
     L.append("3. `scoring/audit_claims_vs_artifacts.py` recomputes the manuscript values it lists")
