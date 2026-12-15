@@ -15,6 +15,9 @@ fi
 echo "--- 复制 S9 与 C5 材料进 release ---"
 cp docs/manuscript_supplementary/S9_commercial_db_comparison.md "$REL/docs/manuscript_supplementary/"
 cp docs/manuscript_supplementary/methodology_provenance_table.en.md "$REL/docs/manuscript_supplementary/"
+cp docs/manuscript_supplementary/reference_grading_dossier.md "$REL/docs/manuscript_supplementary/"
+mkdir -p "$REL/outputs"
+cp outputs/reference_grading_dossier.json "$REL/outputs/"
 mkdir -p "$REL/scripts"
 cp scripts/verify_reviewer_manifest.py "$REL/scripts/"
 # FULLTABLE-POINTER: the manuscript table note names outputs/tables/<file>.md.  Keep

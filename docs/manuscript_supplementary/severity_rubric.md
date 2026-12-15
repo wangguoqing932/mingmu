@@ -28,6 +28,45 @@ One assignment departs from the MEDIUM definition: `tyramine_maoi_context` is ca
 
 ---
 
+## 2.1 Decision rule for reference grades (the seven literature cases)
+
+The seven literature-derived reference grades in the external series are constructed by an explicit decision rule rather than by a global impression. Each case is first coded on two evidence attributes; the rule then maps the pair to a reference level. The per-case coding and sources are in Supplement S11.
+
+**Attribute 1 — outcome domain.**
+
+- **O3 (serious):** bleeding requiring intervention or hospital admission; an electrolyte disturbance capable of precipitating arrhythmia; transplant rejection or calcineurin-inhibitor toxicity; anticoagulation failure; or a ≥2-fold exposure change of a narrow-therapeutic-index drug.
+- **O2 (moderate):** a clinically meaningful change in efficacy or tolerability requiring monitoring or timing separation; usually reversible or manageable without interrupting therapy.
+- **O1 (minor):** a documented small or transient effect, or an effect on a monitoring measurement only.
+- **O0 (not an interaction report):** the report does not report the pair, or reports no interaction.
+
+**Attribute 2 — attribution.**
+
+- **A1 (supported):** temporal relationship plus dechallenge/rechallenge, or a controlled exposure change (concentration change with no dose change), or an explicit regulatory-label/database listing of the pair.
+- **A2 (plausible):** temporal relationship plus a plausible mechanism; alternative causes not fully excluded.
+- **A3 (weak):** association only, no case detail, or a likely alternative cause.
+
+| Outcome domain | A1 supported | A2 plausible | A3 weak or no case detail |
+|---|---|---|---|
+| O3 serious | HIGH | HIGH (provisional) | HIGH only if a regulatory label or external database lists the pair; otherwise insufficient evidence — no grade assigned |
+| O2 moderate | MEDIUM | MEDIUM (provisional) | insufficient evidence, unless a label/database lists the pair → MEDIUM |
+| O1 minor | LOW | LOW | insufficient evidence |
+| O0 not an interaction report | not an interaction report — excluded from the interaction reference | — | — |
+
+An item whose report does not concern the pair (O0) is not used to derive an interaction grade; if such an item remains in a pre-specified evaluation series, its level is explicitly labelled as a rule-design reference (for example the food–disease IOP rule for caffeine × dorzolamide) rather than as a literature-derived interaction grade.
+
+## 2.2 Certainty is a separate axis
+
+The severity grade answers "if the interaction occurs, how serious is the clinical consequence?"; **certainty** answers "how strong is the evidence that the interaction occurs?". The two are recorded separately in each evidence dossier (Supplement S11).
+
+- **high:** a regulatory label statement plus consistent independent reports, or a controlled pharmacokinetic study.
+- **moderate:** a single case report with exposure details (dose/route/timing), a plausible mechanism and a temporal relationship; or external anchors concordant with the grade.
+- **low:** a single case report missing exposure details or with unexcluded confounders; a class-level statement without case detail; or one external anchor concordant.
+- **very low:** abstract-only with no case detail; external sources disagree; or the report does not concern the pair.
+
+Certainty never changes the severity grade.
+
+---
+
 ## 3. Which of the six elements the system encodes
 
 | Element | Encoded? | How |

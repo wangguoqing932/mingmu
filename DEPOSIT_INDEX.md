@@ -1,9 +1,9 @@
-# Deposit index — Mingmu artifact deposit (delivered revision, 2026-12-14)
+# Deposit index — Mingmu artifact deposit (delivered revision, 2026-12-15)
 
 This index separates the artefacts that describe the reported evaluation from drafts
 retained only for history. It is referred to from `PROVENANCE.md`.
 
-The public repository snapshot on `main` (2026-12-14) carries the delivered tree: 16 rules /
+The public repository snapshot on `main` (2026-12-15) carries the delivered tree: 16 rules /
 41 citations (`configs/rules.yaml`, SHA-256 `aea7e227…`), the archived rule snapshots
 (`configs/snapshots/`), the reviewer package with its per-file SHA-256 manifest
 (`reviewer_package/MANIFEST.md`), and the frozen predictions and scoring scripts behind the
@@ -24,6 +24,9 @@ reported numbers. The same tree is shipped as
 | `docs/manuscript_supplementary/methodology_provenance_table.md` | current | Supplement S7, Chinese mirror of the `.en.md`. |
 | `docs/review_2026_12/CANONICAL_NUMBERS.json` / `.md` | current | Numbers the audit script checks against; quotes no review material. |
 | `docs/review_2026_12/RESPONSE_TO_REVIEWERS.md` | current | Point-by-point response to the reviewers (rendered DOCX/PDF under `outputs/submission/UPLOAD_SET/04_Response/`). |
+| `docs/manuscript_supplementary/reference_grading_dossier.md` | current | Supplement S11: the seven literature-case evidence dossiers, the decision-rule summary, the external anchor table, and the criteria-based re-coding protocol. |
+| `outputs/reference_grading_dossier.json` | current | Structured record of the same seven dossiers (outcome domain, attribution, severity, certainty, anchor status and concordance). |
+| `docs/review_2026_12/adjudication/` | current | Pre-specified three-rater criteria-based re-coding kit: protocol, rater instructions, blinded dossiers, key and blank sheets. |
 | `outputs/extension_analyses.json` | current | 2026-12-14 supplementary analyses derived from the frozen predictions (development-set overlap, upgrade-only counterfactual, route mismatch, coverage, reference reset, clinician HIGH-reference items, annotator graded-7 kappa). |
 | `outputs/paper/manuscript.en.md` | current | English manuscript source. |
 | `outputs/paper/manuscript.md` | current | Chinese manuscript source. |

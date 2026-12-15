@@ -8,7 +8,7 @@ statement.
 ## Repository and snapshot
 
 - Repository: https://github.com/wangguoqing932/mingmu (branch `main`).
-- Public deposit: the delivered 2026-12-14 revision snapshot on `main`. It carries the
+- Public deposit: the delivered 2026-12-15 revision snapshot on `main`. It carries the
   delivered 16-rule / 41-citation rule file (`configs/rules.yaml`, SHA-256 `aea7e227`), the
   archived evaluated and baseline rule snapshots, the evaluation datasets, frozen
   predictions, scoring scripts, supplementary material and the reviewer package. The same
@@ -35,7 +35,7 @@ statement.
 | `configs/rules.yaml` at `8387652` (15 rules; CRLF checkout `7d4e9406`; archived copy `configs/snapshots/rules_7d4e9406.yaml`) | `7d4e9406` | `8387652` | v2.1 baseline run vintage: the 2026-10-08/09 baseline rows on intval, negative controls and rejection (`lightrag`/`naive_rag`/`pure_llm`, 2,670 rows each) in `baseline_predictions.jsonl`, and in the ablation the intval `kg_only`/`llm_only` arms; otherwise a historical archive |
 | `configs/rules.yaml` at `f238491` (CRLF checkout `353431ee`; archived copy `configs/snapshots/rules_353431ee.yaml`) | `353431ee` | `f238491` | Turmeric rule added; historical archive only |
 | `configs/rules.yaml` at `62be456` (development history; evaluated form, 16 rules / 38 citations; CRLF checkout `9ea0bd41`, 21,435 B; LF blob `7db0ef18`; archived copies `configs/snapshots/rules_evaluated_9ea0bd41.yaml` and `reviewer_package/rules/configs_rules.yaml`) | `9ea0bd41` | `62be456` (development history); archived in the public snapshot | 2026-10-22 full system on all four evaluation layers (intval, negative controls, rejection, inscope) and the three inscope baseline arms (`lightrag`/`naive_rag`/`pure_llm`) |
-| `configs/rules.yaml` (delivered, 16 rules / 41 citations; `configs/rules.yaml` of the public snapshot) | `aea7e227` | delivered public snapshot (2026-12-14); shipped as `mingmu-release-artefacts-2026-12-10.zip` | 2026-12-11 `rule_only`/`rule_kg`/`rule_llm` replay (Table 4); adds two human citations to the green-tea rule and the turmeric case report; logic and severity identical to the evaluated form |
+| `configs/rules.yaml` (delivered, 16 rules / 41 citations; `configs/rules.yaml` of the public snapshot) | `aea7e227` | delivered public snapshot (2026-12-15); shipped as `mingmu-release-artefacts-2026-12-10.zip` | 2026-12-11 `rule_only`/`rule_kg`/`rule_llm` replay (Table 4); adds two human citations to the green-tea rule and the turmeric case report; logic and severity identical to the evaluated form |
 
 `8387652` (baseline form) and `62be456` (evaluated form) are development-history commits
 cited by Supplement S7; their file contents are preserved in this deposit as archived
@@ -44,7 +44,7 @@ named `configs/rules.yaml` at every commit listed above; the `configs/snapshots/
 paths are archived copies, not the path that existed at those commits. Git stores the
 38-citation form as an LF blob (`7db0ef18`) and checks it out CRLF (`9ea0bd41`). The
 delivered 41-citation form (`aea7e227`) is the `configs/rules.yaml` of the public snapshot
-(2026-12-14) and of the release archive; the evaluated and baseline bytes are also delivered
+(2026-12-15) and of the release archive; the evaluated and baseline bytes are also delivered
 as `reviewer_package/rules/configs_rules.yaml`, `configs/snapshots/rules_evaluated_9ea0bd41.yaml`
 and `reviewer_package/rules/snapshot_rules_7d4e9406.yaml`.
 
@@ -68,6 +68,7 @@ turmeric rule and was not rebuilt; that staleness is disclosed in the manuscript
 - The reviewer package with its per-file manifest (`reviewer_package/`).
 - Canonical numbers used by the manuscript (`docs/review_2026_12/CANONICAL_NUMBERS.*`).
 - The point-by-point response to the reviewers (`docs/review_2026_12/RESPONSE_TO_REVIEWERS.md`; rendered copies `outputs/submission/UPLOAD_SET/04_Response/response_to_reviewers.docx` and `.pdf`).
+- The seven literature-case evidence dossiers and the reference-grading record (`docs/manuscript_supplementary/reference_grading_dossier.md`; `outputs/reference_grading_dossier.json`), and the criteria-based re-coding kit (`docs/review_2026_12/adjudication/`).
 
 ## What is excluded, and why
 

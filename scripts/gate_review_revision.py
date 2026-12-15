@@ -482,6 +482,69 @@ def main() -> int:
         "R3-M7: severity must be separated from the strength of supporting evidence",
         "docs/manuscript_supplementary/severity_rubric.md",
     )
+    # The explicit decision rule and certainty axis for the seven literature cases.
+    check(
+        "S4 carries the literature decision rule",
+        all(k in sev for k in ("decision rule", "o3", "o2", "o1", "o0", "a1", "a2", "a3", "certainty")),
+        "R2-2/R3-M2/M13: the reference grades need an explicit evidence-to-grade rule and a separate certainty axis",
+        "docs/manuscript_supplementary/severity_rubric.md",
+    )
+    s11_path = "docs/manuscript_supplementary/reference_grading_dossier.md"
+    s11 = text(s11_path)
+    check(
+        "S11 evidence dossiers cover the seven literature cases",
+        all(pmid in s11 for pmid in ("27453705", "10994537", "30881279", "18281140",
+                                     "31231823", "31281366", "28104136")),
+        "S11 must give a dossier for each of the seven literature cases",
+        s11_path,
+    )
+    check(
+        "S11 external anchor counts stated",
+        "5/7" in s11 and "four are directionally concordant" in s11
+        and "two have no severity anchor" in s11,
+        "S11 must state 5/7 anchored, 4 concordant, 1 discordant, 2 unanchored",
+        s11_path,
+    )
+    check(
+        "manuscript cites the decision rule and S11",
+        "Supplement S4 §2.1" in ms and "Supplement S11" in ms,
+        "R2-2/R3-M2/M13: the manuscript must cite the explicit rule and the evidence dossiers",
+        MET_PATH,
+    )
+    check(
+        "results state the external anchor result",
+        "five of the seven items" in ms,
+        "S11: external anchors exist for five of the seven literature items",
+        RES_PATH,
+    )
+    kit = "docs/review_2026_12/adjudication"
+    rater_rows = len([l for l in text(f"{kit}/rater_1.csv").splitlines() if l.strip()])
+    check(
+        "adjudication kit has seven blinded rater rows",
+        rater_rows == 8,
+        f"rater_1.csv should have a header + seven items, found {rater_rows} lines",
+        f"{kit}/rater_1.csv",
+    )
+    check(
+        "blinded evidence dossiers exist",
+        (ROOT / kit / "evidence_dossiers_blinded.md").exists(),
+        "S11 §6: the criteria-based re-coding kit must carry the blinded dossiers",
+        f"{kit}/evidence_dossiers_blinded.md",
+    )
+    rater_txt = text(f"{kit}/RATER_INSTRUCTIONS_zh.md")
+    check(
+        "rater instructions are criteria-based, not experience-based",
+        "决策规则" in rater_txt and "临床经验" not in rater_txt,
+        "R3-M2/M13: raters apply the rule to the evidence dossier, not free clinical experience",
+        f"{kit}/RATER_INSTRUCTIONS_zh.md",
+    )
+    check(
+        "reference dossier JSON exists with seven items",
+        json.loads(text("outputs/reference_grading_dossier.json"))["n_items"] == 7
+        if (ROOT / "outputs/reference_grading_dossier.json").exists() else False,
+        "S11: structured dossier must carry the seven items",
+        "outputs/reference_grading_dossier.json",
+    )
     tripod = text("docs/manuscript_supplementary/tripod_decide_checklist.md")
     check(
         "TRIPOD checklist ECE reconciled",

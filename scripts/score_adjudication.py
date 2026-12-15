@@ -1,19 +1,21 @@
 # -*- coding: utf-8 -*-
-"""Turn the three filled rater sheets into the numbers the paper needs.
+"""Score the criteria-based re-coding sheets for the seven literature items.
 
-Reads docs/review_2026_12/adjudication/ once the raters have filled rater_1..3.csv, and reports:
-  - inter-rater agreement: pairwise Cohen's kappa, Fleiss' kappa (3 raters, 4 grades), exact agreement
-  - the consensus reference distribution per subset (7 published case reports / 24 registry-scope pairs)
-  - how many of the current reference levels the adjudication changes, and in which direction
-  - the system's case-level accuracy against the adjudicated consensus, per subset, with Wilson
-    intervals: full system (majority over the five frozen runs) and the rule layer on its own
-
-Consensus rule: unanimous, else two-of-three majority. Items with a three-way split stay
-unresolved unless the named adjudicator records a grade in `adjudicated_consensus` in
-`adjudication_key.csv`. Nothing is imputed.
+Reads docs/review_2026_12/adjudication/rater_1..3.csv (7 items each) once the raters have
+filled them, and reports:
+  - inter-rater agreement on severity and on certainty: pairwise Cohen's kappa, Fleiss'
+    kappa and the unanimous share
+  - the consensus severity (and certainty) per item: unanimous, two-of-three majority, or
+    unresolved (a three-way split; the named adjudicator can record a grade in
+    `adjudicated_consensus` in adjudication_key.csv)
+  - how many current provisional reference grades the criteria-based review changes, and
+    in which direction
+  - the system's case-level agreement with the consensus (full system majority over the
+    five frozen runs; rule layer alone), with Wilson intervals. This is concordance with
+    an independent criteria-based review, not clinical accuracy.
 
 Run from the project root:
-    .venv\\Scripts\\python.exe -X utf8 scripts/score_adjudication.py
+    python -X utf8 scripts/score_adjudication.py
 """
 from __future__ import annotations
 
@@ -33,86 +35,39 @@ RATERS = ("rater_1", "rater_2", "rater_3")
 OUTJSON = KIT / "adjudication_result.json"
 PRED = ROOT / "outputs/inscope31_full_multirun.jsonl"
 GRADES = ("high", "medium", "low", "unknown")
+CERTAINTIES = ("high", "moderate", "low", "very low")
 ORDER = {g: i for i, g in enumerate(("unknown", "low", "medium", "high"))}
 RUNS = 5
 
 
-def normalise(v: str) -> str:
+def norm_grade(v: str) -> str:
     t = (v or "").strip().lower()
     return t if t in GRADES else ""
 
 
-def read_xlsx(path) -> dict[str, dict[str, str]]:
-    """Read a filled rater workbook: the scoring sheet holds item_id in the last column
-    and the three answer columns under their Chinese headers."""
-    try:
-        from openpyxl import load_workbook
-    except ImportError:
-        raise SystemExit(
-            "[fail] reading .xlsx needs openpyxl, which this interpreter lacks.\n"
-            "       Run with a Python that has it, e.g.:\n"
-            "         python -X utf8 scripts/score_adjudication.py\n"
-            "       (the venv does not ship openpyxl; the system Python does),\n"
-            "       or export each rater sheet to rater_N.csv and re-run."
-        )
-
-    wb = load_workbook(path, data_only=True)
-    ws = wb['② 评分表'] if '② 评分表' in wb.sheetnames else wb.worksheets[-1]
-    # locate the header row: the one containing both item_id and 严重度
-    hdr = None
-    for r in range(1, 12):
-        vals = [str(ws.cell(row=r, column=c).value or '') for c in range(1, ws.max_column + 1)]
-        if any('item_id' in v for v in vals) and any('严重度' in v for v in vals):
-            hdr = r
-            break
-    if hdr is None:
-        raise SystemExit(f"[fail] cannot find header row in {path.name}")
-
-    cols = {}
-    for c in range(1, ws.max_column + 1):
-        head = str(ws.cell(row=hdr, column=c).value or '').strip()
-        if head == 'item_id':
-            cols['item_id'] = c
-        elif head.startswith('严重度'):
-            cols['grade'] = c
-        elif head.startswith('把握度'):
-            cols['confidence'] = c
-        elif head.startswith('理由'):
-            cols['rationale'] = c
-
-    out: dict[str, dict[str, str]] = {}
-    for r in range(hdr + 1, ws.max_row + 1):
-        item = str(ws.cell(row=r, column=cols['item_id']).value or '').strip()
-        if not item:
-            continue
-        out[item] = {
-            'item_id': item,
-            'grade': ws.cell(row=r, column=cols['grade']).value,
-            'confidence': ws.cell(row=r, column=cols['confidence']).value,
-            'rationale': ws.cell(row=r, column=cols['rationale']).value,
-        }
-    return out
+def norm_certainty(v: str) -> str:
+    t = " ".join((v or "").strip().lower().replace("_", " ").split())
+    return t if t in CERTAINTIES else ""
 
 
-def cohen_kappa(a: list[str], b: list[str]) -> float | None:
+def cohen_kappa(a: list[str], b: list[str], labels: tuple[str, ...]) -> float | None:
     pairs = [(x, y) for x, y in zip(a, b) if x and y]
     n = len(pairs)
     if n < 2:
         return None
     po = sum(1 for x, y in pairs if x == y) / n
     ca, cb = Counter(x for x, _ in pairs), Counter(y for _, y in pairs)
-    pe = sum(ca[g] / n * cb[g] / n for g in GRADES)
+    pe = sum(ca[l] / n * cb[l] / n for l in labels)
     return None if pe == 1 else round((po - pe) / (1 - pe), 3)
 
 
-def fleiss_kappa(matrix: list[list[str]]) -> float | None:
-    """matrix: one row per item, one column per rater (normalised grades)."""
+def fleiss_kappa(matrix: list[list[str]], labels: tuple[str, ...]) -> float | None:
     rows = [r for r in matrix if all(r)]
-    n_raters, n_items = len(rows[0]), len(rows)
-    if n_items < 2:
+    if len(rows) < 2:
         return None
-    p_j = Counter(g for r in rows for g in r)
-    p_bar_e = sum((c / (n_items * n_raters)) ** 2 for c in p_j.values())
+    n_raters, n_items = len(rows[0]), len(rows)
+    p_j = Counter(l for r in rows for l in r)
+    p_bar_e = sum((p_j.get(l, 0) / (n_items * n_raters)) ** 2 for l in labels)
     p_i = []
     for r in rows:
         c = Counter(r)
@@ -131,130 +86,156 @@ def wilson(k: int, n: int, z: float = 1.959963984540054) -> list[float]:
     return [round(max(0.0, c - h), 3), round(min(1.0, c + h), 3)]
 
 
+def read_sheet(path: Path) -> dict[str, dict[str, str]]:
+    if not path.exists():
+        return {}
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        return {r["item_id"]: r for r in csv.DictReader(f) if r.get("item_id")}
+
+
 def main() -> int:
-    key = {r["item_id"]: r for r in csv.DictReader(KEY.open(encoding="utf-8-sig"))} if KEY.exists() else {}
-    if not key:
+    if not KEY.exists():
         print(f"[fail] key not found: {KEY} (run scripts/build_adjudication_kit.py first)")
         return 1
-    sheets: dict[str, dict[str, str]] = {}
+    key = {r["item_id"]: r for r in csv.DictReader(KEY.open(encoding="utf-8-sig"))}
+    sheets = {}
     for name in RATERS:
-        xlsx = KIT / f"{name}.xlsx"
-        path = KIT / f"{name}.csv"
-        if xlsx.exists():
-            sheets[name] = read_xlsx(xlsx)
-        elif path.exists():
-            sheets[name] = {r["item_id"]: (r or {})
-                            for r in csv.DictReader(path.open(encoding="utf-8-sig"))}
-        else:
-            print(f"[fail] missing {path.name} (or {xlsx.name})")
+        p = KIT / f"{name}.csv"
+        if not p.exists():
+            print(f"[fail] missing {p.name}")
             return 1
+        sheets[name] = read_sheet(p)
 
-    def grade(name: str, item: str) -> str:
-        row = sheets[name].get(item, {})
-        return normalise(row.get("grade", "") if isinstance(row, dict) else "")
+    def g(name: str, item: str) -> str:
+        return norm_grade(sheets[name].get(item, {}).get("severity_grade", "") or
+                          sheets[name].get(item, {}).get("grade", ""))
 
-    filled = {name: sum(1 for it in key if grade(name, it)) for name in RATERS}
+    def c(name: str, item: str) -> str:
+        return norm_certainty(sheets[name].get(item, {}).get("certainty", ""))
+
+    filled = {name: sum(1 for it in key if g(name, it)) for name in RATERS}
+    filled_c = {name: sum(1 for it in key if c(name, it)) for name in RATERS}
     if not any(filled.values()):
         print(f"[waiting] no grades filled yet (rater sheets carry {len(key)} items each).")
         return 0
-    complete = [it for it in key if all(grade(n, it) for n in RATERS)]
+    complete = [it for it in key if all(g(n, it) for n in RATERS)]
+    complete_c = [it for it in key if all(c(n, it) for n in RATERS)]
 
-    matrix = [[grade(n, it) for n in RATERS] for it in complete]
-    pairwise = {f"{a} vs {b}": cohen_kappa([grade(a, it) for it in complete],
-                                           [grade(b, it) for it in complete])
+    matrix = [[g(n, it) for n in RATERS] for it in complete]
+    matrix_c = [[c(n, it) for n in RATERS] for it in complete_c]
+    pairwise = {f"{a} vs {b}": cohen_kappa([g(a, it) for it in complete],
+                                           [g(b, it) for it in complete], GRADES)
                 for a, b in [("rater_1", "rater_2"), ("rater_1", "rater_3"), ("rater_2", "rater_3")]}
+    pairwise_c = {f"{a} vs {b}": cohen_kappa([c(a, it) for it in complete_c],
+                                             [c(b, it) for it in complete_c], CERTAINTIES)
+                  for a, b in [("rater_1", "rater_2"), ("rater_1", "rater_3"), ("rater_2", "rater_3")]}
     exact = (round(sum(1 for r in matrix if len(set(r)) == 1) / len(matrix), 3) if matrix else None)
+    exact_c = (round(sum(1 for r in matrix_c if len(set(r)) == 1) / len(matrix_c), 3) if matrix_c else None)
 
-    # ---- consensus
+    def consensus3(vals: list[str], adj: str = "") -> tuple[str | None, str]:
+        cnt = Counter(vals).most_common()
+        if cnt[0][1] == len(vals):
+            return cnt[0][0], "unanimous"
+        if cnt[0][1] >= 2:
+            return cnt[0][0], "majority"
+        adj = norm_grade(adj)
+        return (adj or None), ("adjudicator" if adj else "unresolved")
+
     per_item = {}
     for it in complete:
-        g = [grade(n, it) for n in RATERS]
-        c = Counter(g)
-        top, cnt = c.most_common(1)[0]
-        if cnt == len(RATERS):
-            per_item[it] = {"consensus": top, "basis": "unanimous", "grades": g}
-        elif cnt >= 2:
-            per_item[it] = {"consensus": top, "basis": "majority", "grades": g}
-        else:
-            adj = normalise(key[it].get("adjudicated_consensus", "") or "")
-            per_item[it] = {"consensus": adj or None,
-                            "basis": "adjudicator" if adj else "unresolved", "grades": g}
-
-    by_subset: dict[str, list[str]] = defaultdict(list)
-    for it, d in per_item.items():
-        by_subset[key[it]["evidence_type"]].append(it)
+        cons, basis = consensus3([g(n, it) for n in RATERS], key[it].get("adjudicated_consensus", ""))
+        cvals = [c(n, it) for n in RATERS]
+        ccons, cbasis = consensus3(cvals) if all(cvals) else (None, "missing")
+        per_item[it] = {
+            "consensus": cons, "basis": basis,
+            "grades": [g(n, it) for n in RATERS],
+            "certainty_consensus": ccons, "certainty_basis": cbasis,
+            "certainty_grades": cvals,
+        }
 
     result: dict = {
         "n_items_in_kit": len(key),
         "grades_filled_per_rater": filled,
+        "certainty_filled_per_rater": filled_c,
         "n_items_with_all_three_grades": len(complete),
-        "agreement": {"pairwise_cohens_kappa": pairwise,
-                      "fleiss_kappa": fleiss_kappa(matrix),
-                      "unanimous_share": exact},
-        "subsets": {},
-        "items": {it: {**d, "current_reference": normalise(key[it]["current_reference_level"]),
-                       "evidence_type": key[it]["evidence_type"],
-                       "remediation_case": key[it]["remediation_case"]} for it, d in per_item.items()},
+        "n_items_with_all_three_certainty": len(complete_c),
+        "agreement": {
+            "severity": {
+                "pairwise_cohens_kappa": pairwise,
+                "fleiss_kappa": fleiss_kappa(matrix, GRADES),
+                "unanimous_share": exact,
+            },
+            "certainty": {
+                "pairwise_cohens_kappa": pairwise_c,
+                "fleiss_kappa": fleiss_kappa(matrix_c, CERTAINTIES),
+                "unanimous_share": exact_c,
+            },
+        },
+        "items": {
+            it: {**d, "current_reference": norm_grade(key[it]["current_reference_level"]),
+                 "current_certainty": key[it].get("certainty", ""),
+                 "remediation_case": key[it].get("remediation_case", "no"),
+                 "outcome_domain": key[it].get("outcome_domain", ""),
+                 "attribution": key[it].get("attribution", "")}
+            for it, d in per_item.items()
+        },
     }
 
-    # ---- system vs adjudicated consensus
+    # System agreement (concordance) with the criteria-based consensus
     if PRED.exists():
         preds = [json.loads(l) for l in PRED.open(encoding="utf-8") if l.strip()]
         full: dict[str, list[str]] = defaultdict(list)
         rule: dict[str, set[str]] = defaultdict(set)
         for p in preds:
             if p.get("case_id") in key:
-                full[p["case_id"]].append(normalise(p.get("predicted_level", "")))
-                rule[p["case_id"]].add(normalise(p.get("level_before_arbiter", "")))
+                full[p["case_id"]].append(norm_grade(p.get("predicted_level", "")))
+                rule[p["case_id"]].add(norm_grade(p.get("level_before_arbiter", "")))
         system = {}
         for it in key:
             votes = [v for v in full.get(it, []) if v]
             runs = Counter(votes).most_common()
             if runs and runs[0][1] * 2 > RUNS:
-                system[it] = {"full_majority": runs[0][0], "rule_layer": next(iter(rule[it])) if len(rule[it]) == 1 else None}
+                system[it] = {"full_majority": runs[0][0],
+                              "rule_layer": next(iter(rule[it])) if len(rule[it]) == 1 else None}
+        stats = {}
+        for arm, field in (("full_system_majority", "full_majority"), ("rule_layer", "rule_layer")):
+            pairs = [(system[it][field], per_item[it]["consensus"]) for it in complete
+                     if it in system and per_item[it]["consensus"] and system[it][field]]
+            k, n = sum(1 for s, a in pairs if s == a), len(pairs)
+            stats[arm] = {"n": n, "agree": k, "agreement": round(k / n, 3) if n else None,
+                          "wilson95": wilson(k, n),
+                          "cohens_kappa": cohen_kappa([s for s, _ in pairs], [a for _, a in pairs], GRADES)}
+        stats["consensus_distribution"] = dict(Counter(per_item[it]["consensus"] for it in complete
+                                                       if per_item[it]["consensus"]))
+        stats["basis"] = dict(Counter(per_item[it]["basis"] for it in complete))
+        stats["n"] = len(complete)
+        result["system_vs_consensus"] = stats
 
-        for subset, items in by_subset.items():
-            stats = {}
-            for arm, field in (("full_system_majority", "full_majority"), ("rule_layer", "rule_layer")):
-                pairs = [(system[it][field], per_item[it]["consensus"]) for it in items
-                         if it in system and per_item[it]["consensus"] and system[it][field]]
-                k, n = sum(1 for s, a in pairs if s == a), len(pairs)
-                stats[arm] = {"n": n, "agree": k,
-                              "agreement": round(k / n, 3) if n else None,
-                              "wilson95": wilson(k, n),
-                              "cohens_kappa": cohen_kappa([s for s, _ in pairs], [a for _, a in pairs])}
-            resolved = [it for it in items if per_item[it]["consensus"]]
-            stats["consensus_distribution"] = dict(Counter(per_item[it]["consensus"] for it in resolved))
-            stats["basis"] = dict(Counter(per_item[it]["basis"] for it in items))
-            stats["n"] = len(items)
-            result["subsets"][subset] = stats
-
-        changed = []
-        for it, d in result["items"].items():
-            if d["consensus"] and d["current_reference"] and d["consensus"] != d["current_reference"]:
-                changed.append({"item_id": it, "current": d["current_reference"],
-                                "adjudicated": d["consensus"],
-                                "direction": "lower" if ORDER[d["consensus"]] < ORDER[d["current_reference"]] else "higher",
-                                "remediation_case": d["remediation_case"]})
-        result["reference_levels_changed"] = {"n": len(changed),
-                                               "of_resolved": sum(1 for d in per_item.values() if d["consensus"]),
-                                               "directions": dict(Counter(c["direction"] for c in changed)),
-                                               "items": changed}
+        changed = [{"item_id": it, "current": d["current_reference"], "consensus": d["consensus"],
+                    "direction": "lower" if ORDER[d["consensus"]] < ORDER[d["current_reference"]] else "higher",
+                    "remediation_case": d["remediation_case"]}
+                   for it, d in result["items"].items()
+                   if d["consensus"] and d["current_reference"] and d["consensus"] != d["current_reference"]]
+        result["reference_levels_changed"] = {
+            "n": len(changed), "of_resolved": sum(1 for d in per_item.values() if d["consensus"]),
+            "directions": dict(Counter(c["direction"] for c in changed)), "items": changed,
+        }
 
     OUTJSON.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
-    a = result["agreement"]
-    print(f"[adjudication] 已填：{filled}；三人齐全 {len(complete)}/{len(key)} 项")
-    print(f"[adjudication] 两两 Cohen κ：{pairwise}")
-    print(f"[adjudication] Fleiss κ：{a['fleiss_kappa']}；三人一致比例：{a['unanimous_share']}")
-    for subset, s in result.get("subsets", {}).items():
-        print(f"  {subset}: n={s['n']} 共识分布={s['consensus_distribution']} 依据={s['basis']}")
+    a = result["agreement"]["severity"]
+    print(f"[criteria-review] 已填：{filled}；三人齐全 {len(complete)}/{len(key)} 项")
+    print(f"[criteria-review] 严重度 两两 Cohen κ：{pairwise}")
+    print(f"[criteria-review] 严重度 Fleiss κ：{a['fleiss_kappa']}；三人一致比例：{a['unanimous_share']}")
+    print(f"[criteria-review] 确定性 Fleiss κ：{result['agreement']['certainty']['fleiss_kappa']}；三人一致比例：{result['agreement']['certainty']['unanimous_share']}")
+    sv = result.get("system_vs_consensus", {})
+    if sv:
+        print(f"[criteria-review] 共识分布 {sv.get('consensus_distribution')}；依据 {sv.get('basis')}")
         for arm in ("full_system_majority", "rule_layer"):
-            if arm in s:
-                x = s[arm]
-                print(f"     系统对共识 [{arm}]: {x['agree']}/{x['n']} = {x['agreement']}  Wilson95 {x['wilson95']}  κ {x['cohens_kappa']}")
+            x = sv[arm]
+            print(f"     系统对共识 [{arm}]: {x['agree']}/{x['n']} = {x['agreement']}  Wilson95 {x['wilson95']}  κ {x['cohens_kappa']}")
     ch = result.get("reference_levels_changed", {})
-    print(f"[adjudication] 相对现行参考级别改变 {ch.get('n')}/{ch.get('of_resolved')} 项 {ch.get('directions')}")
-    print(f"[adjudication] 明细 -> {OUTJSON}")
+    print(f"[criteria-review] 相对现行暂定级别改变 {ch.get('n')}/{ch.get('of_resolved')} 项 {ch.get('directions')}")
+    print(f"[criteria-review] 明细 -> {OUTJSON}")
     return 0
 
 

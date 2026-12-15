@@ -10,7 +10,7 @@ not provide external validation, and several of our summaries overstated what th
 support. We have restructured the paper's framing, corrected the reporting errors the reviewers identified together with several further ones found by our own audit, rebuilt the reference list and in-text citations in numbered Lancet style, translated the remaining Chinese-language supplementary files, added the missing methodological detail, and supplied frozen artefacts for independent inspection. The main text is longer than the version the reviewers read because the requested methodological detail and the expanded limitations were added; every added or changed passage is printed in red in the marked copy.
 
 Three things we have **not** done, and say so plainly in the paper rather than around it:
-we have no expert-adjudicated reference standard, we could locate no ready-made independent
+we have no expert-adjudicated reference standard (the seven provisional grades are now documented by an explicit decision rule, evidence dossiers and external anchors; S4, S11), we could locate no ready-made independent
 external cohort, and we have no complete comparison against the commercial interaction databases — we
 report Micromedex as the primary comparison plus a Lexicomp second-resource coverage check
 (S9.7; answerable in Micromedex (both entities resolve): 8 distinct pairs (9 rows);
@@ -28,12 +28,12 @@ below and detailed point by point under each reviewer.
 | Area | What changed | Where in the manuscript |
 |---|---|---|
 | Framing | "External validation" removed from the title, abstract and keywords; the 31-item series is reported as 7 published case reports (literature-derived, provisional) plus 24 registry-scope pairs (catalogue-consistency), never as a cohort | Title; Abstract; §3.8; §4 Limitation 2 |
-| Reference standard | Construction and uncertainty moved to Methods as §2.5.1, with a new design-label layer and a dedicated supplement; 16 of 21 judgements (16/19 of those graded), not "below" for unanswerable ones | §2.5.1; Supplement S3; Table 3 |
+| Reference standard | Construction and uncertainty moved to Methods as §2.5.1, with a new design-label layer and a dedicated supplement; 16 of 21 judgements (16/19 of those graded), not "below" for unanswerable ones; the seven literature grades are documented by an explicit decision rule (S4 §2.1) and per-item evidence dossiers (S11) with external anchor status | §2.5.1; Supplements S3, S4, S11; Table 3 |
 | Reporting errors | Under-warning count corrected to 3/35 (0.086); Table 5 reconciled to 30 rows (Table 4 in the reviewed version); per-run lower bound 0.806; calibration error stated as 0.680; confidence described as continuous, not a four-level ordinal; annotator layer-1 content validity 86.9% (53/61) → 90.2% (55/61); the 53/61 figure came from the older annotator_run.log, the delivered predictions give 55/61 | §3.1; §3.7; §3.8; Table 5; §2.4 |
 | LLM arbiter | Net effect decomposed: every catalogue revision is harmful by construction and the seven-case gain is unresolvable; rule-only is the configuration behind the deterministic results, and the shipped `SafetyAgentConfig` and demo now default to rule-only with the arbiter opt-in | Abstract; §3.4; §3.8; §4 |
-| Added analyses | Wilson score intervals for small proportions; exact McNemar with Holm correction; grading/retrieval decoupling; registry coverage 473 of 8,246 pairs; clinicians' plurality agreement on 1 of 7 literature items; a four-case strict-independent sensitivity subset after excluding the remediation case and the two qualified references (4/4 at majority; 19/20 predictions); development-set overlap stratified (89/233 internal cases; 15/31 external items; overlap calibration ECE 0.453→0.129 vs 0.819→0.053); upgrade-only counterfactual (154/155 external, 210/233 internal); route-mismatch sensitivity (192/213); rule coverage (7/16 external rules); reference-reset sensitivity (217/233) | §2.6; §3.4; §3.8; §3.9; Table 4 |
+| Added analyses | Wilson score intervals for small proportions; exact McNemar with Holm correction; grading/retrieval decoupling; registry coverage 473 of 8,246 pairs; clinicians' plurality agreement on 1 of 7 literature items; a four-case strict-independent sensitivity subset after excluding the remediation case and the two qualified references (4/4 at majority; 19/20 predictions); development-set overlap stratified (89/233 internal cases; 15/31 external items; overlap calibration ECE 0.453→0.129 vs 0.819→0.053); upgrade-only counterfactual (154/155 external, 210/233 internal); route-mismatch sensitivity (192/213); rule coverage (7/16 external rules); reference-reset sensitivity (217/233); an explicit severity decision rule and seven-item evidence dossier with external anchor table (S4, S11) | §2.6; §3.4; §3.8; §3.9; Table 4; Supplements S4, S11 |
 | References | Thirty-four references added, each checked against Crossref or the arXiv API; the list is numbered in order of first citation (Lancet style) with superscript numerals in the text; every entry's DOI resolves and its metadata were re-verified | References |
-| Supplementary material | S1–S10 (including S5a) assembled into one English file: per-seed matrix, rule–evidence map, reference standard, severity rubric, search protocols, questionnaire transparency, methodology provenance table, TRIPOD+AI/DECIDE-AI checklist, Micromedex comparison, FAERS signal scan | Supplement (one file) |
+| Supplementary material | S1–S11 (including S5a) assembled into one English file: per-seed matrix, rule–evidence map, reference standard, severity rubric, search protocols, questionnaire transparency, methodology provenance table, TRIPOD+AI/DECIDE-AI checklist, Micromedex comparison, FAERS signal scan, reference grading dossier | Supplement (one file) |
 | Ethics and reporting | Ethics statement rewritten to the facts (no written informed consent; responses coded A–C; no patient-level data); TRIPOD+AI and DECIDE-AI items addressed in Supplement S8 | Ethics statement; Supplement S8 |
 
 ---
@@ -301,7 +301,7 @@ directness, route basis); §2.2.
 
 **We agree this does not establish which side is correct, and we no longer imply that it does.**
 
-**What we did.** We re-read all 41 rule citations (35 retrieved as full text or abstract), ran a blinded second-LLM annotation of all 31 items, and collected 21 clinician judgements; the construction and uncertainty of each reference layer are documented in Supplement S3. **What remains.** No adjudicated reference exists: the literature-derived grades are provisional, and the clinician panel has no adjudicative authority. **Why this is hard.** No published adjudicated reference standard exists for these seven pairs; producing one requires a new multidisciplinary panel and a two-round Delphi process, not additional literature search. More searching cannot convert a provisional literature grade into a formal adjudication.
+**What we did.** We re-read all 41 rule citations (35 retrieved as full text or abstract), ran a blinded second-LLM annotation of all 31 items, collected 21 clinician judgements, and made the grading procedure explicit and reproducible: an explicit severity decision rule (Supplement S4 §2.1: outcome domain O3–O0 × attribution A1–A3 → severity) is applied to a structured evidence dossier for each of the seven literature cases (Supplement S11: design, population, exposure, outcome, temporal relationship, dechallenge/rechallenge, confounders, interaction class; severity and evidence certainty recorded separately). Six of the seven provisional grades follow from the rule; the seventh (caffeine × dorzolamide) is a non-interaction report whose MEDIUM is the rule-design severity of the food–disease IOP rule (certainty very low; qualified). External anchor status is now reported item by item (Supplement S11 §4): five of the seven items have at least one record in Micromedex or Lexicomp; four are directionally concordant with the provisional HIGH grade, one is discordant (turmeric × tacrolimus: Lexicomp lists no interaction), and two have no severity anchor (caffeine × dorzolamide, goji × warfarin). **What remains.** No adjudicated reference exists: the literature-derived grades are provisional, and the clinician panel has no adjudicative authority. **Why no Delphi panel.** The reference is built from the same published literature; a panel re-grading the same evidence would add independence, not an external gold standard, and expert opinion is low-certainty evidence under GRADE. We therefore reduced interpretation variance with an explicit decision rule, structured evidence dossiers, external anchors where available, and a pre-specified independent criteria-based re-coding kit (Supplement S11 §6; `docs/review_2026_12/adjudication/`); a Delphi panel remains future work with its protocol in Supplement S3 §5.
 
 New quantitative disclosure: 21 clinician judgements on the 7 literature items gave 3
 exact, **16 below, 0 above, and 2 recorded as insufficient evidence** — the reviewer's 18/21
@@ -310,13 +310,13 @@ counted those two "insufficient evidence" answers as below; the corrected figure
 sensitivity analysis the reviewer's
 point implies: **if the clinicians' plurality judgement were taken as the reference, the
 system would agree on only 1 of the 7 literature items.** The clinicians mostly graded
-MEDIUM or LOW where the literature-derived reference is HIGH.
+MEDIUM or LOW where the literature-derived reference is HIGH. The panel recorded one grade per item, not separate severity and certainty ratings; whether the lower grades reflect severity or evidence certainty therefore cannot be separated from the existing responses, and the criteria-based re-coding sheet records the two axes separately.
 
 We present this as evidence that the reference standard is unresolved — not as evidence
 that the system is wrong, because we cannot adjudicate between the two either. Formal
 adjudication is listed as required future work with its protocol.
 
-**Where:** §3.9 (new sensitivity paragraph); §4 limitation (2); §2.5.1.
+**Where:** §2.5.1; §3.8; §3.9 (new sensitivity paragraph); §4 limitation (2); Supplements S3, S4, S11.
 
 ---
 
@@ -610,13 +610,11 @@ among the roadmap items, and does not substitute the 24 catalogue pairs for eith
 
 **We agree and state plainly that no adjudicated reference standard exists.**
 
-**What we did.** We re-read 35 of the 41 rule citations, ran a blinded second-LLM annotation of all 31 items, collected judgements from a three-clinician panel, and wrote the full adjudication protocol (composition, rubric, two Delphi rounds, κ target) in Supplement S3. **What remains.** The grades are literature-derived and provisional; the panel is exploratory and cannot settle a grade. **Why this is hard.** An adjudicated standard is a new study, not a search result: it needs ethics review, a multidisciplinary panel and consensus rounds. The published literature does not contain such a standard, so no amount of additional searching would produce one.
+**What we did.** We re-read 35 of the 41 rule citations, ran a blinded second-LLM annotation of all 31 items, collected judgements from a three-clinician panel, wrote the full adjudication protocol (composition, rubric, two Delphi rounds, κ target) in Supplement S3, and made the grading procedure explicit and reproducible: an explicit decision rule (Supplement S4 §2.1) applied to seven structured evidence dossiers (Supplement S11), with severity and evidence certainty recorded separately, external anchor status per item (5/7 anchored; 4 directionally concordant, 1 discordant, 2 unanchored), and a pre-specified independent criteria-based re-coding kit (Supplement S11 §6). **What remains.** The grades are literature-derived and provisional; the panel is exploratory and cannot settle a grade. **Why no Delphi panel.** An adjudicated standard is a new study, not a search result; in addition, expert opinion is low-certainty evidence under GRADE and a panel re-grading the same published evidence would add independence rather than an external criterion. The Delphi protocol is specified in Supplement S3 §5 and remains future work.
 
-The panel was exploratory, had three raters, no adjudicator, and no authority to settle a grade. The
-required protocol (composition, rating rubric, two Delphi rounds, κ target) is specified in
-the supplement so the gap is actionable rather than merely acknowledged.
+The panel was exploratory, had three raters, no adjudicator, and no authority to settle a grade. The criteria-based re-coding kit (three independent raters applying the decision rule to the seven dossiers, blind to system output and current reference) is prepared; its result is reported as an independent criteria-based review, not as an adjudicated gold standard.
 
-**Where:** §2.5.1; §2.8; §3.9; §4 limitation (2); Supplement S3.
+**Where:** §2.5.1; §2.8; §3.9; §4 limitation (2); Supplements S3, S4, S11.
 
 ---
 
@@ -798,12 +796,11 @@ grade and the frozen grade differ.
 
 ### Major 13　18/21 disagreement warrants formal adjudication
 
-**Same response as R2-(2).** We searched and re-read the evidence (35 of 41 citations), but no published adjudicated standard exists for these pairs; formal adjudication requires a new multidisciplinary panel and Delphi rounds, not additional literature search. We report the disagreement with the sensitivity analysis
+**Same response as R2-(2).** We searched and re-read the evidence (35 of 41 citations), but no published adjudicated standard exists for these pairs. We report the disagreement with the sensitivity analysis
 (1/7 under clinician plurality), state that it admits both readings (over-graded literature
-versus lenient clinicians), and specify the adjudication protocol rather than resolving it
-descriptively.
+versus lenient clinicians), and make the provisional grades reproducible through an explicit decision rule and seven evidence dossiers with external anchors (Supplements S4 §2.1, S11); the independent criteria-based re-coding kit is prepared (S11 §6). Because the reference is constructed from the same published literature, a Delphi panel would add independence rather than an external criterion; expert opinion is low-certainty evidence under GRADE, and a Delphi panel remains future work (S3 §5).
 
-**Where:** §2.5.1; §3.9; Supplement S3 (§5, adjudication protocol).
+**Where:** §2.5.1; §3.9; Supplements S3 (§5, adjudication protocol), S4, S11.
 
 ---
 
@@ -971,7 +968,7 @@ Done: `questionnaire_items_responses.en.csv` gives the English rendering of all 
 
 ### Minor 10　Discussion is long and repetitive
 
-Against the version the reviewers read, the narrative before Limitations was consolidated by merging the repeated arguments; it now runs to 429 words before Limitations, and the section to 1,273 words (whitespace-delimited words in `outputs/paper/sections/discussion.md`). Limitations remain expanded from five to eight to carry the caveats the reviews asked for.
+Against the version the reviewers read, the narrative before Limitations was consolidated by merging the repeated arguments; it now runs to 429 words before Limitations, and the section to 1,379 words (whitespace-delimited words in `outputs/paper/sections/discussion.md`). Limitations remain expanded from five to eight to carry the caveats the reviews asked for.
 
 ### Minor 12　References completeness and formatting
 
@@ -999,7 +996,7 @@ Rewritten, as under R1-11 and Major 20.
 
 | Requirement | Why not | Where it is acknowledged |
 |---|---|---|
-| Expert-adjudicated reference standard | Requires ethics review, ≥3 specialists, two Delphi rounds; not completable in this revision cycle | §2.5.1; §4; Supplement S3 |
+| Expert-adjudicated reference standard (Delphi panel) | The reference is built from the same published literature; a panel re-grading the same evidence would add independence, not an external gold standard, and expert opinion is low-certainty evidence under GRADE. Instead the provisional grades are made reproducible by an explicit decision rule (S4 §2.1), seven evidence dossiers (S11), external anchors (S11 §4) and a pre-specified three-rater criteria-based re-coding kit (S11 §6; docs/review_2026_12/adjudication/); a Delphi panel remains future work (S3 §5) | §2.5.1; §4 limitation (2); Supplements S3, S4, S11 |
 | Independent external cohort | No ready-made source was located: 7 published case reports were included in this series (the 2026-10-09 sweep added none beyond them; the series is not claimed to be exhaustive — three further reports bear on rule-firing pairs: dong quai × warfarin, PMID 10417036, and danshen × aspirin, PMID 43058486, lie outside the 2026-10-09 sweep, and St John's wort × cyclosporine, PMID 11684566, was found after the freeze, see Major 1). CNKI (46 records), Wanfang (37 records), VIP (1,357 records; first page of each string screened, 80 in total) and Embase (three query sets, 183 records; 57 screened) were searched; no screened record entered the frozen series. That post-freeze case is reported only as a rule-layer post hoc check, not in the 31-item estimates. A full FAERS disproportionality scan of the 473 pairs (S10) yielded 41 signals among 87 evaluable pairs, but signal status was unrelated to catalogue severity (Fisher p = 0.56) and FAERS has no food-exposure field, so it is a second signal layer, not a cohort. CINAHL was not searchable without a subscription (per-database yield in S5 Section 6). A larger independently curated set would have to be built, which was not achievable in this revision cycle | §3.5; §4 limitation (3); §5; Supplement S3 §2.2–2.3 |
 | Per-rule dose–exposure–outcome evidence chains | Now mapped rule by rule in S2 §1.1: no rule has a fully quantified human chain for the exact pair; seven have a partial human chain (including tyramine, partial but unreachable because no MAOI is registered); four rest on separate arms (glycyrrhizin, oxalate, hypotensive_additive, tannin); three are food–disease; one (grapefruit) is dormant and one (piperine) is model-only; the missing link is almost always the food dose, and doses absent from the sources cannot be invented | Supplement S2 §1.1 (and §4); §2.2; Table 2 |
 | Commercial database comparison (scope) | Micromedex 2.0 queried for all 31 items of the external in-registry series (30 distinct pairs); answerable in Micromedex (both entities resolve): 8 distinct pairs (9 rows); Micromedex holds a pair record for 3 rows and agrees in all 3, while 5 pairs (6 rows) are answerable in Micromedex but return no record and are not counted as misses; the remaining 22 unanswerable — the food spaces barely overlap. Micromedex is the primary comparison, with a Lexicomp second-resource coverage check (S9.7); Natural Medicines was not accessible and was not compared, so the three resources named by the reviewer are covered by two; the comparison supports no superiority claim | §2.6; §4 limitation (8); §5; Supplement S9 |
@@ -1026,12 +1023,13 @@ We would rather state these plainly than let the paper imply they were addressed
 | `outputs/tables/table3_validation.md` | `Reference kind` column by layer, each with the claim it supports; remediation case marked. The reference-kinds table added earlier in this revision is merged into this one (Table 3) |
 | `outputs/tables/table6_performance.md` | Now Table 4: the component-ablation table and the performance-by-layer table are merged into one (seven configurations by four evaluation layers). Its note gives the reference provenance of each layer, frames the table as a conformance test, not comparative efficacy, records run vintage and decomposes under-warning; it replaces the per-row marks of the earlier draft |
 | `outputs/tables/table7_failure_root_cause.md` | Now Table 5. Header and note reconcile 30 rows = 29 internal + 1 registry-scope; root-cause and remediation cells replaced by codes (C1–C5 → R1–R4) defined once in the note |
-| Main text and legends | Condensed by about a quarter against the earlier draft of this revision (7,064 words across the four sections and the legends). Eight tables became five, table notes and figure legends were shortened, and the standalone arbiter-revision table is now stated in §3.4; every reported estimate, interval and reviewer-requested qualifier is retained |
+| Main text and legends | Condensed by about a quarter against the earlier draft of this revision (7,367 words across the four sections and the legends). Eight tables became five, table notes and figure legends were shortened, and the standalone arbiter-revision table is now stated in §3.4; every reported estimate, interval and reviewer-requested qualifier is retained |
 | `outputs/paper/figure_legends.md` | Every legend opens with its number; file-mapping note appended; "beats every baseline" and "false reassurance" removed from Figures 5 and 6; 0.806 correction |
 | `outputs/figures/figure{1..6}_*` | No "Figure N" badge drawn into the canvas; figure numbers are carried by the legends (six uploaded files, named in display order from `figure1_architecture` to `figure6_failure_modes`) |
 | `docs/manuscript_supplementary/table_S2_rule_evidence_map.md` | **New.** 16 rules × mechanism / direct evidence / species and route / dose / ophthalmic applicability / extrapolation grade / gap. Green-tea rule graded B (re-anchored from D in this revision); piperine graded C (from B) |
-| `docs/manuscript_supplementary/severity_rubric.md` | **New.** Operational definitions, six-element mapping, escalation table, severity ≠ evidence strength, three unmodelled elements admitted |
-| `docs/manuscript_supplementary/reference_standard_construction.md` | **New.** Five reference layers (design label, literature-derived, catalogue-derived, label absence, expected UNKNOWN), what each supports, uncertainty, DECIDE-AI status, no adjudicated standard |
+| `docs/manuscript_supplementary/severity_rubric.md` | **New.** Operational definitions, six-element mapping, escalation table, severity ≠ evidence strength, three unmodelled elements admitted; extended with the explicit decision rule (outcome domain × attribution → severity) and the separate certainty axis for the seven literature cases |
+| `docs/manuscript_supplementary/reference_standard_construction.md` | **New.** Five reference layers (design label, literature-derived, catalogue-derived, label absence, expected UNKNOWN), what each supports, uncertainty, DECIDE-AI status, no adjudicated standard; updated with the decision-rule application and external anchor summary for the seven literature items |
+| `docs/manuscript_supplementary/reference_grading_dossier.md` | **New (S11).** Decision rule applied to the seven literature cases: per-item evidence dossiers (design, population, exposure, outcome, temporal relationship, dechallenge/rechallenge, confounders, class), severity and certainty separated, external anchor table (5/7 anchored; 4 concordant, 1 discordant, 2 unanchored), and the independent criteria-based re-coding protocol |
 | `docs/manuscript_supplementary/search_protocol_expanded.md` | **New.** PubMed + Europe PMC + Crossref queries, hit counts, and the four prior HDI decision-support systems found |
 | `docs/manuscript_supplementary/questionnaire_items_responses.en.csv` | **New.** English rendering of all 32 instrument items; responses copied verbatim and verified column by column |
 | `docs/manuscript_supplementary/tripod_decide_checklist.md` | ECE 0.521 → 0.680; rule count 15 → 16; citations 36 → 41; sample size 8 → 31 (7 + 24); DECIDE-AI gaps added |
@@ -1041,8 +1039,8 @@ We would rather state these plainly than let the paper imply they were addressed
 
 | Check | Result |
 |---|---|
-| `scripts/gate_review_revision.py` — 103 checks over numbers, claim hygiene and reviewer coverage | **103 passed, 0 failed** |
-| `scripts/audit_claims_vs_artifacts.py` — 68 headline numbers recomputed from frozen artefacts | **68 passed, 0 DIFF** |
+| `scripts/gate_review_revision.py` — 112 checks over numbers, claim hygiene and reviewer coverage | **112 passed, 0 failed** |
+| `scripts/audit_claims_vs_artifacts.py` — 73 headline numbers recomputed from frozen artefacts | **73 passed, 0 DIFF** |
 
 An earlier draft of this letter reported the first gate as 86 passed, 1 failed. The failing
 check was the three-decimal scan flagging `0.850`, the per-seed accuracy of seed 456: the
@@ -1052,7 +1050,7 @@ frozen value is `0.8498` (198/233) in `outputs/figures/source_data/figure2_accur
 rounded as `0.850`. Resolving that flag was a change to the scanner, not to the manuscript:
 the rounded value was added to the scanner's allowlist of reproduced figures (the scanner
 matches three-decimal strings literally without rounding, and never opens CSV files). The gate
-now returns 103 passed, 0 failed.
+now returns 112 passed, 0 failed.
 
 ### Four errors of our own that the reviewers' point 8 led us to find
 

@@ -56,10 +56,10 @@ step "1b/9 生成 Frontiers 投稿表单快照（从主稿派生，不手工粘�
 # snapshot lacking the corrected claims and fails the build instead.
 $SYSPY -X utf8 scripts/build_frontiers_form_fields.py
 
-step "2/9 门禁 87 项"
+step "2/9 门禁 112 项"
 run_step_tail3 $VENV -X utf8 scripts/gate_review_revision.py
 
-step "3/9 数字审计 50 项"
+step "3/9 数字审计 73 项"
 run_step_tail3 $VENV -X utf8 scripts/audit_claims_vs_artifacts.py
 
 step "4/9 生成英文 docx"

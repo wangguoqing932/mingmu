@@ -43,6 +43,7 @@ SECTIONS = [
     ("tripod_decide_checklist.md", False),
     ("S9_commercial_db_comparison.md", True),
     ("S10_faers_signal_scan.md", True),
+    ("reference_grading_dossier.md", True),
 ]
 
 

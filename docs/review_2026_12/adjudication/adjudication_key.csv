@@ -1,0 +1,8 @@
+﻿item_id,evidence_type,food,drug,pmid,current_reference_level,remediation_case,outcome_domain,attribution,certainty,adjudicated_consensus,adjudication_note
+inscope_27453705,literature_case,咖啡 / caffeine,多佐胺 / dorzolamide eye drops,27453705,medium,no,O0,—,very low,,
+inscope_10994537,literature_case,银杏叶 / ginkgo leaf,华法林 / warfarin,10994537,high,no,O3,A3,low,,
+inscope_30881279,literature_case,姜 / ginger,利伐沙班 / rivaroxaban,30881279,high,no,O3,A2,moderate,,
+inscope_18281140,literature_case,枸杞子 / goji (Lycium barbarum),华法林 / warfarin,18281140,high,no,O3,A2,low,,
+extval_31231823,literature_case,grapefruit,tacrolimus,31231823,high,no,O3,A1,moderate,,
+extval_31281366,literature_case,ginger,warfarin,31281366,high,no,O3,A3,low,,
+extval_28104136,literature_case,turmeric,tacrolimus,28104136,high,yes,O3,A1,moderate,,

@@ -7,16 +7,16 @@
 
 | 目录 | 文件 | 在 Frontiers 里的位置 | 说明 |
 |---|---|---|---|
-| 01_Manuscript | `manuscript_en.docx` | Manuscript（Word） | 修回稿，43 页（NEJM 版式）；6 图、5 表（按首引顺序编号 1–5，均为独立文件；2026-12-13 由 8 张合并而来）及表注、Lancet 编号式参考文献 41 条（正文上标数字） |
-| 01_Manuscript | `manuscript_en.pdf` | Manuscript（PDF） | 由同一 Word 转出，43 页 |
+| 01_Manuscript | `manuscript_en.docx` | Manuscript（Word） | 修回稿，44 页（NEJM 版式）；6 图、5 表（按首引顺序编号 1–5，均为独立文件；2026-12-13 由 8 张合并而来）及表注、Lancet 编号式参考文献 41 条（正文上标数字） |
+| 01_Manuscript | `manuscript_en.pdf` | Manuscript（PDF） | 由同一 Word 转出，44 页 |
 | 02_Figures | `figure1_architecture.tiff` … `figure6_failure_modes.tiff` | Figures 1→6 | 600 dpi LZW，图号由图注承载（图内无角标）；文件名已按首引顺序重排：1 architecture、2 worked_example、3 evaluation_design、4 arbiter_behaviour、5 performance、6 failure_modes；**按 1→6 的顺序逐个上传** |
-| 03_Supplementary | `supplementary_material_en.docx` | Supplementary / Data Sheet | S1–S10 汇编（含 S5a、S10 FAERS 扫描） |
+| 03_Supplementary | `supplementary_material_en.docx` | Supplementary / Data Sheet | S1–S11 汇编（含 S5a、S10 FAERS 扫描、S11 七例证据档案与外部锚点） |
 | 03_Supplementary | `supplementary_material_en.pdf` | 仅自己核对用 | 可不上传 |
 | 03_Supplementary | `mingmu-release-artefacts-2026-12-10.zip` | Data Sheet（审稿人材料包） | 自包含：规则、提示词、冻结预测（含 robustness/perturbation 四件）、评分脚本、评估数据集、清单（SHA-256）；含离线 demo（`scripts/demo_case.py --example`，无需 API key）；代码 MIT、数据/文档 CC BY 4.0；规则、预测、评分脚本与数据集由仓库工作树构建（包内 `MANIFEST.md` 列 SHA-256） |
-| 04_Response | `response_to_reviewers.docx` | Author response / Review Forum | 47 条点对点回复，20 页，已与终稿逐条对齐 |
+| 04_Response | `response_to_reviewers.docx` | Author response / Review Forum | 47 条点对点回复，21 页，已与终稿逐条对齐 |
 | 04_Response | `cover_letter_revision.docx` | Cover letter | 修订版投稿信，1 页 |
-| 05_Tracked_changes | `manuscript_en_tracked_changes.docx` | Track-changes 版（Frontiers 鼓励提供） | 相对审稿人读到的 10-28 版；修订文字与删除线均为**红色**；接受全部修订后与 01 的 Word 逐段一致（已程序核对，`verify_tracked_equals_final.py` exit 0）；64 页 |
-| 05_Tracked_changes | `manuscript_en_redline.docx` | **红标版**（所有新增/改动文字印成红色，删除内容不显示） | 与 01 内容一致（75,542 字符、45 页），便于一眼看出改了什么 |
+| 05_Tracked_changes | `manuscript_en_tracked_changes.docx` | Track-changes 版（Frontiers 鼓励提供） | 相对审稿人读到的 10-28 版；修订文字与删除线均为**红色**；接受全部修订后与 01 的 Word 逐段一致（已程序核对，`verify_tracked_equals_final.py` exit 0）；65 页 |
+| 05_Tracked_changes | `manuscript_en_redline.docx` | **红标版**（所有新增/改动文字印成红色，删除内容不显示） | 与 01 内容一致（77,657 字符、46 页），便于一眼看出改了什么 |
 
 PDF 版的两封信也在 04_Response，仅供自己核对。
 

@@ -52,3 +52,5 @@ _archive/
 
 # 一次性诊断脚本（下划线开头，非流水线代码）
 scripts/_*.py
+clash-verge.yaml
+_audit_*.png

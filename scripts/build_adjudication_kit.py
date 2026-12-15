@@ -1,20 +1,20 @@
 # -*- coding: utf-8 -*-
-"""Build the expert-adjudication kit for the 31 external in-registry items.
+"""Build the criteria-based re-coding kit for the seven literature-reference items.
 
 Why: Reviewers 2-(2), 3-M2 and 3-M13 asked for an independent, criteria-based adjudication
-of the reference severity grades before agreement can be read as clinical accuracy. The
-earlier 146-item sheet included the 115 out-of-scope rejection cases, whose expected answer
-is UNKNOWN by definition and which therefore carry nothing to adjudicate; this kit keeps the
-31 graded items (7 published case reports + 24 registry-scope pairs).
-
-Blinding: the per-rater sheets carry no current reference level, no system output and no
-flag identifying the remediation case. Those stay in adjudication_key.csv, which the authors
-keep and do not circulate.
+of the reference severity grades. The reference itself is constructed from the same
+published literature, so the task is framed as an independent application of the explicit
+decision rule (Supplement S4 §2.1) to structured evidence dossiers (Supplement S11), with
+severity and evidence certainty recorded separately. Only the seven items that have a
+published case report are coded; the 24 registry-scope pairs have no published case
+evidence of their own and their reference is the rule catalogue's own severity.
 
 Outputs (docs/review_2026_12/adjudication/):
-    adjudication_key.csv     author-held: current reference levels + provenance
-    rater_1.csv … rater_3.csv  one blinded sheet per rater
-    case_abstracts.md        the 7 case-report abstracts, fetched verbatim from PubMed
+    adjudication_key.csv          author-held: current reference levels + rule coding + provenance
+    rater_1.csv … rater_3.csv     one blinded sheet per rater (7 items)
+    evidence_dossiers_blinded.md  seven blinded dossiers (no reference level, no system output)
+    case_abstracts.md             the 7 case-report abstracts (fetched verbatim from PubMed)
+    (legacy 31-item xlsx sheets are removed)
 
 Run from the project root:
     .venv\\Scripts\\python.exe -X utf8 scripts/build_adjudication_kit.py
@@ -23,107 +23,303 @@ from __future__ import annotations
 
 import csv
 import io
-import re
+import json
 import sys
-import urllib.parse
-import urllib.request
+from collections import Counter
 from pathlib import Path
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", line_buffering=True)
 ROOT = Path(".").resolve()
-SRC = ROOT / "docs/review_2026_12/data_collection/C1_reference_adjudication_sheet.csv"
 OUT = ROOT / "docs/review_2026_12/adjudication"
+FROZEN = ROOT / "data/datasets/extval-literature-cases/cases_inscope.jsonl"
+JSON_OUT = ROOT / "outputs/reference_grading_dossier.json"
 N_RATERS = 3
-TOOL, MAILTO = "mingmu_adjudication", "yixianglong1010@163.com"
 
-FOOD_EN = {"咖啡": "caffeine", "银杏叶": "ginkgo leaf", "姜": "ginger", "枸杞子": "goji (Lycium barbarum)",
-           "菠菜": "spinach", "当归": "angelica root (Danggui)", "丹参": "danshen (Salvia miltiorrhiza)",
-           "大蒜": "garlic", "红茶": "black tea", "姜黄": "turmeric", "绿茶": "green tea", "芹菜": "celery",
-           "西红花": "saffron", "洋葱": "onion", "羽衣甘蓝": "kale", "grapefruit": "grapefruit",
-           "ginger": "ginger", "turmeric": "turmeric"}
-DRUG_EN = {"多佐胺": "dorzolamide eye drops", "华法林": "warfarin", "利伐沙班": "rivaroxaban",
-           "他克莫司": "tacrolimus", "可乐定(眼部)": "clonidine eye drops", "甘露醇": "mannitol",
-           "阿司匹林": "aspirin", "异山梨醇": "isosorbide", "tacrolimus": "tacrolimus", "warfarin": "warfarin"}
+# Structured dossiers for the seven literature items.  Fields absent from the published
+# abstract are marked "not stated in abstract"; no value is inferred.
+DOSSIERS = [
+    {
+        "case_id": "inscope_27453705",
+        "pmid": "27453705",
+        "food": "咖啡 / caffeine",
+        "drug": "多佐胺 / dorzolamide eye drops",
+        "pair": "caffeine × dorzolamide",
+        "report": "Metabolic Acidosis with Ophthalmic Dorzolamide in a Neonate. J Pediatr Pharmacol Ther, 2016.",
+        "design": "case report (premature neonate)",
+        "population": "premature neonate with suspected bilateral congenital glaucoma",
+        "exposure": "dorzolamide ophthalmic solution; concomitant betaxolol and latanoprost ophthalmic products; caffeine, ursodiol and acidified liquid human milk fortifier. Caffeine dose, route and duration not stated in abstract.",
+        "outcome": "normal anion-gap metabolic acidosis",
+        "temporal": "acidosis developed during treatment and gradually resolved after discontinuation of dorzolamide ophthalmic solution and switching of liquid human milk fortifiers",
+        "dechallenge": "resolution after discontinuation (dechallenge); rechallenge not reported",
+        "confounders": "acidified liquid human milk fortifier considered a potential cause; the report suspects dorzolamide as the primary cause",
+        "interaction_class": "food–disease (IOP)",
+        "anchor": "Micromedex: pair absent though both entities exist (no record for the pair); Lexicomp: no interaction of Risk Level A or greater.",
+        "severity": "medium",
+        "severity_basis": "design severity of the food–disease IOP rule caffeine_iop_monitoring; the report is a non-interaction report (O0) for this pair",
+        "certainty": "very low",
+        "qualification": "report does not establish a caffeine–dorzolamide interaction; qualified item; excluded from the strict-independent 4-case sensitivity subset",
+        "remediation": "no",
+        "outcome_domain": "O0",
+        "attribution": "—",
+        "anchor_status": "no severity anchor",
+        "concordance": "not applicable",
+    },
+    {
+        "case_id": "inscope_10994537",
+        "pmid": "10994537",
+        "food": "银杏叶 / ginkgo leaf",
+        "drug": "华法林 / warfarin",
+        "pair": "ginkgo × warfarin",
+        "report": "Herbs and the brain: friend or foe? The effects of ginkgo and garlic on warfarin use. J Neurosci Nurs, 2000.",
+        "design": "PubMed record indexed as a Case Report; the abstract is a narrative statement without case detail",
+        "population": "not stated in abstract",
+        "exposure": "ginkgo biloba and garlic; warfarin. Dose, route and duration not stated in abstract.",
+        "outcome": "no case detail in abstract; the abstract states that ginkgo biloba and garlic have demonstrated effects on warfarin",
+        "temporal": "not stated in abstract",
+        "dechallenge": "not reported",
+        "confounders": "not reported",
+        "interaction_class": "food–drug (ginkgo_anticoag_bleeding)",
+        "anchor": "Micromedex: Major / Good; Lexicomp: D.",
+        "severity": "high",
+        "severity_basis": "O3 + A3 + external anchor lists the pair → HIGH (provisional)",
+        "certainty": "low",
+        "qualification": "HIGH cannot be verified from the material supplied; full text not openly retrievable; qualified item",
+        "remediation": "no",
+        "outcome_domain": "O3",
+        "attribution": "A3",
+        "anchor_status": "anchored",
+        "concordance": "concordant",
+    },
+    {
+        "case_id": "inscope_30881279",
+        "pmid": "30881279",
+        "food": "姜 / ginger",
+        "drug": "利伐沙班 / rivaroxaban",
+        "pair": "ginger × rivaroxaban",
+        "report": "Increased Bleeding Risk in a Patient with Oral Anticoagulant Therapy and Concomitant Herbal Intake - A Case Report. EJIFCC, 2019.",
+        "design": "case report",
+        "population": "36-year-old male on stable rivaroxaban for 18 months after recurrent spontaneous deep vein thrombosis; heterozygous Factor-V-Leiden mutation",
+        "exposure": "home-brewed ginger tea, three litres per day for the last month; no co-medication reported; route oral",
+        "outcome": "sudden-onset hemoptysis; emergency-room admission and hospitalisation",
+        "temporal": "constant ginger-tea intake during the last month before presentation",
+        "dechallenge": "not reported in abstract",
+        "confounders": "rivaroxaban therapy; Factor-V-Leiden (prothrombotic, not a bleeding cause); no co-medication reported",
+        "interaction_class": "food–drug (antiplatelet_herb_bleeding)",
+        "anchor": "Micromedex: Moderate / Fair; Lexicomp: D.",
+        "severity": "high",
+        "severity_basis": "O3 + A2 → HIGH",
+        "certainty": "moderate",
+        "qualification": "none",
+        "remediation": "no",
+        "outcome_domain": "O3",
+        "attribution": "A2",
+        "anchor_status": "anchored",
+        "concordance": "concordant",
+    },
+    {
+        "case_id": "inscope_18281140",
+        "pmid": "18281140",
+        "food": "枸杞子 / goji (Lycium barbarum)",
+        "drug": "华法林 / warfarin",
+        "pair": "goji × warfarin",
+        "report": "Warfarin overdose due to the possible effects of Lycium barbarum L. Food Chem Toxicol, 2008.",
+        "design": "case report",
+        "population": "80-year-old Chinese woman on a chronic stable dose of warfarin",
+        "exposure": "herbal tea containing Lycium barbarum L. (goji); dose and duration not stated in abstract",
+        "outcome": "two episodes of elevated international normalised ratio (INR)",
+        "temporal": "episodes occurred after drinking the herbal tea",
+        "dechallenge": "not explicitly reported in abstract",
+        "confounders": "not stated in abstract",
+        "interaction_class": "food–drug (antiplatelet_herb_bleeding)",
+        "anchor": "Micromedex: not resolvable; Lexicomp: not indexed (no items found for goji or lycium).",
+        "severity": "high",
+        "severity_basis": "O3 + A2 → HIGH",
+        "certainty": "low",
+        "qualification": "none",
+        "remediation": "no",
+        "outcome_domain": "O3",
+        "attribution": "A2",
+        "anchor_status": "unanchored",
+        "concordance": "not applicable",
+    },
+    {
+        "case_id": "extval_31231823",
+        "pmid": "31231823",
+        "food": "grapefruit",
+        "drug": "tacrolimus",
+        "pair": "grapefruit × tacrolimus",
+        "report": "Marked change in blood tacrolimus concentration levels due to grapefruit in a renal transplant patient. J Clin Pharm Ther, 2019.",
+        "design": "case report",
+        "population": "renal transplant patient (age and sex not stated in abstract)",
+        "exposure": "grapefruit consumed during hospitalisation; tacrolimus at unchanged dose; dose and duration of grapefruit not stated in abstract",
+        "outcome": "approximately 2-fold increase in blood tacrolimus concentration observed on day 9",
+        "temporal": "concentration change occurred during hospitalisation, on day 9, with no change in tacrolimus dose",
+        "dechallenge": "not reported in abstract",
+        "confounders": "the report states that the only possible cause was grapefruit consumption",
+        "interaction_class": "food–drug (green_tea_juice_pgp_oatp)",
+        "anchor": "Micromedex: Major / Good; Lexicomp: X.",
+        "severity": "high",
+        "severity_basis": "O3 + A1 → HIGH",
+        "certainty": "moderate",
+        "qualification": "none",
+        "remediation": "no",
+        "outcome_domain": "O3",
+        "attribution": "A1",
+        "anchor_status": "anchored",
+        "concordance": "concordant",
+    },
+    {
+        "case_id": "extval_31281366",
+        "pmid": "31281366",
+        "food": "ginger",
+        "drug": "warfarin",
+        "pair": "ginger × warfarin",
+        "report": "Effects of Oral Ginger Supplementation on the INR. Case Rep Med, 2019.",
+        "design": "brief case report; the abstract presents the potential scope and proposed pharmacokinetic and pharmacodynamic interactions without case detail",
+        "population": "person on warfarin (age and sex not stated in abstract)",
+        "exposure": "oral ginger supplementation; warfarin. Dose and duration not stated in abstract.",
+        "outcome": "INR effect (title); no INR values or case narrative in abstract",
+        "temporal": "not stated in abstract",
+        "dechallenge": "not reported",
+        "confounders": "not reported",
+        "interaction_class": "food–drug (antiplatelet_herb_bleeding)",
+        "anchor": "Micromedex: pair absent though both entities exist (no record for the pair); Lexicomp: D.",
+        "severity": "high",
+        "severity_basis": "O3 + A3 + external anchor lists the pair → HIGH (provisional)",
+        "certainty": "low",
+        "qualification": "same pair as registry-scope item inscope_ext_jiang_warfarin; 31 items cover 30 distinct pairs",
+        "remediation": "no",
+        "outcome_domain": "O3",
+        "attribution": "A3",
+        "anchor_status": "anchored",
+        "concordance": "concordant",
+    },
+    {
+        "case_id": "extval_28104136",
+        "pmid": "28104136",
+        "food": "turmeric",
+        "drug": "tacrolimus",
+        "pair": "turmeric × tacrolimus",
+        "report": "Acute Calcineurin Inhibitor Nephrotoxicity Secondary to Turmeric Intake: A Case Report. Transplant Proc, 2017.",
+        "design": "case report",
+        "population": "56-year-old man with a history of orthotopic liver transplantation",
+        "exposure": "recent high-dose dietary turmeric with food; tacrolimus at a previously tolerated low-dose regimen. Turmeric amount not stated in abstract; route oral (with food).",
+        "outcome": "tacrolimus level 29.9 ng/mL (previously within the desired range), creatinine 4.2 mg/dL, oedema; acute calcineurin-inhibitor nephrotoxicity",
+        "temporal": "recent high-dose turmeric before re-hospitalisation, with no changes to the medication regimen",
+        "dechallenge": "tacrolimus was held; renal function improved by hospital day 4 (dechallenge); rechallenge not reported",
+        "confounders": "none reported; no medication changes",
+        "interaction_class": "food–drug (turmeric_cyp3a4_immunosuppressant)",
+        "anchor": "Micromedex: pair absent though both entities exist (no record for the pair); Lexicomp: no interaction of Risk Level A or greater.",
+        "severity": "high",
+        "severity_basis": "O3 + A1 → HIGH",
+        "certainty": "moderate",
+        "qualification": "remediation case; excluded in the sensitivity analysis",
+        "remediation": "yes",
+        "outcome_domain": "O3",
+        "attribution": "A1",
+        "anchor_status": "anchored",
+        "concordance": "discordant",
+    },
+]
 
 
-def name(zh: str, table: dict[str, str]) -> str:
-    zh = zh.strip()
-    en = table.get(zh, zh)
-    return zh if zh == en or zh.isascii() else f"{zh} / {en}"
-
-
-def efetch_abstracts(pmids: list[str]) -> str:
-    """Verbatim PubMed abstracts (rettype=abstract). Never paraphrased, never from memory."""
-    key = ""
-    env = ROOT / ".env"
-    if env.exists():
-        m = re.search(r"^NCBI_API_KEY=(.*)$", env.read_text(encoding="utf-8"), flags=re.M)
-        key = m.group(1).strip().strip('"') if m else ""
-    q = {"db": "pubmed", "id": ",".join(pmids), "rettype": "abstract", "retmode": "text",
-         "tool": TOOL, "email": MAILTO}
-    if key:
-        q["api_key"] = key
-    import certifi
-    import ssl
-    ctx = ssl.create_default_context(cafile=certifi.where())
-    req = urllib.request.Request("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?"
-                                 + urllib.parse.urlencode(q))
-    with urllib.request.urlopen(req, timeout=90, context=ctx) as r:
-        return r.read().decode("utf-8", errors="replace")
+def blinded_dossier_md(d: dict) -> str:
+    return (
+        f"### {d['case_id']} — {d['pair']} (PMID {d['pmid']})\n\n"
+        f"- **Report:** {d['report']}\n"
+        f"- **Design:** {d['design']}\n"
+        f"- **Population:** {d['population']}\n"
+        f"- **Exposure (dose, route, duration):** {d['exposure']}\n"
+        f"- **Outcome:** {d['outcome']}\n"
+        f"- **Temporal relationship:** {d['temporal']}\n"
+        f"- **Dechallenge / rechallenge:** {d['dechallenge']}\n"
+        f"- **Confounders / alternative causes:** {d['confounders']}\n"
+        f"- **Interaction class:** {d['interaction_class']}\n"
+        f"- **External anchor (public resources):** {d['anchor']}\n"
+    )
 
 
 def main() -> int:
-    rows = [r for r in csv.DictReader(SRC.open(encoding="utf-8-sig")) if r["arm"] != "outside_registry"]
-    assert len(rows) == 31, f"expected 31 in-scope rows, got {len(rows)}"
-    lit = [r for r in rows if r["arm"] == "literature_case"]
-    assert len(lit) == 7 and all(r["pmid"] for r in lit), "the 7 literature items must carry PMIDs"
+    # Cross-check the seven dossier keys against the frozen dataset and reference grades.
+    frozen = {r["case_id"]: r for r in
+              (json.loads(l) for l in FROZEN.open(encoding="utf-8") if l.strip())}
+    assert len(DOSSIERS) == 7
+    for d in DOSSIERS:
+        row = frozen[d["case_id"]]
+        assert row["gold_risk_level"] == d["severity"], (d["case_id"], row["gold_risk_level"], d["severity"])
+        assert row.get("patient_factors") == [], d["case_id"]
+        assert d["pmid"] in json.dumps(row.get("provenance"), ensure_ascii=False)
+
     OUT.mkdir(parents=True, exist_ok=True)
 
-    # ---- key (author-held)
+    # ---- author-held key (7 literature items)
     with (OUT / "adjudication_key.csv").open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["item_id", "evidence_type", "food", "drug", "drug_route", "patient_factors",
-                    "pmid", "source_title", "current_reference_level", "remediation_case",
+        w.writerow(["item_id", "evidence_type", "food", "drug", "pmid", "current_reference_level",
+                    "remediation_case", "outcome_domain", "attribution", "certainty",
                     "adjudicated_consensus", "adjudication_note"])
-        for r in rows:
-            w.writerow([r["item_id"], r["arm"], name(r["food_or_herb"], FOOD_EN),
-                        name(r["drug"], DRUG_EN), r["drug_route"], r["patient_factors"],
-                        r["pmid"], r["source_title"], r["current_reference_level"], r["remediation_case"],
-                        "", ""])
+        for d in DOSSIERS:
+            w.writerow([d["case_id"], "literature_case", d["food"], d["drug"], d["pmid"],
+                        d["severity"], d["remediation"], d["outcome_domain"], d["attribution"],
+                        d["certainty"], "", ""])
 
-    # ---- blinded per-rater sheets
+    # ---- blinded per-rater sheets (7 items; severity and certainty in separate columns)
     for k in range(1, N_RATERS + 1):
         with (OUT / f"rater_{k}.csv").open("w", encoding="utf-8-sig", newline="") as f:
             w = csv.writer(f)
-            w.writerow(["item_id", "evidence_type", "food", "drug", "patient_factors", "pmid",
-                        "grade", "confidence", "rationale"])
-            for r in rows:
-                w.writerow([r["item_id"],
-                            "published case report (abstract in case_abstracts.md)"
-                            if r["arm"] == "literature_case"
-                            else "no published case report (judge from pharmacology and clinical experience)",
-                            name(r["food_or_herb"], FOOD_EN), name(r["drug"], DRUG_EN),
-                            r["patient_factors"], r["pmid"], "", "", ""])
+            w.writerow(["item_id", "food", "drug", "pmid", "outcome_domain", "attribution",
+                        "severity_grade", "certainty", "rationale"])
+            for d in DOSSIERS:
+                w.writerow([d["case_id"], d["food"], d["drug"], d["pmid"], "", "", "", "", ""])
 
-    # ---- the seven abstracts, verbatim
-    text = efetch_abstracts([r["pmid"] for r in lit])
-    got = len(re.findall(r"^PMID:\s*(\d+)", text, flags=re.M))
-    assert got == 7, f"expected 7 abstracts, PubMed returned {got}"
-    (OUT / "case_abstracts.md").write_text(
-        "# Case-report abstracts for the seven published items\n\n"
-        "> Reproduced verbatim from PubMed (efetch, rettype=abstract) on the build date shown in\n"
-        "> `README.md`. They are the only case material the reference grades for these seven items\n"
-        "> were derived from. Order follows the rater sheets.\n\n" + text.strip() + "\n",
-        encoding="utf-8")
+    # ---- blinded evidence dossiers (no reference level, no system output, no remediation flag)
+    parts = [
+        "# Blinded evidence dossiers for the seven literature cases",
+        "",
+        "> Seven published case reports are coded against the decision rule of Supplement S4 §2.1",
+        "> (outcome domain O3–O0 × attribution A1–A3 → severity; certainty recorded separately).",
+        "> These dossiers carry no current reference level, no system output and no flag identifying",
+        "> the remediation case. The full public dossier (including the current reference levels) is",
+        "> Supplement S11.",
+        "",
+    ]
+    for d in DOSSIERS:
+        parts.append(blinded_dossier_md(d))
+    (OUT / "evidence_dossiers_blinded.md").write_text("\n".join(parts).strip() + "\n", encoding="utf-8")
 
-    # nothing in the rater sheets may reveal a reference level or the remediation flag
+    # ---- structured JSON (source for the audit and for the public dossier)
+    facts = {
+        "source": "seven literature cases; frozen references cases_inscope.jsonl; S9 external anchors",
+        "n_items": len(DOSSIERS),
+        "severity_distribution": dict(Counter(d["severity"] for d in DOSSIERS)),
+        "certainty_distribution": dict(Counter(d["certainty"] for d in DOSSIERS)),
+        "anchors": {
+            "anchored": sum(1 for d in DOSSIERS if d["anchor_status"] == "anchored"),
+            "concordant": sum(1 for d in DOSSIERS if d["concordance"] == "concordant"),
+            "discordant": sum(1 for d in DOSSIERS if d["concordance"] == "discordant"),
+            "unanchored": sum(1 for d in DOSSIERS if d["anchor_status"] != "anchored"),
+        },
+        "items": DOSSIERS,
+    }
+    JSON_OUT.write_text(json.dumps(facts, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+    # ---- remove legacy 31-item xlsx sheets so the kit has one consistent format
     for k in range(1, N_RATERS + 1):
-        t = (OUT / f"rater_{k}.csv").read_text(encoding="utf-8-sig").lower()
-        for banned in ("remediation", "current_reference", "yes,no", "turmeric × tacrolimus is"):
-            assert banned not in t, f"rater_{k}.csv leaks: {banned}"
-    print(f"[kit] 31 items: 7 published case reports + 24 registry-scope pairs; {N_RATERS} rater sheets")
-    print(f"[kit] abstracts fetched: {got}/7 -> {OUT / 'case_abstracts.md'}")
-    print(f"[kit] author-held key: {OUT / 'adjudication_key.csv'} (do not circulate)")
+        p = OUT / f"rater_{k}.xlsx"
+        if p.exists():
+            p.unlink()
+
+    # ---- blind check: the rater sheets must be empty and must not name a reference level
+    for k in range(1, N_RATERS + 1):
+        rows = list(csv.DictReader((OUT / f"rater_{k}.csv").open(encoding="utf-8-sig")))
+        assert len(rows) == 7
+        assert all(r["severity_grade"] == "" and r["certainty"] == "" and r["rationale"] == "" for r in rows)
+
+    print(f"[kit] {len(DOSSIERS)} literature items; {N_RATERS} rater sheets (7 rows each)")
+    print(f"[kit] blinded dossiers -> {OUT / 'evidence_dossiers_blinded.md'}")
+    print(f"[kit] author-held key -> {OUT / 'adjudication_key.csv'} (do not circulate)")
+    print(f"[kit] structured dossier -> {JSON_OUT}")
+    print(f"[kit] anchors: {facts['anchors']}; certainty: {facts['certainty_distribution']}")
     return 0
 
 

@@ -41,6 +41,7 @@ Grapefruit–tacrolimus returns **no record** from a two-entity lookup, because 
 - It establishes that the two systems **index almost disjoint food spaces**: Micromedex covers Western botanicals and does not index the Chinese diet–therapy catalogue used here.
 - It does **not** establish comparative accuracy: the denominator (3 listed pairs, all concordant) is too small and too selected to support any performance claim in either direction.
 - Absence from Micromedex is recorded as a coverage fact throughout and is **never** counted as a missed interaction.
+- For the seven literature cases these results also serve as **external anchor status** (Supplement S11 §4): five of the seven items have at least one record in Micromedex or Lexicomp; four are directionally concordant with the provisional HIGH grade (ginkgo × warfarin, ginger × rivaroxaban, grapefruit × tacrolimus, ginger × warfarin), one is discordant (turmeric × tacrolimus: Lexicomp lists no interaction of Risk Level A or greater) and two have no severity anchor (caffeine × dorzolamide, goji × warfarin).
 
 ## S9.5  Full per-pair table (31 rows)
 

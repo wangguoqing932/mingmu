@@ -240,6 +240,27 @@ _rr = ext["reference_reset"]
 add("reference-reset case majority 217/233", f"{_rr['full_vs_reset']['case_majority_correct']}/233",
     "PASS" if _rr["full_vs_reset"]["case_majority_correct"] == 217 else "DIFF")
 
+# ---------------------------------------------------------------- reference grading dossier (2026-12-15)
+_dossier_path = OUT / "reference_grading_dossier.json"
+_dossier = json.loads(_dossier_path.read_text(encoding="utf-8"))
+check("reference dossier items 7", _dossier["n_items"], 7, tol=0)
+_a = _dossier["anchors"]
+add("reference dossier anchors 5/4/1/2",
+    f"anchored={_a['anchored']} concordant={_a['concordant']} discordant={_a['discordant']} unanchored={_a['unanchored']}",
+    "PASS" if (_a["anchored"], _a["concordant"], _a["discordant"], _a["unanchored"]) == (5, 4, 1, 2) else "DIFF")
+_c = _dossier["certainty_distribution"]
+add("reference dossier certainty 3/3/1",
+    f"moderate={_c.get('moderate',0)} low={_c.get('low',0)} very_low={_c.get('very low',0)}",
+    "PASS" if (_c.get("moderate", 0), _c.get("low", 0), _c.get("very low", 0)) == (3, 3, 1) else "DIFF")
+_s11 = (ROOT / "docs/manuscript_supplementary/reference_grading_dossier.md").read_text(encoding="utf-8")
+add("S11 covers seven PMIDs",
+    f"{sum(1 for p in ('27453705','10994537','30881279','18281140','31231823','31281366','28104136') if p in _s11)}/7",
+    "PASS" if all(p in _s11 for p in ("27453705","10994537","30881279","18281140","31231823","31281366","28104136")) else "DIFF")
+_rater = ROOT / "docs/review_2026_12/adjudication/rater_1.csv"
+add("adjudication kit 7 rows",
+    f"{len([l for l in _rater.read_text(encoding='utf-8-sig').splitlines() if l.strip()])-1}/7",
+    "PASS" if len([l for l in _rater.read_text(encoding='utf-8-sig').splitlines() if l.strip()]) - 1 == 7 else "DIFF")
+
 # ---------------------------------------------------------------- print
 w = max(len(c) for c, _, _ in res)
 for claim, comp, verdict in res:

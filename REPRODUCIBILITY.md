@@ -1,16 +1,16 @@
 # 明目研究包 · 清单与复现指南（REPRODUCIBILITY）
 
-生成：2026-12-13 08:18 ｜ 哈希与大小：29 条于 2026-12-13 按当前交付树逐条重算（此前“2026-12-11 复核”的标注不成立，当时 10 条与交付字节不符） ｜ 评估态规则 SHA 9ea0bd41e94bfe49…（`reviewer_package/rules/configs_rules.yaml`，产出 2026-10-22 结果） ｜ 交付态规则 SHA aea7e227bc0e57e4…（`configs/rules.yaml` / `reviewer_package/rules/rules_shipped.yaml`，16 规则 / 41 引文；索引按 v2.2 快照 7d4e9406 构建） ｜ 评估通道：2026-10-22 报告的仲裁/完整系统运行未在冻结文件中记录端点（注释者为 GLM-5.3-flash）；仅 v2.2 基线账本记录 DeepSeek-v4.1-flash（冻结）
+生成：2026-12-15 ｜ 哈希与大小：各条于 2026-12-15 按当前交付树逐条重算（此前“2026-12-11 复核”的标注不成立，当时 10 条与交付字节不符） ｜ 评估态规则 SHA 9ea0bd41e94bfe49…（`reviewer_package/rules/configs_rules.yaml`，产出 2026-10-22 结果） ｜ 交付态规则 SHA aea7e227bc0e57e4…（`configs/rules.yaml` / `reviewer_package/rules/rules_shipped.yaml`，16 规则 / 41 引文；索引按 v2.2 快照 7d4e9406 构建） ｜ 评估通道：2026-10-22 报告的仲裁/完整系统运行未在冻结文件中记录端点（注释者为 GLM-5.3-flash）；仅 v2.2 基线账本记录 DeepSeek-v4.1-flash（冻结）
 
 ## 包结构（SHA256 前 16 位）
 
-> 下表哈希与大小是 2026-12-13 交付树的实测值，随任何产物重生成而变；重跑生成脚本后须整体重算，不得沿用旧值。
+> 下表哈希与大小是 2026-12-15 交付树的实测值，随任何产物重生成而变；重跑生成脚本后须整体重算，不得沿用旧值。
 
 ### 手稿 Manuscript
 
-- **outputs/paper/manuscript.en.md** — `bd2d69fe81b1d3e2` · 60,753 B · 英文主稿（投稿/发布用，41 条编号引用）
-- **outputs/paper/manuscript.md** — `a422b3d4b6ce3f75` · 56,650 B · 中文全文（逐节镜像，作者审阅版）
-- **outputs/paper/figure_legends.md** — `dce8438d1fd694b3` · 3,274 B · 图注（双语，图 1–6）
+- **outputs/paper/manuscript.en.md** — `74eb0f1a4650c077` · 66,461 B · 英文主稿（投稿/发布用，41 条编号引用）
+- **outputs/paper/manuscript.md** — `2c63f8ebe8a7ced5` · 61,810 B · 中文全文（逐节镜像，作者审阅版）
+- **outputs/paper/figure_legends.md** — `96b74225b3dfe0f5` · 3,273 B · 图注（双语，图 1–6）
 - **outputs/paper/outline.md** — `9aae623e6517c80b` · 5,852 B · T7.1 大纲（历史存档）
 - **outputs/paper/citation_pool.json** — `7f9273ba075185c7` · 61,002 B · 引用池（82 条候选；三源核验、撤回标记与检索式记录）
 - **outputs/paper/citation_order.json** — `7d28cc2b2620577d` · 1,073 B · 引用编号映射（正文 [n] ↔ 池条目）
@@ -43,6 +43,8 @@
 - **docs/manuscript_supplementary/search_protocol.md** — `c49b1792080ecbec` · 1,313 B · 原始检索方案（三族检索式 + 命中数 + 最近竞品甄别）
 - **docs/manuscript_supplementary/future_expert_protocol.md** — `193906f47069a003` · 1,996 B · 专家验证协议（证据-结论一致性审查，投稿后可执行）
 - **docs/manuscript_supplementary/journal_recommendation.md** — `cd9e3d12f67032e1` · 3,107 B · 期刊推荐分析（JAMIA 首推+梯队）
+- **docs/manuscript_supplementary/reference_grading_dossier.md** — `880677bd9dd978f7` · 21,060 B · 补充材料 S11：七例文献病例证据档案、判级决策规则、外部锚点表与规则化复评协议
+- **outputs/reference_grading_dossier.json** — `80edc1535bc4c177` · 10,421 B · 七例档案的结构化记录（结局域、归因、严重度、确定性、锚点状态与一致性）
 - **docs/manuscript_supplementary/../audits//** — 八轮审计归档（AUDIT_FIX 系列）（5 个文件）
 - **docs/COMMITMENTS_LEDGER.md** — `4bc8026b63d0114a` · 9,549 B · 承诺台账（C1–C10 逐条状态）
 - **docs/DEV_RUNBOOK.md** — `2009093db27f26c0` · 2,308 B · 环境与运行纪律（PYTHONUTF8/冻土/真跑纪律）
@@ -54,7 +56,7 @@
 
 ### 图件明细（6 套图 × 4 格式 + 源数据；构建 stem ≠ 显示序）
 
-> 大小与 SHA256 前 16 位为 2026-12-13 对本交付树 `outputs/figures/` 的实测值；任何重渲染后须整体重算，不得沿用。
+> 大小与 SHA256 前 16 位为 2026-12-15 对本交付树 `outputs/figures/` 的实测值；任何重渲染后须整体重算，不得沿用。
 > 构建 stem 按内容命名，正文显示序按首次引用编号；映射与复制/重命名逻辑见
 > `outputs/paper/figure_legends.md` 末尾的 Figure files 说明 与 `scripts/build_submission_pkg_local.py:125-132`。
 

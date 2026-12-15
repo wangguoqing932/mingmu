@@ -29,7 +29,7 @@ The development set (321 cases; 191 positive and 130 negative) was built alongsi
 
 ### 2.2 Literature-derived reference (external series, 7 items)
 
-**Construction.** The seven PubMed records were collected on 2026-10-06–08 from earlier PubMed case-report pools for the pairs concerned (three moved in from the out-of-scope rejection layer); the sweep of the rule-firing combinations on 2026-10-09 added no further case report. Each was graded by the authors from the case report and its abstract against the rubric of Supplement S4. The series is a non-exhaustive selection, not a systematic census.
+**Construction.** The seven PubMed records were collected on 2026-10-06–08 from earlier PubMed case-report pools for the pairs concerned (three moved in from the out-of-scope rejection layer); the sweep of the rule-firing combinations on 2026-10-09 added no further case report. Each was graded by the authors from the case report and its abstract against the decision rule of Supplement S4 §2.1; the per-item source facts, rule coding, certainty and qualification are recorded in the evidence dossiers of Supplement S11. The series is a non-exhaustive selection, not a systematic census.
 
 | Case | PMID | Pair | Assigned level |
 |---|---|---|---|
@@ -45,6 +45,8 @@ The development set (321 cases; 191 positive and 130 negative) was built alongsi
 - PMID 27453705 (caffeine × dorzolamide) reports dorzolamide-associated metabolic acidosis in a premature neonate in whom caffeine was concomitant therapy; no caffeine–dorzolamide interaction is reported in it.
 - PMID 10994537 (ginkgo × warfarin) is indexed as a case report, but its abstract carries no case detail and the full text is not openly retrievable, so its HIGH level cannot be verified from the material supplied.
 - `extval_28104136` (turmeric × tacrolimus) is a remediation case: a coverage gap repaired by adding a rule, and therefore a development case. It remains in the seven-case series (7/7) and in the 30/31 pooled result; only the sensitivity analysis excludes it (6/6 at case level, Wilson 0.610–1.000; 27/30 at record level, accuracy 0.900, prediction-level Wilson 95% CI 0.744–0.965; under-warning 3/30).
+
+Applying the decision rule to the seven evidence dossiers (Supplement S11 §2–3) reproduces the provisional grade for the six items that report or anchor an interaction (all HIGH; certainty moderate for three, low for three) and identifies the seventh, caffeine × dorzolamide, as an O0 non-interaction report whose MEDIUM is the design severity of the food–disease IOP rule `caffeine_iop_monitoring` (certainty very low; qualified). External anchors (Supplement S11 §4): five of the seven items have at least one record in Micromedex or Lexicomp; four are directionally concordant with the provisional HIGH grade (ginkgo × warfarin, ginger × rivaroxaban, grapefruit × tacrolimus, ginger × warfarin), one is discordant (turmeric × tacrolimus: Lexicomp lists no interaction of Risk Level A or greater), and two have no severity anchor (caffeine × dorzolamide, goji × warfarin).
 
 **Further published reports that meet the inclusion criteria and are not included.**
 
@@ -138,7 +140,7 @@ On the 7 literature items the clinicians graded **below** the literature-derived
 | Care context and user | Stated: glaucoma pharmacotherapy, Chinese medicinal-food context, prescriber-facing screening |
 | Model output | Stated: four-level grade + structured report with rule IDs, evidence chunks, arbitration chain |
 | Model role | Stated: screening aid; not diagnostic; not cleared for clinical deployment |
-| Reference standard | **Provisional only.** Three non-adjudicating mechanisms (§1); no expert panel |
+| Reference standard | **Provisional only.** Three non-adjudicating mechanisms (§1); the seven literature grades are documented by an explicit decision rule and evidence dossiers (Supplements S4 §2.1, S11) and carry external anchors where available; no expert panel or adjudicated standard |
 | Uncertainty of the reference | **Reported** (§3): Wilson intervals, κ, disagreement counts |
 | Fairness / subgroup | Reported: elderly subgroup (18 cases) 100% case-level versus 86.5% general. This is configuration-dependent: under the rule-only evaluation configuration the elderly subgroup is 16/18 (88.9%) versus 200/215 (93.0%) in the general subgroup; the patient-factor-escalated HIGHs — not the subgroup as a whole — are the stable graded part |
 | Human–AI interaction | **Not evaluated.** No reader study; the clinician panel assessed advice endorsement, not decision-making |
@@ -155,5 +157,7 @@ An adjudicated reference standard would require, at minimum:
 1. A multidisciplinary panel — ophthalmology, clinical pharmacy, clinical pharmacology, drug information — with a pre-registered rating rubric (Supplement S4 is a usable starting point).
 2. Two Delphi rounds over the 31 external items and the 61 entity-queryable rejection-layer items, with disagreements resolved by a named adjudicator.
 3. A κ target (commonly ≥ 0.7) reported before the reference is used.
+
+The protocol for an independent criteria-based re-coding of the seven dossiers is specified in Supplement S11 §6 and the blinded kit is in `docs/review_2026_12/adjudication/`: three independent raters apply the decision rule to the evidence dossiers without seeing the system output or the current reference, recording outcome domain, attribution, severity and certainty separately; pairwise and Fleiss κ and a pre-specified consensus rule are reported. Its result is reported as an independent criteria-based review, not as an adjudicated gold standard. A Delphi panel remains future work: because the reference is constructed from the same published literature, a panel would add independence rather than an external criterion (Supplement S11 §7).
 
 Until that exists, each figure in the paper is reported as agreement with a **provisional** reference.
