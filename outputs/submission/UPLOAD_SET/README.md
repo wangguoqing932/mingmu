@@ -16,7 +16,7 @@
 | 04_Response | `response_to_reviewers.docx` | Author response / Review Forum | 47 条点对点回复，21 页，已与终稿逐条对齐 |
 | 04_Response | `cover_letter_revision.docx` | Cover letter | 修订版投稿信，1 页 |
 | 05_Tracked_changes | `manuscript_en_tracked_changes.docx` | Track-changes 版（Frontiers 鼓励提供） | 相对审稿人读到的 10-28 版；修订文字与删除线均为**红色**；接受全部修订后与 01 的 Word 逐段一致（已程序核对，`verify_tracked_equals_final.py` exit 0）；66 页 |
-| 05_Tracked_changes | `manuscript_en_redline.docx` | **红标版**（所有新增/改动文字印成红色，删除内容不显示） | 与 01 内容一致（79,924 字符、47 页），便于一眼看出改了什么 |
+| 05_Tracked_changes | `manuscript_en_redline.docx` | **红标版**（所有新增/改动文字印成红色，删除内容不显示） | 与 01 内容一致（80,673 字符、47 页），便于一眼看出改了什么 |
 
 PDF 版的两封信也在 04_Response，仅供自己核对。
 

@@ -968,7 +968,7 @@ Done: `questionnaire_items_responses.en.csv` gives the English rendering of all 
 
 ### Minor 10　Discussion is long and repetitive
 
-Against the version the reviewers read, the narrative before Limitations was consolidated by merging the repeated arguments; it now runs to 429 words before Limitations, and the section to 1,416 words (whitespace-delimited words in `outputs/paper/sections/discussion.md`). Limitations remain expanded from five to eight to carry the caveats the reviews asked for.
+Against the version the reviewers read, the narrative before Limitations was consolidated by merging the repeated arguments; it now runs to 427 words before Limitations, and the section to 1,423 words (whitespace-delimited words in `outputs/paper/sections/discussion.md`). Limitations remain expanded from five to eight to carry the caveats the reviews asked for.
 
 ### Minor 12　References completeness and formatting
 
@@ -1023,7 +1023,7 @@ We would rather state these plainly than let the paper imply they were addressed
 | `outputs/tables/table3_validation.md` | `Reference kind` column by layer, each with the claim it supports; remediation case marked. The reference-kinds table added earlier in this revision is merged into this one (Table 3) |
 | `outputs/tables/table6_performance.md` | Now Table 4: the component-ablation table and the performance-by-layer table are merged into one (seven configurations by four evaluation layers). Its note gives the reference provenance of each layer, frames the table as a conformance test, not comparative efficacy, records run vintage and decomposes under-warning; it replaces the per-row marks of the earlier draft |
 | `outputs/tables/table7_failure_root_cause.md` | Now Table 5. Header and note reconcile 30 rows = 29 internal + 1 registry-scope; root-cause and remediation cells replaced by codes (C1–C5 → R1–R4) defined once in the note |
-| Main text and legends | Condensed by about a quarter against the earlier draft of this revision (7,676 words across the four sections and the legends). Eight tables became five, table notes and figure legends were shortened, and the standalone arbiter-revision table is now stated in §3.4; every reported estimate, interval and reviewer-requested qualifier is retained |
+| Main text and legends | Condensed by about a quarter against the earlier draft of this revision (7,801 words across the four sections and the legends). Eight tables became five, table notes and figure legends were shortened, and the standalone arbiter-revision table is now stated in §3.4; every reported estimate, interval and reviewer-requested qualifier is retained |
 | `outputs/paper/figure_legends.md` | Every legend opens with its number; file-mapping note appended; "beats every baseline" and "false reassurance" removed from Figures 5 and 6; 0.806 correction |
 | `outputs/figures/figure{1..6}_*` | No "Figure N" badge drawn into the canvas; figure numbers are carried by the legends (six uploaded files, named in display order from `figure1_architecture` to `figure6_failure_modes`) |
 | `docs/manuscript_supplementary/table_S2_rule_evidence_map.md` | **New.** 16 rules × mechanism / direct evidence / species and route / dose / ophthalmic applicability / extrapolation grade / gap. Green-tea rule graded B (re-anchored from D in this revision); piperine graded C (from B) |

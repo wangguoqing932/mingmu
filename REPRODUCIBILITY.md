@@ -8,9 +8,9 @@
 
 ### 手稿 Manuscript
 
-- **outputs/paper/manuscript.en.md** — `44e3fe41ad3bd5e5` · 68,750 B · 英文主稿（投稿/发布用，41 条编号引用）
+- **outputs/paper/manuscript.en.md** — `4049cb10d78d42a4` · 69,464 B · 英文主稿（投稿/发布用，41 条编号引用）
 - **outputs/paper/manuscript.md** — `d00ed5d01ca8b14e` · 63,737 B · 中文全文（逐节镜像，作者审阅版）
-- **outputs/paper/figure_legends.md** — `96b74225b3dfe0f5` · 3,273 B · 图注（双语，图 1–6）
+- **outputs/paper/figure_legends.md** — `fe654406f6d386ee` · 3,288 B · 图注（双语，图 1–6）
 - **outputs/paper/outline.md** — `9aae623e6517c80b` · 5,852 B · T7.1 大纲（历史存档）
 - **outputs/paper/citation_pool.json** — `7f9273ba075185c7` · 61,002 B · 引用池（82 条候选；三源核验、撤回标记与检索式记录）
 - **outputs/paper/citation_order.json** — `7d28cc2b2620577d` · 1,073 B · 引用编号映射（正文 [n] ↔ 池条目）
