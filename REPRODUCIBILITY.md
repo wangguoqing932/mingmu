@@ -43,7 +43,7 @@
 - **docs/manuscript_supplementary/search_protocol.md** — `c49b1792080ecbec` · 1,313 B · 原始检索方案（三族检索式 + 命中数 + 最近竞品甄别）
 - **docs/manuscript_supplementary/future_expert_protocol.md** — `193906f47069a003` · 1,996 B · 专家验证协议（证据-结论一致性审查，投稿后可执行）
 - **docs/manuscript_supplementary/journal_recommendation.md** — `cd9e3d12f67032e1` · 3,107 B · 期刊推荐分析（JAMIA 首推+梯队）
-- **docs/manuscript_supplementary/reference_grading_dossier.md** — `70a6514fa5d8a54b` · 28,600 B · 补充材料 S11：七例文献病例证据档案、判级决策规则、外部锚点表与规则化复评协议
+- **docs/manuscript_supplementary/reference_grading_dossier.md** — `3a9499d2ba4405f8` · 28,657 B · 补充材料 S11：七例文献病例证据档案、判级决策规则、外部锚点表与规则化复评协议
 - **outputs/reference_grading_dossier.json** — `7c0c49a97369650a` · 36,259 B · 七例档案的结构化记录（结局域、归因、严重度、确定性、锚点状态与一致性）
 - **docs/manuscript_supplementary/../audits//** — 八轮审计归档（AUDIT_FIX 系列）（5 个文件）
 - **docs/COMMITMENTS_LEDGER.md** — `4bc8026b63d0114a` · 9,549 B · 承诺台账（C1–C10 逐条状态）

@@ -118,7 +118,7 @@ Coverage: 56 package files are listed below. `MANIFEST.md` itself is the only fi
 | `cases/clinician_panel_responses.csv` | 5,707 | `a3435af4c373e81b…` | The three-clinician advisory panel responses, anonymised as A/B/C. |
 | `provenance/phase5_provenance.json` | 1,367 | `1148bac7168e13c1…` | SUPERSEDED: provenance record of the earlier v2.2 run (2026-10-08, 10,840 predictions, predictions SHA-256 ff047123…, rules snapshot 7d4e9406). It does not describe the current v2.4 evaluation (10,835 predictions; predictions/baseline_predictions.jsonl SHA-256 c7e9ff4b…; evaluated rules 9ea0bd41). Retained only for historical traceability; verify against the current prediction file, not against this record. |
 | `provenance/reference_grading_dossier.json` | 36,259 | `7c0c49a97369650a…` | Structured record of the seven literature-case evidence dossiers behind the provisional reference grades: outcome domain, attribution, severity, certainty, external-anchor status, concordance, six-stream triangulation and reference-misclassification sensitivity. |
-| `provenance/reference_grading_dossier.md` | 28,600 | `70a6514fa5d8a54b…` | Supplement S11: the seven evidence dossiers, decision rule, external anchors, six-stream triangulation, reference-misclassification sensitivity and the criteria-based re-coding protocol. |
+| `provenance/reference_grading_dossier.md` | 28,657 | `3a9499d2ba4405f8…` | Supplement S11: the seven evidence dossiers, decision rule, external anchors, six-stream triangulation, reference-misclassification sensitivity and the criteria-based re-coding protocol. |
 | `provenance/extension_analyses.json` | 10,055 | `86e62eb38deae1ea…` | 2026-12-14 supplementary analyses computed from the frozen predictions: development-set overlap, overlap-stratified calibration ECE, upgrade-only policy simulation, route-mismatch sensitivity, rule/patient-factor coverage, reference reset, clinician HIGH-reference items, annotator graded-7 kappa. |
 | `provenance/phase5_calibration_v24.json` | 640 | `90b898a9f369eea0…` | Calibration record: raw ECE 0.680, archived logistic 0.082, marked not deployed. |
 | `provenance/phase5_stat_inference.json` | 2,253 | `703c26ef3ed04c32…` | Statistical inference summary: McNemar/Holm tests and bootstrap intervals behind the reported comparisons. |
@@ -178,7 +178,7 @@ c34cc4a49aeba644463af5ee67609d56da2032653c4577fce891c94d413eb3ed  cases/negative
 a3435af4c373e81b64cef2f49693b7a061184922b8bc805b0797980d9ac169eb  cases/clinician_panel_responses.csv
 1148bac7168e13c17f794b25c1b19e7cc72c94d771b8354b801e1fa320a8b7f4  provenance/phase5_provenance.json
 7c0c49a97369650a2946f91f02795ca765e715669839b9f80edc7570a670b4af  provenance/reference_grading_dossier.json
-70a6514fa5d8a54bfc7cebb1a31f9ecebf5df59ece2dcfd21a9126310f1e2687  provenance/reference_grading_dossier.md
+3a9499d2ba4405f867dfe16f3f25459f37e0a233c87d0589970753a41f3d36e6  provenance/reference_grading_dossier.md
 86e62eb38deae1ea3c95040a45e87732f83d69fe692c1e076f8bd8063687f187  provenance/extension_analyses.json
 90b898a9f369eea0c96fa54bca36ce1348f64d925b8e165f258b8ff4fed82e57  provenance/phase5_calibration_v24.json
 703c26ef3ed04c3241eaa93d9a2307144b66303fbf01060f525473d929b802ae  provenance/phase5_stat_inference.json

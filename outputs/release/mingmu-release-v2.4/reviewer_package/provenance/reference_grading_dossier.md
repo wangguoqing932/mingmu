@@ -16,6 +16,8 @@ No adjudicated reference standard exists. The seven grades are **provisional**: 
 
 The full rule is Supplement S4 §2.1: the outcome domain (O3 serious, O2 moderate, O1 minor, O0 not an interaction report) and attribution (A1 supported, A2 plausible, A3 weak or no case detail) determine the severity grade; certainty is a separate axis. "Not stated in abstract" means the abstract held in the frozen dataset is silent on that field; the dossier does not infer a value.
 
+**Table S11.1. Summary of the seven literature items.**
+
 | Case | PMID | Pair | Class | Outcome domain | Attribution | Provisional reference | Certainty |
 |---|---|---|---|---|---|---|---|
 | `inscope_27453705` | 27453705 | caffeine × dorzolamide | food–disease (IOP) | O0 (report is about dorzolamide, not caffeine–dorzolamide) | — | MEDIUM (design severity of the food–disease IOP rule `caffeine_iop_monitoring`; qualified) | very low (pair-specific interaction not reported) |
