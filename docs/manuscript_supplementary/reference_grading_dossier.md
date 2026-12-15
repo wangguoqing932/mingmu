@@ -1,12 +1,12 @@
 # Supplementary S11. Reference severity for the seven literature cases: decision rule, evidence dossiers and external anchors
 
-> **Purpose.** The seven literature-derived reference grades of the external in-registry series are provisional. This supplement makes them auditable and repeatable: an explicit decision rule (Supplement S4 §2.1) is applied to a structured evidence dossier for each case; severity and evidence certainty are recorded separately; external anchor status is reported for each item; and the protocol for independent criteria-based re-coding is specified. It does not create an adjudicated gold-standard reference.
+> **Purpose.** The seven literature-derived reference grades of the external in-registry series are provisional. This supplement makes them auditable and repeatable: an explicit decision rule (Supplement S4 §2.1) is applied to a structured evidence dossier for each case; severity and evidence certainty are recorded separately; external anchor status is reported for each item; the grades are triangulated across independent evidence streams and the sensitivity of the external estimates to reference misclassification is quantified; and the protocol for independent criteria-based re-coding is specified. It does not create an adjudicated gold-standard reference.
 
 ---
 
 ## 1. Scope and status
 
-The external in-registry series contains seven published case reports (literature-derived reference) and 24 registry-scope pairs (catalogue-derived reference; Supplement S3 §2.3). The seven literature grades are the only external reference in the study. They were assigned from the published case report and abstract against the rubric of Supplement S4; this supplement records, for each of the seven items, what the published report states, how the decision rule of Supplement S4 §2.1 maps that evidence to a grade, how certain the evidence is, and whether an external source (Micromedex or Lexicomp) anchors the grade.
+The external in-registry series contains seven published case reports (literature-derived reference) and 24 registry-scope pairs (catalogue-derived reference; Supplement S3 §2.3). The seven literature grades are the only external reference in the study. They were assigned from the published case report and abstract against the rubric of Supplement S4; this supplement records, for each of the seven items, what the published report states, how the decision rule of Supplement S4 §2.1 maps that evidence to a grade, how certain the evidence is, and whether an external source (Micromedex or Lexicomp) anchors the grade. It also triangulates the grades across six evidence streams independent of the rule output (Section 4.1) and quantifies the sensitivity of the external estimates to reference misclassification (Section 5.1).
 
 No adjudicated reference standard exists. The seven grades are **provisional**: they are a protocol-defined literature reference, not a clinical gold standard. All agreement figures in the paper remain concordance with a provisional reference and are not read as clinical accuracy.
 
@@ -29,6 +29,8 @@ The full rule is Supplement S4 §2.1: the outcome domain (O3 serious, O2 moderat
 **Result of applying the rule.** For six of the seven items the decision rule reproduces the provisional grade (HIGH). The seventh, caffeine × dorzolamide (PMID 27453705), is not an interaction report for the pair: the report attributes the neonatal metabolic acidosis to dorzolamide (and possibly an acidified milk fortifier), with caffeine as concomitant therapy. Its MEDIUM reference is the design severity of the food–disease IOP rule `caffeine_iop_monitoring`, not a literature-derived interaction grade; it is retained in the 7-item series as a qualified item and excluded from the strict-independent subset (S3 §2.2; paper §3.8).
 
 **Certainty distribution.** Moderate: 3 items (ginger × rivaroxaban, grapefruit × tacrolimus, turmeric × tacrolimus); low: 3 items (ginkgo × warfarin, goji × warfarin, ginger × warfarin); very low: 1 item (caffeine × dorzolamide). No item reaches high certainty: all seven are single-case reports and only two have a controlled exposure change or dechallenge.
+
+**Triangulation summary.** Across six evidence streams independent of the rule output, three of the six interaction-grade items are convergent, two are partially convergent, and one is discordant (Section 4.1); the qualified O0 item is excluded. Under alternative reference assumptions the full-system external record agreement ranges from 0.697 to 0.884 and the rule layer from 0.839 to 0.935 (Section 5.1).
 
 ---
 
@@ -160,11 +162,61 @@ External anchors are the records returned by the two independent commercial reso
 
 **Summary.** Five of the seven items (5/7) have at least one external record in Micromedex or Lexicomp; four are directionally concordant with the provisional HIGH grade (ginkgo × warfarin, ginger × rivaroxaban, grapefruit × tacrolimus, ginger × warfarin); one is discordant (turmeric × tacrolimus); two have no severity anchor (caffeine × dorzolamide, goji × warfarin).
 
+### 4.1 Multi-source triangulation of the seven reference grades
+
+To test whether the provisional grades are supported beyond the decision rule itself, each item was coded across six evidence streams that do not use the rule output: the regulatory label (FDA label text, openFDA drug-label endpoint, accessed 15 December 2026), Micromedex, Lexicomp, the case authors' own attribution, a structured WHO-UMC causality category applied to the dossier, and a structured severity category applied to the reported outcome. The decision rule is the derivation and is not counted; the clinician panel is a separate comparator and is not counted (Section 5).
+
+**Table S11.2. Triangulation of the seven literature grades.** S = supports the provisional grade; P = partial (supports a lower grade or only the interaction, not the grade); A = against; U = unavailable or no statement; — = not applicable. Convergence: convergent = at least two S and no A; partially convergent = no A but fewer than two S; discordant = at least one A. The qualified caffeine × dorzolamide item is an O0 non-interaction report and is excluded from the convergence count.
+
+| Case | Reference | Label | Micromedex | Lexicomp | Author | WHO-UMC | Severity | Convergence |
+|---|---|---|---|---|---|---|---|---|
+| `inscope_27453705` | MEDIUM (qualified) | U | U | U | A | A | — | qualified (excluded) |
+| `inscope_10994537` | HIGH | S | S | S | P | U | U | Convergent |
+| `inscope_30881279` | HIGH | U | P | S | P | P | S | Convergent |
+| `inscope_18281140` | HIGH | U | U | U | P | P | P | Partially convergent |
+| `extval_31231823` | HIGH | S | S | S | S | S | — | Convergent |
+| `extval_31281366` | HIGH | U | U | S | P | U | U | Partially convergent |
+| `extval_28104136` | HIGH | U | U | A | S | S | S | Discordant |
+
+**Regulatory-label source.** openFDA drug-label endpoint (DailyMed SPL text), accessed 15 December 2026. The warfarin label names *Ginkgo biloba* among botanicals that may cause bleeding ("Some botanicals may cause bleeding events when taken alone (e.g., garlic and Ginkgo biloba)") and among CYP450 interactions; the tacrolimus label states "Avoid grapefruit or grapefruit juice." The dorzolamide label does not mention caffeine or coffee, and the rivaroxaban label does not mention ginger, ginkgo or herbal supplements. Absence of a label statement is not evidence of absence of an interaction.
+
+**Triangulation summary.** Of the six interaction-grade items, three are convergent (ginkgo × warfarin, ginger × rivaroxaban, grapefruit × tacrolimus), two are partially convergent (goji × warfarin, ginger × warfarin), and one is discordant (turmeric × tacrolimus; Lexicomp lists no interaction). No interaction-grade item is contradicted by more than one stream; goji × warfarin has partial support only. The two partially convergent items are the two with the weakest external anchor coverage (no anchor for goji × warfarin; Lexicomp only for ginger × warfarin), and the discordant item is the remediation case.
+
+**Table S11.3. Rule derivation and clinician-panel comparator, not counted in the convergence summary.** Clinician grades: A high, B medium, C low, D insufficient evidence; the majority is shown where one exists, otherwise the split.
+
+| Case | S4 rule (derivation) | Clinician majority (comparator) |
+|---|---|---|
+| `inscope_27453705` | O0; rule-design MEDIUM | MEDIUM (B/B/B) |
+| `inscope_10994537` | HIGH | MEDIUM (B/B/B) |
+| `inscope_30881279` | HIGH | MEDIUM (B/B/B) |
+| `inscope_18281140` | HIGH | MEDIUM (B/D/B) |
+| `extval_31231823` | HIGH | LOW (C/C/C) |
+| `extval_31281366` | HIGH | LOW (C/C/C) |
+| `extval_28104136` | HIGH | split (B/D/C) |
+
 ---
 
 ## 5. Severity and certainty in the clinician panel
 
 The clinician advisory panel (Supplement S6) recorded one grade per item and did not record a separate evidence-certainty rating. The direction of the disagreement with the provisional reference is one-sided (16 of 21 literature-item judgements below the reference, 3 exact, 2 insufficient evidence, 0 above). A rater who grades the evidence certainty rather than the conditional severity would produce exactly this pattern; the existing instrument cannot separate the two. The criteria-based re-coding sheet records outcome domain, attribution, severity and certainty separately (Section 6).
+
+### 5.1 Sensitivity to reference misclassification
+
+The external estimates depend on the seven provisional grades. We recomputed record-level and case-level agreement, under-warning and over-warning under alternative reference assumptions from the frozen external predictions (script `scripts/derive_reference_triangulation.py`; structured output `outputs/reference_grading_dossier.json`). The original provisional reference remains primary; all alternatives are sensitivity analyses.
+
+**Table S11.4. External agreement under alternative reference assumptions.** Values are correct/total (proportion). "All shifted down" moves the six HIGH grades to MEDIUM and the qualified MEDIUM to LOW; "all shifted up" moves the qualified MEDIUM to HIGH (the six HIGH grades cannot rise). Clinician plurality uses the six items with a resolvable majority and keeps the provisional HIGH for the three-way tie (turmeric × tacrolimus). The Monte Carlo row is the uniform prior over the triangulation-defined plausible sets (10,000 draws; 95% interval).
+
+| Scenario | Full system record | Full system case | Rule layer record | Rule layer case | Under-warning, full |
+|---|---|---|---|---|---|
+| Original provisional reference | 137/155 (0.884) | 30/31 (0.968) | 145/155 (0.935) | 29/31 (0.935) | 18 |
+| All shifted one level down | 108/155 (0.697) | 23/31 (0.742) | 130/155 (0.839) | 26/31 (0.839) | 15 |
+| All shifted one level up | 133/155 (0.858) | 29/31 (0.935) | 140/155 (0.903) | 28/31 (0.903) | 22 |
+| Clinician plurality | 116/155 (0.748) | 25/31 (0.806) | 135/155 (0.871) | 27/31 (0.871) | 16 |
+| Lowest plausible | 108/155 (0.697) | 23/31 (0.742) | 130/155 (0.839) | 26/31 (0.839) | 15 |
+| Highest plausible | 137/155 (0.884) | 30/31 (0.968) | 145/155 (0.935) | 29/31 (0.935) | 18 |
+| Uniform Monte Carlo (95% interval) | 0.716–0.845 | 0.774–0.903 | 0.807–0.935 | 0.807–0.935 | 15–18 |
+
+Under the original reference the full system has 18 under-warnings and no over-warnings; the rule layer has 10 under-warnings and no over-warnings. If all seven grades are one level lower, full-system record agreement falls to 108/155 (0.697) with 15 under-warnings and 32 over-warnings (rule layer 130/155, 0.839, with no under-warnings and 25 over-warnings). If all seven are one level higher, full-system agreement is 133/155 (0.858) with 22 under-warnings (rule layer 140/155, 0.903). Using the clinicians' plurality grades gives 116/155 (0.748) and 25/31 (0.806). Leave-one-case-out gives 0.880–0.887 at record level and 0.967 at case level for the full system (rule layer 0.933–0.967). Lowering the reference shifts the error from under-warning to over-warning; the original reference has none of the latter. These bounds do not make the reference adjudicated; they quantify how much the external estimates depend on it.
 
 ---
 
@@ -186,12 +238,14 @@ The clinician advisory panel (Supplement S6) recorded one grade per item and did
 
 ## 7. Why an expert Delphi panel is not an external gold standard
 
-The reference grade of a published food–herb interaction is constructed from the same published literature that the system cites. A multidisciplinary Delphi panel asked to grade the same case reports and labels would re-interpret the same evidence; it would add independence from the authors, but it would not create an external criterion that is independent of the literature. In the GRADE framework expert opinion is low- or very-low-certainty evidence; a panel consensus is not a measurement of truth. The study therefore uses four devices to reduce interpretation variance instead of claiming a gold standard:
+The reference grade of a published food–herb interaction is constructed from the same published literature that the system cites. A multidisciplinary Delphi panel asked to grade the same case reports and labels would re-interpret the same evidence; it would add independence from the authors, but it would not create an external criterion that is independent of the literature. In the GRADE framework expert opinion is low- or very-low-certainty evidence; a panel consensus is not a measurement of truth. The study therefore uses six devices to reduce interpretation variance instead of claiming a gold standard:
 
 1. an explicit decision rule from evidence attributes to grade (Supplement S4 §2.1);
 2. structured evidence dossiers that separate the reported facts from the inference (this supplement, Section 3);
-3. external anchors where a commercial resource has a record (Section 4); and
-4. a pre-specified independent criteria-based re-coding kit (Section 6).
+3. external anchors where a commercial resource has a record (Section 4);
+4. a multi-source triangulation across labels, databases, the case authors' attribution and structured causality/severity instruments (Section 4.1);
+5. a quantitative analysis of how the external estimates change under plausible reference misclassification (Section 5.1); and
+6. a pre-specified independent criteria-based re-coding kit (Section 6).
 
 The full Delphi protocol remains specified in Supplement S3 §5 as future work; if a panel is convened, it should apply the same decision rule to the same dossiers, and its result should be reported alongside the provisional grade, not substituted for it as truth.
 

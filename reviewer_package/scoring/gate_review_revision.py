@@ -545,6 +545,48 @@ def main() -> int:
         "S11: structured dossier must carry the seven items",
         "outputs/reference_grading_dossier.json",
     )
+    dossier = json.loads(text("outputs/reference_grading_dossier.json"))
+    tri = dossier.get("triangulation", {}).get("summary", {})
+    check(
+        "reference triangulation counts 3/2/1/1",
+        (tri.get("convergent"), tri.get("partially_convergent"),
+         tri.get("discordant"), tri.get("qualified")) == (3, 2, 1, 1),
+        "S11 §4.1: six interaction-grade items partition into 3 convergent, 2 partial, 1 discordant; 1 qualified O0",
+        "outputs/reference_grading_dossier.json",
+    )
+    check(
+        "S11 states the triangulation summary",
+        "three are convergent" in s11 and "two are partially convergent" in s11
+        and "one is discordant" in s11 and "Table S11.2" in s11,
+        "S11 §4.1 must report the triangulation table and summary",
+        s11_path,
+    )
+    bias = dossier.get("bias_analysis", {}).get("scenarios", {})
+    orig_full = bias.get("original", {}).get("full_system", {})
+    low_full = bias.get("all_one_level_lower", {}).get("full_system", {})
+    orig_rule = bias.get("original", {}).get("rule_layer", {})
+    check(
+        "reference bias scenarios match frozen totals",
+        (orig_full.get("record_correct"), orig_full.get("record_n"),
+         low_full.get("record_correct"), orig_full.get("case_correct"),
+         orig_rule.get("record_correct")) == (137, 155, 108, 30, 145),
+        "S11 §5.1: original 137/155 and 30/31; all-lower 108/155; rule layer 145/155",
+        "outputs/reference_grading_dossier.json",
+    )
+    check(
+        "results report triangulation and misclassification sensitivity",
+        "Reference triangulation and misclassification sensitivity" in ms
+        and "108/155" in ms and "137/155" in ms and "0.716–0.845" in ms,
+        "S11 §4.1/§5.1: results must carry the triangulation counts and bias range",
+        RES_PATH,
+    )
+    check(
+        "methods describe the triangulation and bias analysis",
+        "triangulated across regulatory labels" in text("outputs/paper/sections/methods.md")
+        and "plausible reference misclassification" in text("outputs/paper/sections/methods.md"),
+        "S11 §4.1/§5.1: methods must state the triangulation and misclassification analysis",
+        "outputs/paper/sections/methods.md",
+    )
     tripod = text("docs/manuscript_supplementary/tripod_decide_checklist.md")
     check(
         "TRIPOD checklist ECE reconciled",

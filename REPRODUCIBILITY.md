@@ -8,8 +8,8 @@
 
 ### 手稿 Manuscript
 
-- **outputs/paper/manuscript.en.md** — `74eb0f1a4650c077` · 66,461 B · 英文主稿（投稿/发布用，41 条编号引用）
-- **outputs/paper/manuscript.md** — `2c63f8ebe8a7ced5` · 61,810 B · 中文全文（逐节镜像，作者审阅版）
+- **outputs/paper/manuscript.en.md** — `44e3fe41ad3bd5e5` · 68,750 B · 英文主稿（投稿/发布用，41 条编号引用）
+- **outputs/paper/manuscript.md** — `d00ed5d01ca8b14e` · 63,737 B · 中文全文（逐节镜像，作者审阅版）
 - **outputs/paper/figure_legends.md** — `96b74225b3dfe0f5` · 3,273 B · 图注（双语，图 1–6）
 - **outputs/paper/outline.md** — `9aae623e6517c80b` · 5,852 B · T7.1 大纲（历史存档）
 - **outputs/paper/citation_pool.json** — `7f9273ba075185c7` · 61,002 B · 引用池（82 条候选；三源核验、撤回标记与检索式记录）
@@ -43,8 +43,8 @@
 - **docs/manuscript_supplementary/search_protocol.md** — `c49b1792080ecbec` · 1,313 B · 原始检索方案（三族检索式 + 命中数 + 最近竞品甄别）
 - **docs/manuscript_supplementary/future_expert_protocol.md** — `193906f47069a003` · 1,996 B · 专家验证协议（证据-结论一致性审查，投稿后可执行）
 - **docs/manuscript_supplementary/journal_recommendation.md** — `cd9e3d12f67032e1` · 3,107 B · 期刊推荐分析（JAMIA 首推+梯队）
-- **docs/manuscript_supplementary/reference_grading_dossier.md** — `880677bd9dd978f7` · 21,060 B · 补充材料 S11：七例文献病例证据档案、判级决策规则、外部锚点表与规则化复评协议
-- **outputs/reference_grading_dossier.json** — `80edc1535bc4c177` · 10,421 B · 七例档案的结构化记录（结局域、归因、严重度、确定性、锚点状态与一致性）
+- **docs/manuscript_supplementary/reference_grading_dossier.md** — `70a6514fa5d8a54b` · 28,600 B · 补充材料 S11：七例文献病例证据档案、判级决策规则、外部锚点表与规则化复评协议
+- **outputs/reference_grading_dossier.json** — `7c0c49a97369650a` · 36,259 B · 七例档案的结构化记录（结局域、归因、严重度、确定性、锚点状态与一致性）
 - **docs/manuscript_supplementary/../audits//** — 八轮审计归档（AUDIT_FIX 系列）（5 个文件）
 - **docs/COMMITMENTS_LEDGER.md** — `4bc8026b63d0114a` · 9,549 B · 承诺台账（C1–C10 逐条状态）
 - **docs/DEV_RUNBOOK.md** — `2009093db27f26c0` · 2,308 B · 环境与运行纪律（PYTHONUTF8/冻土/真跑纪律）

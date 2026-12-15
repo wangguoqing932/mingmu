@@ -260,6 +260,23 @@ _rater = ROOT / "docs/review_2026_12/adjudication/rater_1.csv"
 add("adjudication kit 7 rows",
     f"{len([l for l in _rater.read_text(encoding='utf-8-sig').splitlines() if l.strip()])-1}/7",
     "PASS" if len([l for l in _rater.read_text(encoding='utf-8-sig').splitlines() if l.strip()]) - 1 == 7 else "DIFF")
+_tri = _dossier.get("triangulation", {}).get("summary", {})
+add("reference triangulation 3/2/1/1",
+    f"convergent={_tri.get('convergent')} partial={_tri.get('partially_convergent')} discordant={_tri.get('discordant')} qualified={_tri.get('qualified')}",
+    "PASS" if (_tri.get("convergent"), _tri.get("partially_convergent"), _tri.get("discordant"), _tri.get("qualified")) == (3, 2, 1, 1) else "DIFF")
+_bias = _dossier.get("bias_analysis", {}).get("scenarios", {})
+_orig = _bias.get("original", {})
+_low = _bias.get("all_one_level_lower", {})
+add("reference bias original 137/155 and 30/31",
+    f"full={_orig.get('full_system',{}).get('record_correct')}/155 case={_orig.get('full_system',{}).get('case_correct')}/31 rule={_orig.get('rule_layer',{}).get('record_correct')}/155",
+    "PASS" if (_orig.get("full_system",{}).get("record_correct"), _orig.get("full_system",{}).get("case_correct"), _orig.get("rule_layer",{}).get("record_correct")) == (137, 30, 145) else "DIFF")
+add("reference bias all-lower 108/155 and 23/31",
+    f"full={_low.get('full_system',{}).get('record_correct')}/155 case={_low.get('full_system',{}).get('case_correct')}/31 rule={_low.get('rule_layer',{}).get('record_correct')}/155",
+    "PASS" if (_low.get("full_system",{}).get("record_correct"), _low.get("full_system",{}).get("case_correct"), _low.get("rule_layer",{}).get("record_correct")) == (108, 23, 130) else "DIFF")
+_mc = _dossier.get("bias_analysis", {}).get("monte_carlo_uniform", {}).get("intervals", {}).get("full_system", {})
+add("reference bias Monte Carlo interval",
+    f"record={_mc.get('record_accuracy_95')} case={_mc.get('case_accuracy_95')}",
+    "PASS" if _mc.get("record_accuracy_95") == [0.7161, 0.8452] and _mc.get("case_accuracy_95") == [0.7742, 0.9032] else "DIFF")
 
 # ---------------------------------------------------------------- print
 w = max(len(c) for c, _, _ in res)

@@ -24,8 +24,8 @@ reported numbers. The same tree is shipped as
 | `docs/manuscript_supplementary/methodology_provenance_table.md` | current | Supplement S7, Chinese mirror of the `.en.md`. |
 | `docs/review_2026_12/CANONICAL_NUMBERS.json` / `.md` | current | Numbers the audit script checks against; quotes no review material. |
 | `docs/review_2026_12/RESPONSE_TO_REVIEWERS.md` | current | Point-by-point response to the reviewers (rendered DOCX/PDF under `outputs/submission/UPLOAD_SET/04_Response/`). |
-| `docs/manuscript_supplementary/reference_grading_dossier.md` | current | Supplement S11: the seven literature-case evidence dossiers, the decision-rule summary, the external anchor table, and the criteria-based re-coding protocol. |
-| `outputs/reference_grading_dossier.json` | current | Structured record of the same seven dossiers (outcome domain, attribution, severity, certainty, anchor status and concordance). |
+| `docs/manuscript_supplementary/reference_grading_dossier.md` | current | Supplement S11: the seven literature-case evidence dossiers, the decision-rule summary, the external anchor table, the six-stream triangulation, the reference-misclassification sensitivity and the criteria-based re-coding protocol. |
+| `outputs/reference_grading_dossier.json` | current | Structured record of the same seven dossiers (outcome domain, attribution, severity, certainty, anchor status, concordance, triangulation and reference-misclassification sensitivity). |
 | `docs/review_2026_12/adjudication/` | current | Pre-specified three-rater criteria-based re-coding kit: protocol, rater instructions, blinded dossiers, key and blank sheets. |
 | `outputs/extension_analyses.json` | current | 2026-12-14 supplementary analyses derived from the frozen predictions (development-set overlap, upgrade-only counterfactual, route mismatch, coverage, reference reset, clinician HIGH-reference items, annotator graded-7 kappa). |
 | `outputs/paper/manuscript.en.md` | current | English manuscript source. |

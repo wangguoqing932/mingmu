@@ -301,6 +301,11 @@ def main() -> int:
         },
         "items": DOSSIERS,
     }
+    if JSON_OUT.exists():
+        prior = json.loads(JSON_OUT.read_text(encoding="utf-8"))
+        for key in ("triangulation", "bias_analysis"):
+            if key in prior:
+                facts[key] = prior[key]
     JSON_OUT.write_text(json.dumps(facts, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     # ---- remove legacy 31-item xlsx sheets so the kit has one consistent format

@@ -131,7 +131,7 @@ FILES: list[tuple[str, str, str]] = [
      "`outputs/tables/rule_list.csv` in the archive root."),
     # ---- scoring / audit code ----------------------------------------------------
     ("scripts/audit_claims_vs_artifacts.py", "scoring/audit_claims_vs_artifacts.py",
-     "Recomputes the manuscript values it lists from the frozen artefacts (73 checks, including "
+     "Recomputes the manuscript values it lists from the frozen artefacts (77 checks, including "
      "the confidence distribution: 19 distinct values, 0.477 observed maximum on intval, "
      "0.496 across the 1,320 graded predictions, construction cap 0.525)."),
     ("scripts/derive_canonical_numbers.py", "scoring/derive_canonical_numbers.py",
@@ -143,6 +143,9 @@ FILES: list[tuple[str, str, str]] = [
      "overlap-stratified calibration ECE, upgrade-only counterfactual, route-mismatch sensitivity, "
      "rule and patient-factor coverage, reference-reset sensitivity, clinician HIGH-reference items and "
      "the annotator graded-7 kappa; writes outputs/extension_analyses.json."),
+    ("scripts/derive_reference_triangulation.py", "scoring/derive_reference_triangulation.py",
+     "Derives the six-stream triangulation of the seven literature grades and the reference-misclassification "
+     "sensitivity scenarios from the frozen external predictions; writes outputs/reference_grading_dossier.json."),
     ("scripts/gate_review_revision.py", "scoring/gate_review_revision.py",
      "Checks the revision against the reviewer points: numbers, forbidden claims, required qualifiers."),
     ("scripts/run_calibration_v24.py", "scoring/run_calibration_v24.py",
@@ -185,7 +188,11 @@ FILES: list[tuple[str, str, str]] = [
      "current prediction file, not against this record."),
     ("outputs/reference_grading_dossier.json", "provenance/reference_grading_dossier.json",
      "Structured record of the seven literature-case evidence dossiers behind the provisional reference "
-     "grades: outcome domain, attribution, severity, certainty, external-anchor status and concordance."),
+     "grades: outcome domain, attribution, severity, certainty, external-anchor status, concordance, "
+     "six-stream triangulation and reference-misclassification sensitivity."),
+    ("docs/manuscript_supplementary/reference_grading_dossier.md", "provenance/reference_grading_dossier.md",
+     "Supplement S11: the seven evidence dossiers, decision rule, external anchors, six-stream triangulation, "
+     "reference-misclassification sensitivity and the criteria-based re-coding protocol."),
     ("outputs/extension_analyses.json", "provenance/extension_analyses.json",
      "2026-12-14 supplementary analyses computed from the frozen predictions: development-set overlap, "
      "overlap-stratified calibration ECE, upgrade-only policy simulation, route-mismatch sensitivity, "
@@ -274,7 +281,7 @@ def main() -> int:
     L.append("     fired rules and levels as the evaluated form.")
     L.append("2. `predictions/` holds the raw per-item outputs, five runs per external item.")
     L.append("3. `scoring/audit_claims_vs_artifacts.py` recomputes the manuscript values it lists")
-    L.append("   from those files (73 checks, exit 0), including the confidence distribution.")
+    L.append("   from those files (77 checks, exit 0), including the confidence distribution.")
     L.append("4. `scoring/derive_canonical_numbers.py` derives the revision's reported numbers it")
     L.append("   lists (ECE decomposition, confidence maxima/cap, arbiter net-effect table) and is the")
     L.append("   generator of `docs/review_2026_12/CANONICAL_NUMBERS.json/.md`.")
@@ -298,7 +305,7 @@ def main() -> int:
     L.append("python -X utf8 scripts/derive_canonical_numbers.py")
     L.append("```")
     L.append("")
-    L.append("`scoring/gate_review_revision.py` is the 112-check build-time gate. It reads the manuscript")
+    L.append("`scoring/gate_review_revision.py` is the 117-check build-time gate. It reads the manuscript")
     L.append("source and the full supplementary set, so it runs in the source repository, not from the")
     L.append("package alone.")
     L.append("")

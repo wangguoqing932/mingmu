@@ -41,7 +41,89 @@
    "outcome_domain": "O0",
    "attribution": "—",
    "anchor_status": "no severity anchor",
-   "concordance": "not applicable"
+   "concordance": "not applicable",
+   "triangulation": {
+    "label": [
+     "U",
+     "Dorzolamide label does not mention caffeine or coffee."
+    ],
+    "micromedex": [
+     "U",
+     "Pair absent though both entities resolve; no record for the pair."
+    ],
+    "lexicomp": [
+     "U",
+     "No interaction of Risk Level A or greater (consistent with O0)."
+    ],
+    "author": [
+     "A",
+     "Authors attribute the acidosis to dorzolamide, not caffeine."
+    ],
+    "who_umc": [
+     "A",
+     "Not attributed to caffeine; O0 non-interaction report."
+    ],
+    "severity_instrument": [
+     "N",
+     "No interaction; not graded."
+    ],
+    "clinician_panel": [
+     "S",
+     "B/B/B = MEDIUM (separate comparator, not counted)."
+    ],
+    "convergence": "qualified",
+    "streams": {
+     "label": {
+      "code": "U",
+      "note": "Dorzolamide label does not mention caffeine or coffee."
+     },
+     "micromedex": {
+      "code": "U",
+      "note": "Pair absent though both entities resolve; no record for the pair."
+     },
+     "lexicomp": {
+      "code": "U",
+      "note": "No interaction of Risk Level A or greater (consistent with O0)."
+     },
+     "author": {
+      "code": "A",
+      "note": "Authors attribute the acidosis to dorzolamide, not caffeine."
+     },
+     "who_umc": {
+      "code": "A",
+      "note": "Not attributed to caffeine; O0 non-interaction report."
+     },
+     "severity_instrument": {
+      "code": "N",
+      "note": "No interaction; not graded."
+     }
+    },
+    "stream_codes": {
+     "label": "U",
+     "micromedex": "U",
+     "lexicomp": "U",
+     "author": "A",
+     "who_umc": "A",
+     "severity_instrument": "N"
+    },
+    "counts": {
+     "S": 0,
+     "P": 0,
+     "A": 2,
+     "U": 3,
+     "N": 1
+    },
+    "rule_coding": {
+     "outcome_domain": "O0",
+     "attribution": "—",
+     "note": "derivation, not counted in the convergence count"
+    },
+    "clinician_comparator": {
+     "code": "S",
+     "note": "B/B/B = MEDIUM (separate comparator, not counted).",
+     "counted": false
+    }
+   }
   },
   {
    "case_id": "inscope_10994537",
@@ -67,7 +149,89 @@
    "outcome_domain": "O3",
    "attribution": "A3",
    "anchor_status": "anchored",
-   "concordance": "concordant"
+   "concordance": "concordant",
+   "triangulation": {
+    "label": [
+     "S",
+     "Warfarin label names Ginkgo biloba among botanicals that may cause bleeding and CYP450 interactions."
+    ],
+    "micromedex": [
+     "S",
+     "Major / Good."
+    ],
+    "lexicomp": [
+     "S",
+     "D (warning level; direction concordant)."
+    ],
+    "author": [
+     "P",
+     "Narrative states ginkgo has demonstrated effects on warfarin; no case detail."
+    ],
+    "who_umc": [
+     "U",
+     "No case detail; not assessable."
+    ],
+    "severity_instrument": [
+     "U",
+     "No case detail."
+    ],
+    "clinician_panel": [
+     "P",
+     "B/B/B = MEDIUM (separate comparator, not counted)."
+    ],
+    "convergence": "convergent",
+    "streams": {
+     "label": {
+      "code": "S",
+      "note": "Warfarin label names Ginkgo biloba among botanicals that may cause bleeding and CYP450 interactions."
+     },
+     "micromedex": {
+      "code": "S",
+      "note": "Major / Good."
+     },
+     "lexicomp": {
+      "code": "S",
+      "note": "D (warning level; direction concordant)."
+     },
+     "author": {
+      "code": "P",
+      "note": "Narrative states ginkgo has demonstrated effects on warfarin; no case detail."
+     },
+     "who_umc": {
+      "code": "U",
+      "note": "No case detail; not assessable."
+     },
+     "severity_instrument": {
+      "code": "U",
+      "note": "No case detail."
+     }
+    },
+    "stream_codes": {
+     "label": "S",
+     "micromedex": "S",
+     "lexicomp": "S",
+     "author": "P",
+     "who_umc": "U",
+     "severity_instrument": "U"
+    },
+    "counts": {
+     "S": 3,
+     "P": 1,
+     "A": 0,
+     "U": 2,
+     "N": 0
+    },
+    "rule_coding": {
+     "outcome_domain": "O3",
+     "attribution": "A3",
+     "note": "derivation, not counted in the convergence count"
+    },
+    "clinician_comparator": {
+     "code": "P",
+     "note": "B/B/B = MEDIUM (separate comparator, not counted).",
+     "counted": false
+    }
+   }
   },
   {
    "case_id": "inscope_30881279",
@@ -93,7 +257,89 @@
    "outcome_domain": "O3",
    "attribution": "A2",
    "anchor_status": "anchored",
-   "concordance": "concordant"
+   "concordance": "concordant",
+   "triangulation": {
+    "label": [
+     "U",
+     "Rivaroxaban label does not mention ginger or herbal supplements."
+    ],
+    "micromedex": [
+     "P",
+     "Moderate / Fair (one tier lower)."
+    ],
+    "lexicomp": [
+     "S",
+     "D (warning level; direction concordant)."
+    ],
+    "author": [
+     "P",
+     "Reports ginger tea and bleeding; abstract does not state a causal conclusion."
+    ],
+    "who_umc": [
+     "P",
+     "Temporal relationship and plausible mechanism; no dechallenge reported (possible)."
+    ],
+    "severity_instrument": [
+     "S",
+     "Hemoptysis requiring emergency admission and hospitalisation."
+    ],
+    "clinician_panel": [
+     "P",
+     "B/B/B = MEDIUM (separate comparator, not counted)."
+    ],
+    "convergence": "convergent",
+    "streams": {
+     "label": {
+      "code": "U",
+      "note": "Rivaroxaban label does not mention ginger or herbal supplements."
+     },
+     "micromedex": {
+      "code": "P",
+      "note": "Moderate / Fair (one tier lower)."
+     },
+     "lexicomp": {
+      "code": "S",
+      "note": "D (warning level; direction concordant)."
+     },
+     "author": {
+      "code": "P",
+      "note": "Reports ginger tea and bleeding; abstract does not state a causal conclusion."
+     },
+     "who_umc": {
+      "code": "P",
+      "note": "Temporal relationship and plausible mechanism; no dechallenge reported (possible)."
+     },
+     "severity_instrument": {
+      "code": "S",
+      "note": "Hemoptysis requiring emergency admission and hospitalisation."
+     }
+    },
+    "stream_codes": {
+     "label": "U",
+     "micromedex": "P",
+     "lexicomp": "S",
+     "author": "P",
+     "who_umc": "P",
+     "severity_instrument": "S"
+    },
+    "counts": {
+     "S": 2,
+     "P": 3,
+     "A": 0,
+     "U": 1,
+     "N": 0
+    },
+    "rule_coding": {
+     "outcome_domain": "O3",
+     "attribution": "A2",
+     "note": "derivation, not counted in the convergence count"
+    },
+    "clinician_comparator": {
+     "code": "P",
+     "note": "B/B/B = MEDIUM (separate comparator, not counted).",
+     "counted": false
+    }
+   }
   },
   {
    "case_id": "inscope_18281140",
@@ -119,7 +365,89 @@
    "outcome_domain": "O3",
    "attribution": "A2",
    "anchor_status": "unanchored",
-   "concordance": "not applicable"
+   "concordance": "not applicable",
+   "triangulation": {
+    "label": [
+     "U",
+     "Warfarin label does not mention goji or Lycium barbarum."
+    ],
+    "micromedex": [
+     "U",
+     "Not resolvable."
+    ],
+    "lexicomp": [
+     "U",
+     "Not indexed."
+    ],
+    "author": [
+     "P",
+     "Potential herbal-drug interaction, in keeping with a previous case; no severity detail."
+    ],
+    "who_umc": [
+     "P",
+     "Temporal relationship; no dechallenge and confounders not stated (possible)."
+    ],
+    "severity_instrument": [
+     "P",
+     "INR elevation without bleeding (moderate)."
+    ],
+    "clinician_panel": [
+     "P",
+     "B/D/B = MEDIUM majority (separate comparator, not counted)."
+    ],
+    "convergence": "partially_convergent",
+    "streams": {
+     "label": {
+      "code": "U",
+      "note": "Warfarin label does not mention goji or Lycium barbarum."
+     },
+     "micromedex": {
+      "code": "U",
+      "note": "Not resolvable."
+     },
+     "lexicomp": {
+      "code": "U",
+      "note": "Not indexed."
+     },
+     "author": {
+      "code": "P",
+      "note": "Potential herbal-drug interaction, in keeping with a previous case; no severity detail."
+     },
+     "who_umc": {
+      "code": "P",
+      "note": "Temporal relationship; no dechallenge and confounders not stated (possible)."
+     },
+     "severity_instrument": {
+      "code": "P",
+      "note": "INR elevation without bleeding (moderate)."
+     }
+    },
+    "stream_codes": {
+     "label": "U",
+     "micromedex": "U",
+     "lexicomp": "U",
+     "author": "P",
+     "who_umc": "P",
+     "severity_instrument": "P"
+    },
+    "counts": {
+     "S": 0,
+     "P": 3,
+     "A": 0,
+     "U": 3,
+     "N": 0
+    },
+    "rule_coding": {
+     "outcome_domain": "O3",
+     "attribution": "A2",
+     "note": "derivation, not counted in the convergence count"
+    },
+    "clinician_comparator": {
+     "code": "P",
+     "note": "B/D/B = MEDIUM majority (separate comparator, not counted).",
+     "counted": false
+    }
+   }
   },
   {
    "case_id": "extval_31231823",
@@ -145,7 +473,89 @@
    "outcome_domain": "O3",
    "attribution": "A1",
    "anchor_status": "anchored",
-   "concordance": "concordant"
+   "concordance": "concordant",
+   "triangulation": {
+    "label": [
+     "S",
+     "Tacrolimus label states: Avoid grapefruit or grapefruit juice."
+    ],
+    "micromedex": [
+     "S",
+     "Major / Good."
+    ],
+    "lexicomp": [
+     "S",
+     "X (warning level; direction concordant)."
+    ],
+    "author": [
+     "S",
+     "The only possible cause was grapefruit consumption."
+    ],
+    "who_umc": [
+     "S",
+     "Controlled exposure change with no dose change and no alternative cause (probable)."
+    ],
+    "severity_instrument": [
+     "N",
+     "Pharmacokinetic endpoint only (two-fold concentration change); no clinical event reported."
+    ],
+    "clinician_panel": [
+     "A",
+     "C/C/C = LOW (separate comparator, not counted)."
+    ],
+    "convergence": "convergent",
+    "streams": {
+     "label": {
+      "code": "S",
+      "note": "Tacrolimus label states: Avoid grapefruit or grapefruit juice."
+     },
+     "micromedex": {
+      "code": "S",
+      "note": "Major / Good."
+     },
+     "lexicomp": {
+      "code": "S",
+      "note": "X (warning level; direction concordant)."
+     },
+     "author": {
+      "code": "S",
+      "note": "The only possible cause was grapefruit consumption."
+     },
+     "who_umc": {
+      "code": "S",
+      "note": "Controlled exposure change with no dose change and no alternative cause (probable)."
+     },
+     "severity_instrument": {
+      "code": "N",
+      "note": "Pharmacokinetic endpoint only (two-fold concentration change); no clinical event reported."
+     }
+    },
+    "stream_codes": {
+     "label": "S",
+     "micromedex": "S",
+     "lexicomp": "S",
+     "author": "S",
+     "who_umc": "S",
+     "severity_instrument": "N"
+    },
+    "counts": {
+     "S": 5,
+     "P": 0,
+     "A": 0,
+     "U": 0,
+     "N": 1
+    },
+    "rule_coding": {
+     "outcome_domain": "O3",
+     "attribution": "A1",
+     "note": "derivation, not counted in the convergence count"
+    },
+    "clinician_comparator": {
+     "code": "A",
+     "note": "C/C/C = LOW (separate comparator, not counted).",
+     "counted": false
+    }
+   }
   },
   {
    "case_id": "extval_31281366",
@@ -171,7 +581,89 @@
    "outcome_domain": "O3",
    "attribution": "A3",
    "anchor_status": "anchored",
-   "concordance": "concordant"
+   "concordance": "concordant",
+   "triangulation": {
+    "label": [
+     "U",
+     "Warfarin label does not mention ginger."
+    ],
+    "micromedex": [
+     "U",
+     "Pair absent though both entities resolve."
+    ],
+    "lexicomp": [
+     "S",
+     "D (warning level; direction concordant)."
+    ],
+    "author": [
+     "P",
+     "Discusses the potential interaction; no case detail in abstract."
+    ],
+    "who_umc": [
+     "U",
+     "No case detail; not assessable."
+    ],
+    "severity_instrument": [
+     "U",
+     "No case detail."
+    ],
+    "clinician_panel": [
+     "A",
+     "C/C/C = LOW (separate comparator, not counted)."
+    ],
+    "convergence": "partially_convergent",
+    "streams": {
+     "label": {
+      "code": "U",
+      "note": "Warfarin label does not mention ginger."
+     },
+     "micromedex": {
+      "code": "U",
+      "note": "Pair absent though both entities resolve."
+     },
+     "lexicomp": {
+      "code": "S",
+      "note": "D (warning level; direction concordant)."
+     },
+     "author": {
+      "code": "P",
+      "note": "Discusses the potential interaction; no case detail in abstract."
+     },
+     "who_umc": {
+      "code": "U",
+      "note": "No case detail; not assessable."
+     },
+     "severity_instrument": {
+      "code": "U",
+      "note": "No case detail."
+     }
+    },
+    "stream_codes": {
+     "label": "U",
+     "micromedex": "U",
+     "lexicomp": "S",
+     "author": "P",
+     "who_umc": "U",
+     "severity_instrument": "U"
+    },
+    "counts": {
+     "S": 1,
+     "P": 1,
+     "A": 0,
+     "U": 4,
+     "N": 0
+    },
+    "rule_coding": {
+     "outcome_domain": "O3",
+     "attribution": "A3",
+     "note": "derivation, not counted in the convergence count"
+    },
+    "clinician_comparator": {
+     "code": "A",
+     "note": "C/C/C = LOW (separate comparator, not counted).",
+     "counted": false
+    }
+   }
   },
   {
    "case_id": "extval_28104136",
@@ -197,7 +689,577 @@
    "outcome_domain": "O3",
    "attribution": "A1",
    "anchor_status": "anchored",
-   "concordance": "discordant"
+   "concordance": "discordant",
+   "triangulation": {
+    "label": [
+     "U",
+     "Tacrolimus label does not mention turmeric or curcumin."
+    ],
+    "micromedex": [
+     "U",
+     "Pair absent though both entities resolve."
+    ],
+    "lexicomp": [
+     "A",
+     "No interaction of Risk Level A or greater."
+    ],
+    "author": [
+     "S",
+     "First case of a probable food-drug interaction between turmeric and tacrolimus."
+    ],
+    "who_umc": [
+     "S",
+     "Temporal relationship and dechallenge, no alternative cause (probable)."
+    ],
+    "severity_instrument": [
+     "S",
+     "Acute calcineurin-inhibitor nephrotoxicity with creatinine 4.2 mg/dL and hospitalisation."
+    ],
+    "clinician_panel": [
+     "U",
+     "Three-way split B/D/C (separate comparator, not counted)."
+    ],
+    "convergence": "discordant",
+    "streams": {
+     "label": {
+      "code": "U",
+      "note": "Tacrolimus label does not mention turmeric or curcumin."
+     },
+     "micromedex": {
+      "code": "U",
+      "note": "Pair absent though both entities resolve."
+     },
+     "lexicomp": {
+      "code": "A",
+      "note": "No interaction of Risk Level A or greater."
+     },
+     "author": {
+      "code": "S",
+      "note": "First case of a probable food-drug interaction between turmeric and tacrolimus."
+     },
+     "who_umc": {
+      "code": "S",
+      "note": "Temporal relationship and dechallenge, no alternative cause (probable)."
+     },
+     "severity_instrument": {
+      "code": "S",
+      "note": "Acute calcineurin-inhibitor nephrotoxicity with creatinine 4.2 mg/dL and hospitalisation."
+     }
+    },
+    "stream_codes": {
+     "label": "U",
+     "micromedex": "U",
+     "lexicomp": "A",
+     "author": "S",
+     "who_umc": "S",
+     "severity_instrument": "S"
+    },
+    "counts": {
+     "S": 3,
+     "P": 0,
+     "A": 1,
+     "U": 2,
+     "N": 0
+    },
+    "rule_coding": {
+     "outcome_domain": "O3",
+     "attribution": "A1",
+     "note": "derivation, not counted in the convergence count"
+    },
+    "clinician_comparator": {
+     "code": "U",
+     "note": "Three-way split B/D/C (separate comparator, not counted).",
+     "counted": false
+    }
+   }
   }
- ]
+ ],
+ "triangulation": {
+  "source": "S11 §4.1; six streams independent of the rule output; clinician panel shown but not counted",
+  "streams": [
+   "label",
+   "micromedex",
+   "lexicomp",
+   "author",
+   "who_umc",
+   "severity_instrument"
+  ],
+  "convergence_rule": {
+   "convergent": ">=2 S and no A",
+   "partially_convergent": "no A and fewer than 2 S",
+   "discordant": ">=1 A",
+   "qualified": "O0 non-interaction item; excluded from convergence count"
+  },
+  "summary": {
+   "convergent": 3,
+   "partially_convergent": 2,
+   "discordant": 1,
+   "qualified": 1,
+   "n_interaction_grade": 6
+  },
+  "label_evidence": {
+   "source": "openFDA drug-label endpoint (DailyMed SPL text), accessed 2026-12-15",
+   "queries": {
+    "warfarin": "https://api.fda.gov/drug/label.json?search=openfda.generic_name:%22warfarin%22&limit=1",
+    "tacrolimus": "https://api.fda.gov/drug/label.json?search=openfda.generic_name:%22tacrolimus%22&limit=1",
+    "dorzolamide": "https://api.fda.gov/drug/label.json?search=openfda.generic_name:%22dorzolamide%22&limit=1",
+    "rivaroxaban": "https://api.fda.gov/drug/label.json?search=openfda.generic_name:%22rivaroxaban%22&limit=1"
+   },
+   "statements": {
+    "warfarin": {
+     "mentions": [
+      "ginkgo"
+     ],
+     "not_mentions": [
+      "ginger",
+      "goji",
+      "Lycium barbarum"
+     ],
+     "quotes": [
+      "Some botanicals may cause bleeding events when taken alone (e.g., garlic and Ginkgo biloba)",
+      "through CYP450 interactions (e.g., echinacea, grapefruit juice, ginkgo, goldenseal, St. John's wort)"
+     ]
+    },
+    "tacrolimus": {
+     "mentions": [
+      "grapefruit",
+      "St John's wort"
+     ],
+     "not_mentions": [
+      "turmeric",
+      "curcumin"
+     ],
+     "quotes": [
+      "Avoid grapefruit or grapefruit juice.",
+      "Avoid eating grapefruit or drinking grapefruit juice or alcohol."
+     ]
+    },
+    "dorzolamide": {
+     "mentions": [],
+     "not_mentions": [
+      "caffeine",
+      "coffee"
+     ],
+     "quotes": []
+    },
+    "rivaroxaban": {
+     "mentions": [],
+     "not_mentions": [
+      "ginger",
+      "ginkgo",
+      "herbal"
+     ],
+     "quotes": []
+    }
+   },
+   "note": "Absence of a label statement is not evidence of absence of an interaction. A mention is coded supportive only where the label names the herb/food in an interaction or warning context; a class-level statement is not coded as a specific pair listing."
+  }
+ },
+ "bias_analysis": {
+  "source": "derived from frozen external predictions and S11 triangulation, 2026-12-15",
+  "scenarios": {
+   "original": {
+    "full_system": {
+     "record_correct": 137,
+     "record_n": 155,
+     "record_accuracy": 0.8839,
+     "case_correct": 30,
+     "case_n": 31,
+     "case_accuracy": 0.9677,
+     "under_warnings": 18,
+     "over_warnings": 0
+    },
+    "rule_layer": {
+     "record_correct": 145,
+     "record_n": 155,
+     "record_accuracy": 0.9355,
+     "case_correct": 29,
+     "case_n": 31,
+     "case_accuracy": 0.9355,
+     "under_warnings": 10,
+     "over_warnings": 0
+    }
+   },
+   "all_one_level_lower": {
+    "full_system": {
+     "record_correct": 108,
+     "record_n": 155,
+     "record_accuracy": 0.6968,
+     "case_correct": 23,
+     "case_n": 31,
+     "case_accuracy": 0.7419,
+     "under_warnings": 15,
+     "over_warnings": 32
+    },
+    "rule_layer": {
+     "record_correct": 130,
+     "record_n": 155,
+     "record_accuracy": 0.8387,
+     "case_correct": 26,
+     "case_n": 31,
+     "case_accuracy": 0.8387,
+     "under_warnings": 0,
+     "over_warnings": 25
+    }
+   },
+   "all_one_level_higher": {
+    "full_system": {
+     "record_correct": 133,
+     "record_n": 155,
+     "record_accuracy": 0.8581,
+     "case_correct": 29,
+     "case_n": 31,
+     "case_accuracy": 0.9355,
+     "under_warnings": 22,
+     "over_warnings": 0
+    },
+    "rule_layer": {
+     "record_correct": 140,
+     "record_n": 155,
+     "record_accuracy": 0.9032,
+     "case_correct": 28,
+     "case_n": 31,
+     "case_accuracy": 0.9032,
+     "under_warnings": 15,
+     "over_warnings": 0
+    }
+   },
+   "clinician_plurality": {
+    "full_system": {
+     "record_correct": 116,
+     "record_n": 155,
+     "record_accuracy": 0.7484,
+     "case_correct": 25,
+     "case_n": 31,
+     "case_accuracy": 0.8065,
+     "under_warnings": 16,
+     "over_warnings": 23
+    },
+    "rule_layer": {
+     "record_correct": 135,
+     "record_n": 155,
+     "record_accuracy": 0.871,
+     "case_correct": 27,
+     "case_n": 31,
+     "case_accuracy": 0.871,
+     "under_warnings": 0,
+     "over_warnings": 20
+    }
+   },
+   "lowest_plausible": {
+    "full_system": {
+     "record_correct": 108,
+     "record_n": 155,
+     "record_accuracy": 0.6968,
+     "case_correct": 23,
+     "case_n": 31,
+     "case_accuracy": 0.7419,
+     "under_warnings": 15,
+     "over_warnings": 32
+    },
+    "rule_layer": {
+     "record_correct": 130,
+     "record_n": 155,
+     "record_accuracy": 0.8387,
+     "case_correct": 26,
+     "case_n": 31,
+     "case_accuracy": 0.8387,
+     "under_warnings": 0,
+     "over_warnings": 25
+    }
+   },
+   "highest_plausible": {
+    "full_system": {
+     "record_correct": 137,
+     "record_n": 155,
+     "record_accuracy": 0.8839,
+     "case_correct": 30,
+     "case_n": 31,
+     "case_accuracy": 0.9677,
+     "under_warnings": 18,
+     "over_warnings": 0
+    },
+    "rule_layer": {
+     "record_correct": 145,
+     "record_n": 155,
+     "record_accuracy": 0.9355,
+     "case_correct": 29,
+     "case_n": 31,
+     "case_accuracy": 0.9355,
+     "under_warnings": 10,
+     "over_warnings": 0
+    }
+   }
+  },
+  "plausible_sets": {
+   "inscope_27453705": [
+    "medium",
+    "low"
+   ],
+   "inscope_10994537": [
+    "high",
+    "medium"
+   ],
+   "inscope_30881279": [
+    "high",
+    "medium"
+   ],
+   "inscope_18281140": [
+    "high",
+    "medium",
+    "low"
+   ],
+   "extval_31231823": [
+    "high",
+    "medium"
+   ],
+   "extval_31281366": [
+    "high",
+    "medium",
+    "low"
+   ],
+   "extval_28104136": [
+    "high",
+    "medium",
+    "low"
+   ]
+  },
+  "leave_one_case_out": {
+   "inscope_27453705": {
+    "full_system": {
+     "record_correct": 133,
+     "record_n": 150,
+     "record_accuracy": 0.8867,
+     "case_correct": 29,
+     "case_n": 30,
+     "case_accuracy": 0.9667,
+     "under_warnings": 17,
+     "over_warnings": 0
+    },
+    "rule_layer": {
+     "record_correct": 140,
+     "record_n": 150,
+     "record_accuracy": 0.9333,
+     "case_correct": 28,
+     "case_n": 30,
+     "case_accuracy": 0.9333,
+     "under_warnings": 10,
+     "over_warnings": 0
+    }
+   },
+   "inscope_10994537": {
+    "full_system": {
+     "record_correct": 133,
+     "record_n": 150,
+     "record_accuracy": 0.8867,
+     "case_correct": 29,
+     "case_n": 30,
+     "case_accuracy": 0.9667,
+     "under_warnings": 17,
+     "over_warnings": 0
+    },
+    "rule_layer": {
+     "record_correct": 145,
+     "record_n": 150,
+     "record_accuracy": 0.9667,
+     "case_correct": 29,
+     "case_n": 30,
+     "case_accuracy": 0.9667,
+     "under_warnings": 5,
+     "over_warnings": 0
+    }
+   },
+   "inscope_30881279": {
+    "full_system": {
+     "record_correct": 133,
+     "record_n": 150,
+     "record_accuracy": 0.8867,
+     "case_correct": 29,
+     "case_n": 30,
+     "case_accuracy": 0.9667,
+     "under_warnings": 17,
+     "over_warnings": 0
+    },
+    "rule_layer": {
+     "record_correct": 140,
+     "record_n": 150,
+     "record_accuracy": 0.9333,
+     "case_correct": 28,
+     "case_n": 30,
+     "case_accuracy": 0.9333,
+     "under_warnings": 10,
+     "over_warnings": 0
+    }
+   },
+   "inscope_18281140": {
+    "full_system": {
+     "record_correct": 132,
+     "record_n": 150,
+     "record_accuracy": 0.88,
+     "case_correct": 29,
+     "case_n": 30,
+     "case_accuracy": 0.9667,
+     "under_warnings": 18,
+     "over_warnings": 0
+    },
+    "rule_layer": {
+     "record_correct": 140,
+     "record_n": 150,
+     "record_accuracy": 0.9333,
+     "case_correct": 28,
+     "case_n": 30,
+     "case_accuracy": 0.9333,
+     "under_warnings": 10,
+     "over_warnings": 0
+    }
+   },
+   "extval_31231823": {
+    "full_system": {
+     "record_correct": 132,
+     "record_n": 150,
+     "record_accuracy": 0.88,
+     "case_correct": 29,
+     "case_n": 30,
+     "case_accuracy": 0.9667,
+     "under_warnings": 18,
+     "over_warnings": 0
+    },
+    "rule_layer": {
+     "record_correct": 145,
+     "record_n": 150,
+     "record_accuracy": 0.9667,
+     "case_correct": 29,
+     "case_n": 30,
+     "case_accuracy": 0.9667,
+     "under_warnings": 5,
+     "over_warnings": 0
+    }
+   },
+   "extval_31281366": {
+    "full_system": {
+     "record_correct": 132,
+     "record_n": 150,
+     "record_accuracy": 0.88,
+     "case_correct": 29,
+     "case_n": 30,
+     "case_accuracy": 0.9667,
+     "under_warnings": 18,
+     "over_warnings": 0
+    },
+    "rule_layer": {
+     "record_correct": 140,
+     "record_n": 150,
+     "record_accuracy": 0.9333,
+     "case_correct": 28,
+     "case_n": 30,
+     "case_accuracy": 0.9333,
+     "under_warnings": 10,
+     "over_warnings": 0
+    }
+   },
+   "extval_28104136": {
+    "full_system": {
+     "record_correct": 132,
+     "record_n": 150,
+     "record_accuracy": 0.88,
+     "case_correct": 29,
+     "case_n": 30,
+     "case_accuracy": 0.9667,
+     "under_warnings": 18,
+     "over_warnings": 0
+    },
+    "rule_layer": {
+     "record_correct": 140,
+     "record_n": 150,
+     "record_accuracy": 0.9333,
+     "case_correct": 28,
+     "case_n": 30,
+     "case_accuracy": 0.9333,
+     "under_warnings": 10,
+     "over_warnings": 0
+    }
+   }
+  },
+  "leave_one_case_out_range": {
+   "full_system": {
+    "record_accuracy": [
+     0.88,
+     0.8867
+    ],
+    "case_accuracy": [
+     0.9667,
+     0.9667
+    ]
+   },
+   "rule_layer": {
+    "record_accuracy": [
+     0.9333,
+     0.9667
+    ],
+    "case_accuracy": [
+     0.9333,
+     0.9667
+    ]
+   }
+  },
+  "monte_carlo_uniform": {
+   "draws": 10000,
+   "seed": 20261215,
+   "prior": "uniform over the triangulation-defined plausible set per case",
+   "intervals": {
+    "full_system": {
+     "record_accuracy_95": [
+      0.7161,
+      0.8452
+     ],
+     "case_accuracy_95": [
+      0.7742,
+      0.9032
+     ],
+     "under_warnings_95": [
+      15,
+      18
+     ],
+     "over_warnings_95": [
+      8,
+      28
+     ]
+    },
+    "rule_layer": {
+     "record_accuracy_95": [
+      0.8065,
+      0.9355
+     ],
+     "case_accuracy_95": [
+      0.8065,
+      0.9355
+     ],
+     "under_warnings_95": [
+      0,
+      10
+     ],
+     "over_warnings_95": [
+      5,
+      25
+     ]
+    }
+   }
+  },
+  "reported_3dp": [
+   "0.697",
+   "0.716",
+   "0.742",
+   "0.748",
+   "0.774",
+   "0.806",
+   "0.839",
+   "0.845",
+   "0.858",
+   "0.871",
+   "0.884",
+   "0.903",
+   "0.935",
+   "0.968"
+  ]
+ }
 }
